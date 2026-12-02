@@ -435,8 +435,7 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
       for (let j = 0; j < 3; j++) for (let i = 0; i < 2; i++) flat('building_window', 'lamp', new THREE.PlaneGeometry(.8, 1.0), j % 2 ? '#ffe6a8' : '#cfe4f2', [x - 1 + i * 2, D / 2 - 2.62, 2.2 + j * 1.1], { opacity: i ? .8 : 1 });
       box('building_door', 'wood', .9, .12, 1.9, [x + 1.3, D / 2 - 2.6, 0], '#3a2c22', { cast: false });
     }
-    for (let k = 0; k < 3; k++) {
-      const x = -6 + k * 6;
+    for (const x of [-4.6, 4.6]) {        // 2026-12: was -6, 0, 6 - the middle post stood between the lens and the cast
       cyl('lamp_post', 'metal', .06, 2.6, [x, .2, 0], P.metal, { seg: 8 });
       flat('lamp_globe', 'lamp', new THREE.SphereGeometry(.17, 12, 8), '#ffeec0', [x, .2, 2.7]);
     }

@@ -861,7 +861,7 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
             obj_at = None
             if ob and ob[0] in p.get("objects", {}) and (id(p), ob[0]) not in inserted:
                 wi = min(b, a + ob[1]); ta = round(max(t0, words[wi]["s"] - 0.12), 2)
-                if ta - last_insert[0] >= 5.0:              # an insert is an accent: the first time a thing is named, at most one per 5 s
+                if ta - last_insert[0] >= 4.0:              # an insert is an accent: the first time a thing is named, at most one per 4 s
                     obj_at = (ta, ob[0]); inserted.add((id(p), ob[0])); last_insert[0] = ta; r["_insert"] = True
             last_beat = n > 2 and take_i == len(takes) - 1 and gi == len(t) - 1
             if not last_beat:
@@ -922,6 +922,8 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
             tv = min(tv, max(0.25, gap - 0.45))
             if st.pop("_establish", False):
                 tv = round(min(2.2, max(1.2, gap * 0.8)), 2)
+            elif "P" in (st["framing"], stations[j - 1]["framing"]):
+                tv = round(min(max(0.3, gap - 0.35), max(0.9, gap * 0.6)), 2)    # to or from a place frame: metres to cover, so a flowing move
             elif st["framing"] == "O" or stations[j - 1]["framing"] == "O":
                 tv = round(min(max(0.3, gap - 0.35), max(0.75, gap * 0.55)), 2)   # into and out of an insert: a real move, not a jump
             st["travel"] = round(tv, 2)

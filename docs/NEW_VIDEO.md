@@ -50,7 +50,26 @@ Put them inside the brackets, after the character. Each is optional; without it 
   decide (came / went -> walk, noticed -> turn, examined / found -> inspect, won -> celebrate...).
   The move's style follows the emotion (a sad walk, a proud walk). After the line the character settles.
 
+- `#SIGN_TEXT` - a glowing sign or screen on the back wall of that place (`_` = space, `|` = new line):
+  `[hero scientist @lab #ST_MARY'S|LAB]`, `[hero @office #NOBEL_PRIZE|1945]`. Labs, stations and shops get a
+  default sign when none is given.
+
 Characters appear only in the places where their lines are; the others leave the stage.
+The body comes from the first label word (`hero`, `owner`, `mother`, `kid`), the costume from a role word
+(`[owner soldier]` = a big man in uniform, `[mother nurse]` = a woman in a doctor's coat).
+
+### What the film gets automatically
+
+- **Story objects in 3D**: when a line names one of these, it stands on a side table beside the character and
+  gets its own close insert on that word (first mention, at most one every 4 s): petri dish / mould / bacteria,
+  microscope, flask, book, money / coins / gold, bread, prize / trophy / medal / Nobel, medicine / bottle,
+  chocolate, popcorn, clock, radio, letter. New ones: a maker in `place_kit.js` + a row in `OBJECT_WORDS`.
+- **Dressed rooms**: checker floors, pipes, shelves, posters and hanging lamps that really light the room,
+  with darker "lab" and "evening" light so lamps and signs glow.
+- **A closer camera**: whole body with a big head, like Rick (`CAM_K` in the environment changes the distance).
+- **Whip pans** between places (the picture smears, the cut hides inside) and **sound effects** made by code:
+  whoosh on place jumps, ding on inserts, pop on surprises, hit on shocks, steps, cheers, and a quiet bed per
+  place (birds and breeze, crickets at night, lab hum, room tone) ducked under the voice -> `out/mix.wav`.
 
 Words in the sentences choose the **place** and the **prop in the hand**:
 
