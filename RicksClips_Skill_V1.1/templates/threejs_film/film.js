@@ -18,6 +18,9 @@ const LIGHTS = {                                                 // preview ligh
   day:      { top: '#3e7fd2', hor: '#b8d0ec', sun: '#ffffff', si: 2.6, amb: '#b9c8de', ai: 1.3, dir: [-3, 10, 4], tint: '#ffffff' },
   golden:   { top: '#8a6f8a', hor: '#ffc47c', sun: '#ffb36b', si: 2.4, amb: '#8f86b8', ai: 1.1, dir: [-9, 4, 2], tint: '#ffe6c8' },
   interior: { top: '#2a2420', hor: '#5a4a3c', sun: '#ffd9a0', si: 1.8, amb: '#6a5a4c', ai: 1.2, dir: [-3, 8, 4], tint: '#ffeedd' },
+  // 2026-12 darker rooms lit by their own lamps and screens (Rick: dark-mid luminance, each place owns its temperature)
+  lab:      { top: '#0c1420', hor: '#1f2d42', sun: '#d6e6ff', si: 1.35, amb: '#34445e', ai: .85, dir: [-3, 9, 4], tint: '#e2ecff' },
+  evening:  { top: '#1a1216', hor: '#3a2a26', sun: '#ffc98a', si: 1.45, amb: '#4a3a3a', ai: .85, dir: [-5, 7, 3], tint: '#ffe2c4' },
 };
 let R = null;
 

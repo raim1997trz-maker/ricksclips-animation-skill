@@ -247,6 +247,152 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
       cyl('machine_tube', 'metal', .16, .5, [x + .5, y, 2.0], '#b87333', { seg: 14 });
       anchor('machine', [x, y - .7, 1.3]);
     },
+    // ---------------------------------------------------------------- 2026-12 story objects, dressing, practical light
+    // STORY OBJECTS stand on a small side table beside the stage (spec.z = table height) so a wide shot sees them next to the
+    // character and an object insert (framing "O") can fill the frame with them. Each leaves an anchor named spec.name || kind.
+    side_table: (x, y, rot, spec = {}) => {
+      const h = spec.z ?? .86;
+      cyl('side_table_top', 'wood', .34, .05, [x, y, h - .05], P.wood2, { seg: 20 });
+      cyl('side_table_leg', 'wood', .05, h - .05, [x, y, 0], P.trim, { seg: 8 });
+      cyl('side_table_foot', 'wood', .2, .04, [x, y, 0], P.trim, { seg: 14 });
+    },
+    petri_dish: (x, y, rot, spec = {}) => {
+      const z = spec.z ?? .86, nm = spec.name || 'petri_dish';
+      cyl('petri_base', 'glass', .2, .04, [x, y, z], '#e6f2f4', { seg: 28 });
+      cyl('petri_agar', 'cloth', .18, .015, [x, y, z + .03], '#f2d9a6', { seg: 28 });
+      const spots = [[0, 0, .085], [-.08, .05, .045], [.07, -.06, .05], [.09, .07, .035], [-.06, -.08, .03]];
+      spots.forEach(([dx, dy, r], i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), toon(i ? '#7fb34a' : '#5e9e3a')); m.scale.y = .45; m.position.copy(B2T([x + dx, y + dy, z + .05])); add(m, 'petri_mould', 'cloth'); });
+      for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2; flat('petri_dead', 'cloth', new THREE.CircleGeometry(.012, 8), '#b85a4a', [x + Math.cos(a) * .15, y + Math.sin(a) * .15, z + .041], { rot: [-Math.PI / 2, 0, 0] }); }
+      anchor(nm, [x, y, z + .05]);
+    },
+    microscope: (x, y, rot, spec = {}) => {
+      const z = spec.z ?? .86, nm = spec.name || 'microscope';
+      box('microscope_base', 'metal', .26, .3, .05, [x, y, z], '#2c3440');
+      box('microscope_arm', 'metal', .07, .07, .42, [x, y + .1, z + .05], '#3a4452');
+      box('microscope_stage', 'metal', .2, .18, .03, [x, y - .02, z + .2], '#2c3440');
+      const t = new THREE.Mesh(new THREE.CylinderGeometry(.045, .055, .3, 16), toon('#e9eef2')); t.position.copy(B2T([x, y - .02, z + .44])); t.rotation.x = -.35; add(t, 'microscope_tube', 'metal');
+      flat('microscope_lens', 'lamp', new THREE.CircleGeometry(.03, 14), '#9fe0ff', [x, y - .1, z + .3], { rot: [-Math.PI / 2, 0, 0] });
+      anchor(nm, [x, y, z + .3]);
+    },
+    flask_set: (x, y, rot, spec = {}) => {
+      const z = spec.z ?? .86, nm = spec.name || 'flask_set', cols = ['#5fd4a8', '#f2b13c', '#e0453a'];
+      cols.forEach((c, k) => { const gx = x - .12 + k * .12, r = k === 1 ? .085 : .065;
+        cyl('flask_body', 'glass', r, r * 1.3, [gx, y, z], '#e8f4f6', { seg: 16, r2: r * .4 });
+        flat('flask_liquid', 'lamp', new THREE.SphereGeometry(r * .8, 12, 8), c, [gx, y, z + r * .45]);
+        cyl('flask_neck', 'glass', .025, .16, [gx, y, z + r * 1.3], '#e8f4f6', { seg: 10 }); });
+      anchor(nm, [x, y, z + .12]);
+    },
+    book_stack: (x, y, rot, spec = {}) => {
+      const z = spec.z ?? .86, nm = spec.name || 'book_stack', cols = ['#2f6a3f', '#8f3a4a', '#3e5a8a', '#b08a3f'];
+      cols.forEach((c, k) => box('book', 'paper', .3 - k * .02, .22, .055, [x + (k % 2 ? .02 : -.02), y, z + k * .055], c, { rot: (k - 1.5) * .12 }));
+      box('book_open', 'paper', .34, .24, .015, [x, y, z + .22], '#fbf6e8', { rot: .2 });
+      anchor(nm, [x, y, z + .14]);
+    },
+    coins: (x, y, rot, spec = {}) => {
+      const z = spec.z ?? .86, nm = spec.name || 'coins';
+      for (let s = 0; s < 3; s++) for (let k = 0; k < 4 + s; k++) cyl('coin', 'metal', .05, .014, [x - .1 + s * .1, y + (s % 2) * .04, z + k * .016], '#e2b13c', { seg: 16 });
+      flat('coin_glint', 'lamp', new THREE.SphereGeometry(.02, 8, 6), '#fff4c2', [x, y, z + .1]);
+      anchor(nm, [x, y, z + .06]);
+    },
+    bread: (x, y, rot, spec = {}) => {
+      const z = spec.z ?? .86, nm = spec.name || 'bread';
+      box('bread_board', 'wood', .44, .26, .03, [x, y, z], '#a37c52');
+      const m = new THREE.Mesh(new THREE.SphereGeometry(.15, 16, 12), toon('#c98a4a')); m.scale.set(1.5, .7, .9); m.position.copy(B2T([x, y, z + .1])); add(m, 'bread_loaf', 'cloth');
+      anchor(nm, [x, y, z + .1]);
+    },
+    trophy: (x, y, rot, spec = {}) => {
+      const z = spec.z ?? .86, nm = spec.name || 'trophy';
+      box('trophy_base', 'wood', .2, .2, .08, [x, y, z], '#3a2a20');
+      cyl('trophy_stem', 'metal', .03, .14, [x, y, z + .08], '#e2b13c', { seg: 12 });
+      cyl('trophy_cup', 'metal', .13, .2, [x, y, z + .22], '#f2c94c', { seg: 20, r2: .06 });
+      const disc = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, .015, 20), toon('#ffe27a', { emissive: new THREE.Color('#5a4410') })); disc.rotation.x = Math.PI / 2; disc.position.copy(B2T([x, y - .13, z + .32])); add(disc, 'trophy_medal', 'metal');
+      anchor(nm, [x, y, z + .3]);
+    },
+    bottle: (x, y, rot, spec = {}) => {
+      const z = spec.z ?? .86, nm = spec.name || 'bottle';
+      for (let k = 0; k < 3; k++) { const gx = x - .1 + k * .1; cyl('bottle_body', 'glass', .045, .17, [gx, y, z], '#7a4a22', { seg: 14 }); box('bottle_label', 'paper', .07, .01, .07, [gx, y - .045, z + .05], '#f3efe6'); cyl('bottle_cap', 'metal', .03, .04, [gx, y, z + .17], k === 1 ? '#e0453a' : '#f3efe6', { seg: 10 }); }
+      anchor(nm, [x, y, z + .1]);
+    },
+    chocolate: (x, y, rot, spec = {}) => {
+      const z = spec.z ?? .86, nm = spec.name || 'chocolate';
+      box('choc_bar', 'cloth', .28, .13, .03, [x, y, z], '#6b3a22', { rot: .3 });
+      box('choc_wrap', 'paper', .14, .14, .035, [x + .07, y, z], '#c23d33', { rot: .3 });
+      const m = new THREE.Mesh(new THREE.SphereGeometry(.06, 12, 8), toon('#4a2616')); m.scale.y = .25; m.position.copy(B2T([x - .1, y - .05, z + .01])); add(m, 'choc_melt', 'cloth');
+      anchor(nm, [x, y, z + .03]);
+    },
+    popcorn: (x, y, rot, spec = {}) => {
+      const z = spec.z ?? .86, nm = spec.name || 'popcorn';
+      cyl('popcorn_bucket', 'paper', .11, .22, [x, y, z], '#f7f0de', { seg: 16, r2: .14 });
+      for (let k = 0; k < 4; k++) box('popcorn_stripe', 'paper', .03, .005, .22, [x - .06 + k * .04, y - .125, z], '#d8473c');
+      for (let k = 0; k < 9; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(.035, 8, 6), toon('#fff3c4')); m.position.copy(B2T([x + rnd(k, -.09, .09), y + rnd(k + 9, -.08, .08), z + .23 + rnd(k + 20, 0, .06)])); add(m, 'popcorn_kernel', 'cloth'); }
+      anchor(nm, [x, y, z + .2]);
+    },
+    clock: (x, y, rot, spec = {}) => {
+      const z = spec.z ?? .86, nm = spec.name || 'clock';
+      box('clock_body', 'wood', .26, .12, .3, [x, y, z], P.trim);
+      const f = flat('clock_face', 'lamp', new THREE.CircleGeometry(.1, 24), '#fff8e6', [x, y - .065, z + .17]);
+      box('clock_hand', 'metal', .012, .005, .08, [x, y - .07, z + .19], '#231218'); box('clock_hand2', 'metal', .06, .005, .012, [x + .025, y - .07, z + .17], '#231218');
+      anchor(nm, [x, y, z + .17]);
+    },
+    radio: (x, y, rot, spec = {}) => {
+      const z = spec.z ?? .86, nm = spec.name || 'radio';
+      box('radio_body', 'wood', .36, .18, .22, [x, y, z], '#5a3a26');
+      flat('radio_dial_lens', 'lamp', new THREE.PlaneGeometry(.16, .06), '#ffcf6b', [x - .05, y - .095, z + .14]);
+      cyl('radio_knob', 'metal', .03, .02, [x + .12, y - .09, z + .06], '#231218', { seg: 10 });
+      anchor(nm, [x, y, z + .12]);
+    },
+    letter: (x, y, rot, spec = {}) => {
+      const z = spec.z ?? .86, nm = spec.name || 'letter';
+      box('letter_paper', 'paper', .24, .32, .006, [x, y, z], '#fbf6e8', { rot: -.25 });
+      box('letter_envelope', 'paper', .26, .17, .01, [x + .08, y + .06, z], '#e8d8b4', { rot: .3 });
+      cyl('letter_seal', 'cloth', .025, .012, [x + .08, y + .06, z + .01], '#c23d33', { seg: 12 });
+      anchor(nm, [x, y, z + .02]);
+    },
+    // SIGN: a glowing screen or sign with readable words (Rick: "NO GO", "OFF COURSE" own the colour of a room)
+    sign: (x, y, rot, spec = {}) => {
+      const w = spec.w ?? 1.6, h = spec.h ?? .7, z = spec.z ?? 1.75, txt = String(spec.text || '').toUpperCase(), col = spec.color || '#ff4a3d';
+      const cv = document.createElement('canvas'); cv.width = 1024; cv.height = Math.round(1024 * h / w); const g = cv.getContext('2d');
+      g.fillStyle = spec.bg || '#140c12'; g.fillRect(0, 0, cv.width, cv.height);
+      g.strokeStyle = col; g.globalAlpha = .35; g.lineWidth = 6; g.strokeRect(14, 14, cv.width - 28, cv.height - 28); g.globalAlpha = 1;
+      const lines = txt.split('|'); let fs = cv.height * (lines.length > 1 ? .34 : .5);
+      g.font = `900 ${fs}px Arial Black, Arial, sans-serif`; while (Math.max(...lines.map(l => g.measureText(l).width)) > cv.width * .86 && fs > 20) { fs *= .92; g.font = `900 ${fs}px Arial Black, Arial, sans-serif`; }
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = col; g.shadowBlur = fs * .35; g.fillStyle = col;
+      lines.forEach((l, i) => g.fillText(l, cv.width / 2, cv.height * (lines.length > 1 ? (.33 + i * .36) : .52)));
+      const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+      box('sign_frame', 'metal', w + .1, .08, h + .1, [x, y + .05, z - h / 2 - .05], '#2a2f36', { cast: false });
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
+      m.position.copy(B2T([x, y - .002, z])); add(m, 'sign_screen', 'lamp', { cast: false });
+      const glow = new THREE.PointLight(col, 1.6, 4.5, 2); glow.position.copy(B2T([x, y - .6, z])); scene.add(glow);
+      anchor(spec.name || 'sign', [x, y, z]);
+    },
+    // PENDANT LAMP: a hanging lamp that really lights the room (a warm or cool pool on the floor and the cast)
+    pendant_lamp: (x, y, rot, spec = {}) => {
+      const z = spec.z ?? 2.6, col = spec.color || '#ffd9a0';
+      cyl('pendant_cord', 'metal', .01, 3.2 - z, [x, y, z + .25], '#231218', { seg: 6 });
+      cyl('pendant_shade', 'metal', .26, .22, [x, y, z + .05], spec.shade || '#2f3a46', { seg: 18, r2: .06 });
+      flat('pendant_globe', 'lamp', new THREE.SphereGeometry(.09, 12, 8), '#fff4d6', [x, y, z + .04]);
+      const L = new THREE.PointLight(col, spec.power ?? 3.2, 6.5, 1.6); L.position.copy(B2T([x, y, z - .05])); scene.add(L);
+    },
+    poster: (x, y, rot, spec = {}) => {
+      const z = spec.z ?? 1.6, c = spec.color || P.accent;
+      box('poster_frame', 'wood', .7, .04, .95, [x, y, z - .47], P.trim, { cast: false });
+      box('poster_paper', 'paper', .6, .02, .85, [x, y - .03, z - .42], '#f3e6c8', { cast: false });
+      box('poster_band', 'paper', .6, .025, .22, [x, y - .04, z + .1], c, { cast: false });
+      box('poster_line', 'paper', .44, .025, .04, [x, y - .04, z - .2], '#5a4a3a', { cast: false });
+    },
+    wall_shelf: (x, y, rot, spec = {}) => {
+      const z = spec.z ?? 1.5;
+      box('wall_shelf', 'wood', 1.3, .26, .05, [x, y, z], P.wood, { cast: false });
+      for (let k = 0; k < 5; k++) { const c = [P.accent, P.cloth, '#e2b13c', P.metal, '#f3efe6'][k]; if (k % 2) box('shelf_box', 'paper', .16, .16, .18, [x - .5 + k * .25, y, z + .05], c); else cyl('shelf_jar', 'glass', .06, .2, [x - .5 + k * .25, y, z + .05], c, { seg: 10 }); }
+    },
+    pipes: (x, y, rot, spec = {}) => {
+      for (let k = 0; k < 3; k++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, spec.len ?? 6, 10), toon(k === 1 ? '#b87333' : '#6d7b8a')); m.rotation.z = Math.PI / 2; m.position.copy(B2T([x, y, (spec.z ?? 2.7) - k * .14])); add(m, 'pipe', 'metal', { cast: false }); }
+    },
+    tiles: (x, y, rot, spec = {}) => {     // a checker floor (Rick's bathrooms, kitchens and labs)
+      const n = spec.n ?? 10, s = spec.s ?? .6, a = spec.a || '#e9e6df', b = spec.b || '#2b2b30';
+      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if ((i + j) % 2) flat('tile', 'stone', new THREE.PlaneGeometry(s, s), b, [x + (i - n / 2 + .5) * s, y + (j - n / 2 + .5) * s, .013], { rot: [-Math.PI / 2, 0, 0] });
+      flat('tile_base', 'stone', new THREE.PlaneGeometry(n * s, n * s), a, [x, y, .011], { rot: [-Math.PI / 2, 0, 0] });
+    },
     fence: (x, y) => {
       for (let k = 0; k < 6; k++) box('fence_post', 'wood', .1, .1, .9, [x - 2.5 + k, y, 0], P.trim, { cast: false });
       box('fence_rail', 'wood', 5.2, .08, .12, [x, y, .55], P.trim, { cast: false });

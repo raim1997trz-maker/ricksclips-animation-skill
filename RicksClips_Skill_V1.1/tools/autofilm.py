@@ -100,6 +100,44 @@ PROP_WORDS = [
     (("ঘড়ি", "watch"), "watch", "watch"),
 ]
 
+# STORY OBJECTS: the thing a line is about, built in 3D on a side table beside the stage (place_kit makers),
+# shown in the wide shots next to the character and given its own insert shot (framing "O") on its word.
+OBJECT_WORDS = [
+    (("পেট্রি", "জীবাণু", "ছত্রাক", "petri", "dish", "mould", "mold", "bacteria", "germ", "culture"), "petri_dish"),
+    (("অণুবীক্ষণ", "microscope"), "microscope"),
+    (("ফ্লাস্ক", "flask", "beaker", "test tube", "chemical", "potion"), "flask_set"),
+    (("বই", "খাতা", "book", "notebook", "diary", "ledger", "library"), "book_stack"),
+    (("টাকা", "পয়সা", "মুদ্রা", "সোনা", "money", "coin", "gold", "cash", "treasure", "rich"), "coins"),
+    (("রুটি", "পাউরুটি", "bread", "loaf", "bakery"), "bread"),
+    (("পুরস্কার", "পদক", "prize", "award", "trophy", "medal", "nobel"), "trophy"),
+    (("ওষুধ", "বোতল", "medicine", "bottle", "pill", "drug", "cure"), "bottle"),
+    (("চকলেট", "chocolate", "candy"), "chocolate"),
+    (("পপকর্ন", "popcorn", "kernel", "corn"), "popcorn"),
+    (("ঘড়ি", "clock", "hour"), "clock"),
+    (("রেডিও", "radio", "signal", "broadcast"), "radio"),
+    (("চিঠি", "letter", "message", "newspaper"), "letter"),
+]
+
+
+OBJ_SIZE = {"trophy": 0.45, "microscope": 0.5, "flask_set": 0.32, "bottle": 0.26, "popcorn": 0.34, "clock": 0.34,
+            "radio": 0.3, "book_stack": 0.3, "coins": 0.22, "bread": 0.3, "petri_dish": 0.2, "chocolate": 0.2, "letter": 0.25}
+# the anchor sits at the object's middle; objects are measured from the side-table top (0.86 m)
+OBJ_MID = {"trophy": 0.22, "microscope": 0.28, "flask_set": 0.14, "bottle": 0.1, "popcorn": 0.18, "clock": 0.17, "radio": 0.11, "book_stack": 0.12}
+
+
+def object_of(text):
+    """(maker kind, the word index in the line where it is named) or None."""
+    low = text.lower(); best = None
+    for keys, kind in OBJECT_WORDS:
+        for k in keys:
+            i = key_at(low, k)
+            if i >= 0 and (best is None or i < best[0]):
+                best = (i, kind)
+    if not best:
+        return None
+    return best[1], len(words_of(text[:best[0]]))
+
+
 # A line's emotion. Each row: (mood, the face every cast character has (char2d FACES), the motion-library
 # feeling, the light look, words). One face per line, held for the whole line: the old version cycled
 # eight faces every 2 s and mixed in meme faces from the baby / elder / villain sets, which read as a glitch.
@@ -232,12 +270,14 @@ def pick_move(action, feeling, view, avoid=()):
     return max(pool, key=score)["id"]
 
 
-def parse_label(label):
-    """'hero scientist @lab ~happy !walk' -> ('hero scientist', 'lab', 'happy', 'walk')."""
+def parse_label(label, out=None):
+    """'hero scientist @lab ~happy !walk #NO_GO' -> ('hero scientist', 'lab', 'happy', 'walk'); out["sign"] = 'NO GO'."""
     place = mood = act = None
     words = []
     for tok in (label or "").split():
-        if tok.startswith("@") and len(tok) > 1:
+        if tok.startswith("#") and len(tok) > 1 and out is not None:
+            out["sign"] = tok[1:].replace("_", " ")
+        elif tok.startswith("@") and len(tok) > 1:
             place = tok[1:]
         elif tok.startswith("~") and len(tok) > 1:
             mood = tok[1:]
@@ -366,7 +406,7 @@ def analyse(sentences):
         rows.append(dict(text=s, place=pl[1] if pl else None, palette=pl[2] if pl else None,
                          prop=(prop[1], prop[2]) if prop else None,
                          cast=(cast[1], cast[2]) if cast else None,
-                         face=face, pose=pose, emotion=emo, action=action_of(s)))
+                         face=face, pose=pose, emotion=emo, action=action_of(s), object=object_of(s)))
     return rows
 
 
@@ -595,6 +635,47 @@ def build_story_places(rows, cast=None):
     return places
 
 
+INDOOR = ("room", "shop", "office", "kitchen", "class", "lab")
+DRESS = {   # what makes a room read at first sight (Rick's sets are dense): extra makers per kind, beyond layout_for's furniture
+    "lab": [("tiles", [0, 1.6], {"a": "#d9e2e6", "b": "#3a4a5a"}), ("pipes", [0, 3.2], {}), ("wall_shelf", [2.6, 3.17], {"z": 1.55}),
+            ("pendant_lamp", [0.6, 1.6], {"color": "#d6ecff", "shade": "#2f3a46"}), ("pendant_lamp", [-2.4, 2.4], {"color": "#d6ecff"}), ("poster", [-0.9, 3.29], {"color": "#3e7fd2"})],
+    "kitchen": [("tiles", [0, 1.6], {}), ("wall_shelf", [-0.4, 3.17], {"z": 1.6}), ("pendant_lamp", [0.5, 1.5], {})],
+    "room": [("wall_shelf", [2.2, 3.17], {"z": 1.5}), ("poster", [0.9, 3.29], {}), ("pendant_lamp", [0.4, 1.6], {})],
+    "office": [("wall_shelf", [2.4, 3.17], {"z": 1.6}), ("poster", [-1.0, 3.29], {"color": "#8f2f3f"}), ("pendant_lamp", [0.3, 1.7], {"power": 2.6})],
+    "class": [("poster", [2.6, 3.29], {"color": "#2f6a3f"}), ("pendant_lamp", [-0.6, 1.6], {}), ("pendant_lamp", [1.6, 2.2], {})],
+    "shop": [("wall_shelf", [-2.0, 3.17], {"z": 1.7}), ("pendant_lamp", [0.0, 1.8], {})],
+}
+DEFAULT_SIGN = {"lab": "LAB 3", "station": "PLATFORM 1", "shop": "OPEN"}
+INDOOR_LIGHTS = {"lab": ["lab", "lab", "night"], "class": ["interior", "evening", "golden"], "office": ["evening", "interior", "night"]}
+
+
+def dress_places(rows, row_places, all_places, cast):
+    """Dense sets, practical light, a readable sign, and the story's objects on side tables."""
+    seen_kind = {}
+    for p in all_places:
+        lay, kind = p["layout"], p["kind"]
+        n = seen_kind.get(kind, 0); seen_kind[kind] = n + 1
+        if kind in INDOOR:
+            lay["size"] = [9, 7]
+            for mk, at, opt in DRESS.get(kind, []):
+                lay["furniture"].append(dict(kind=mk, at=list(at), rot=0, **opt))
+            p["light"] = INDOOR_LIGHTS.get(kind, ["interior", "evening", "night"])[n % 3]
+        text = next((r.get("sign") for r, rp in zip(rows, row_places) if rp is p and r.get("sign")), None) or DEFAULT_SIGN.get(kind)
+        if text and kind in INDOOR + ("station",):
+            col = {"lab": "#7dffb2", "class": "#ffd36b", "office": "#ff5c4a"}.get(kind, "#ff4a3d")
+            lay["furniture"].append(dict(kind="sign", at=[-1.1 if kind != "lab" else 0.7, 3.27], rot=0, text=text, color=col, z=2.25, w=1.7, h=.62))
+        # story objects: side tables beside the stage, first on the hero's right, then left, then further back
+        sy = STAGE_Y.get(kind, 0.65)
+        slots = [[0.95, sy + 0.30], [-0.95, sy + 0.30], [1.75, sy + 0.95], [-1.75, sy + 0.95]]
+        objs = list(dict.fromkeys(r["object"][0] for r, rp in zip(rows, row_places) if rp is p and r.get("object")))
+        p["objects"] = {}
+        for k, ob in enumerate(objs[:4]):
+            x, y = slots[k]
+            lay["furniture"].append(dict(kind="side_table", at=[x, y], rot=0, z=0.86))
+            lay["furniture"].append(dict(kind=ob, at=[x, y], rot=0, z=0.86, name=ob))
+            p["objects"][ob] = [x, y, 0.86 + OBJ_MID.get(ob, 0.05)]
+
+
 def assign_places(rows, places):
     """Story into quarters: each quarter gets its own set, so a long film has four places even in one location.
     A very short film uses two of them (fewer cuts, and the world gate is relaxed under 30 s).
@@ -645,19 +726,25 @@ def cam_for(framing, subject, height, feature=None, deep=False, side=None):
         aim = [round(fx, 3), round(fy, 3), round(fz, 3)]
         return pos, aim
     if framing == "O" and feature:
-        fx, fy, fz, _ = feature
-        pos = [round(fx - 0.75, 3), round(fy - 1.55, 3), round(fz + 0.18, 3)]
+        fx, fy, fz, name = feature
+        size = OBJ_SIZE.get(name, 0.2)                  # tall things (a trophy, a microscope) need the lens further back
+        d = 0.42 + 1.25 * size
+        pos = [round(fx - 0.3 * d, 3), round(fy - d, 3), round(fz + 0.15 + 0.35 * d, 3)]
         aim = [round(fx, 3), round(fy, 3), round(fz, 3)]
         return pos, aim
     if side is None:
         side = 0.10 if abs(sx) < 0.15 else (0.36 if sx > 0 else -0.36)
     H = max(0.95, height)
+    # CLOSE (2026-12, measured on rendered stills against Rick's frames): the plan's projection reads the
+    # puppets about 1.6x bigger than they render, so the old distances gave a head of 0.14 frame width on the
+    # picture (Rick: 0.25). K brings every framing closer; CAM_K in the environment overrides it for tests.
+    K = float(os.environ.get("CAM_K", "0.74"))
     if framing == "C":
-        d, cz, az = 0.885 * H, 0.92 * H, 0.75 * H
+        d, cz, az = 0.885 * H * K, 0.92 * H, 0.75 * H
     elif framing == "M":
-        d, cz, az = 1.32 * H, 0.55 * H, 0.72 * H
+        d, cz, az = 1.32 * H * K, 0.60 * H, 0.70 * H
     else:                                                    # W
-        d, cz, az = (1.70 * H if not deep else 1.86 * H), 0.30 * H, 0.71 * H
+        d, cz, az = (1.70 * H if not deep else 1.86 * H) * K, 0.36 * H, 0.66 * H
     pos = [round(sx + side, 3), round(sy - d, 3), round(cz, 3)]
     aim = [round(sx, 3), round(sy, 3), round(az, 3)]
     return pos, aim
@@ -736,6 +823,7 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
 
     # ---- stations (one per sentence, plus a second beat inside longer sentences)
     establish = len({id(t[0][2]) for t in takes}) >= 2          # a story that travels: open every place on the place
+    inserted, last_insert = set(), [-99.0]
     takes_out, meta = [], {}
     take_i = 0
     for t in takes:
@@ -748,7 +836,7 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
             deep = who != "hero" or f == "W2"
             if f == "W2":
                 f = "W"
-            shows = [x for x in cast if x in presence_rows[i]] + [p["feature"][3]]
+            shows = [x for x in cast if x in presence_rows[i]] + [p["feature"][3]] + list(p.get("objects", {}))
             if r["prop"]:
                 shows.append(r["prop"][0])
             shows = list(dict.fromkeys(shows))
@@ -769,6 +857,12 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
                              f, who, pos, aim)
 
             # beats: a long sentence earns two camera moves, a short one earns one - the film breathes
+            ob = r.get("object")
+            obj_at = None
+            if ob and ob[0] in p.get("objects", {}) and (id(p), ob[0]) not in inserted:
+                wi = min(b, a + ob[1]); ta = round(max(t0, words[wi]["s"] - 0.12), 2)
+                if ta - last_insert[0] >= 5.0:              # an insert is an accent: the first time a thing is named, at most one per 5 s
+                    obj_at = (ta, ob[0]); inserted.add((id(p), ob[0])); last_insert[0] = ta; r["_insert"] = True
             last_beat = n > 2 and take_i == len(takes) - 1 and gi == len(t) - 1
             if not last_beat:
                 fracs = ([0.25, 0.5, 0.75] if (t1 - t0) > 4.0 else
@@ -787,10 +881,25 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
                     else:
                         bf, lens = "M", 30
                         bpos, baim = cam_for("M", stage[who], H)
-                    make({"s": round(t0 + (t1 - t0) * frac, 2)}, bf, who, bpos, baim, lens=lens)
+                    tb = round(t0 + (t1 - t0) * frac, 2)
+                    if obj_at and obj_at[0] - 0.5 <= tb <= obj_at[0] + 1.5:
+                        continue                         # the insert owns this part of the line
+                    make({"s": tb}, bf, who, bpos, baim, lens=lens)
+            if obj_at:
+                ox, oy, oz = p["objects"][obj_at[1]]
+                opos, oaim = cam_for("O", stage[who], H, feature=[ox, oy, oz, obj_at[1]])
+                for x in [x for x in stations if obj_at[0] - 1.2 < _station_time(x) <= obj_at[0] + 0.05]:
+                    stations.remove(x)                   # no station just before the insert: the camera would have to jump
+                st = make({"s": obj_at[0]}, "O", obj_at[1], opos, oaim, lens=30)
+                st["shows"] = [obj_at[1]]
+                back = obj_at[0] + 1.35
+                if t1 - back > 0.9:
+                    rpos, raim = cam_for("M", stage[who], H)
+                    make({"s": round(back, 2)}, "M", who, rpos, raim, lens=30)
+                stations.sort(key=_station_time)
         # every new place opens on the place itself, then ONE long flowing move carries the camera to the
         # character: the viewer learns where we are before the face, and the film gets its long travels
-        if establish and stations and stations[0]["framing"] != "P":
+        if establish and stations and stations[0]["framing"] not in ("P", "O"):   # a place that opens on its object needs no second opener
             s0 = stations[0]; st0, H0, p0, who0 = meta[id(s0)]
             pos, aim = cam_for("P", st0, H0, feature=p0["feature"])
             P = dict(s0, pos=pos, aim=aim, lens=21, framing="P", subject=p0["feature"][3])
@@ -813,6 +922,8 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
             tv = min(tv, max(0.25, gap - 0.45))
             if st.pop("_establish", False):
                 tv = round(min(2.2, max(1.2, gap * 0.8)), 2)
+            elif st["framing"] == "O" or stations[j - 1]["framing"] == "O":
+                tv = round(min(max(0.3, gap - 0.35), max(0.75, gap * 0.55)), 2)   # into and out of an insert: a real move, not a jump
             st["travel"] = round(tv, 2)
             st["hold"] = round(max(0.40, gap - tv - 0.05), 2)
         takes_out.append({"id": "t%d" % (take_i + 1), "place": t[0][2]["name"], "stations": stations})
@@ -914,6 +1025,11 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
         row = {"text": r["text"], "words": [a, b], "subject": r["who"],
                "show": list(dict.fromkeys([x for x in cast if x in presence_rows[i]] + [p["feature"][3]] + ([r["prop"][0]] if r["prop"] else [])))}
         nouns = []
+        ob = r.get("object")
+        if ob and ob[0] in p.get("objects", {}):
+            row["show"].append(ob[0])
+            wi = min(b, a + ob[1])
+            nouns.append({"word": words[wi]["w"], "at": {"s": round(words[wi]["s"], 2)}, "show": ob[0]})
         if r["prop"]:
             t0, t1 = words[a]["s"], words[b]["e"]
             nouns.append({"word": words[a]["w"], "at": {"s": round(t0 + (t1 - t0) * 0.5, 2)}, "show": r["prop"][0]})
@@ -937,6 +1053,8 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
         if emo[0] != "neutral" and (t1 - t0) > 2.0:
             moods.append({"at": {"s": round(min(t1, t0 + (t1 - t0) * 0.55), 2)}, "look": "warm_up" if mood != "warm_up" else "spot_hero"})
         on = r["prop"][0] if r["prop"] else (places[i]["feature"][3] if i % 3 == 0 else r["who"])
+        if r.get("object") and r["object"][0] in places[i].get("objects", {}):
+            on = r["object"][0]
         if i % fx_every == 0:
             kind = FX_KINDS[min(len(FX_KINDS) - 1, int(loud * len(FX_KINDS)))] if audio else FX_KINDS[i % len(FX_KINDS)]
             fx.append({"at": {"s": round(t0 + 0.2, 2)}, "kind": kind, "on": on})
@@ -1037,6 +1155,7 @@ def repair(ep, film, meta, rounds=4):
             fails = [g for g in gates.values() if g["status"] == "FAIL"]
         if not fails:
             return out, result, gates
+        print("repair: FAIL " + "; ".join("%s = %s" % (g["name"], g["value"]) for g in fails))
         by = {g["name"]: g for g in fails}
         stations = [s for t in film["takes"] for s in t["stations"]]
 
@@ -1053,7 +1172,20 @@ def repair(ep, film, meta, rounds=4):
                     wshare = float(wshare.split("/")[0])
                 except Exception:
                     wshare = 60
-            if face < 45 or (isinstance(wshare, float) and wshare < 35):
+            mixv = (by.get("shot mix W/M/C/P/O, % of time") or {}).get("value")
+            share = dict(zip("WMCPO", [float(x) for x in mixv.split("/")])) if isinstance(mixv, str) and mixv.count("/") == 4 else {}
+            if share and (share.get("O", 0) > 15 or share.get("W", 100) < 35) and face >= 45:
+                if share.get("O", 0) > 15:                     # too many inserts: keep every other one
+                    os_ = [x for x in stations if x["framing"] == "O" and meta.get(id(x))]
+                    for x in os_[1::2]:
+                        sub, H, p, who = meta[id(x)]
+                        x["pos"], x["aim"] = cam_for("W", sub, H, deep=who != "hero"); x["framing"] = "W"; x["subject"] = who
+                if share.get("W", 100) < 35:                   # too few whole-body shots: medium beats become whole-body
+                    for x in stations[1::2]:
+                        if x["framing"] == "M" and meta.get(id(x)):
+                            sub, H, p, who = meta[id(x)]
+                            x["pos"], x["aim"] = cam_for("W", sub, H, deep=who != "hero"); x["framing"] = "W"
+            elif face < 45 or (isinstance(wshare, float) and wshare < 35):
                 for s in stations:
                     if s["framing"] in ("P", "O"):
                         m = meta.get(id(s))
@@ -1219,7 +1351,7 @@ def main():
     rows = analyse(sents)
     for i, r in enumerate(rows):
         if i < len(timed):
-            spk, place, mood, act = parse_label(timed[i]["speaker"])
+            spk, place, mood, act = parse_label(timed[i]["speaker"], r)
             r["speaker"] = spk
             r["stamp"] = timed[i]["t"]
             if place:
@@ -1248,6 +1380,7 @@ def main():
     if all_places is None:
         all_places, primary = build_places(rows, os.path.basename(ep), cast)
     places = assign_places(rows, all_places)          # one place per sentence
+    dress_places(rows, places, all_places, cast)
     film, meta = build_film(rows, places, cast, words, title, all_places, audio_report)
     if not a.reuse_cast:
         film["puppet_pkg"] = ["cast", "../../templates/vector2d_characters/code"]
