@@ -105,11 +105,11 @@ PROP_WORDS = [
 OBJECT_WORDS = [
     (("পেট্রি", "জীবাণু", "ছত্রাক", "petri", "dish", "mould", "mold", "bacteria", "germ", "culture"), "petri_dish"),
     (("অণুবীক্ষণ", "microscope"), "microscope"),
-    (("ফ্লাস্ক", "flask", "beaker", "test tube", "chemical", "potion"), "flask_set"),
+    (("ফ্লাস্ক", "flask", "beaker", "test tube", "chemical", "potion", "liquid", "nitroglycerin"), "flask_set"),
     (("বই", "খাতা", "book", "notebook", "diary", "ledger", "library"), "book_stack"),
     (("টাকা", "পয়সা", "মুদ্রা", "সোনা", "money", "coin", "gold", "cash", "treasure", "rich"), "coins"),
     (("রুটি", "পাউরুটি", "bread", "loaf", "bakery"), "bread"),
-    (("পুরস্কার", "পদক", "prize", "award", "trophy", "medal", "nobel"), "trophy"),
+    (("পুরস্কার", "পদক", "prize", "award", "trophy", "medal"), "trophy"),   # not "nobel": a person's name
     (("ওষুধ", "বোতল", "medicine", "bottle", "pill", "drug", "cure"), "bottle"),
     (("চকলেট", "chocolate", "candy"), "chocolate"),
     (("পপকর্ন", "popcorn", "kernel", "corn"), "popcorn"),
@@ -134,11 +134,15 @@ def object_of(text):
     for keys, kind in OBJECT_WORDS:
         for k in keys:
             i = key_at(low, k)
-            if i >= 0 and (best is None or i < best[0]):
-                best = (i, kind)
+            pri = OBJ_PRIORITY.get(kind, 9)
+            if i >= 0 and (best is None or (pri, i) < (best[2], best[0])):
+                best = (i, kind, pri)
     if not best:
         return None
     return best[1], len(words_of(text[:best[0]]))
+
+
+OBJ_PRIORITY = {"trophy": 0, "petri_dish": 1, "microscope": 1}   # the story's hero object wins over money or paper in the same line
 
 
 # A line's emotion. Each row: (mood, the face every cast character has (char2d FACES), the motion-library
