@@ -22,7 +22,8 @@ What it does
   1. writes voice/words.json from the timings (punctuation stripped, words split the way autofilm counts them)
   2. writes voice/script_timed.txt with a timecode on every line, taken from that line's first word
   3. runs tools/autofilm.py (sets, cast, camera, film.json, the 41 gates) with the real audio
-  4. renders out/storyboard.png, and out/animatic.mp4 with sound when --animatic is given
+  4. synthesises sound effects and place ambience and mixes them under the voice (tools/sfx_track.py -> out/mix.wav)
+  5. renders out/storyboard.png, and out/animatic.mp4 with sound when --animatic is given
 """
 import argparse, json, os, re, shutil, subprocess, sys, tempfile
 
@@ -101,6 +102,7 @@ def main():
     ap.add_argument("--cast-size", type=int, default=3)
     ap.add_argument("--animatic", action="store_true", help="also render out/animatic.mp4 with the voice")
     ap.add_argument("--no-storyboard", action="store_true")
+    ap.add_argument("--no-sfx", action="store_true", help="skip the synthesised sound effects (out/mix.wav)")
     ap.add_argument("--force", action="store_true", help="overwrite an existing film.json")
     a = ap.parse_args()
 
@@ -157,6 +159,8 @@ def main():
     render = os.path.join(ROOT, "templates", "threejs_film", "render.mjs")
     if not a.no_storyboard:
         run(["node", render, film, "--storyboard"], ROOT)
+    if not a.no_sfx:
+        run([sys.executable, os.path.join(HERE, "sfx_track.py"), ep], ROOT)
     if a.animatic:
         tmp = tempfile.mkdtemp(prefix="film_frames_")
         try:

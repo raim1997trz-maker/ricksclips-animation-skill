@@ -95,7 +95,7 @@ if (has('--animatic')) {
   const step = +val('--step', 1), tmp = path.join(val('--tmp', process.env.FILM_TMP || os.tmpdir()), 'film_frames_' + process.pid); fs.mkdirSync(tmp, { recursive: true });   // frames go to a temp folder, never into the project
   const t0 = Date.now(); let n = 0;
   for (let f = 0; f < info.frames; f += step) { await shot(f, path.join(tmp, `f_${String(n++).padStart(5, '0')}.png`)); if (n % 60 === 0) console.log(`  ${f}/${info.frames}  ${((Date.now() - t0) / n).toFixed(0)} ms/frame`); }
-  const voice = ['voice/voice.wav', 'voice/voice.mp3'].map(v => path.join(EP, v)).find(fs.existsSync), mp4 = path.join(OUT, 'animatic.mp4');
+  const voice = ['out/mix.wav', 'voice/voice.wav', 'voice/voice.mp3'].map(v => path.join(EP, v)).find(fs.existsSync)   /* 2026-12: out/mix.wav = voice + sound effects (tools/sfx_track.py) */, mp4 = path.join(OUT, 'animatic.mp4');
   const args = ['-y', '-v', 'error', '-framerate', String(info.fps / step), '-i', path.join(tmp, 'f_%05d.png'), ...(voice ? ['-i', voice, '-map', '0:v:0', '-map', '1:a:0', '-c:a', 'aac', '-af', 'apad', '-shortest']   /* kit 2026-11-13 (fireworks test): apad pads the voice with silence so -shortest ends on the LAST VIDEO frame; a 20.13 s voice cut a 21.2 s film */ : []), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-r', String(info.fps), mp4];
   const r = spawnSync('ffmpeg', args, { stdio: 'inherit' }); fs.rmSync(tmp, { recursive: true, force: true });
   console.log(r.status === 0 ? `animatic -> ${mp4}  (${n} frames, ${((Date.now() - t0) / n).toFixed(0)} ms/frame${voice ? ', with voice' : ', silent: no voice/voice.wav'})` : 'ffmpeg failed');

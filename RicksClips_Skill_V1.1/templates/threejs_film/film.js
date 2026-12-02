@@ -648,6 +648,16 @@ function drawTransition(g, e, k, f, W, H) {
     if (e.label) { g.fillStyle = '#fbf6e8'; g.font = `900 ${H * .05}px "Arial Black", Impact, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e.label, W / 2, H * .135); }
     g.fillStyle = INK; g.font = `900 ${H * .3}px "Arial Black", Impact, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(day), W / 2, H * .5);
     g.globalAlpha = .25; for (let i = 0; i < 3; i++) g.fillRect(W * .2, H * (.74 + i * .045), W * (i === 2 ? .35 : .6), H * .012); g.globalAlpha = 1;
+  } else if (/whip/.test(e.kind)) {                                       // WHIP PAN (2026-12, Rick: whips between places): the real picture smears sideways, faster
+    // toward the middle frame, with thin air streaks in the scene's light; the cut hides inside the smear (at = the middle frame).
+    const src = R.renderer.domElement, dir = e.dir || 1, sm = ez * W * .055, n = 9;
+    g.globalAlpha = 1; g.drawImage(src, 0, 0, W, H);
+    for (let i = 1; i <= n; i++) { g.globalAlpha = .55 / i + .08; g.drawImage(src, dir * sm * i, 0, W, H); g.drawImage(src, -dir * sm * i * .6, 0, W, H); }
+    g.globalAlpha = ez * .35; g.fillStyle = e.color || '#10141c'; g.fillRect(0, 0, W, H);
+    const rnd = i => { const v = Math.sin((e.f + 3) * 12.9898 + i * 78.233) * 43758.5453; return v - Math.floor(v); };
+    g.globalAlpha = ez * .7; g.strokeStyle = e.streak || 'rgba(255,255,255,.55)'; g.lineCap = 'round';
+    for (let i = 0; i < 22; i++) { const y = rnd(i) * H, len = W * (.25 + .6 * rnd(i + 30)) * ez, x = (rnd(i + 60) * W * 1.4 - W * .2) + dir * (k - .5) * W * 1.2; g.lineWidth = (1 + 3 * rnd(i + 90)) * u; g.beginPath(); g.moveTo(x, y); g.lineTo(x + dir * len, y); g.stroke(); }
+    g.globalAlpha = 1;
   } else if (/steam/.test(e.kind)) {
     const rnd = i => { const v = Math.sin((e.f + 1) * 12.9898 + i * 78.233) * 43758.5453; return v - Math.floor(v); };
     if (a > .86) { g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, W, H); }

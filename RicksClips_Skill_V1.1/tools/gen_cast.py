@@ -58,6 +58,11 @@ def role_spec(label, speaker, texts, index, base_form=None):
         chosen = next((r for r in ROLES if _has(" ".join(texts[:1]), r[0])), None)
     if chosen:
         _keys, form, size, outfit, coat, hair, face = chosen
+    # a role word in the label ("owner soldier", "hero scientist") picks the costume; the body stays the slot's
+    costume = next((r for r in ROLES if r is not chosen and _has(primary, r[0]) and r[1] in ("standard", "noodle", "chad")), None)
+    if costume:
+        outfit, coat, face = costume[3], costume[4], costume[6]
+        hair = costume[5] or hair
     joined = " ".join(texts).lower()
     if _has(joined, ("রাগ", "angry", "গর্জন")):
         face = "rage"

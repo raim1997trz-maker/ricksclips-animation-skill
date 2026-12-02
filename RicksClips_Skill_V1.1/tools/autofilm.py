@@ -1058,9 +1058,20 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
         if i % fx_every == 0:
             kind = FX_KINDS[min(len(FX_KINDS) - 1, int(loud * len(FX_KINDS)))] if audio else FX_KINDS[i % len(FX_KINDS)]
             fx.append({"at": {"s": round(t0 + 0.2, 2)}, "kind": kind, "on": on})
-        if i % 2 == 0:
-            sound.append({"at": {"s": round(t0 + 0.12, 2)},
-                          "name": ["door_knock", "paper_flutter", "coin_chink", "arrival_hit"][i % 4]})
+        # sound effects that belong to the line (tools/sfx_track.py synthesises and mixes them)
+        emo_n = (r.get("emotion") or NEUTRAL)[0]
+        if emo_n == "surprise":
+            sound.append({"at": {"s": round(t0 + 0.05, 2)}, "name": "pop"})
+        elif emo_n in ("shock", "fear", "anger"):
+            sound.append({"at": {"s": round(t0 + 0.05, 2)}, "name": "hit"})
+        act_n = (r.get("action") or (None,))[0]
+        if act_n in ("walk", "run"):
+            sound.append({"at": {"s": round(t0 + 0.1, 2)}, "name": "steps_run" if act_n == "run" else "steps", "dur": round(min(4.0, t1 - t0), 2)})
+        elif act_n in ("celebrate", "dance"):
+            sound.append({"at": {"s": round(t0 + 0.2, 2)}, "name": "cheer", "dur": round(min(4.0, t1 - t0 + 0.8), 2)})
+        if r.get("_insert"):
+            ob = r["object"]; wi = min(b, a + ob[1])
+            sound.append({"at": {"s": round(words[wi]["s"] + 0.05, 2)}, "name": "ding"})
         if loud > 0.6 or (not audio and i % 3 == 1):
             kicks.append({"at": {"s": round(t0, 2)}, "amp": round(1.0 + loud, 2)})
 
@@ -1077,6 +1088,16 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
         "takes": takes_out, "acts": acts, "sentences": sentences,
         "fx": fx, "moods": moods, "sound": sound, "kicks": kicks,
     }
+    # a whip pan (drawn smear + whoosh) on every jump to a new place, centred on the cut
+    trans = []
+    for k, t in enumerate(takes_out[1:], 1):
+        st0 = t["stations"][0]
+        tc = _station_time(st0)
+        trans.append({"at": {"s": round(tc, 2)}, "kind": "whip", "frames": 12, "dir": 1 if k % 2 else -1})
+        sound.append({"at": {"s": round(max(0.0, tc - 0.3), 2)}, "name": "whoosh"})
+    if trans:
+        film["transitions"] = trans
+    sound.sort(key=lambda e: e["at"]["s"])
     return film, meta
 
 
@@ -1139,6 +1160,24 @@ def speed_repair(ep, film, tries=4):
                     touched = True
         if not touched:
             return
+
+
+def align_transitions(ep, film):
+    """Put each whip pan and its whoosh on the real cut frame of the baked camera (a take starts a little before
+    its first station's time), then save. Transitions and sounds do not change any gate."""
+    cb = os.path.join(ep, "out", "plan", "camera_baked.json")
+    if not film.get("transitions") or not os.path.exists(cb):
+        return
+    cam = json.load(open(cb, encoding="utf-8"))["frames"]
+    cuts = [c["f"] for a_, c in zip(cam, cam[1:]) if c["take"] != a_["take"]]
+    fps = float(film.get("fps", FPS))
+    for tr, f in zip(film["transitions"], cuts):
+        tr["at"] = int(f)
+    whoosh = [e for e in film.get("sound", []) if e.get("name") == "whoosh"]
+    for e, f in zip(whoosh, cuts):
+        e["at"] = {"s": round(max(0.0, f / fps - 0.3), 2)}
+    film["sound"].sort(key=lambda e: e["at"]["s"] if isinstance(e["at"], dict) else e["at"] / fps)
+    save(ep, film)
 
 
 def repair(ep, film, meta, rounds=4):
@@ -1389,6 +1428,7 @@ def main():
     save(ep, film)
     out, result, gates = repair(ep, film, meta)
     film = json.load(open(os.path.join(ep, "film.json"), encoding="utf-8"))
+    align_transitions(ep, film)
 
     # ---- SCRIPT.md
     final_words = json.load(open(os.path.join(ep, "voice", "words.json"), encoding="utf-8"))
