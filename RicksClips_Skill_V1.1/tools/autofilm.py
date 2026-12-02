@@ -30,14 +30,14 @@ HEAD_ASPECT = 0.95
 
 # --------------------------------------------------------------------------- lexicons
 PLACE_WORDS = [
-    (("বন", "জঙ্গল", "মাঠ", "গ্রাম", "বাগান", "খেত", "সমুদ্র", "পাহাড়", "নদী", "ঘাট", "forest", "jungle", "field", "village", "garden", "sea", "mountain", "river", "shore"), "field", "earth"),
+    (("বন", "জঙ্গল", "মাঠ", "গ্রাম", "বাগান", "খেত", "সমুদ্র", "পাহাড়", "নদী", "ঘাট", "forest", "jungle", "field", "village", "garden", "sea", "mountain", "river", "shore", "battlefield", "farm", "park", "outside"), "field", "earth"),
     (("দোকান", "বাজার", "হাট", "shop", "market", "store", "bazaar"), "market", "warm"),
-    (("ঘর", "বাসা", "বাড়ি", "কামরা", "গুহা", "ঘরে", "home", "house", "room", "cave", "den", "hut"), "room", "warm"),
+    (("ঘর", "বাসা", "বাড়ি", "কামরা", "গুহা", "ঘরে", "home", "house", "room", "cave", "den", "hut", "bedroom", "apartment", "flat"), "room", "warm"),
     (("অফিস", "দফতর", "আদালত", "দরবার", "রাজপ্রাসাদ", "প্রাসাদ", "সভা", "office", "court", "palace", "throne", "chamber"), "office", "royal"),
     (("রান্নাঘর", "রান্না", "হেঁশেল", "kitchen", "cook", "hearth"), "kitchen", "warm"),
-    (("ল্যাব", "গবেষণাগার", "পরীক্ষাগার", "কারখানা", "lab", "laboratory", "workshop", "factory", "experiment", "radar", "engineer", "inventor"), "lab", "cool"),
+    (("ল্যাব", "গবেষণাগার", "পরীক্ষাগার", "কারখানা", "lab", "laboratory", "workshop", "factory", "experiment", "radar", "engineer", "inventor", "hospital", "clinic", "ward"), "lab", "cool"),
     (("স্কুল", "ক্লাস", "শ্রেণি", "মাদ্রাসা", "বিদ্যালয়", "school", "class", "college", "lesson"), "class", "cool"),
-    (("রাস্তা", "পথ", "মোড়", "চত্বর", "গলি", "street", "road", "square", "alley", "lane"), "street", "cool"),
+    (("রাস্তা", "পথ", "মোড়", "চত্বর", "গলি", "street", "road", "square", "alley", "lane", "city", "town"), "street", "cool"),
     (("স্টেশন", "রেল", "ট্রেন", "প্লাটফর্ম", "station", "train", "platform", "railway"), "station", "cool"),
 ]
 
@@ -100,19 +100,153 @@ PROP_WORDS = [
     (("ঘড়ি", "watch"), "watch", "watch"),
 ]
 
-FACES = [
-    ("anger", "angryFist", ("রাগ", "রাগে", "গর্জন", "মারবি", "মারবে", "চোর", "angry", "furious", "roar")),
-    ("laugh", "giggle", ("হাসি", "হেসে", "হাসে", "ঠাট্টা", "laugh", "joke", "smile")),
-    ("cry", "wail", ("কাঁদ", "কান্না", "কেঁদে", "cry", "weep", "tears")),
-    ("fear", "amazed", ("ভয়", "ভীত", "আতঙ্ক", "scared", "afraid", "fear", "terror")),
-    ("surprise", "amazed", ("অবাক", "আশ্চর্য", "surprise", "amazed", "sudden")),
-    ("greed", "money", ("লোভ", "greed", "profit", "লাভ")),
-    ("proud", "proud", ("গর্ব", "গর্বিত", "proud", "victory", "জিত")),
-    ("sad", "deadInside", ("দুঃখ", "কষ্ট", "sad", "sorrow", "হারিয়ে")),
-    ("smug", "smug", ("চালাক", "ধূর্ত", "smug", "clever", "trick")),
-    ("confused", "confused", ("বুঝ", "confused", "puzzle", "কেন")),
+# A line's emotion. Each row: (mood, the face every cast character has (char2d FACES), the motion-library
+# feeling, the light look, words). One face per line, held for the whole line: the old version cycled
+# eight faces every 2 s and mixed in meme faces from the baby / elder / villain sets, which read as a glitch.
+EMOTIONS = [
+    ("cry", "crying", "sad", "cool_blue", ("কাঁদ", "কান্না", "কেঁদে", "cry", "cried", "weep", "wept", "tears", "sob")),
+    ("anger", "angry", "angry", "flash_red", ("রাগ", "রাগে", "গর্জন", "angry", "anger", "furious", "rage", "roar", "shout")),
+    ("fear", "scared", "scared", "flash_red", ("ভয়", "ভীত", "আতঙ্ক", "scared", "afraid", "fear", "terror", "panic", "danger")),
+    ("shock", "shocked", "shocked", "flash_red", ("হতবাক", "shock", "horror", "dead", "explod", "disaster")),
+    ("surprise", "surprised", "surprised", "spot_hero", ("অবাক", "আশ্চর্য", "হঠাৎ", "surprise", "amazed", "sudden", "strange", "noticed", "unexpected")),
+    ("laugh", "laugh", "happy", "warm_glow", ("হাসি", "হেসে", "হাসে", "ঠাট্টা", "laugh", "joke", "funny")),
+    ("happy", "happy", "happy", "warm_glow", ("খুশি", "আনন্দ", "happy", "joy", "smile", "glad", "kind", "gave", "gift", "saved", "love")),
+    ("proud", "proud", "proud", "gold_wash", ("গর্ব", "গর্বিত", "জিত", "proud", "victory", "won", "win", "prize", "famous", "rich", "success")),
+    ("sad", "sad", "sad", "cool_blue", ("দুঃখ", "কষ্ট", "হারিয়ে", "sad", "sorrow", "lonely", "lost", "poor", "hungry", "sick", "died")),
+    ("worried", "worried", "worried", "cool_blue", ("চিন্তা", "worried", "worry", "nervous", "problem", "trouble")),
+    ("curious", "think", "thinking", "spot_hero", ("ভাব", "curious", "wonder", "idea", "think", "thought", "test", "experiment", "study", "discover")),
+    ("confused", "confused", "confused", "spot_hero", ("বুঝ", "কেন", "confused", "puzzle", "strange")),
+    ("smug", "smirk", "smug", "gold_wash", ("চালাক", "ধূর্ত", "smug", "clever", "trick")),
 ]
-FACE_CYCLE = ["cool", "proud", "standard", "curious", "sweetSmile", "smug", "judging", "delight"]
+EMOTION_BY_NAME = {e[0]: e for e in EMOTIONS}
+EMOTION_ALIASES = {"joy": "happy", "smile": "happy", "scared": "fear", "afraid": "fear", "angry": "anger",
+                   "surprised": "surprise", "shocked": "shock", "think": "curious", "thinking": "curious",
+                   "crying": "cry", "neutral": "neutral", "calm": "neutral", "excited": "happy"}
+NEUTRAL = ("neutral", "standard", "neutral", "warm_up", ())
+
+
+def emotion_of(text, explicit=None):
+    """The one emotion of a line: an explicit ~mood wins, then the words, then a line that ends in '!'
+    reads as a surprise, else neutral."""
+    if explicit:
+        k = EMOTION_ALIASES.get(explicit.lower(), explicit.lower())
+        return NEUTRAL if k == "neutral" else EMOTION_BY_NAME.get(k, NEUTRAL)
+    low = text.lower(); best = None
+    for e in EMOTIONS:
+        for k in e[4]:
+            i = key_at(low, k)
+            if i >= 0 and (best is None or i < best[0]):
+                best = (i, e)
+    if best:
+        return best[1]
+    return EMOTION_BY_NAME["surprise"] if text.rstrip().endswith("!") else NEUTRAL
+
+
+# What the body does on a line: a move from templates/motion_styles (animated, with anticipation and settle).
+# Order matters: the first row whose word appears earliest in the line wins.
+ACTIONS = [
+    ("cry", "react/sob", ("কাঁদ", "cry", "cried", "weep", "wept", "sob")),
+    ("dance", "react/dance", ("নাচ", "dance", "danced", "party")),
+    ("celebrate", "jump", ("জিত", "celebrate", "won", "win", "cheer", "hooray")),
+    ("idea", "react/idea", ("বুদ্ধি", "idea", "realis", "realiz", "understood", "invent", "named", "called", "decided")),
+    ("confused", "react/confused", ("confused", "puzzled", "wonder")),
+    ("backaway", "react/backaway", ("পিছিয়ে", "backed away", "afraid", "scared")),
+    ("stomp", "react/stomp", ("tantrum", "stomp", "furious")),
+    ("sigh", "react/sigh", ("দীর্ঘশ্বাস", "sigh", "tired")),
+    ("run", "run", ("দৌড়", "ছুট", "run", "ran", "rush", "chase", "flee", "escape", "hurr", "sprint")),
+    ("walk", "walk", ("হাঁট", "এল", "গেল", "ফিরে", "walk", "went", "came", "come", "arriv", "return", "enter", "visit", "travel", "left his", "left her", "left the")),
+    ("fall", "fall", ("পড়ে", "fell", "fall", "trip", "slip", "collapse", "faint")),
+    ("jump", "jump", ("লাফ", "jump", "leap", "hop")),
+    ("sit", "sit", ("বস", "sit", "sat")),
+    ("kneel", "kneel", ("হাঁটু", "kneel", "knelt", "beg", "pray")),
+    ("wait", "wait", ("অপেক্ষা", "wait", "stood", "stand")),
+    ("turn", "turn", ("ঘুর", "noticed", "notice", "spotted", "looked back", "turned", "saw")),
+    ("inspect", "inspect", ("দেখ", "খোঁজ", "look", "examin", "inspect", "study", "studied", "test", "check", "found", "discover", "search", "grew")),
+    ("build", "hammer", ("বানা", "build", "built", "fix", "repair", "hammer", "made", "make")),
+    ("push", "push", ("ঠেল", "push", "pull", "shove")),
+    ("press", "button", ("চাপ", "press", "switch", "button", "turned on")),
+    ("drink", "drink", ("পান", "drink", "drank", "sip")),
+    ("eat", "eat", ("খা", "eat", "ate", "bite", "taste")),
+    ("write", "write", ("লিখ", "write", "wrote", "sign", "signed")),
+    ("phone", "phone", ("ফোন", "phone", "call him", "call her", "rang")),
+]
+ACTION_BY_NAME = {a[0]: a for a in ACTIONS}
+
+
+def action_of(text, explicit=None):
+    if explicit:
+        k = explicit.lower()
+        if k in ACTION_BY_NAME:
+            return ACTION_BY_NAME[k]
+        for a in ACTIONS:                       # the library's own action names work too (!inspect, !hammer)
+            if a[1] == k or a[1].split("/")[0] == k:
+                return a
+        return None
+    low = text.lower(); best = None
+    for a in ACTIONS:
+        for k in a[2]:
+            i = key_at(low, k)
+            if i >= 0 and (best is None or i < best[0]):
+                best = (i, a)
+    return best[1] if best else None
+
+
+_MOVES = None
+
+
+def motion_library():
+    """The move list of templates/motion_styles/library.mjs (id, action, views, feelings), read once through node."""
+    global _MOVES
+    if _MOVES is None:
+        lib = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "templates", "motion_styles", "library.mjs")
+        js = ("import(process.argv[1]).then(m => console.log(JSON.stringify(m.LIB.map(e => "
+              "({id: e.id, action: e.action, views: e.views || [], feelings: e.feelings || [], energy: e.energy || 2})))))")
+        try:
+            out = subprocess.run(["node", "--input-type=module", "-e", js.replace("import(process.argv[1])", "import(%s)" % json.dumps("file://" + lib))],
+                                 capture_output=True, text=True, timeout=60)
+            _MOVES = json.loads(out.stdout) if out.returncode == 0 else []
+        except Exception:
+            _MOVES = []
+    return _MOVES
+
+
+def pick_move(action, feeling, view, avoid=()):
+    """Same scoring as pick() in library.mjs: the feeling first, then the view the camera needs."""
+    if "/" in action and not action.startswith(("walk", "run", "jump")):
+        pool = [m for m in motion_library() if m["id"] == action]
+    else:
+        pool = [m for m in motion_library() if m["action"] == action.split("/")[0]]
+    if not pool:
+        return None
+
+    def score(m):
+        sc = 0
+        if feeling in m["feelings"]:
+            sc += 10 - 2 * m["feelings"].index(feeling)
+        elif "neutral" in m["feelings"]:
+            sc += 3
+        sc += 2 if view in m["views"] else (0 if "front" in m["views"] else -6)
+        if m["id"] in avoid:
+            sc -= 5
+        return sc
+    return max(pool, key=score)["id"]
+
+
+def parse_label(label):
+    """'hero scientist @lab ~happy !walk' -> ('hero scientist', 'lab', 'happy', 'walk')."""
+    place = mood = act = None
+    words = []
+    for tok in (label or "").split():
+        if tok.startswith("@") and len(tok) > 1:
+            place = tok[1:]
+        elif tok.startswith("~") and len(tok) > 1:
+            mood = tok[1:]
+        elif tok.startswith("!") and len(tok) > 1:
+            act = tok[1:]
+        else:
+            words.append(tok)
+    return " ".join(words), place, mood, act
+
 
 POSE_RULES = [
     (("লেখ", "লিখ", "write", "note", "sign"), "write"),
@@ -223,10 +357,8 @@ def analyse(sentences):
         pl = find_first(s, PLACE_WORDS)
         prop = find_first(s, PROP_WORDS)
         cast = find_first(s, CAST_WORDS)
-        face = None
-        for name, f, keys in FACES:
-            if has(s, keys):
-                face = (name, f); break
+        emo = emotion_of(s)
+        face = None if emo[0] == "neutral" else (emo[0], emo[1])
         pose = "stand"
         for keys, p in POSE_RULES:
             if has(s, keys):
@@ -234,7 +366,7 @@ def analyse(sentences):
         rows.append(dict(text=s, place=pl[1] if pl else None, palette=pl[2] if pl else None,
                          prop=(prop[1], prop[2]) if prop else None,
                          cast=(cast[1], cast[2]) if cast else None,
-                         face=face, pose=pose))
+                         face=face, pose=pose, emotion=emo, action=action_of(s)))
     return rows
 
 
@@ -287,6 +419,7 @@ def build_cast(rows, size=3):
 # --------------------------------------------------------------------------- sets (data)
 SIZES = {"street": [22, 22], "field": [24, 22], "station": [16, 20], "market": [14, 10]}
 OUTDOOR = ("street", "field", "station", "market")
+SET_KINDS = ("room", "shop", "office", "kitchen", "class", "lab", "street", "market", "field", "station")
 
 
 def clear_stage(furniture, kind):
@@ -417,9 +550,57 @@ def build_places(rows, slug, cast=None):
     return places, primary
 
 
+def story_place_kinds(rows):
+    """The place of every line, in story order: the line's own place word (or its @place label), else the
+    place of the line before. Lines before the first named place take that first place."""
+    seq, cur = [], None
+    for r in rows:
+        if r.get("place"):
+            cur = r["place"]
+        seq.append(cur)
+    first = next((k for k in seq if k), None)
+    return [k or first for k in seq]
+
+
+def build_story_places(rows, cast=None):
+    """One set per place the story visits (in order, up to 6), each in its own light. Returns None for a
+    one-place story, which keeps the older 'four views of one place' plan."""
+    seq = story_place_kinds(rows)
+    kinds = list(dict.fromkeys(k for k in seq if k))
+    if len(kinds) < 2:
+        return None
+    kinds = kinds[:6]
+    pal = {}
+    for r in rows:
+        if r.get("place") and r.get("palette") and r["place"] not in pal:
+            pal[r["place"]] = r["palette"]
+    places = []
+    for i, kind in enumerate(kinds):
+        first = "morning" if kind in OUTDOOR else "interior"
+        light = [first, "day", "golden", "night", "morning", "interior"][i % 6]
+        palette = pal.get(kind, "warm")
+        lay = layout_for(kind, palette, seed=3 + i, variant=0)
+        places.append(dict(name="p%d" % (i + 1), kind=kind, light=light, palette=palette,
+                           layout=lay, feature=feature_point(kind, lay), variant=0))
+    if cast:
+        for who, c in cast.items():
+            if c["height"] >= 1.5:
+                continue
+            for p in places:
+                yk = STAGE_Y.get(p["kind"], 0.65) + (0 if who == "hero" else 0.70)
+                p["layout"]["furniture"].append(dict(kind="step", at=[round(SLOTS[who][0], 2), round(yk, 2)], rot=0))
+    by_kind = {p["kind"]: p for p in places}
+    for r, k in zip(rows, seq):
+        r["_place"] = by_kind.get(k, places[-1])
+    return places
+
+
 def assign_places(rows, places):
     """Story into quarters: each quarter gets its own set, so a long film has four places even in one location.
-    A very short film uses two of them (fewer cuts, and the world gate is relaxed under 30 s)."""
+    A very short film uses two of them (fewer cuts, and the world gate is relaxed under 30 s).
+    A story that visits several places (build_story_places) keeps each line in its own place."""
+    if all(r.get("_place") is not None for r in rows):
+        return [r["_place"] for r in rows]
     n = len(rows)
     if n <= 8:
         return [places[0] if i * 2 < n else places[2] for i in range(n)]
@@ -513,6 +694,16 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
         takes = [[(i, rows[i], places[0]) for i in range(half)],
                  [(i, rows[i], places[2]) for i in range(half, len(rows))]]
 
+    presence_rows = {}
+    for t in takes:
+        pres = set()
+        for _i, _r, _p in t:
+            pres.add(_r["who"])
+            if _r.get("cast"):
+                pres.update(nm for nm, c in cast.items() if c["puppet"] == _r["cast"][0])
+        for _i, _r, _p in t:
+            presence_rows[_i] = pres or {"hero"}
+
     # ---- stage: fixed slots, so nobody walks through anybody; short characters stand on a step
     lift = {who: (0.24 if c["height"] < 1.5 else 0.0) for who, c in cast.items()}
     stage = {}
@@ -544,6 +735,7 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
         plan[min(n - 1, max(1, n // 2))] = "P"
 
     # ---- stations (one per sentence, plus a second beat inside longer sentences)
+    establish = len({id(t[0][2]) for t in takes}) >= 2          # a story that travels: open every place on the place
     takes_out, meta = [], {}
     take_i = 0
     for t in takes:
@@ -556,7 +748,7 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
             deep = who != "hero" or f == "W2"
             if f == "W2":
                 f = "W"
-            shows = [x for x in cast] + [p["feature"][3]]
+            shows = [x for x in cast if x in presence_rows[i]] + [p["feature"][3]]
             if r["prop"]:
                 shows.append(r["prop"][0])
             shows = list(dict.fromkeys(shows))
@@ -596,6 +788,19 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
                         bf, lens = "M", 30
                         bpos, baim = cam_for("M", stage[who], H)
                     make({"s": round(t0 + (t1 - t0) * frac, 2)}, bf, who, bpos, baim, lens=lens)
+        # every new place opens on the place itself, then ONE long flowing move carries the camera to the
+        # character: the viewer learns where we are before the face, and the film gets its long travels
+        if establish and stations and stations[0]["framing"] != "P":
+            s0 = stations[0]; st0, H0, p0, who0 = meta[id(s0)]
+            pos, aim = cam_for("P", st0, H0, feature=p0["feature"])
+            P = dict(s0, pos=pos, aim=aim, lens=21, framing="P", subject=p0["feature"][3])
+            meta[id(P)] = meta[id(s0)]
+            t_arr = _station_time(s0) + 2.0
+            keep = [x for x in stations[1:] if _station_time(x) >= t_arr + 0.8]
+            s0["at"] = {"s": round(t_arr, 2)}
+            s0["_establish"] = True
+            stations[:] = [P, s0] + keep
+
         # travel/hold from the real gaps (the arriving station owns its travel)
         for j, st in enumerate(stations):
             if j == 0:
@@ -606,6 +811,8 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
             gap = max(0.5, cur_t - prev_t)
             tv = min(0.48, max(0.28, gap * 0.18))
             tv = min(tv, max(0.25, gap - 0.45))
+            if st.pop("_establish", False):
+                tv = round(min(2.2, max(1.2, gap * 0.8)), 2)
             st["travel"] = round(tv, 2)
             st["hold"] = round(max(0.40, gap - tv - 0.05), 2)
         takes_out.append({"id": "t%d" % (take_i + 1), "place": t[0][2]["name"], "stations": stations})
@@ -623,41 +830,77 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
             st["_signature"] = True
 
     # ---- acts
+    # Who is in each take: the characters who speak or are named in its lines. The others leave the stage
+    # (visible False) and come back when the story brings them back (visible True on their next take).
+    def present_in(t):
+        pres = set()
+        for _, r, _p in t:
+            pres.add(r["who"])
+            if r.get("cast"):
+                pres.update(nm for nm, c in cast.items() if c["puppet"] == r["cast"][0])
+        return pres or {"hero"}
+    presence = [present_in(t) for t in takes]
+    row_take = {}
+    for ti, t in enumerate(takes):
+        for i, _r, _p in t:
+            row_take[i] = ti
+
     acts = []
-    for t in takes:
-        start = words[spans[t[0][0]][0]]["s"]
+    for ti, t in enumerate(takes):
+        start = 0 if ti == 0 else max(0.02, words[spans[t[0][0]][0]]["s"] - 0.14)   # before the line's own act
         for who in cast:
-            acts.append({"who": who, "at": {"s": max(0.02, start)}, "pos": list(stage[who]),
+            acts.append({"who": who, "at": start if ti == 0 else {"s": start}, "pos": list(stage[who]),
                          "view": "front" if who == "hero" else "34", "dir": 1,
-                         "pose": "stand", "face": "standard", "look": "cam"})
-    acts[0]["at"] = 0
+                         "pose": "stand", "face": "standard", "look": "cam",
+                         "visible": who in presence[ti]})
+    used_moves = []
     for i, r in enumerate(rows):
         a, b = spans[i]
-        who = r["who"]; t0 = words[a]["s"]
-        face = r["face"][1] if r["face"] else FACE_CYCLE[i % len(FACE_CYCLE)]
-        pose = r["pose"]
-        if r["prop"] and pose == "stand":
+        who = r["who"]; t0, t1 = words[a]["s"], words[b]["e"]
+        emo = r.get("emotion") or NEUTRAL
+        face = emo[1]
+        view = "front" if who == "hero" else "34"
+        act_row = r.get("action")
+        explicit_act = r.get("_explicit_action")
+        pose, move = r["pose"], None
+        if act_row and (explicit_act or not r["prop"]):
+            move = pick_move(act_row[1], emo[2], view, avoid=used_moves[-3:])
+        if move:
+            pose = "m:" + move
+            used_moves.append(move)
+        elif r["prop"]:
             pose = "grip_box" if r["prop"][1] == "box" else "hold_out"
         act = {"who": who, "at": {"s": round(max(0.02, t0 - 0.06), 2)}, "pose": pose, "face": face,
                "say": [a, b], "look": "cam"}
-        if r["prop"]:
+        if r["prop"] and not move:
             act["prop"] = r["prop"][0]; act["hand"] = "R"
         acts.append(act)
-        # a reaction on another face, and a second beat for the speaker
-        other = "partner" if who != "partner" else "hero"
-        if other in cast:
-            acts.append({"who": other, "at": {"s": round(min(words[b]["e"], t0 + 0.6 * (words[b]["e"] - t0)), 2)},
-                         "face": "curious" if i % 2 else "proud"})
-        acts.append({"who": who, "at": {"s": round(max(t0 + 0.5, words[b]["e"] - 0.25), 2)},
-                     "face": FACE_CYCLE[(i + 3) % len(FACE_CYCLE)]})
-    # keep every figure alive: a small face/pose beat at least every 2 s, so no frozen 8 s stare
+        # a move settles back to a still stand after the line (DEAD STILL IN HOLDS); the face stays
+        nxt = words[spans[i + 1][0]]["s"] if i + 1 < len(rows) else t1 + 0.8
+        if move and nxt - t1 > 0.25:
+            acts.append({"who": who, "at": {"s": round(min(nxt - 0.1, t1 + 0.3), 2)}, "pose": "stand"})
+        # the listener on stage answers the line's feeling with the same feeling, once, a beat later
+        pres = presence[row_take[i]]
+        for other in cast:
+            if other == who or other not in pres:
+                continue
+            acts.append({"who": other, "at": {"s": round(min(t1, t0 + 0.45 * (t1 - t0)), 2)},
+                         "face": face, "look": "cam"})
+    # listeners breathe with a slow head tilt every few seconds (never a new face): a figure is never frozen,
+    # and nothing flickers
     for who in cast:
-        t = 1.0
-        while t < (end_f / FPS) - 0.4:
-            acts.append({"who": who, "at": {"s": round(t, 2)},
-                         "face": FACE_CYCLE[int(round(t * 2)) % len(FACE_CYCLE)],
-                         "pose": "stand" if int(t) % 2 else "cool"})
-            t += 2.0
+        for ti, t in enumerate(takes):
+            if who not in presence[ti]:
+                continue
+            ta = words[spans[t[0][0]][0]]["s"]
+            tb = words[spans[t[-1][0]][1]]["e"]
+            mine = [(words[spans[i][0]]["s"], words[spans[i][1]]["e"]) for i, r, _p in t if r["who"] == who]
+            k, tt = 0, ta + 1.6
+            while tt < tb - 0.6:
+                if not any(s0 - 0.4 <= tt <= s1 + 0.6 for s0, s1 in mine):
+                    acts.append({"who": who, "at": {"s": round(tt, 2)}, "pose": ("tiltL", "stand", "tiltR", "stand")[k % 4]})
+                    k += 1
+                tt += 2.4
     acts.sort(key=lambda a: a["at"]["s"] if isinstance(a["at"], dict) else a["at"])
 
     # ---- places / sentences / props
@@ -669,7 +912,7 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
         a, b = spans[i]
         p = places[i]
         row = {"text": r["text"], "words": [a, b], "subject": r["who"],
-               "show": list(dict.fromkeys(list(cast) + [p["feature"][3]] + ([r["prop"][0]] if r["prop"] else [])))}
+               "show": list(dict.fromkeys([x for x in cast if x in presence_rows[i]] + [p["feature"][3]] + ([r["prop"][0]] if r["prop"] else [])))}
         nouns = []
         if r["prop"]:
             t0, t1 = words[a]["s"], words[b]["e"]
@@ -686,13 +929,13 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
         gains = [float(w.get("gain", 0.0)) for w in words[a:b + 1] if "gain" in w]
         loud = (max(gains) / peak) if (audio and gains) else 0.0
         quiet = (sum(gains) / len(gains) / peak) if (audio and gains) else 0.0
-        mood = MOODS[i % len(MOODS)]
-        if loud > 0.72:
+        emo = r.get("emotion") or NEUTRAL
+        mood = emo[3] if emo[0] != "neutral" else ("warm_up", "spot_hero")[i % 2]
+        if loud > 0.72 and emo[0] in ("fear", "shock", "anger", "surprise"):
             mood = "flash_red"
-        elif quiet < 0.18:
-            mood = "cool_blue"
         moods.append({"at": {"s": round(max(0.05, t0), 2)}, "look": mood})
-        moods.append({"at": {"s": round(min(t1, t0 + (t1 - t0) * 0.55), 2)}, "look": MOODS[(i + 2) % len(MOODS)]})
+        if emo[0] != "neutral" and (t1 - t0) > 2.0:
+            moods.append({"at": {"s": round(min(t1, t0 + (t1 - t0) * 0.55), 2)}, "look": "warm_up" if mood != "warm_up" else "spot_hero"})
         on = r["prop"][0] if r["prop"] else (places[i]["feature"][3] if i % 3 == 0 else r["who"])
         if i % fx_every == 0:
             kind = FX_KINDS[min(len(FX_KINDS) - 1, int(loud * len(FX_KINDS)))] if audio else FX_KINDS[i % len(FX_KINDS)]
@@ -937,6 +1180,17 @@ def main():
     audio_report = None
     if a.audio:
         words, audio_report = audio_probe.analyse(a.audio, sents, a.transcribe, timed=timed)
+        if a.words and os.path.exists(a.words):
+            # Real word times (TTS timestamps, a forced alignment) beat times guessed from speech pockets.
+            # The audio pass still supplies each word's loudness, matched by order.
+            real = json.load(open(a.words, encoding="utf-8"))
+            if real:
+                if len(real) == len(words):
+                    for rw, pw in zip(real, words):
+                        if "gain" in pw and "gain" not in rw:
+                            rw["gain"] = pw["gain"]
+                words = real
+                audio_report["word_times"] = "supplied (--words)"
         import shutil
         ext = os.path.splitext(a.audio)[1].lower()
         if ext not in (".wav", ".mp3"):
@@ -965,14 +1219,34 @@ def main():
     rows = analyse(sents)
     for i, r in enumerate(rows):
         if i < len(timed):
-            r["speaker"] = timed[i]["speaker"]
+            spk, place, mood, act = parse_label(timed[i]["speaker"])
+            r["speaker"] = spk
             r["stamp"] = timed[i]["t"]
+            if place:
+                kind = place.lower() if place.lower() in SET_KINDS else None
+                row = find_first(place, PLACE_WORDS)
+                if kind or row:
+                    r["place"] = kind or row[1]
+                    r["palette"] = (row[2] if row else None) or r.get("palette")
+                else:
+                    print("WARNING: unknown place @%s (known: %s)" % (place, ", ".join(SET_KINDS)))
+            if mood:
+                emo = emotion_of(r["text"], mood)
+                r["emotion"] = emo
+                r["face"] = None if emo[0] == "neutral" else (emo[0], emo[1])
+            if act:
+                r["action"] = action_of(r["text"], act)
+                r["_explicit_action"] = True
+                if r["action"] is None:
+                    print("WARNING: unknown action !%s (known: %s)" % (act, ", ".join(a[0] for a in ACTIONS)))
     cast = build_cast(rows, size=max(2, min(3, a.cast_size)))
     title = a.title or (sents[0][:58] + ("..." if len(sents[0]) > 58 else ""))
     if not a.reuse_cast:
         import gen_cast
         gen_cast.write_cast_sheet(ep, cast, rows, title)
-    all_places, primary = build_places(rows, os.path.basename(ep), cast)
+    all_places = build_story_places(rows, cast)
+    if all_places is None:
+        all_places, primary = build_places(rows, os.path.basename(ep), cast)
     places = assign_places(rows, all_places)          # one place per sentence
     film, meta = build_film(rows, places, cast, words, title, all_places, audio_report)
     if not a.reuse_cast:

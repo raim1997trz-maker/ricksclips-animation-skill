@@ -26,9 +26,35 @@ Add a role word to the label to set the costume: `scientist`, `merchant`, `fishe
 `soldier`, `teacher`, `elder`, `robot` (`[hero scientist]`, `[hero merchant]`, `[kid boy]`). See `ROLES` in
 `tools/gen_cast.py` for the full list; a word that is not there (for example `baker`) is just a name.
 
+### Steering a line: `@place`, `~emotion`, `!action`
+
+Put them inside the brackets, after the character. Each is optional; without it the words of the line decide.
+
+```
+[hero scientist @field ~happy !walk]: In 1928, Alexander Fleming left his lab for a summer holiday.
+[hero scientist @lab ~surprise !turn]: When he came back, one dish had grown a strange green mould.
+[hero scientist @palace ~proud !celebrate]: In 1945 Fleming won the Nobel Prize.
+```
+
+- `@place` - where the line happens. A new place starts a new set with its own light, opened by a wide
+  shot of the place and one long camera move to the character. Lines without a place stay where the
+  story was. Kinds: `room`, `shop`, `office`, `kitchen`, `class`, `lab`, `street`, `market`, `field`,
+  `station`, or any place word below (`@hospital`, `@palace`, `@village`...).
+- `~emotion` - the face for the whole line, the feeling of the move and the light:
+  `happy`, `laugh`, `proud`, `surprise`, `shock`, `fear`, `anger`, `sad`, `cry`, `worried`, `curious`,
+  `confused`, `smug`, `neutral`. Without it, emotion words in the line decide (and a line ending in `!`
+  reads as a surprise).
+- `!action` - an animated move from `templates/motion_styles`: `walk`, `run`, `jump`, `celebrate`,
+  `dance`, `sit`, `kneel`, `wait`, `turn`, `inspect`, `build`, `push`, `press`, `drink`, `eat`, `write`,
+  `phone`, `fall`, `cry`, `idea`, `confused`, `backaway`, `stomp`, `sigh`. Without it, verbs in the line
+  decide (came / went -> walk, noticed -> turn, examined / found -> inspect, won -> celebrate...).
+  The move's style follows the emotion (a sad walk, a proud walk). After the line the character settles.
+
+Characters appear only in the places where their lines are; the others leave the stage.
+
 Words in the sentences choose the **place** and the **prop in the hand**:
 
-- places: market/shop, home/room, office/court/palace, kitchen, school/class, **lab/laboratory/workshop/factory/engineer/radar**, street, field/village/river, station/train
+- places: market/shop, home/house/room, office/court/palace, kitchen, school/class, lab/laboratory/workshop/factory/hospital, street/city/town, field/village/river/farm/battlefield, station/train
 - props: book, money/coin/gold, letter, box, phone, pen, sword, bottle, net, food/bowl, tea/cup, fish,
   **chocolate, popcorn/corn, bread/loaf, flask/beaker, apple/fruit, key, watch**
 
@@ -81,7 +107,5 @@ node templates/threejs_film/render.mjs episodes/<slug>/film.json --animatic --tm
 - A place and a prop exist only when a word in the lexicon names them. A new kind of place needs a
   furniture maker in `templates/threejs_film/sets/place_kit.js` and a row in `PLACE_WORDS`;
   a new held prop needs a drawing in `PROPS` in `templates/threejs_film/poses.mjs` and a row in `PROP_WORDS`.
-- With two or three characters, the others stand in the background of every scene, even before
-  the script mentions them.
 - Effects for an action (popcorn bursting, a flash) come from the generic effect list; a specific
   effect has to be added to `fx` in `film.json` by hand.
