@@ -905,10 +905,32 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
             P = dict(s0, pos=pos, aim=aim, lens=21, framing="P", subject=p0["feature"][3])
             meta[id(P)] = meta[id(s0)]
             t_arr = _station_time(s0) + 2.0
-            keep = [x for x in stations[1:] if _station_time(x) >= t_arr + 0.8]
-            s0["at"] = {"s": round(t_arr, 2)}
-            s0["_establish"] = True
-            stations[:] = [P, s0] + keep
+            keep = [x for x in stations[1:] if _station_time(x) >= t_arr + 0.8 or (x["framing"] == "O" and _station_time(x) >= t_arr - 0.6)]
+            if keep and keep[0]["framing"] == "O" and _station_time(keep[0]) < t_arr + 1.3:
+                keep[0]["_establish"] = True              # the place opens, then one move straight to its object
+                stations[:] = [P] + keep
+            else:
+                s0["at"] = {"s": round(t_arr, 2)}
+                s0["_establish"] = True
+                stations[:] = [P, s0] + keep
+
+        # an insert holds at least 1.25 s: the station after it moves later, or goes when there is no room;
+        # and it hands back to the character, never to a far place frame (0.6 m to 5 m in one move is a jump)
+        j = 1
+        while j < len(stations):
+            if stations[j - 1]["framing"] == "O" and stations[j]["framing"] == "P" and meta.get(id(stations[j])):
+                sub, H_, p_, who_ = meta[id(stations[j])]
+                stations[j]["pos"], stations[j]["aim"] = cam_for("M", sub, H_)
+                stations[j]["framing"] = "M"; stations[j]["subject"] = who_; stations[j]["lens"] = 30
+            if stations[j - 1]["framing"] == "O":
+                t_o = _station_time(stations[j - 1]); want = t_o + 1.25
+                if _station_time(stations[j]) < want:
+                    nxt = _station_time(stations[j + 1]) if j + 1 < len(stations) else None
+                    if nxt is None or want <= nxt - 0.8:
+                        stations[j]["at"] = {"s": round(want, 2)}
+                    else:
+                        del stations[j]; continue
+            j += 1
 
         # travel/hold from the real gaps (the arriving station owns its travel)
         for j, st in enumerate(stations):
@@ -924,6 +946,8 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
                 tv = round(min(2.2, max(1.2, gap * 0.8)), 2)
             elif "P" in (st["framing"], stations[j - 1]["framing"]):
                 tv = round(min(max(0.3, gap - 0.35), max(0.9, gap * 0.6)), 2)    # to or from a place frame: metres to cover, so a flowing move
+            elif st.get("subject") != stations[j - 1].get("subject"):
+                tv = round(min(max(0.3, gap - 0.35), max(0.7, gap * 0.5)), 2)    # to someone else: the lens swings across the stage
             elif st["framing"] == "O" or stations[j - 1]["framing"] == "O":
                 tv = round(min(max(0.3, gap - 0.35), max(0.75, gap * 0.55)), 2)   # into and out of an insert: a real move, not a jump
             st["travel"] = round(tv, 2)
