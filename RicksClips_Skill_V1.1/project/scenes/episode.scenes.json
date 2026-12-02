@@ -1,0 +1,110 @@
+[
+ {
+  "id": "forest",
+  "t0": 0,
+  "t1": 7.5,
+  "used": 7.19,
+  "location": "loc_forest",
+  "beats": [
+   {
+    "do": "enter",
+    "_t": 0
+   },
+   {
+    "do": "look_around",
+    "face": "curious",
+    "_t": 3.33
+   },
+   {
+    "do": "react",
+    "face": "surprise",
+    "_t": 4.44
+   },
+   {
+    "do": "pick_up",
+    "what": "map",
+    "_t": 5.54
+   }
+  ]
+ },
+ {
+  "id": "cave",
+  "t0": 7.5,
+  "t1": 15,
+  "used": 6.07,
+  "location": "loc_cave",
+  "beats": [
+   {
+    "do": "run_in",
+    "face": "fear",
+    "_t": 7.5
+   },
+   {
+    "do": "look_around",
+    "face": "curious",
+    "_t": 8.67
+   },
+   {
+    "do": "react",
+    "face": "surprise",
+    "_t": 9.97
+   },
+   {
+    "do": "pick_up",
+    "what": "sample_jar",
+    "face": "fear",
+    "_t": 11.27
+   }
+  ]
+ },
+ {
+  "id": "lab",
+  "t0": 15,
+  "t1": 22.5,
+  "used": 7.33,
+  "location": "loc_lab",
+  "beats": [
+   {
+    "do": "enter",
+    "_t": 15
+   },
+   {
+    "do": "put_down",
+    "what": "sample_jar",
+    "_t": 18.09
+   },
+   {
+    "do": "sit",
+    "_t": 19.93
+   },
+   {
+    "do": "inspect",
+    "face": "curious",
+    "_t": 21.62
+   }
+  ]
+ },
+ {
+  "id": "street",
+  "t0": 22.5,
+  "t1": 30,
+  "used": 6.17,
+  "location": "loc_street",
+  "beats": [
+   {
+    "do": "enter",
+    "_t": 22.5
+   },
+   {
+    "do": "look_around",
+    "face": "curious",
+    "_t": 25.77
+   },
+   {
+    "do": "celebrate",
+    "face": "happy",
+    "_t": 27.07
+   }
+  ]
+ }
+]

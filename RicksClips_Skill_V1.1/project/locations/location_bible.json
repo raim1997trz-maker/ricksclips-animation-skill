@@ -1,0 +1,2025 @@
+{
+ "version": 1,
+ "generated": "location_generator.js",
+ "locations": [
+  {
+   "id": "loc_forest",
+   "scene": "forest",
+   "title": "forest",
+   "biome": "forest",
+   "template": "river_path",
+   "seed": 3289684993,
+   "geography": "temperate woodland, river valley",
+   "architecture": "none: open woodland, river, path",
+   "time": "morning",
+   "season": "autumn",
+   "weather": "clear",
+   "light": {
+    "preset": "morning",
+    "over": {
+     "top": "#6fa8dc",
+     "hor": "#fbe3c4",
+     "sun": "#fff0d6",
+     "si": 2.3,
+     "amb": "#b8cbe6",
+     "ai": 1.3,
+     "dir": [
+      -6,
+      8,
+      5
+     ],
+     "tint": "#ffecd3"
+    },
+    "sources": [
+     "sun/moon"
+    ]
+   },
+   "palette": {
+    "key": "#fbe3c4",
+    "sky": "#6fa8dc",
+    "sun": "#fff0d6",
+    "ambient": "#b8cbe6",
+    "hue": 34
+   },
+   "vegetation": [
+    "oak",
+    "pine",
+    "birch",
+    "ferns",
+    "grass",
+    "mushrooms",
+    "wild flowers"
+   ],
+   "furniture": [
+    "log",
+    "stump"
+   ],
+   "story_objects": [
+    "map"
+   ],
+   "background": [
+    "river",
+    "tree_pine",
+    "tree_pine",
+    "tree_oak",
+    "tree_birch",
+    "tree_birch",
+    "bush",
+    "flowers",
+    "ground",
+    "grass_field",
+    "grass_field",
+    "leaves"
+   ],
+   "layers": {
+    "fg": [
+     "tree_pine",
+     "bush",
+     "rock",
+     "fern"
+    ],
+    "mid": [
+     "tree_oak",
+     "tree_oak",
+     "rock",
+     "bush",
+     "log",
+     "mushroom",
+     "fern",
+     "flowers",
+     "stump",
+     "mushroom",
+     "rock",
+     "map"
+    ],
+    "bg": [
+     "river",
+     "tree_pine",
+     "tree_pine",
+     "tree_oak",
+     "tree_birch",
+     "tree_birch",
+     "bush",
+     "flowers",
+     "ground",
+     "grass_field",
+     "grass_field",
+     "leaves"
+    ]
+   },
+   "fog": {
+    "color": "#fbe3c4",
+    "near": 18,
+    "far": 120
+   },
+   "clouds": 0.7,
+   "weather_fx": [],
+   "marks": {
+    "enter": [
+     -3.4,
+     1.6
+    ],
+    "mark": [
+     0.2,
+     0.9
+    ],
+    "sit": [
+     1.55,
+     1.25
+    ],
+    "exit": [
+     3.4,
+     1.2
+    ],
+    "surface": {
+     "kind": "stump",
+     "at": [
+      1.15,
+      1
+     ],
+     "z": 0.47
+    }
+   },
+   "objects": {
+    "map": [
+     1.15,
+     0.95,
+     0.52
+    ]
+   },
+   "items": [
+    {
+     "layer": "bg",
+     "kind": "river",
+     "x": 0,
+     "y": 7.5,
+     "o": {
+      "w": 34,
+      "width": 2.4,
+      "seed": 742
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "tree_pine",
+     "x": -7,
+     "y": 11,
+     "o": {
+      "s": 1.7,
+      "seed": 743,
+      "tint": "#ffd27a"
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "tree_pine",
+     "x": 6.5,
+     "y": 12,
+     "o": {
+      "s": 1.9,
+      "seed": 744,
+      "tint": "#e6a050"
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "tree_oak",
+     "x": 0.5,
+     "y": 12.5,
+     "o": {
+      "s": 1.6,
+      "seed": 745,
+      "tint": "#ffffff"
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "tree_birch",
+     "x": -3.5,
+     "y": 10,
+     "o": {
+      "seed": 746,
+      "tint": "#ffb070"
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "tree_birch",
+     "x": 3.2,
+     "y": 10.5,
+     "o": {
+      "s": 1.1,
+      "seed": 747,
+      "tint": "#ffd27a"
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "tree_oak",
+     "x": -4.2,
+     "y": 3.6,
+     "o": {
+      "s": 1.15,
+      "seed": 748,
+      "tint": "#e6a050"
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "tree_oak",
+     "x": 4.4,
+     "y": 4.2,
+     "o": {
+      "s": 1.25,
+      "seed": 749,
+      "tint": "#ffffff"
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "rock",
+     "x": -2.2,
+     "y": 4.4,
+     "o": {
+      "s": 1.4,
+      "seed": 750
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "bush",
+     "x": 2.6,
+     "y": 3.2,
+     "o": {
+      "seed": 751,
+      "tint": "#ffd27a"
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "log",
+     "x": -1.6,
+     "y": 3.4,
+     "o": {
+      "len": 2.4,
+      "rot": 0.4,
+      "seed": 752
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "mushroom",
+     "x": -1,
+     "y": 3,
+     "o": {
+      "seed": 753
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "fern",
+     "x": 3,
+     "y": 1.9,
+     "o": {
+      "seed": 754,
+      "tint": "#ffb070"
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "flowers",
+     "x": -1.2,
+     "y": 2.4,
+     "o": {
+      "w": 2,
+      "d": 0.8,
+      "seed": 755
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "stump",
+     "x": 1.15,
+     "y": 1,
+     "o": {
+      "seed": 756
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "mushroom",
+     "x": 2.2,
+     "y": 2.6,
+     "o": {
+      "seed": 757
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "rock",
+     "x": 3.4,
+     "y": 2.4,
+     "o": {
+      "s": 0.6,
+      "seed": 758
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "bush",
+     "x": -5.5,
+     "y": 6,
+     "o": {
+      "s": 1.4,
+      "seed": 759,
+      "tint": "#ffd27a"
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "flowers",
+     "x": 3.5,
+     "y": 5.2,
+     "o": {
+      "w": 3,
+      "d": 1,
+      "seed": 760
+     }
+    },
+    {
+     "layer": "fg",
+     "kind": "tree_pine",
+     "x": -5.6,
+     "y": -0.4,
+     "o": {
+      "s": 1.3,
+      "seed": 761,
+      "tint": "#ffffff"
+     }
+    },
+    {
+     "layer": "fg",
+     "kind": "bush",
+     "x": 4.6,
+     "y": -0.6,
+     "o": {
+      "s": 1.4,
+      "seed": 762,
+      "tint": "#ffb070"
+     }
+    },
+    {
+     "layer": "fg",
+     "kind": "rock",
+     "x": -3.6,
+     "y": -1.2,
+     "o": {
+      "s": 0.7,
+      "seed": 763
+     }
+    },
+    {
+     "layer": "fg",
+     "kind": "fern",
+     "x": 3.4,
+     "y": -1,
+     "o": {
+      "seed": 764,
+      "tint": "#e6a050"
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "ground",
+     "x": 0,
+     "y": 10,
+     "o": {
+      "mat": "forest.floor",
+      "w": 70,
+      "d": 60,
+      "seed": 765
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "grass_field",
+     "x": 0,
+     "y": 3,
+     "o": {
+      "w": 24,
+      "d": 16,
+      "n": 4200,
+      "keep": [
+       0,
+       0.8,
+       2.6,
+       1.7
+      ],
+      "seed": 766
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "grass_field",
+     "x": 0,
+     "y": 12,
+     "o": {
+      "w": 40,
+      "d": 14,
+      "n": 2600,
+      "seed": 767
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "leaves",
+     "x": 0,
+     "y": 1.5,
+     "o": {
+      "n": 60,
+      "w": 12,
+      "d": 6,
+      "seed": 768
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "map",
+     "x": 1.15,
+     "y": 0.95,
+     "o": {
+      "z": 0.47,
+      "name": "map"
+     },
+     "story": "map"
+    }
+   ],
+   "ambience": "birds, breeze, river",
+   "size": [
+    30,
+    30
+   ],
+   "taken": [
+    {
+     "name": "map",
+     "t": 6.42
+    }
+   ],
+   "placed": [],
+   "fit": {
+    "flex": 0.85,
+    "enter": 1
+   }
+  },
+  {
+   "id": "loc_cave",
+   "scene": "cave",
+   "title": "cave",
+   "biome": "cave",
+   "template": "crystal_hall",
+   "seed": 340357537,
+   "geography": "underground, under a forested hill",
+   "architecture": "natural rock hall: dome walls, stalactites, stalagmites",
+   "time": "night",
+   "season": "—",
+   "weather": "clear",
+   "light": {
+    "preset": "cave",
+    "over": {
+     "top": "#0a0810",
+     "hor": "#2b1c34",
+     "sun": "#ffb070",
+     "si": 1.2,
+     "amb": "#8a6a70",
+     "ai": 1.35,
+     "dir": [
+      -3,
+      8,
+      4
+     ],
+     "tint": "#ffefde"
+    },
+    "sources": [
+     "torch",
+     "crystal",
+     "lantern"
+    ]
+   },
+   "palette": {
+    "key": "#2b1c34",
+    "sky": "#0a0810",
+    "sun": "#ffb070",
+    "ambient": "#8a6a70",
+    "hue": 278
+   },
+   "vegetation": [
+    "none (moss on stone)"
+   ],
+   "furniture": [
+    "boulder"
+   ],
+   "story_objects": [
+    "sample_jar"
+   ],
+   "background": [
+    "cave_shell",
+    "torch",
+    "torch",
+    "crystal",
+    "crystal",
+    "crystal",
+    "crystal",
+    "crystal",
+    "crystal",
+    "stalagmite",
+    "stalagmite",
+    "boulder",
+    "boulder",
+    "torch",
+    "torch"
+   ],
+   "layers": {
+    "fg": [
+     "stalagmite",
+     "boulder",
+     "stalactite"
+    ],
+    "mid": [
+     "moss",
+     "moss",
+     "stalagmite",
+     "stalagmite",
+     "torch",
+     "torch",
+     "puddle",
+     "stalagmite",
+     "chest",
+     "boulder",
+     "lantern",
+     "stalactite",
+     "stalactite",
+     "stalactite",
+     "stalactite",
+     "sample_jar"
+    ],
+    "bg": [
+     "cave_shell",
+     "torch",
+     "torch",
+     "crystal",
+     "crystal",
+     "crystal",
+     "crystal",
+     "crystal",
+     "crystal",
+     "stalagmite",
+     "stalagmite",
+     "boulder",
+     "boulder",
+     "torch",
+     "torch"
+    ]
+   },
+   "fog": {
+    "color": "#1a1420",
+    "near": 9,
+    "far": 30
+   },
+   "clouds": 0,
+   "weather_fx": [
+    {
+     "kind": "drips"
+    },
+    {
+     "kind": "motes",
+     "color": "#ffd9a0",
+     "n": 90
+    }
+   ],
+   "marks": {
+    "enter": [
+     -3,
+     2.2
+    ],
+    "mark": [
+     -0.2,
+     1
+    ],
+    "sit": [
+     -1.5,
+     1.4
+    ],
+    "exit": [
+     3,
+     2.6
+    ],
+    "surface": {
+     "kind": "boulder",
+     "at": [
+      1.35,
+      1.25
+     ],
+     "z": 0.62,
+     "o": {
+      "s": 1
+     }
+    }
+   },
+   "objects": {
+    "sample_jar": [
+     1.35,
+     1.2,
+     0.67
+    ]
+   },
+   "items": [
+    {
+     "layer": "bg",
+     "kind": "cave_shell",
+     "x": 0,
+     "y": 3,
+     "o": {
+      "r": 9.5,
+      "tint": "#d8b896",
+      "seed": 680
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "torch",
+     "x": -6.2,
+     "y": 5.2,
+     "o": {
+      "seed": 681
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "torch",
+     "x": 6,
+     "y": 4.6,
+     "o": {
+      "seed": 682
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "crystal",
+     "x": 4.6,
+     "y": 7,
+     "o": {
+      "glow": "#9fd0ff",
+      "seed": 683
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "crystal",
+     "x": -2.4,
+     "y": 7.6,
+     "o": {
+      "glow": "#c49fff",
+      "seed": 684
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "moss",
+     "x": -3.2,
+     "y": 1.8,
+     "o": {
+      "r": 0.8,
+      "seed": 685
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "moss",
+     "x": 2.8,
+     "y": 3.8,
+     "o": {
+      "r": 1,
+      "seed": 686
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "stalagmite",
+     "x": 2.6,
+     "y": 4.8,
+     "o": {
+      "h": 1.3,
+      "seed": 687
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "stalagmite",
+     "x": -4.2,
+     "y": 2,
+     "o": {
+      "h": 0.6,
+      "r": 0.2,
+      "seed": 688
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "crystal",
+     "x": -5.2,
+     "y": 4.2,
+     "o": {
+      "glow": "#ffb47f",
+      "seed": 689
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "crystal",
+     "x": -2.8,
+     "y": 6.2,
+     "o": {
+      "glow": "#7fe0ff",
+      "seed": 690
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "crystal",
+     "x": 3.2,
+     "y": 5.8,
+     "o": {
+      "glow": "#b48aff",
+      "seed": 691
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "crystal",
+     "x": 0.6,
+     "y": 7.4,
+     "o": {
+      "glow": "#7fffd0",
+      "seed": 692
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "stalagmite",
+     "x": -4.6,
+     "y": 5.2,
+     "o": {
+      "h": 2.2,
+      "r": 0.45,
+      "seed": 693
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "stalagmite",
+     "x": 4.8,
+     "y": 4.6,
+     "o": {
+      "h": 1.8,
+      "r": 0.4,
+      "seed": 694
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "boulder",
+     "x": 5.6,
+     "y": 7,
+     "o": {
+      "s": 2.6,
+      "seed": 695
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "boulder",
+     "x": -6,
+     "y": 6.6,
+     "o": {
+      "s": 2.2,
+      "seed": 696
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "torch",
+     "x": -3.8,
+     "y": 3.4,
+     "o": {
+      "z": 1.8,
+      "power": 5,
+      "seed": 697
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "torch",
+     "x": 3.9,
+     "y": 3.2,
+     "o": {
+      "z": 1.7,
+      "power": 5,
+      "seed": 698
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "torch",
+     "x": -1,
+     "y": 7.6,
+     "o": {
+      "z": 2,
+      "power": 4,
+      "seed": 699
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "torch",
+     "x": 4.4,
+     "y": 7,
+     "o": {
+      "z": 1.9,
+      "power": 4,
+      "seed": 700
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "puddle",
+     "x": 1.8,
+     "y": 2.8,
+     "o": {
+      "r": 0.9,
+      "seed": 701
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "stalagmite",
+     "x": -2.6,
+     "y": 3,
+     "o": {
+      "h": 0.8,
+      "seed": 702
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "chest",
+     "x": -2,
+     "y": 2.4,
+     "o": {
+      "seed": 703
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "boulder",
+     "x": 1.35,
+     "y": 1.25,
+     "o": {
+      "s": 1,
+      "seed": 704
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "lantern",
+     "x": -1.2,
+     "y": 2.9,
+     "o": {
+      "seed": 705
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "stalactite",
+     "x": -1.5,
+     "y": 3.5,
+     "o": {
+      "h": 1.3,
+      "top": 5.2,
+      "seed": 706
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "stalactite",
+     "x": 1,
+     "y": 4.2,
+     "o": {
+      "h": 1.7,
+      "top": 5.4,
+      "seed": 707
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "stalactite",
+     "x": 2.6,
+     "y": 2.6,
+     "o": {
+      "h": 0.9,
+      "top": 4.8,
+      "seed": 708
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "stalactite",
+     "x": -3.2,
+     "y": 4.8,
+     "o": {
+      "h": 1.6,
+      "top": 5.2,
+      "seed": 709
+     }
+    },
+    {
+     "layer": "fg",
+     "kind": "stalagmite",
+     "x": -3.6,
+     "y": -0.8,
+     "o": {
+      "h": 1.6,
+      "r": 0.4,
+      "seed": 710
+     }
+    },
+    {
+     "layer": "fg",
+     "kind": "boulder",
+     "x": 3.8,
+     "y": -1,
+     "o": {
+      "s": 1.3,
+      "seed": 711
+     }
+    },
+    {
+     "layer": "fg",
+     "kind": "stalactite",
+     "x": -2.4,
+     "y": -0.6,
+     "o": {
+      "h": 1.2,
+      "top": 4.2,
+      "seed": 712
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "sample_jar",
+     "x": 1.35,
+     "y": 1.2,
+     "o": {
+      "z": 0.62,
+      "name": "sample_jar"
+     },
+     "story": "sample_jar"
+    }
+   ],
+   "ambience": "drips, low rumble",
+   "size": [
+    19,
+    19
+   ],
+   "taken": [
+    {
+     "name": "sample_jar",
+     "t": 12.67
+    }
+   ],
+   "placed": [],
+   "fit": {
+    "flex": 1,
+    "enter": 1
+   }
+  },
+  {
+   "id": "loc_lab",
+   "scene": "lab",
+   "title": "lab",
+   "biome": "lab",
+   "template": "bright_research",
+   "seed": 807147431,
+   "geography": "indoors, research building",
+   "architecture": "modern research lab: white panels, epoxy floor, glass partition, ceiling light panels",
+   "time": "noon",
+   "season": "—",
+   "weather": "clear",
+   "light": {
+    "preset": "lab",
+    "over": {
+     "top": "#9fb4c8",
+     "hor": "#b6c8d8",
+     "sun": "#f4fbff",
+     "si": 1,
+     "amb": "#8ea4ba",
+     "ai": 0.75,
+     "dir": [
+      -2,
+      9,
+      5
+     ],
+     "tint": "#f8faff"
+    },
+    "sources": [
+     "monitor_wall",
+     "ceiling_panel"
+    ]
+   },
+   "palette": {
+    "key": "#b6c8d8",
+    "sky": "#9fb4c8",
+    "sun": "#f4fbff",
+    "ambient": "#8ea4ba",
+    "hue": 208
+   },
+   "vegetation": [
+    "none"
+   ],
+   "furniture": [
+    "lab_bench",
+    "stool",
+    "lab_bench"
+   ],
+   "story_objects": [
+    "sample_jar"
+   ],
+   "background": [
+    "room_shell",
+    "monitor_wall",
+    "server_rack",
+    "server_rack",
+    "sample_fridge",
+    "fume_hood",
+    "whiteboard",
+    "wall_pipes",
+    "reagent_shelf",
+    "poster",
+    "poster",
+    "reagent_shelf",
+    "crate_stack"
+   ],
+   "layers": {
+    "fg": [
+     "lab_bench",
+     "stool",
+     "plant_pot"
+    ],
+    "mid": [
+     "glass_wall",
+     "robot_arm",
+     "lab_bench",
+     "microscope",
+     "centrifuge",
+     "stool",
+     "lab_bench",
+     "ceiling_panel",
+     "ceiling_panel",
+     "ceiling_panel",
+     "floor_stripes",
+     "plant_pot",
+     "plant_pot",
+     "crate_stack",
+     "coffee_cup",
+     "notebook",
+     "sample_jar"
+    ],
+    "bg": [
+     "room_shell",
+     "monitor_wall",
+     "server_rack",
+     "server_rack",
+     "sample_fridge",
+     "fume_hood",
+     "whiteboard",
+     "wall_pipes",
+     "reagent_shelf",
+     "poster",
+     "poster",
+     "reagent_shelf",
+     "crate_stack"
+    ]
+   },
+   "fog": null,
+   "clouds": 0,
+   "weather_fx": [
+    {
+     "kind": "motes",
+     "color": "#ffffff",
+     "n": 70,
+     "size": 0.025
+    }
+   ],
+   "marks": {
+    "enter": [
+     -3.2,
+     1.8
+    ],
+    "mark": [
+     0.1,
+     1
+    ],
+    "sit": [
+     1.55,
+     1.45
+    ],
+    "exit": [
+     3.2,
+     1.8
+    ],
+    "surface": {
+     "kind": "lab_bench",
+     "at": [
+      1.4,
+      2.1
+     ],
+     "z": 0.95,
+     "o": {
+      "w": 2.2
+     }
+    }
+   },
+   "objects": {
+    "sample_jar": [
+     1.4,
+     2.0500000000000003,
+     1
+    ]
+   },
+   "items": [
+    {
+     "layer": "bg",
+     "kind": "room_shell",
+     "x": 0,
+     "y": 0,
+     "o": {
+      "w": 13,
+      "d": 9,
+      "h": 3.8,
+      "floor": "lab.floor",
+      "wall": "lab.panel",
+      "wallTint": "#c8d6e2",
+      "floorTint": "#b8c4cc",
+      "ceilingMat": "lab.panel",
+      "seed": 159
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "monitor_wall",
+     "x": -0.4,
+     "y": 6.75,
+     "o": {
+      "n": 4,
+      "seed": 160
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "server_rack",
+     "x": -5.4,
+     "y": 6.3,
+     "o": {
+      "seed": 161
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "server_rack",
+     "x": -4.6,
+     "y": 6.3,
+     "o": {
+      "seed": 162
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "sample_fridge",
+     "x": 5.2,
+     "y": 6.4,
+     "o": {
+      "seed": 163
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "fume_hood",
+     "x": 3.6,
+     "y": 6.5,
+     "o": {
+      "seed": 164
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "whiteboard",
+     "x": -2.6,
+     "y": 6.85,
+     "o": {
+      "text": "SAMPLE 07|growth +38%",
+      "seed": 165
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "glass_wall",
+     "x": -4.4,
+     "y": 3.6,
+     "o": {
+      "w": 3.6,
+      "seed": 166
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "robot_arm",
+     "x": -4.6,
+     "y": 4.8,
+     "o": {
+      "seed": 167
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "lab_bench",
+     "x": 1.4,
+     "y": 2.1,
+     "o": {
+      "w": 2.2,
+      "seed": 168
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "microscope",
+     "x": 1,
+     "y": 2,
+     "o": {
+      "z": 0.95,
+      "seed": 169
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "centrifuge",
+     "x": 2.1,
+     "y": 2.1,
+     "o": {
+      "z": 0.95,
+      "seed": 170
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "stool",
+     "x": 1.55,
+     "y": 1.45,
+     "o": {
+      "seed": 171
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "lab_bench",
+     "x": -2.6,
+     "y": 2.4,
+     "o": {
+      "w": 1.8,
+      "seed": 172
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "ceiling_panel",
+     "x": -2,
+     "y": 2,
+     "o": {
+      "seed": 173
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "ceiling_panel",
+     "x": 2,
+     "y": 2,
+     "o": {
+      "seed": 174
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "ceiling_panel",
+     "x": 0,
+     "y": 5,
+     "o": {
+      "seed": 175
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "wall_pipes",
+     "x": 0,
+     "y": 6.85,
+     "o": {
+      "w": 12.6,
+      "seed": 176
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "reagent_shelf",
+     "x": 5.2,
+     "y": 6.8,
+     "o": {
+      "seed": 177
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "poster",
+     "x": 1.6,
+     "y": 6.88,
+     "o": {
+      "text": "BIOHAZARD|LEVEL 2",
+      "fg": "#c23b2f",
+      "seed": 178
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "poster",
+     "x": -6.38,
+     "y": 3,
+     "o": {
+      "text": "LAB 7",
+      "fg": "#1aa3a3",
+      "w": 0.8,
+      "h": 0.8,
+      "z": 1.6,
+      "seed": 179
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "reagent_shelf",
+     "x": -6.3,
+     "y": 4.6,
+     "o": {
+      "seed": 180
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "crate_stack",
+     "x": 5.6,
+     "y": 4.4,
+     "o": {
+      "n": 4,
+      "seed": 181
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "floor_stripes",
+     "x": 0,
+     "y": -0.6,
+     "o": {
+      "w": 12.6,
+      "n": 3,
+      "gap": 2.8,
+      "seed": 182
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "plant_pot",
+     "x": -5.8,
+     "y": 1.6,
+     "o": {
+      "seed": 183
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "plant_pot",
+     "x": 5.8,
+     "y": 2.2,
+     "o": {
+      "seed": 184
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "crate_stack",
+     "x": -3.4,
+     "y": 4.6,
+     "o": {
+      "n": 3,
+      "seed": 185
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "coffee_cup",
+     "x": -2.3,
+     "y": 2.3,
+     "o": {
+      "z": 0.95,
+      "seed": 186
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "notebook",
+     "x": -2.9,
+     "y": 2.3,
+     "o": {
+      "z": 0.95,
+      "seed": 187
+     }
+    },
+    {
+     "layer": "fg",
+     "kind": "lab_bench",
+     "x": -4.6,
+     "y": -0.6,
+     "o": {
+      "w": 1.8,
+      "seed": 188
+     }
+    },
+    {
+     "layer": "fg",
+     "kind": "stool",
+     "x": 4.2,
+     "y": -0.4,
+     "o": {
+      "seed": 189
+     }
+    },
+    {
+     "layer": "fg",
+     "kind": "plant_pot",
+     "x": 5.4,
+     "y": -1.2,
+     "o": {
+      "seed": 190
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "sample_jar",
+     "x": 1.4,
+     "y": 2.0500000000000003,
+     "o": {
+      "z": 0.95,
+      "name": "sample_jar"
+     },
+     "story": "sample_jar"
+    }
+   ],
+   "ambience": "machine hum, beeps",
+   "size": [
+    13,
+    9
+   ],
+   "taken": [],
+   "placed": [
+    {
+     "name": "sample_jar",
+     "t": 19.63
+    }
+   ],
+   "fit": {
+    "flex": 0.55,
+    "enter": 1
+   }
+  },
+  {
+   "id": "loc_street",
+   "scene": "street",
+   "title": "city",
+   "biome": "city",
+   "template": "shop_street",
+   "seed": 3527873333,
+   "geography": "city centre, flat",
+   "architecture": "street of 4-6 storey buildings, ground-floor shops, sidewalk, two-lane road",
+   "time": "night",
+   "season": "autumn",
+   "weather": "rain",
+   "light": {
+    "preset": "night",
+    "over": {
+     "top": "#070b1c",
+     "hor": "#4a1d3a",
+     "sun": "#8fa6ff",
+     "si": 0.9,
+     "amb": "#2f3a64",
+     "ai": 0.85,
+     "dir": [
+      -4,
+      9,
+      -3
+     ],
+     "tint": "#e0d8e1"
+    },
+    "sources": [
+     "shop_front",
+     "street_lamp",
+     "sun/moon"
+    ]
+   },
+   "palette": {
+    "key": "#4a1d3a",
+    "sky": "#070b1c",
+    "sun": "#8fa6ff",
+    "ambient": "#2f3a64",
+    "hue": 322
+   },
+   "vegetation": [
+    "street trees in planters"
+   ],
+   "furniture": [
+    "bench"
+   ],
+   "story_objects": [],
+   "background": [
+    "building",
+    "building",
+    "building",
+    "building",
+    "building",
+    "shop_front",
+    "shop_front",
+    "shop_front",
+    "shop_front",
+    "sidewalk",
+    "street_lamp",
+    "street_lamp",
+    "bus_stop"
+   ],
+   "layers": {
+    "fg": [
+     "puddle",
+     "street_lamp",
+     "bin",
+     "ground"
+    ],
+    "mid": [
+     "road",
+     "crosswalk",
+     "car",
+     "car",
+     "car",
+     "sidewalk",
+     "street_lamp",
+     "street_lamp",
+     "bench",
+     "bin",
+     "hydrant",
+     "puddle",
+     "puddle",
+     "planter_tree",
+     "road_sign",
+     "traffic_light"
+    ],
+    "bg": [
+     "building",
+     "building",
+     "building",
+     "building",
+     "building",
+     "shop_front",
+     "shop_front",
+     "shop_front",
+     "shop_front",
+     "sidewalk",
+     "street_lamp",
+     "street_lamp",
+     "bus_stop"
+    ]
+   },
+   "fog": {
+    "color": "#4a1d3a",
+    "near": 8,
+    "far": 60
+   },
+   "clouds": 0,
+   "weather_fx": [
+    {
+     "kind": "rain",
+     "n": 1100
+    }
+   ],
+   "marks": {
+    "enter": [
+     -3.6,
+     0.9
+    ],
+    "mark": [
+     0,
+     0.8
+    ],
+    "sit": [
+     3.4,
+     1.4
+    ],
+    "exit": [
+     3.8,
+     0.9
+    ],
+    "surface": {
+     "kind": "bench",
+     "at": [
+      3.4,
+      1.5
+     ],
+     "z": 0.5
+    }
+   },
+   "objects": {},
+   "items": [
+    {
+     "layer": "bg",
+     "kind": "building",
+     "x": -9,
+     "y": 9.2,
+     "o": {
+      "w": 6,
+      "h": 15,
+      "mat": "city.brick",
+      "seed": 797
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "building",
+     "x": -3,
+     "y": 9.2,
+     "o": {
+      "w": 5.6,
+      "h": 11,
+      "mat": "city.plaster",
+      "tint": "#ffd8c0",
+      "seed": 798
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "building",
+     "x": 2.8,
+     "y": 9.2,
+     "o": {
+      "w": 5.8,
+      "h": 18,
+      "mat": "city.concrete",
+      "tint": "#c8d0e0",
+      "seed": 799
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "building",
+     "x": 8.8,
+     "y": 9.2,
+     "o": {
+      "w": 5.6,
+      "h": 13,
+      "mat": "city.brick",
+      "tint": "#c0d0ff",
+      "seed": 800
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "building",
+     "x": 0,
+     "y": 34,
+     "o": {
+      "w": 40,
+      "h": 28,
+      "mat": "city.concrete",
+      "lit": 0.6,
+      "seed": 801
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "shop_front",
+     "x": -3,
+     "y": 9.15,
+     "o": {
+      "w": 4.4,
+      "name": "BAKERY",
+      "col": "#e6655a",
+      "seed": 802
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "shop_front",
+     "x": 2.8,
+     "y": 9.15,
+     "o": {
+      "w": 4.6,
+      "name": "CAFE 24",
+      "col": "#3a8a8a",
+      "signBg": "#102a2a",
+      "signFg": "#7dffe6",
+      "seed": 803
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "shop_front",
+     "x": 8.8,
+     "y": 9.15,
+     "o": {
+      "w": 4.4,
+      "name": "BOOKS",
+      "col": "#2f5a8a",
+      "seed": 804
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "shop_front",
+     "x": -9,
+     "y": 9.15,
+     "o": {
+      "w": 4.4,
+      "name": "PHARMACY",
+      "col": "#3a8a4a",
+      "signFg": "#9affb0",
+      "signBg": "#0f2a14",
+      "seed": 805
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "sidewalk",
+     "x": 0,
+     "y": 7.6,
+     "o": {
+      "w": 44,
+      "d": 3,
+      "seed": 806
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "street_lamp",
+     "x": -6,
+     "y": 6.6,
+     "o": {
+      "seed": 807
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "street_lamp",
+     "x": 6,
+     "y": 6.6,
+     "o": {
+      "dir": -1,
+      "seed": 808
+     }
+    },
+    {
+     "layer": "bg",
+     "kind": "bus_stop",
+     "x": -1,
+     "y": 7.8,
+     "o": {
+      "seed": 809
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "road",
+     "x": 0,
+     "y": 3.9,
+     "o": {
+      "w": 60,
+      "d": 5.2,
+      "seed": 810
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "crosswalk",
+     "x": -6,
+     "y": 3.9,
+     "o": {
+      "d": 5.2,
+      "seed": 811
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "car",
+     "x": -8,
+     "y": 3,
+     "o": {
+      "col": "#c23b2f",
+      "drive": 4.5,
+      "span": 50,
+      "seed": 812
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "car",
+     "x": 10,
+     "y": 4.9,
+     "o": {
+      "col": "#2f6ac2",
+      "drive": -6,
+      "span": 50,
+      "rot": 3.141592653589793,
+      "seed": 813
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "car",
+     "x": 2,
+     "y": 4.9,
+     "o": {
+      "col": "#e6b23a",
+      "drive": -5,
+      "span": 50,
+      "rot": 3.141592653589793,
+      "seed": 814
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "sidewalk",
+     "x": 0,
+     "y": 0.2,
+     "o": {
+      "w": 44,
+      "d": 2.6,
+      "seed": 815
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "street_lamp",
+     "x": -4.4,
+     "y": 1.2,
+     "o": {
+      "seed": 816
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "street_lamp",
+     "x": 5,
+     "y": 1.2,
+     "o": {
+      "dir": -1,
+      "seed": 817
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "bench",
+     "x": 3.4,
+     "y": 1.5,
+     "o": {
+      "seed": 818
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "bin",
+     "x": -2.9,
+     "y": 1.2,
+     "o": {
+      "seed": 819
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "hydrant",
+     "x": 2.2,
+     "y": 1.2,
+     "o": {
+      "seed": 820
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "puddle",
+     "x": -1.6,
+     "y": 0.2,
+     "o": {
+      "r": 0.7,
+      "seed": 821
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "puddle",
+     "x": 1.4,
+     "y": -0.4,
+     "o": {
+      "r": 0.5,
+      "seed": 822
+     }
+    },
+    {
+     "layer": "fg",
+     "kind": "puddle",
+     "x": -0.4,
+     "y": -2.6,
+     "o": {
+      "r": 1,
+      "seed": 823
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "planter_tree",
+     "x": -6.4,
+     "y": 0.8,
+     "o": {
+      "seed": 824
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "road_sign",
+     "x": 6.6,
+     "y": 1.2,
+     "o": {
+      "text": "BUS",
+      "bg": "#1a4a8a",
+      "seed": 825
+     }
+    },
+    {
+     "layer": "mid",
+     "kind": "traffic_light",
+     "x": -5.4,
+     "y": 1.3,
+     "o": {
+      "seed": 826
+     }
+    },
+    {
+     "layer": "fg",
+     "kind": "street_lamp",
+     "x": -2.8,
+     "y": -1.6,
+     "o": {
+      "seed": 827
+     }
+    },
+    {
+     "layer": "fg",
+     "kind": "bin",
+     "x": 3.6,
+     "y": -1.4,
+     "o": {
+      "seed": 828
+     }
+    },
+    {
+     "layer": "fg",
+     "kind": "ground",
+     "x": 0,
+     "y": -6,
+     "o": {
+      "mat": "city.asphalt",
+      "w": 50,
+      "d": 12,
+      "seed": 829
+     }
+    }
+   ],
+   "ambience": "traffic, rain",
+   "size": [
+    30,
+    30
+   ],
+   "taken": [],
+   "placed": [],
+   "fit": {
+    "flex": 1,
+    "enter": 1
+   }
+  }
+ ]
+}

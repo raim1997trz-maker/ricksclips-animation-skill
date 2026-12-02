@@ -1,0 +1,7 @@
+TITLE: Four Worlds (location test)
+CHARACTER: hero = hero
+# 30 s, four places, one character. Every place is decided from these words by location_generator.js.
+SCENE forest 7.5: Autumn morning in a forest by a river. The explorer walks along the path and looks around. She finds an old map on a stump and picks up the map. She is happy.
+SCENE cave 7.5: Night in a cave under the hill. She runs into the cave, looks around, scared, sees a glowing crystal sample on a boulder and takes the sample.
+SCENE lab 7.5: A bright modern laboratory at noon. She walks in, puts the sample down on the bench, sits down at the microscope and examines it. She is amazed.
+SCENE street 7.5: A rainy city street at night with shops and cars. She walks out of the cafe onto the street, looks around and celebrates. She is proud.

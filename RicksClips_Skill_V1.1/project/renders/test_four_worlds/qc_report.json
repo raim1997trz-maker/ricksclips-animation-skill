@@ -1,0 +1,189 @@
+{
+ "pass": 22,
+ "warn": 0,
+ "fail": 4,
+ "rows": [
+  {
+   "area": "location",
+   "check": "loc_forest: objects in the set",
+   "value": 28,
+   "result": "PASS",
+   "target": ">= 25"
+  },
+  {
+   "area": "location",
+   "check": "loc_forest: foreground / middle / background filled",
+   "value": "4 / 12 / 12",
+   "result": "PASS",
+   "target": "fg >= 1, mid >= 3, bg >= 3"
+  },
+  {
+   "area": "location",
+   "check": "loc_forest: empty (flat) share of the frame, worst still",
+   "value": "0.71",
+   "result": "FAIL",
+   "target": "<= 0.66"
+  },
+  {
+   "area": "location",
+   "check": "loc_cave: objects in the set",
+   "value": 34,
+   "result": "PASS",
+   "target": ">= 25"
+  },
+  {
+   "area": "location",
+   "check": "loc_cave: foreground / middle / background filled",
+   "value": "3 / 16 / 15",
+   "result": "PASS",
+   "target": "fg >= 1, mid >= 3, bg >= 3"
+  },
+  {
+   "area": "location",
+   "check": "loc_cave: empty (flat) share of the frame, worst still",
+   "value": "0.81",
+   "result": "FAIL",
+   "target": "<= 0.66"
+  },
+  {
+   "area": "location",
+   "check": "loc_lab: objects in the set",
+   "value": 33,
+   "result": "PASS",
+   "target": ">= 25"
+  },
+  {
+   "area": "location",
+   "check": "loc_lab: foreground / middle / background filled",
+   "value": "3 / 17 / 13",
+   "result": "PASS",
+   "target": "fg >= 1, mid >= 3, bg >= 3"
+  },
+  {
+   "area": "location",
+   "check": "loc_lab: empty (flat) share of the frame, worst still",
+   "value": "0.71",
+   "result": "FAIL",
+   "target": "<= 0.66"
+  },
+  {
+   "area": "location",
+   "check": "loc_street: objects in the set",
+   "value": 33,
+   "result": "PASS",
+   "target": ">= 25"
+  },
+  {
+   "area": "location",
+   "check": "loc_street: foreground / middle / background filled",
+   "value": "4 / 16 / 13",
+   "result": "PASS",
+   "target": "fg >= 1, mid >= 3, bg >= 3"
+  },
+  {
+   "area": "location",
+   "check": "loc_street: empty (flat) share of the frame, worst still",
+   "value": "0.70",
+   "result": "FAIL",
+   "target": "<= 0.66"
+  },
+  {
+   "area": "location",
+   "check": "no location reuses another (biome/template)",
+   "value": "forest/river_path, cave/crystal_hall, lab/bright_research, city/shop_street",
+   "result": "PASS",
+   "target": "all different"
+  },
+  {
+   "area": "location",
+   "check": "closest pair of locations in the render (colour + layout), loc_cave vs loc_street",
+   "value": "0.329",
+   "result": "PASS",
+   "target": ">= 0.18"
+  },
+  {
+   "area": "location",
+   "check": "own palette per location (key hues)",
+   "value": "34, 278, 208, 322",
+   "result": "PASS",
+   "target": "all hues >= 20 deg apart"
+  },
+  {
+   "area": "character",
+   "check": "one character sheet for the whole film",
+   "value": "cast:studio_cast/hero",
+   "result": "PASS",
+   "target": "1 sheet, same in every location"
+  },
+  {
+   "area": "character",
+   "check": "the character appears in every location",
+   "value": "yes",
+   "result": "PASS",
+   "target": "yes"
+  },
+  {
+   "area": "character",
+   "check": "no teleport: fastest move inside a location, m/s",
+   "value": "2.94",
+   "result": "PASS",
+   "target": "<= 3 (walk 1.1, run 2.6)"
+  },
+  {
+   "area": "character",
+   "check": "character inside the frame in every frame of its shots (projected from the baked camera), worst shot crane @0s",
+   "value": "100 %",
+   "result": "PASS",
+   "target": ">= 95 % of the frames of each shot"
+  },
+  {
+   "area": "character",
+   "check": "actions performed",
+   "value": "walk, run, sit, take, put",
+   "result": "PASS",
+   "target": "walk, run, sit, take, put"
+  },
+  {
+   "area": "continuity",
+   "check": "each location built once from fixed data (set module hash)",
+   "value": "4a4423f288 8c70d9d7e8 05ddb52812 dca3596501",
+   "result": "PASS",
+   "target": "one module per location, no per-shot geometry"
+  },
+  {
+   "area": "continuity",
+   "check": "taken objects leave the set, put objects stay where put",
+   "value": "map@loc_forest, sample_jar@loc_cave; sample_jar@loc_lab",
+   "result": "PASS",
+   "target": "every take/put recorded in the location"
+  },
+  {
+   "area": "camera",
+   "check": "shot lengths, s",
+   "value": "1.54-2.88 (15 shots)",
+   "result": "PASS",
+   "target": "1.5-3"
+  },
+  {
+   "area": "camera",
+   "check": "shot types used",
+   "value": "9: crane, tracking, close_up, high_angle, dolly_out, dolly_in, wide, low_angle, orbit",
+   "result": "PASS",
+   "target": ">= 6"
+  },
+  {
+   "area": "camera",
+   "check": "same shot type twice in a row",
+   "value": 0,
+   "result": "PASS",
+   "target": "0"
+  },
+  {
+   "area": "render",
+   "check": "MP4: video + audio, length",
+   "value": "video+audio, 30.00 s",
+   "result": "PASS",
+   "target": "video+audio, 30 s"
+  }
+ ]
+}

@@ -1,0 +1,769 @@
+{
+ "acts": [
+  {
+   "who": "hero",
+   "at": {
+    "s": 0
+   },
+   "pos": [
+    -3.4,
+    1.6,
+    0
+   ],
+   "view": "front",
+   "dir": 1,
+   "pose": "stand",
+   "face": "k:standard",
+   "look": "cam",
+   "visible": true,
+   "prop": null,
+   "hand": null
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 0
+   },
+   "pos": [
+    0.2,
+    0.9,
+    0
+   ],
+   "walk": true,
+   "move_s": 3.33,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 3.35
+   },
+   "pose": "stand",
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 3.33
+   },
+   "face": "k:think",
+   "look": "cam"
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 3.33
+   },
+   "pose": "m:turn/A",
+   "view": "front"
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 4.44
+   },
+   "pose": "stand"
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 4.44
+   },
+   "face": "k:surprised",
+   "look": "cam"
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 4.44
+   },
+   "pose": "m:react/idea",
+   "view": "front"
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 5.54
+   },
+   "pose": "stand"
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 5.54
+   },
+   "pos": [
+    0.5299999999999999,
+    0.75,
+    0
+   ],
+   "walk": true,
+   "move_s": 0.33,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 5.89
+   },
+   "pose": "stand",
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 5.87
+   },
+   "pose": "point_out",
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 6.42
+   },
+   "pose": "hold_up",
+   "prop": "letter",
+   "hand": "R",
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 7.19
+   },
+   "pose": "stand",
+   "prop": "letter",
+   "hand": "R"
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 7.43
+   },
+   "pos": [
+    -3,
+    2.2,
+    0
+   ],
+   "move_s": 0.01,
+   "linear": true
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 7.5
+   },
+   "view": "front",
+   "dir": 1,
+   "pose": "stand",
+   "face": "k:standard",
+   "look": "cam",
+   "visible": true,
+   "prop": "letter",
+   "hand": "R"
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 7.5
+   },
+   "face": "k:scared",
+   "look": "cam"
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 7.5
+   },
+   "pose": "m:run/A",
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 7.51
+   },
+   "pos": [
+    -0.2,
+    1,
+    0
+   ],
+   "linear": true,
+   "move_s": 1.17
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 8.69
+   },
+   "pose": "stand",
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 8.67
+   },
+   "face": "k:think",
+   "look": "cam"
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 8.67
+   },
+   "pose": "m:turn/A",
+   "view": "front"
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 9.97
+   },
+   "pose": "stand"
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 9.97
+   },
+   "face": "k:surprised",
+   "look": "cam"
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 9.97
+   },
+   "pose": "m:react/idea",
+   "view": "front"
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 11.27
+   },
+   "pose": "stand"
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 11.27
+   },
+   "face": "k:scared",
+   "look": "cam"
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 11.27
+   },
+   "pos": [
+    0.7300000000000001,
+    1,
+    0
+   ],
+   "walk": true,
+   "move_s": 0.85,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 12.14
+   },
+   "pose": "stand",
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 12.12
+   },
+   "pose": "point_out",
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 12.67
+   },
+   "pose": "hold_up",
+   "prop": "flask",
+   "hand": "R",
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 13.57
+   },
+   "pose": "stand",
+   "prop": "flask",
+   "hand": "R"
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 14.93
+   },
+   "pos": [
+    -3.2,
+    1.8,
+    0
+   ],
+   "move_s": 0.01,
+   "linear": true
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 15
+   },
+   "view": "front",
+   "dir": 1,
+   "pose": "stand",
+   "face": "k:standard",
+   "look": "cam",
+   "visible": true,
+   "prop": "flask",
+   "hand": "R"
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 15
+   },
+   "pos": [
+    0.1,
+    1,
+    0
+   ],
+   "walk": true,
+   "move_s": 3.09,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 18.11
+   },
+   "pose": "stand",
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 18.09
+   },
+   "pos": [
+    0.7799999999999999,
+    1.85,
+    0
+   ],
+   "walk": true,
+   "move_s": 0.99,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 19.1
+   },
+   "pose": "stand",
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 19.08
+   },
+   "pose": "hold_out",
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 19.63
+   },
+   "pose": "stand",
+   "prop": null,
+   "hand": null,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 19.93
+   },
+   "pos": [
+    1.55,
+    1.4,
+    0
+   ],
+   "walk": true,
+   "move_s": 0.81,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 20.76
+   },
+   "pose": "stand",
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 20.74
+   },
+   "pose": "sit_chair",
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 21.62
+   },
+   "face": "k:think",
+   "look": "cam"
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 21.62
+   },
+   "pose": "m:inspect/A",
+   "view": "front"
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 22.33
+   },
+   "pose": "stand"
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 22.43
+   },
+   "pos": [
+    -3.6,
+    0.9,
+    0
+   ],
+   "move_s": 0.01,
+   "linear": true
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 22.5
+   },
+   "view": "front",
+   "dir": 1,
+   "pose": "stand",
+   "face": "k:standard",
+   "look": "cam",
+   "visible": true,
+   "prop": null,
+   "hand": null
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 22.5
+   },
+   "pos": [
+    0,
+    0.8,
+    0
+   ],
+   "walk": true,
+   "move_s": 3.27,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 25.79
+   },
+   "pose": "stand",
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 25.77
+   },
+   "face": "k:think",
+   "look": "cam"
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 25.77
+   },
+   "pose": "m:turn/A",
+   "view": "front"
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 27.07
+   },
+   "pose": "stand"
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 27.07
+   },
+   "face": "k:happy",
+   "look": "cam"
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 27.07
+   },
+   "pose": "m:jump/C",
+   "view": "front"
+  },
+  {
+   "who": "hero",
+   "at": {
+    "s": 28.67
+   },
+   "pose": "stand"
+  }
+ ],
+ "track": [
+  {
+   "t": 0,
+   "pos": [
+    -3.4,
+    1.6,
+    0
+   ],
+   "moving": null
+  },
+  {
+   "t": 0,
+   "pos": [
+    -3.4,
+    1.6,
+    0
+   ],
+   "moving": "walk"
+  },
+  {
+   "t": 3.33,
+   "pos": [
+    0.2,
+    0.9,
+    0
+   ],
+   "moving": null
+  },
+  {
+   "t": 5.54,
+   "pos": [
+    0.2,
+    0.9,
+    0
+   ],
+   "moving": "walk"
+  },
+  {
+   "t": 5.87,
+   "pos": [
+    0.53,
+    0.75,
+    0
+   ],
+   "moving": null
+  },
+  {
+   "t": 7.5,
+   "pos": [
+    -3,
+    2.2,
+    0
+   ],
+   "moving": null
+  },
+  {
+   "t": 7.5,
+   "pos": [
+    -3,
+    2.2,
+    0
+   ],
+   "moving": "run"
+  },
+  {
+   "t": 8.67,
+   "pos": [
+    -0.2,
+    1,
+    0
+   ],
+   "moving": null
+  },
+  {
+   "t": 11.27,
+   "pos": [
+    -0.2,
+    1,
+    0
+   ],
+   "moving": "walk"
+  },
+  {
+   "t": 12.12,
+   "pos": [
+    0.73,
+    1,
+    0
+   ],
+   "moving": null
+  },
+  {
+   "t": 15,
+   "pos": [
+    -3.2,
+    1.8,
+    0
+   ],
+   "moving": null
+  },
+  {
+   "t": 15,
+   "pos": [
+    -3.2,
+    1.8,
+    0
+   ],
+   "moving": "walk"
+  },
+  {
+   "t": 18.09,
+   "pos": [
+    0.1,
+    1,
+    0
+   ],
+   "moving": null
+  },
+  {
+   "t": 18.09,
+   "pos": [
+    0.1,
+    1,
+    0
+   ],
+   "moving": "walk"
+  },
+  {
+   "t": 19.08,
+   "pos": [
+    0.78,
+    1.85,
+    0
+   ],
+   "moving": null
+  },
+  {
+   "t": 19.93,
+   "pos": [
+    0.78,
+    1.85,
+    0
+   ],
+   "moving": "walk"
+  },
+  {
+   "t": 20.74,
+   "pos": [
+    1.55,
+    1.4,
+    0
+   ],
+   "moving": null
+  },
+  {
+   "t": 22.5,
+   "pos": [
+    -3.6,
+    0.9,
+    0
+   ],
+   "moving": null
+  },
+  {
+   "t": 22.5,
+   "pos": [
+    -3.6,
+    0.9,
+    0
+   ],
+   "moving": "walk"
+  },
+  {
+   "t": 25.77,
+   "pos": [
+    0,
+    0.8,
+    0
+   ],
+   "moving": null
+  }
+ ],
+ "events": [
+  {
+   "t": 6.42,
+   "what": "take",
+   "obj": "map",
+   "loc": "loc_forest"
+  },
+  {
+   "t": 12.67,
+   "what": "take",
+   "obj": "sample_jar",
+   "loc": "loc_cave"
+  },
+  {
+   "t": 19.63,
+   "what": "put",
+   "obj": "sample_jar",
+   "loc": "loc_lab"
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "generated": "from scripts/prop_generator.js LIBRARY",
+ "categories": {
+  "forest": [
+   "ground",
+   "tree_oak",
+   "tree_pine",
+   "tree_birch",
+   "bush",
+   "rock",
+   "grass_field",
+   "fern",
+   "log",
+   "stump",
+   "mushroom",
+   "river",
+   "leaves",
+   "flowers"
+  ],
+  "cave": [
+   "cave_shell",
+   "stalactite",
+   "stalagmite",
+   "crystal",
+   "torch",
+   "puddle",
+   "boulder",
+   "chest",
+   "lantern"
+  ],
+  "lab": [
+   "lab_bench",
+   "fume_hood",
+   "monitor_wall",
+   "microscope",
+   "centrifuge",
+   "server_rack",
+   "ceiling_panel",
+   "glass_wall",
+   "stool",
+   "robot_arm",
+   "sample_fridge",
+   "whiteboard"
+  ],
+  "city": [
+   "building",
+   "road",
+   "sidewalk",
+   "street_lamp",
+   "car",
+   "traffic_light",
+   "road_sign",
+   "bus_stop",
+   "bench",
+   "hydrant",
+   "bin",
+   "planter_tree",
+   "crosswalk",
+   "shop_front"
+  ],
+  "nature": [
+   "ocean",
+   "beach",
+   "dune",
+   "palm",
+   "cactus",
+   "mountain",
+   "reeds",
+   "swamp_water",
+   "snow_field"
+  ],
+  "building": [
+   "room_shell",
+   "window",
+   "door",
+   "stairs",
+   "table",
+   "chair",
+   "sofa",
+   "bookshelf",
+   "floor_lamp",
+   "rug",
+   "ceiling"
+  ],
+  "story": [
+   "map",
+   "backpack",
+   "notebook",
+   "flashlight",
+   "sample_jar",
+   "phone",
+   "coffee_cup"
+  ]
+ },
+ "count": 76
+}

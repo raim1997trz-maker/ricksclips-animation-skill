@@ -1,0 +1,13 @@
+{
+ "fps": 30,
+ "size": [1080, 1920],
+ "render_scale": 0.5,
+ "shot_min": 1.5,
+ "shot_max": 3.0,
+ "qc": {
+  "min_objects_per_location": 25,
+  "min_distinct_locations_diff": 0.18,
+  "max_empty_frame_share": 0.66,
+  "min_camera_types": 6
+ }
+}

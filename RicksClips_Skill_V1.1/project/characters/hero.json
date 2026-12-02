@@ -1,0 +1,36 @@
+{
+ "name": "hero",
+ "role": "explorer",
+ "height": 1.62,
+ "description": "A young explorer: round head, slim body, olive dress-jacket, a brown deerstalker hat and round glasses. The same in every scene; only the face and the hand prop change.",
+ "identity_rules": [
+  "head shape: kit round head, 2.8 heads tall",
+  "outfit olive #5f6b3a with cream #efe6cf and rust #b4542a",
+  "always the deerstalker hat and round glasses",
+  "no costume change between locations"
+ ],
+ "sheet": {
+  "form": "lady",
+  "size": "standard",
+  "outfit": "sundress",
+  "gear": {
+   "hat": "deerstalker",
+   "hatCol": "#7a5a3a",
+   "acc": [
+    "roundGlasses"
+   ]
+  },
+  "outfitPal": {
+   "a": "#5f6b3a",
+   "b": "#efe6cf",
+   "c": "#b4542a"
+  },
+  "coat": "#5f6b3a",
+  "face": [
+   "female",
+   "sassy"
+  ],
+  "hair": "bob",
+  "label": "hero explorer"
+ }
+}
