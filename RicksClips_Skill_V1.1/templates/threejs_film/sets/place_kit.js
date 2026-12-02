@@ -370,6 +370,25 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
       cyl('letter_seal', 'cloth', .025, .012, [x + .08, y + .06, z + .01], '#c23d33', { seg: 12 });
       anchor(nm, [x, y, z + .02]);
     },
+    telephone: (x, y, rot, spec = {}) => {      // a candlestick telephone
+      const z = spec.z ?? .86, nm = spec.name || 'telephone';
+      cyl('phone_base', 'metal', .09, .04, [x, y, z], '#1c1a1e', { seg: 18 });
+      cyl('phone_stem', 'metal', .025, .26, [x, y, z + .04], '#1c1a1e', { seg: 10 });
+      cyl('phone_mouth', 'metal', .045, .06, [x, y - .03, z + .3], '#2a2830', { seg: 14, r2: .03 });
+      const ear = new THREE.Mesh(new THREE.CylinderGeometry(.035, .03, .11, 12), toon('#1c1a1e')); ear.position.copy(B2T([x + .1, y, z + .2])); ear.rotation.z = .4; add(ear, 'phone_ear', 'metal');
+      cyl('phone_hook', 'metal', .006, .1, [x + .05, y, z + .22], '#b08a3f', { seg: 6 });
+      anchor(nm, [x, y, z + .16]);
+    },
+    switchboard: (x, y, rot, spec = {}) => {    // an operator's board: rows of jacks, lamps and cords
+      const nm = spec.name || 'switchboard';
+      box('sb_desk', 'wood', 1.3, .6, .78, [x, y, 0], P.wood, { mat: 'plywood' });
+      box('sb_panel', 'wood', 1.3, .14, 1.1, [x, y + .26, .78], '#4a3426', { mat: 'plywood' });
+      for (let r = 0; r < 5; r++) for (let c = 0; c < 9; c++) { flat('sb_jack', 'metal', new THREE.CircleGeometry(.022, 8), '#111014', [x - .52 + c * .13, y + .18, .95 + r * .19], { rot: [0, 0, 0] });
+        if ((r * 9 + c) % 7 === 2) flat('sb_lamp_lens', 'lamp', new THREE.CircleGeometry(.016, 8), r % 2 ? '#ffcf6b' : '#ff5c4a', [x - .52 + c * .13, y + .17, 1.03 + r * .19]); }
+      for (let k = 0; k < 6; k++) { const pth = new THREE.CatmullRomCurve3([B2T([x - .4 + k * .16, y - .1, .8]), B2T([x - .35 + k * .15, y - .2, .6]), B2T([x - .45 + k * .17, y + .17, .95 + (k % 5) * .19])]);
+        const m = new THREE.Mesh(new THREE.TubeGeometry(pth, 16, .012, 6), toon(['#c4261c', '#231218', '#3e5a8a'][k % 3])); add(m, 'sb_cord', 'cloth'); }
+      anchor(nm, [x, y + .15, 1.2]);
+    },
     dynamite: (x, y, rot, spec = {}) => {
       const z = spec.z ?? .86, nm = spec.name || 'dynamite';
       box('dyn_crate', 'wood', .5, .34, .2, [x, y, z], '#8a6a48', { mat: 'plywood' });

@@ -42,6 +42,8 @@ ROLES = [
 GEAR = [
     (("সৈনিক", "যোদ্ধা", "soldier", "army", "warrior"), {"hat": "helmet", "hatCol": "#5d6a3c"}),
     (("নার্স", "nurse"), {"hat": "nurse"}),
+    (("undertaker", "mortician", "funeral"), {"hat": "stovepipe", "hatCol": "#1e1a22", "stache": "pencil"}),
+    (("operator", "telephonist", "switchboard"), {"acc": ["headset"]}),
     (("ডাক্তার", "doctor", "surgeon"), {"acc": ["roundGlasses"], "pieces": ["headLamp"]}),
     (("বৈজ্ঞানিক", "গবেষক", "scientist", "researcher", "inventor", "engineer"), {"acc": ["roundGlasses"]}),
     (("শিক্ষক", "teacher", "professor"), {"acc": ["squareGlasses"], "beard": "short"}),

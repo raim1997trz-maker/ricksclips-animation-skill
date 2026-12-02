@@ -1,0 +1,15 @@
+[hero undertaker @shop #FUNERALS ~worried !wait]: One spring, a man who buried people for a living stared at his telephone for weeks, and it never rang once.
+[hero undertaker @street ~sad !walk]: People in his city die every day, yet every funeral goes to the man across the street.
+[owner merchant @street ~smug]: His rival is busier than ever. "Next!"
+[mother operator @office #SWITCHBOARD ~curious !press]: You see, every call in town goes through a woman at a switchboard, who plugs your cable into the line you ask for.
+[mother operator @office ~smug]: And this operator is married to his rival.
+[mother operator @office ~smug !press]: Ask her for an undertaker, and she connects you to her husband.
+[hero undertaker @room ~anger !stomp]: He can't prove it, and he can't fire her.
+[hero undertaker @room ~curious !idea]: So he decides to replace her.
+[hero undertaker @lab ~curious !build]: With a round collar box and a handful of pins, he builds a switch that finds the line by itself.
+[owner merchant @shop ~laugh]: His rival hears about it and laughs. "Pins?"
+[hero undertaker @lab ~proud]: But each number the caller sends moves the switch, step by step, to the right phone, with nobody in between.
+[hero undertaker @class #EXCHANGE ~happy !celebrate]: A few years later, a whole town switches on his machine.
+[mother operator @office ~shock]: The operators are out of a job. "Oh no."
+[hero undertaker @office ~proud]: Every automatic phone exchange in the world grew from that box of pins.
+[hero undertaker @shop #FUNERALS ~happy]: All because an undertaker couldn't get a phone call.

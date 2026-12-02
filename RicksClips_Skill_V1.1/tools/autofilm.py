@@ -113,6 +113,8 @@ OBJECT_WORDS = [
     (("পুরস্কার", "পদক", "prize", "award", "trophy", "medal"), "trophy"),   # not "nobel": a person's name
     (("ওষুধ", "বোতল", "medicine", "bottle", "pill", "drug", "cure"), "bottle"),
     (("ডিনামাইট", "বিস্ফোরক", "dynamite", "explosive", "sticks"), "dynamite"),
+    (("সুইচবোর্ড", "switchboard"), "switchboard"),
+    (("টেলিফোন", "telephone", "phone call", "phone exchange"), "telephone"),
     (("চকলেট", "chocolate", "candy"), "chocolate"),
     (("পপকর্ন", "popcorn", "kernel", "corn"), "popcorn"),
     (("ঘড়ি", "clock", "hour"), "clock"),
@@ -125,10 +127,10 @@ OBJECT_WORDS = [
 VOICE_OVER = True      # Rick: a narrator off screen; set False for a film where the cast speaks every line
 HOLDABLE = {"flask_set": "flask", "bottle": "bottle", "letter": "letter", "book_stack": "notebook", "coins": "coin",
             "bread": "bread", "chocolate": "chocolate", "popcorn": "popcorn"}
-OBJ_SIZE = {"trophy": 0.45, "microscope": 0.5, "flask_set": 0.32, "bottle": 0.26, "popcorn": 0.34, "clock": 0.34,
+OBJ_SIZE = {"switchboard": 0.9, "telephone": 0.3, "trophy": 0.45, "microscope": 0.5, "flask_set": 0.32, "bottle": 0.26, "popcorn": 0.34, "clock": 0.34,
             "radio": 0.3, "book_stack": 0.3, "coins": 0.22, "bread": 0.3, "petri_dish": 0.2, "chocolate": 0.2, "letter": 0.25}
 # the anchor sits at the object's middle; objects are measured from the side-table top (0.86 m)
-OBJ_MID = {"trophy": 0.22, "microscope": 0.28, "flask_set": 0.14, "bottle": 0.1, "popcorn": 0.18, "clock": 0.17, "radio": 0.11, "book_stack": 0.12}
+OBJ_MID = {"switchboard": 0.45, "telephone": 0.14, "trophy": 0.22, "microscope": 0.28, "flask_set": 0.14, "bottle": 0.1, "popcorn": 0.18, "clock": 0.17, "radio": 0.11, "book_stack": 0.12}
 
 
 def object_of(text):
