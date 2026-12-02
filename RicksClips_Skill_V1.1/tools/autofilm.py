@@ -114,6 +114,7 @@ OBJECT_WORDS = [
     (("ওষুধ", "বোতল", "medicine", "bottle", "pill", "drug", "cure"), "bottle"),
     (("ডিনামাইট", "বিস্ফোরক", "dynamite", "explosive", "sticks"), "dynamite"),
     (("সুইচবোর্ড", "switchboard"), "switchboard"),
+    (("বেসিন", "basin", "wash", "chlorine"), "basin"),
     (("টেলিফোন", "telephone", "phone call", "phone exchange"), "telephone"),
     (("চকলেট", "chocolate", "candy"), "chocolate"),
     (("পপকর্ন", "popcorn", "kernel", "corn"), "popcorn"),
@@ -127,7 +128,7 @@ OBJECT_WORDS = [
 VOICE_OVER = True      # Rick: a narrator off screen; set False for a film where the cast speaks every line
 HOLDABLE = {"flask_set": "flask", "bottle": "bottle", "letter": "letter", "book_stack": "notebook", "coins": "coin",
             "bread": "bread", "chocolate": "chocolate", "popcorn": "popcorn"}
-OBJ_SIZE = {"switchboard": 0.9, "telephone": 0.3, "trophy": 0.45, "microscope": 0.5, "flask_set": 0.32, "bottle": 0.26, "popcorn": 0.34, "clock": 0.34,
+OBJ_SIZE = {"basin": 0.22, "switchboard": 0.9, "telephone": 0.3, "trophy": 0.45, "microscope": 0.5, "flask_set": 0.32, "bottle": 0.26, "popcorn": 0.34, "clock": 0.34,
             "radio": 0.3, "book_stack": 0.3, "coins": 0.22, "bread": 0.3, "petri_dish": 0.2, "chocolate": 0.2, "letter": 0.25}
 # the anchor sits at the object's middle; objects are measured from the side-table top (0.86 m)
 OBJ_MID = {"switchboard": 0.45, "telephone": 0.14, "trophy": 0.22, "microscope": 0.28, "flask_set": 0.14, "bottle": 0.1, "popcorn": 0.18, "clock": 0.17, "radio": 0.11, "book_stack": 0.12}
@@ -670,6 +671,7 @@ def build_beat_places(rows, seq, cast=None, per=2, cap=12):
     return places
 
 
+HOSPITAL_WORDS = ("ward", "hospital", "mothers", "patient", "nurse", "clinic", "হাসপাতাল")
 INDOOR = ("room", "shop", "office", "kitchen", "class", "lab")
 DRESS = {   # what makes a room read at first sight (Rick's sets are dense): extra makers per kind, beyond layout_for's furniture
     "lab": [("tiles", [0, 1.6], {"a": "#d9e2e6", "b": "#3a4a5a"}), ("pipes", [0, 3.2], {}), ("wall_shelf", [2.6, 3.17], {"z": 1.55}),
@@ -704,6 +706,10 @@ def dress_places(rows, row_places, all_places, cast):
         if text and kind in INDOOR + ("station",):
             col = {"lab": "#7dffb2", "class": "#ffd36b", "office": "#ff5c4a"}.get(kind, "#ff4a3d")
             lay["furniture"].append(dict(kind="sign", at=[-1.1 if kind != "lab" else 0.7, 3.27], rot=0, text=text, color=col, z=2.25, w=1.7, h=.62))
+        texts = " ".join(r["text"] for r, rp in zip(rows, row_places) if rp is p)
+        if kind in ("lab", "room", "class") and has(texts, HOSPITAL_WORDS):
+            for bx in (-3.0, 3.0):
+                lay["furniture"].append(dict(kind="hospital_bed", at=[bx, 2.4], rot=0))
         # story objects: side tables beside the stage, first on the hero's right, then left, then further back
         sy = STAGE_Y.get(kind, 0.65)
         slots = [[0.95, sy + 0.30], [-0.95, sy + 0.30], [1.75, sy + 0.95], [-1.75, sy + 0.95]]

@@ -93,7 +93,7 @@ def role_spec(label, speaker, texts, index, base_form=None):
     if chosen:
         _keys, form, size, outfit, coat, hair, face = chosen
     # a role word in the label ("owner soldier", "hero scientist") picks the costume; the body stays the slot's
-    costume = next((r for r in ROLES if r is not chosen and _has(primary, r[0]) and r[1] in ("standard", "noodle", "chad")), None)
+    costume = next((r for r in ROLES if r is not chosen and _has(primary, r[0]) and r[1] not in ("kid", "lady")), None)
     if costume:
         outfit, coat, face = costume[3], costume[4], costume[6]
         hair = costume[5] or hair

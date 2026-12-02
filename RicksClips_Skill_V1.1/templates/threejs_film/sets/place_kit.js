@@ -370,6 +370,20 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
       cyl('letter_seal', 'cloth', .025, .012, [x + .08, y + .06, z + .01], '#c23d33', { seg: 12 });
       anchor(nm, [x, y, z + .02]);
     },
+    basin: (x, y, rot, spec = {}) => {          // a wash basin with water, soap and a towel
+      const z = spec.z ?? .86, nm = spec.name || 'basin';
+      cyl('basin_bowl', 'metal', .2, .1, [x, y, z], '#e8ecef', { seg: 24, r2: .14 });
+      flat('basin_water', 'glass', new THREE.CircleGeometry(.17, 24), '#9fd3e6', [x, y, z + .09], { rot: [-Math.PI / 2, 0, 0], opacity: .85 });
+      box('basin_soap', 'cloth', .08, .05, .035, [x + .24, y, z], '#f2e6b8');
+      box('basin_towel', 'cloth', .05, .22, .3, [x - .26, y, z - .3], '#f7f3ea');
+      anchor(nm, [x, y, z + .08]);
+    },
+    hospital_bed: (x, y, rot, spec = {}) => {   // an iron hospital bed with white sheets
+      box('hbed_frame', 'metal', .9, 1.9, .5, [x, y, 0], '#d9dde0', { mat: 'metal' });
+      box('hbed_sheet', 'cloth', .86, 1.6, .12, [x, y - .1, .5], '#f7f5ef');
+      box('hbed_pillow', 'cloth', .6, .3, .1, [x, y + .75, .56], '#ffffff');
+      box('hbed_head', 'metal', .9, .06, .5, [x, y + .95, .5], '#c9ced3', { mat: 'metal' });
+    },
     telephone: (x, y, rot, spec = {}) => {      // a candlestick telephone
       const z = spec.z ?? .86, nm = spec.name || 'telephone';
       cyl('phone_base', 'metal', .09, .04, [x, y, z], '#1c1a1e', { seg: 18 });

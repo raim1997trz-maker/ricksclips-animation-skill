@@ -1,0 +1,15 @@
+[hero doctor @lab #WARD_1 ~worried !inspect]: In a big city hospital, a young doctor counted the mothers who died in his ward, and the number would not stop growing.
+[hero doctor @lab ~confused]: Next door, in the ward run by midwives, almost every mother goes home alive.
+[mother patient @street ~fear !run]: Women beg not to be sent to his ward. Some give birth in the street instead. "Not there!"
+[hero doctor @class #AUTOPSY ~curious !inspect]: You see, every morning his doctors and students cut open bodies in the autopsy room, then walk straight to the mothers.
+[hero doctor @class ~shock]: Then his friend cuts a finger during an autopsy, and dies of the same fever as the mothers.
+[hero doctor @lab ~curious !idea]: Something invisible is riding on their hands.
+[hero doctor @lab #WASH_HANDS ~anger !push]: So he puts a basin of chlorine water at the door, and orders every doctor to wash.
+[owner professor @office ~laugh]: The old professors are insulted. "Wash? Us?"
+[hero doctor @lab ~happy]: But within weeks, the deaths in his ward almost disappear.
+[owner professor @office ~smug]: Still, nobody believes him, and the hospital lets him go.
+[hero doctor @street ~anger !write]: He writes furious letters to doctors all over Europe, calling them murderers.
+[owner professor @office ~laugh]: They call him mad. "Madman!"
+[hero doctor @room ~sad !sigh]: Years later, he dies of an infected wound, the very thing he tried to stop.
+[hero doctor @class ~curious]: Only after his death does the world discover germs.
+[hero doctor @lab ~proud]: And today, every doctor washes their hands before touching you, because of the man they laughed at.
