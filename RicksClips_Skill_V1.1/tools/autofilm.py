@@ -119,6 +119,9 @@ OBJECT_WORDS = [
 ]
 
 
+# a story object the character can lift: the drawn hand prop (poses.mjs PROPS) that stands for it
+HOLDABLE = {"flask_set": "flask", "bottle": "bottle", "letter": "letter", "book_stack": "notebook", "coins": "coin",
+            "bread": "bread", "chocolate": "chocolate", "popcorn": "popcorn"}
 OBJ_SIZE = {"trophy": 0.45, "microscope": 0.5, "flask_set": 0.32, "bottle": 0.26, "popcorn": 0.34, "clock": 0.34,
             "radio": 0.3, "book_stack": 0.3, "coins": 0.22, "bread": 0.3, "petri_dish": 0.2, "chocolate": 0.2, "letter": 0.25}
 # the anchor sits at the object's middle; objects are measured from the side-table top (0.86 m)
@@ -716,7 +719,7 @@ def write_sets(ep, places):
 
 
 # --------------------------------------------------------------------------- camera (levelled to the subject)
-def cam_for(framing, subject, height, feature=None, deep=False, side=None):
+def cam_for(framing, subject, height, feature=None, deep=False, side=None, ang=0):
     """24 mm, portrait. Distances/aims solved against film_plan's own projection so the measured gates agree:
     W = whole body in the world, M = medium, C = close, P = place, O = object insert."""
     sx, sy = subject[0], subject[1]
@@ -734,6 +737,12 @@ def cam_for(framing, subject, height, feature=None, deep=False, side=None):
         return pos, aim
     if side is None:
         side = 0.10 if abs(sx) < 0.15 else (0.36 if sx > 0 else -0.36)
+    # ANGLES (2026-12, Rick changes the composition every 2-4 s): 1 = three-quarter from the left, 2 = from the
+    # right, 3 = low and looking up. Never from above (CB_RULES: no high or top-down camera on a character).
+    if ang == 1:
+        side = side - 0.95
+    elif ang == 2:
+        side = side + 0.95
     H = max(0.95, height)
     # CLOSE (2026-12, measured on rendered stills against Rick's frames): the plan's projection reads the
     # puppets about 1.6x bigger than they render, so the old distances gave a head of 0.14 frame width on the
@@ -745,6 +754,10 @@ def cam_for(framing, subject, height, feature=None, deep=False, side=None):
         d, cz, az = 1.32 * H * K, 0.60 * H, 0.70 * H
     else:                                                    # W
         d, cz, az = (1.70 * H if not deep else 1.86 * H) * K, 0.36 * H, 0.66 * H
+    if ang == 3:
+        cz, az = cz * 0.45, az * 1.04
+    if ang in (1, 2):
+        d = d * 0.93
     pos = [round(sx + side, 3), round(sy - d, 3), round(cz, 3)]
     aim = [round(sx, 3), round(sy, 3), round(az, 3)]
     return pos, aim
@@ -914,6 +927,16 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
                 s0["_establish"] = True
                 stations[:] = [P, s0] + keep
 
+        # a new composition every station: rotate the angle over the character framings of this take
+        ANG = [0, 1, 3, 2, 0, 2, 1, 3]
+        k = 0
+        for x in stations:
+            if x["framing"] in ("W", "M") and meta.get(id(x)) and not x.get("_establish"):
+                sub, H_, p_, who_ = meta[id(x)]
+                a_ = ANG[(k + take_i) % len(ANG)]
+                x["pos"], x["aim"] = cam_for(x["framing"], sub, H_, deep=who_ != "hero" and x["framing"] == "W", ang=a_)
+                k += 1
+
         # an insert holds at least 1.25 s: the station after it moves later, or goes when there is no room;
         # and it hands back to the character, never to a far place frame (0.6 m to 5 m in one move is a jump)
         j = 1
@@ -942,6 +965,10 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
             gap = max(0.5, cur_t - prev_t)
             tv = min(0.48, max(0.28, gap * 0.18))
             tv = min(tv, max(0.25, gap - 0.45))
+            # any move: at most ~2 m/s of lens and ~3 m/s of aim, so a new angle never jumps
+            dist = math.dist(st["pos"], stations[j - 1]["pos"]) + 0.6 * math.dist(st["aim"], stations[j - 1]["aim"])
+            near = "O" in (st["framing"], stations[j - 1]["framing"])     # beside a small thing every cm is many pixels
+            tv = max(tv, min(max(0.25, gap - 0.3), dist / (1.0 if near else 2.0)))
             if st.pop("_establish", False):
                 tv = round(min(2.2, max(1.2, gap * 0.8)), 2)
             elif "P" in (st["framing"], stations[j - 1]["framing"]):
@@ -952,6 +979,11 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
                 tv = round(min(max(0.3, gap - 0.35), max(0.75, gap * 0.55)), 2)   # into and out of an insert: a real move, not a jump
             st["travel"] = round(tv, 2)
             st["hold"] = round(max(0.40, gap - tv - 0.05), 2)
+        # film_plan reads "hold" as the rest at THIS station before the NEXT one's travel starts: hold = gap to the next
+        # minus the next travel (the old rule took the gap to the previous one, which ate the next travel)
+        for j, st in enumerate(stations[:-1]):
+            nx = stations[j + 1]
+            st["hold"] = round(max(0.3, _station_time(nx) - _station_time(st) - nx.get("travel", 0.5) - 0.05), 2)
         takes_out.append({"id": "t%d" % (take_i + 1), "place": t[0][2]["name"], "stations": stations})
         take_i += 1
 
@@ -1011,11 +1043,21 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
                "say": [a, b], "look": "cam"}
         if r["prop"] and not move:
             act["prop"] = r["prop"][0]; act["hand"] = "R"
+        # the line is about a thing on the side table: turn to it and show it, then (after its insert) pick it up
+        ob = r.get("object"); obj_pos = ob and places[i].get("objects", {}).get(ob[0])
+        if obj_pos:
+            act["view"] = "34"; act["dir"] = 1 if obj_pos[0] > stage[who][0] else -1
+            if not move and not r["prop"]:
+                act["pose"] = "point_out"
+            hold = HOLDABLE.get(ob[0])
+            if hold and r.get("_insert") and not r["prop"]:
+                wi = min(b, a + ob[1])
+                acts.append({"who": who, "at": {"s": round(words[wi]["s"] + 1.2, 2)}, "pose": "hold_out", "prop": hold, "hand": "R"})
         acts.append(act)
         # a move settles back to a still stand after the line (DEAD STILL IN HOLDS); the face stays
         nxt = words[spans[i + 1][0]]["s"] if i + 1 < len(rows) else t1 + 0.8
-        if move and nxt - t1 > 0.25:
-            acts.append({"who": who, "at": {"s": round(min(nxt - 0.1, t1 + 0.3), 2)}, "pose": "stand"})
+        if (move or obj_pos) and nxt - t1 > 0.25:
+            acts.append({"who": who, "at": {"s": round(min(nxt - 0.1, t1 + 0.3), 2)}, "pose": "stand", "view": "front" if who == "hero" else "34", "dir": 1, "prop": None})
         # the listener on stage answers the line's feeling with the same feeling, once, a beat later
         pres = presence[row_take[i]]
         for other in cast:
@@ -1113,6 +1155,7 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
         "props": {r["prop"][0]: {"kind": r["prop"][1]} for r in rows if r["prop"]},
         "takes": takes_out, "acts": acts, "sentences": sentences,
         "fx": fx, "moods": moods, "sound": sound, "kicks": kicks,
+        "kit3d": True,          # real materials, sky and trees (templates/threejs_film/PBR_FEATURES.md); false = the old toon look
     }
     # a whip pan (drawn smear + whoosh) on every jump to a new place, centred on the cut
     trans = []

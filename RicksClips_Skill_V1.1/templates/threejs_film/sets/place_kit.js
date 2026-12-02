@@ -19,11 +19,11 @@
 // Convention: every `at` passed to box/cyl is the BASE centre on the floor plane; heights grow up from it.
 
 const PALETTES = {
-  warm:  { floor: '#cdbfa4', wall: '#e8dcc4', trim: '#7a5a3e', wood: '#8a6a48', wood2: '#a37c52', accent: '#c23d33', cloth: '#2f6a3f', metal: '#6d7b8a', stone: '#4a3a2c', paper: '#f7ecd2', leaf: '#4e7d43' },
-  cool:  { floor: '#b9c4cc', wall: '#dfe6ea', trim: '#5f6f79', wood: '#7d8a93', wood2: '#97a5ad', accent: '#3e7fd2', cloth: '#2f9e96', metal: '#8d9aa3', stone: '#42505a', paper: '#eef4f7', leaf: '#4e8a6a' },
-  earth: { floor: '#b9a27e', wall: '#d9c9a8', trim: '#6a4a35', wood: '#96724a', wood2: '#b08a5a', accent: '#b3562f', cloth: '#6a7a3a', metal: '#7a7062', stone: '#5a4a3a', paper: '#f3e6c8', leaf: '#5f7a3a' },
-  night: { floor: '#9a969c', wall: '#b5b3be', trim: '#565060', wood: '#7c6f78', wood2: '#94858e', accent: '#a84755', cloth: '#52618a', metal: '#818994', stone: '#5a5664', paper: '#e2e5f0', leaf: '#56705d' },
-  royal: { floor: '#b08a5a', wall: '#c9a361', trim: '#6a3f2a', wood: '#7a4a2f', wood2: '#9a643f', accent: '#8f2f3f', cloth: '#3f2f6a', metal: '#b08a3f', stone: '#4a3a2a', paper: '#f7ecd2', leaf: '#4e7d43' },
+  warm:  { floor: '#cdbfa4', wall: '#e8dcc4', trim: '#7a5a3e', wood: '#8a6a48', wood2: '#a37c52', accent: '#a8473e', cloth: '#55604a', metal: '#6d7b8a', stone: '#4a3a2c', paper: '#f7ecd2', leaf: '#4e7d43' },
+  cool:  { floor: '#b9c4cc', wall: '#dfe6ea', trim: '#5f6f79', wood: '#7d8a93', wood2: '#97a5ad', accent: '#4f78a8', cloth: '#4d6463', metal: '#8d9aa3', stone: '#42505a', paper: '#eef4f7', leaf: '#4e8a6a' },
+  earth: { floor: '#b9a27e', wall: '#d9c9a8', trim: '#6a4a35', wood: '#96724a', wood2: '#b08a5a', accent: '#b3562f', cloth: '#66694c', metal: '#7a7062', stone: '#5a4a3a', paper: '#f3e6c8', leaf: '#5f7a3a' },
+  night: { floor: '#9a969c', wall: '#b5b3be', trim: '#565060', wood: '#7c6f78', wood2: '#94858e', accent: '#a84755', cloth: '#535a6c', metal: '#818994', stone: '#5a5664', paper: '#e2e5f0', leaf: '#56705d' },
+  royal: { floor: '#b08a5a', wall: '#c9a361', trim: '#6a3f2a', wood: '#7a4a2f', wood2: '#9a643f', accent: '#8f2f3f', cloth: '#4e4558', metal: '#b08a3f', stone: '#4a3a2a', paper: '#f7ecd2', leaf: '#4e7d43' },
 };
 
 const GOODS_COLOURS = {
@@ -50,14 +50,35 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
     m.castShadow = o.cast ?? true; m.receiveShadow = true;
     (o.parent || scene).add(m); return m;
   };
+  // KIT3D (2026-12): with film.json "kit3d" on, every surface gets a real material picked from its role, name and
+  // Blender mat tag (relief: stone, tile, wood, plaster, brick, cobble, grass, mud; pbr: steel, iron, gold, brass),
+  // so all generated sets look 3D without touching each maker. Off = the old toon colour.
+  const RL = ctx.relief && ctx.relief.on ? ctx.relief : null, PB = ctx.pbr && ctx.pbr.on ? ctx.pbr : null;
+  const FLOOR = { lab: 'tile', kitchen: 'tile', class: 'wood', office: 'wood', room: 'wood', shop: 'wood', station: 'stone' };
+  const surface = (name, role, col, o) => {
+    if (o.toon || o.opacity != null) return null;
+    const n = name, m = o.mat || '';
+    if (PB && (/gold|coin|trophy/.test(n))) return PB.metal('gold', { color: col });
+    if (PB && (/brass|pipe/.test(n) && col === '#b87333')) return PB.metal('brass', { color: col });
+    if (PB && (role === 'metal' || m === 'metal')) return PB.metal(/lamp_post|pendant|sign_frame/.test(n) ? 'iron' : 'steel', { color: col, rough: .45 });
+    if (!RL) return null;
+    if (n === 'floor') return RL(FLOOR[kind] || 'wood', col, { normal: .8 });
+    if (n === 'ground') return RL(kind === 'field' ? 'grass' : kind === 'street' ? 'cobble' : 'mud', col);
+    if (n === 'road') return RL('stone', col, { normal: .5 });
+    if (/building_body/.test(n)) return RL('brick', col);
+    if (/^wall|skirting/.test(n) || role === 'plaster') return RL('plaster', col, { normal: .6 });
+    if (role === 'wood' || /wood|plywood/.test(m)) return RL('wood', col, { normal: .7 });
+    if (role === 'stone' && n !== 'step') return RL('stone', col, { normal: .6 });
+    return null;
+  };
   const box = (name, role, w, d, h, at, col, o = {}) => {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), toon(col));
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), surface(name, role, col, o) || toon(col));
     m.position.copy(B2T([at[0], at[1], (at[2] || 0) + h / 2]));
     if (o.rot) m.rotation.y = o.rot;
     return add(m, name, role, o);
   };
   const cyl = (name, role, r, h, at, col, o = {}) => {
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(o.r2 ?? r, r, h, o.seg ?? 16), toon(col));
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(o.r2 ?? r, r, h, o.seg ?? 16), surface(name, role, col, o) || toon(col));
     m.position.copy(B2T([at[0], at[1], (at[2] || 0) + h / 2]));
     return add(m, name, role, o);
   };
@@ -222,6 +243,7 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
       flat('rug', 'cloth', new THREE.PlaneGeometry(3.2, 2.2), P.cloth, [x, y, .012], { rot: [-Math.PI / 2, 0, 0] });
     },
     tree: (x, y) => {
+      if (ctx.trees && ctx.trees.on) { ctx.trees.tree({ at: [x, y, 0], kind: 'oak', height: 4.2, seed: Math.round(x * 7 + y * 13) }); anchor('tree', [x, y - .5, 1.0]); return; }
       cyl('tree_trunk', 'wood', .16, 1.8, [x, y, 0], '#6a4a35', { seg: 8 });
       for (let j = 0; j < 3; j++) flat('tree_leaf', 'foliage', new THREE.CircleGeometry(1.05 - j * .18, 12), P.leaf, [x, y, 2.1 + j * .5]);
       anchor('tree', [x, y - .5, 1.0]);
@@ -458,6 +480,10 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
   // ---------------------------------------------------------------- anchors
   anchor('center', [0, .6, 0]);
   anchor('back', [0, D / 2 - 1.6, 0]);
+  // a real sky with lit clouds over every outdoor place by day (kit3d); night keeps the clean gradient
+  const lightName = (ctx.place && ctx.place.light) || 'day';
+  if (ctx.sky && ctx.sky.on && ['street', 'field', 'station', 'market'].includes(kind) && lightName !== 'night')
+    ctx.sky.clouds({ kind: 'clear-day', seed: (layout.seed || 1) * 7, coverage: .8 });
   anchor('front', [0, -.6, 0]);
   for (const [k, v] of Object.entries(layout.anchors || {})) anchors[k] = v;
   return { anchors, update: () => {} };

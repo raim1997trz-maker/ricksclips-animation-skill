@@ -204,7 +204,13 @@ function castSvg(entry, st, S, spec, name) {
   const own = spec.face, ownSet = Array.isArray(own) ? own[0] : null, woman = ownSet === 'female' || spec.hair === 'bob' || spec.form === 'lady', B = M.memes2.BLINKS;
   const ownFn = !own || own === 'standard' ? null : typeof own === 'string' ? M.memes.MEMES[own] : (SETS()[own[0]] || {})[own[1]];
   let fn = null;
-  if (st.mouth && M.memes2.VISEMES[st.mouth]) fn = M.memes2.VISEMES[st.mouth];
+  // 2026-12: a kit-face emotion keeps its eyes and brows while the character talks; only the mouth follows the sounds
+  // (the viseme faces used to replace the whole face, so every emotion vanished on spoken words).
+  const kf = st.mouth ? kitFace(st) : null;
+  if (kf && kf.expr && M.char2d.FACES[kf.expr]) { const base = M.char2d.FACES[kf.expr], vm = st.mouth;
+    const mouth = /^(MBP|FV|rest)$/.test(vm) ? base.mouth : /^(O|U|WQ)$/.test(vm) ? 'o' : 'talk';
+    S.face = { ...base, mouth }; if (st.blink) S.face.eyes = 'closed'; fn = null; }
+  else if (st.mouth && M.memes2.VISEMES[st.mouth]) fn = M.memes2.VISEMES[st.mouth];
   else if (st.blink && (!st.face || st.face === 'standard') && !ownFn) fn = B[woman ? (st.blink === 'half' ? 'womanHalf' : 'womanClosed') : st.blink];
   else if (kitFace(st)) { fn = null; S.face = kitFace(st); if (st.blink) S.face = { ...S.face, eyes: 'closed' };   // CB 2026-11-11: calm faces blink when nothing happens
     if (S.meme) { const shape = S.head, V = c => ({ cx: c.cx, hy: c.hy, R: 100, view: c.view, dir: c.dir, turn: c.turn }); delete S.meme; S.slideExtras = true;       /* a sheet with its own drawn face: the calm kit face replaces it, hair, beard and hat stay */
@@ -244,7 +250,13 @@ export function svgFor(entry, st) {
   if (spec) return castSvg(entry, st, S, spec, name);
   const woman = set && set[0] === 'FEMALE';
   let fn = null;
-  if (st.mouth && M.memes2.VISEMES[st.mouth]) fn = M.memes2.VISEMES[st.mouth];                     // talking: the mouth shape replaces the face
+  // 2026-12: a kit-face emotion keeps its eyes and brows while the character talks; only the mouth follows the sounds
+  // (the viseme faces used to replace the whole face, so every emotion vanished on spoken words).
+  const kf = st.mouth ? kitFace(st) : null;
+  if (kf && kf.expr && M.char2d.FACES[kf.expr]) { const base = M.char2d.FACES[kf.expr], vm = st.mouth;
+    const mouth = /^(MBP|FV|rest)$/.test(vm) ? base.mouth : /^(O|U|WQ)$/.test(vm) ? 'o' : 'talk';
+    S.face = { ...base, mouth }; if (st.blink) S.face.eyes = 'closed'; fn = null; }
+  else if (st.mouth && M.memes2.VISEMES[st.mouth]) fn = M.memes2.VISEMES[st.mouth];                     // talking: the mouth shape replaces the face
   else if (st.blink && (!st.face || st.face === 'standard')) fn = B[woman ? (st.blink === 'half' ? 'womanHalf' : 'womanClosed') : st.blink];
   else if (kitFace(st) && !set) { fn = null; S.face = kitFace(st); }
   else if (st.face && st.face !== 'standard') { fn = faceFn(set && set[0], st.face); if (!fn) warn('unknown face "' + st.face + '" for ' + name + ', using standard'); }

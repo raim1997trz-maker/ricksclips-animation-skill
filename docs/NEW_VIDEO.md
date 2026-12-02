@@ -67,6 +67,13 @@ The body comes from the first label word (`hero`, `owner`, `mother`, `kid`), the
 - **Dressed rooms**: checker floors, pipes, shelves, posters and hanging lamps that really light the room,
   with darker "lab" and "evening" light so lamps and signs glow.
 - **A closer camera**: whole body with a big head, like Rick (`CAM_K` in the environment changes the distance).
+- **Real materials** (`kit3d`, on by default): brick, plaster, tile, wood, cobbles, grass, steel and gold, a sky
+  with clouds by day and real trees. `"kit3d": false` in film.json brings back the flat toon look.
+- **A new angle every station**: front, three-quarter left and right, low and looking up (never from above).
+- **Characters work with the story's objects**: they turn to the side table, point, and pick up what can be held.
+- **Role gear**: glasses for scientists and doctors, a helmet for soldiers, a nurse cap, a bowler and moustache
+  for merchants, a chef hat for bakers and cooks, a crown, a police cap, a cowboy hat... (`GEAR` in `gen_cast.py`).
+- **Emotions hold while talking**: only the mouth follows the sounds, eyes and brows keep the feeling.
 - **Whip pans** between places (the picture smears, the cut hides inside) and **sound effects** made by code:
   whoosh on place jumps, ding on inserts, pop on surprises, hit on shocks, steps, cheers, and a quiet bed per
   place (birds and breeze, crickets at night, lab hum, room tone) ducked under the voice -> `out/mix.wav`.
