@@ -108,15 +108,16 @@ OBJECT_WORDS = [
     (("অণুবীক্ষণ", "microscope"), "microscope"),
     (("ফ্লাস্ক", "flask", "beaker", "test tube", "chemical", "potion", "liquid", "nitroglycerin"), "flask_set"),
     (("বই", "খাতা", "book", "notebook", "diary", "ledger", "library"), "book_stack"),
-    (("টাকা", "পয়সা", "মুদ্রা", "সোনা", "money", "coin", "gold", "cash", "treasure", "rich"), "coins"),
+    (("টাকা", "পয়সা", "মুদ্রা", "সোনা", "money", "coin", "gold", "cash", "treasure", "rich", "fortune"), "coins"),
     (("রুটি", "পাউরুটি", "bread", "loaf", "bakery"), "bread"),
     (("পুরস্কার", "পদক", "prize", "award", "trophy", "medal"), "trophy"),   # not "nobel": a person's name
     (("ওষুধ", "বোতল", "medicine", "bottle", "pill", "drug", "cure"), "bottle"),
+    (("ডিনামাইট", "বিস্ফোরক", "dynamite", "explosive", "sticks"), "dynamite"),
     (("চকলেট", "chocolate", "candy"), "chocolate"),
     (("পপকর্ন", "popcorn", "kernel", "corn"), "popcorn"),
     (("ঘড়ি", "clock", "hour"), "clock"),
     (("রেডিও", "radio", "signal", "broadcast"), "radio"),
-    (("চিঠি", "letter", "message", "newspaper"), "letter"),
+    (("চিঠি", "খবরের কাগজ", "letter", "message", "newspaper", "headline", "obituary"), "letter"),
 ]
 
 
@@ -143,7 +144,7 @@ def object_of(text):
     return best[1], len(words_of(text[:best[0]]))
 
 
-OBJ_PRIORITY = {"trophy": 0, "petri_dish": 1, "microscope": 1}   # the story's hero object wins over money or paper in the same line
+OBJ_PRIORITY = {"trophy": -1, "dynamite": 0, "petri_dish": 1, "microscope": 1}   # the story's hero object wins over money or paper in the same line
 
 
 # A line's emotion. Each row: (mood, the face every cast character has (char2d FACES), the motion-library
@@ -617,19 +618,45 @@ def build_story_places(rows, cast=None):
     kinds = list(dict.fromkeys(k for k in seq if k))
     if len(kinds) < 2:
         return None
-    kinds = kinds[:6]
-    pal = {}
-    for r in rows:
-        if r.get("place") and r.get("palette") and r["place"] not in pal:
-            pal[r["place"]] = r["palette"]
-    places = []
-    for i, kind in enumerate(kinds):
-        first = "morning" if kind in OUTDOOR else "interior"
-        light = [first, "day", "golden", "night", "morning", "interior"][i % 6]
-        palette = pal.get(kind, "warm")
-        lay = layout_for(kind, palette, seed=3 + i, variant=0)
-        places.append(dict(name="p%d" % (i + 1), kind=kind, light=light, palette=palette,
-                           layout=lay, feature=feature_point(kind, lay), variant=0))
+    return build_beat_places(rows, seq, cast)
+
+
+PALETTE_CYCLE = ["warm", "cool", "earth", "royal", "night"]
+LIGHT_CYCLE = {"lab": ["lab", "night", "lab"], "room": ["interior", "evening", "night"], "office": ["evening", "interior", "golden"],
+               "class": ["interior", "golden", "evening"], "kitchen": ["interior", "evening", "morning"], "shop": ["interior", "golden", "evening"],
+               "street": ["morning", "golden", "night", "day"], "field": ["day", "golden", "night", "morning"],
+               "station": ["golden", "day", "night"], "market": ["day", "golden", "morning"]}
+ARMY_WORDS = ("army", "armies", "soldier", "war", "battle", "front", "সৈন্য", "যুদ্ধ")
+
+
+def build_beat_places(rows, seq, cast=None, per=2, cap=12):
+    """2026-12, Rick shows a new picture every ~3 s: every run of lines in one place is cut into sets of at most
+    `per` lines, and each set is its own variant of that place (layout, light, palette, clutter). A new KIND of
+    place is marked so only it gets the wide establishing move."""
+    places, cur, n_kind, last_kind = [], None, {}, None
+    for r, k in zip(rows, seq):
+        k = k or (last_kind or "room")
+        if cur is None or k != last_kind or cur["_n"] >= per or len(places) >= cap and False:
+            if len(places) >= cap:                       # out of sets: stay in the last one of this kind
+                same = [p for p in places if p["kind"] == k]
+                cur = same[-1] if same else places[-1]
+            else:
+                i = n_kind.get(k, 0); n_kind[k] = i + 1
+                pal = (r.get("palette") if i == 0 and r.get("palette") else PALETTE_CYCLE[(len(places) + i) % len(PALETTE_CYCLE)])
+                light = LIGHT_CYCLE.get(k, ["interior", "evening", "night"])[i % len(LIGHT_CYCLE.get(k, [1, 2, 3]))]
+                lay = layout_for(k, pal, seed=3 + len(places) * 5, variant=i % 2)
+                cur = dict(name="p%d" % (len(places) + 1), kind=k, light=light, palette=pal, layout=lay,
+                           feature=feature_point(k, lay), variant=i % 2, new_kind=(k != last_kind), _n=0)
+                places.append(cur)
+        cur["_n"] += 1
+        r["_place"] = cur
+        if k == "field" and has(r["text"], ARMY_WORDS):
+            cur["layout"]["camp"] = True
+        last_kind = k
+    for p in places:
+        p.pop("_n", None)
+        if p["kind"] == "station":
+            p["layout"]["trainX"] = round(-2.5 + (int(p["name"][1:]) % 3) * 2.0, 1)
     if cast:
         for who, c in cast.items():
             if c["height"] >= 1.5:
@@ -637,9 +664,6 @@ def build_story_places(rows, cast=None):
             for p in places:
                 yk = STAGE_Y.get(p["kind"], 0.65) + (0 if who == "hero" else 0.70)
                 p["layout"]["furniture"].append(dict(kind="step", at=[round(SLOTS[who][0], 2), round(yk, 2)], rot=0))
-    by_kind = {p["kind"]: p for p in places}
-    for r, k in zip(rows, seq):
-        r["_place"] = by_kind.get(k, places[-1])
     return places
 
 
@@ -667,7 +691,12 @@ def dress_places(rows, row_places, all_places, cast):
             lay["size"] = [9, 7]
             for mk, at, opt in DRESS.get(kind, []):
                 lay["furniture"].append(dict(kind=mk, at=list(at), rot=0, **opt))
-            p["light"] = INDOOR_LIGHTS.get(kind, ["interior", "evening", "night"])[n % 3]
+            side = -1 if p.get("variant") else 1
+            lay["furniture"].append(dict(kind="clutter", at=[side * 2.9, 2.9], rot=0, n=4 + n % 3))
+        elif kind in ("street", "station", "market"):
+            lay["furniture"].append(dict(kind="clutter", at=[-3.6 if n % 2 else 3.6, 3.4], rot=0, n=5))
+            if "new_kind" not in p:                     # beat places already chose their own light
+                p["light"] = INDOOR_LIGHTS.get(kind, ["interior", "evening", "night"])[n % 3]
         text = next((r.get("sign") for r, rp in zip(rows, row_places) if rp is p and r.get("sign")), None) or DEFAULT_SIGN.get(kind)
         if text and kind in INDOOR + ("station",):
             col = {"lab": "#7dffb2", "class": "#ffd36b", "office": "#ff5c4a"}.get(kind, "#ff4a3d")
@@ -917,7 +946,7 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
                 stations.sort(key=_station_time)
         # every new place opens on the place itself, then ONE long flowing move carries the camera to the
         # character: the viewer learns where we are before the face, and the film gets its long travels
-        if establish and stations and stations[0]["framing"] not in ("P", "O"):   # a place that opens on its object needs no second opener
+        if establish and stations and stations[0]["framing"] not in ("P", "O") and t[0][2].get("new_kind", True):   # a place that opens on its object needs no second opener
             s0 = stations[0]; st0, H0, p0, who0 = meta[id(s0)]
             pos, aim = cam_for("P", st0, H0, feature=p0["feature"])
             P = dict(s0, pos=pos, aim=aim, lens=21, framing="P", subject=p0["feature"][3])
@@ -950,8 +979,11 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
                 sub, H_, p_, who_ = meta[id(stations[j])]
                 stations[j]["pos"], stations[j]["aim"] = cam_for("M", sub, H_)
                 stations[j]["framing"] = "M"; stations[j]["subject"] = who_; stations[j]["lens"] = 30
-            if stations[j - 1]["framing"] == "O":
-                t_o = _station_time(stations[j - 1]); want = t_o + 1.25
+            if (stations[j]["framing"] not in ("O", "P")
+                    and _station_time(stations[j]) - _station_time(stations[j - 1]) < 0.9):
+                del stations[j]; continue                 # two stations closer than 0.9 s: the second is a jump, not a beat
+            if stations[j - 1]["framing"] in ("O", "P"):
+                t_o = _station_time(stations[j - 1]); want = t_o + (1.25 if stations[j - 1]["framing"] == "O" else 2.0)
                 if _station_time(stations[j]) < want:
                     nxt = _station_time(stations[j + 1]) if j + 1 < len(stations) else None
                     if nxt is None or want <= nxt - 0.8:
@@ -977,11 +1009,11 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
             if st.pop("_establish", False):
                 tv = round(min(2.2, max(1.2, gap * 0.8)), 2)
             elif "P" in (st["framing"], stations[j - 1]["framing"]):
-                tv = round(min(max(0.3, gap - 0.35), max(0.9, gap * 0.6)), 2)    # to or from a place frame: metres to cover, so a flowing move
+                tv = max(tv, round(min(max(0.3, gap - 0.35), max(0.9, gap * 0.6)), 2))    # to or from a place frame: metres to cover, so a flowing move
             elif st.get("subject") != stations[j - 1].get("subject"):
-                tv = round(min(max(0.3, gap - 0.35), max(0.7, gap * 0.5)), 2)    # to someone else: the lens swings across the stage
+                tv = max(tv, round(min(max(0.3, gap - 0.35), max(0.7, gap * 0.5)), 2))    # to someone else: the lens swings across the stage
             elif st["framing"] == "O" or stations[j - 1]["framing"] == "O":
-                tv = round(min(max(0.3, gap - 0.35), max(0.75, gap * 0.55)), 2)   # into and out of an insert: a real move, not a jump
+                tv = max(tv, round(min(max(0.3, gap - 0.35), max(0.75, gap * 0.55)), 2))   # into and out of an insert: a real move, not a jump
             st["travel"] = round(tv, 2)
             st["hold"] = round(max(0.40, gap - tv - 0.05), 2)
         # film_plan reads "hold" as the rest at THIS station before the NEXT one's travel starts: hold = gap to the next
@@ -1022,11 +1054,20 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
     acts = []
     for ti, t in enumerate(takes):
         start = 0 if ti == 0 else max(0.02, words[spans[t[0][0]][0]]["s"] - 0.14)   # before the line's own act
+        lead = t[0][1]["who"]
+        a0, b0 = spans[t[0][0]]
+        walk_in = ti > 0 and (words[b0]["e"] - words[a0]["s"]) > 2.2 and ti % 2 == 1   # every other new set: the speaker walks in
         for who in cast:
-            acts.append({"who": who, "at": start if ti == 0 else {"s": start}, "pos": list(stage[who]),
+            pos = list(stage[who])
+            if walk_in and who == lead:
+                pos = [round(pos[0] + (2.3 if ti % 4 == 1 else -2.3), 2), pos[1], pos[2]]
+            acts.append({"who": who, "at": start if ti == 0 else {"s": start}, "pos": pos,
                          "view": "front" if who == "hero" else "34", "dir": 1,
                          "pose": "stand", "face": "k:standard", "look": "cam",
                          "visible": who in presence[ti]})
+            if walk_in and who == lead:                  # ...and arrives on the mark with a steady stepping walk
+                acts.append({"who": who, "at": {"s": round(start + 0.05, 2)}, "pos": list(stage[who]), "walk": True,
+                             "move_s": 1.1, "dir": -1 if ti % 4 == 1 else 1})
     used_moves = []
     for i, r in enumerate(rows):
         a, b = spans[i]

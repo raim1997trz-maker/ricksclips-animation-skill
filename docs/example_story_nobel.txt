@@ -4,11 +4,11 @@
 [hero scientist @station #PLATFORM_1 ~proud]: Railways buy his sticks to blast through mountains.
 [owner soldier @field ~fear]: Armies buy them by the ton.
 [hero scientist @office ~proud]: And every stick makes him richer, until he is one of the richest men in Europe.
-[hero scientist @room ~confused !turn]: But he is not dead. His brother is, and the newspaper picked the wrong one.
-[friend merchant @room ~laugh]: His friend laughs: congratulations, you are the first man to read your own obituary.
+[hero scientist @shop #CAFE ~confused !turn]: But he is not dead. His brother is, and the newspaper picked the wrong one.
+[friend merchant @shop ~laugh]: His friend laughs: congratulations, you are the first man to read your own obituary.
 [hero scientist @room ~sad !sigh]: He does not laugh, because now he knows exactly how the world will remember him.
 [hero scientist @room ~curious !write]: So he does something nobody understands, and rewrites his will.
-[hero scientist @room ~happy]: Almost his whole fortune goes to strangers.
+[hero scientist @street ~happy !walk]: Almost his whole fortune goes to strangers.
 [friend merchant @class #COURT ~anger]: His family is furious and fights it in court.
 [hero scientist @class ~curious !idea]: You see, he does not want money for his name. He wants a new headline.
 [hero scientist @palace #NOBEL_PRIZE ~proud !celebrate]: Every year, his money rewards whoever did the most good for the world, in science, medicine, books and peace.

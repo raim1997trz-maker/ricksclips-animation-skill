@@ -370,6 +370,23 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
       cyl('letter_seal', 'cloth', .025, .012, [x + .08, y + .06, z + .01], '#c23d33', { seg: 12 });
       anchor(nm, [x, y, z + .02]);
     },
+    dynamite: (x, y, rot, spec = {}) => {
+      const z = spec.z ?? .86, nm = spec.name || 'dynamite';
+      box('dyn_crate', 'wood', .5, .34, .2, [x, y, z], '#8a6a48', { mat: 'plywood' });
+      for (let k = 0; k < 6; k++) { const s2 = new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, .34, 10), toon('#c4261c')); s2.rotation.x = Math.PI / 2; s2.position.copy(B2T([x - .17 + k * .068, y, z + .24])); add(s2, 'dyn_stick', 'paper'); }
+      box('dyn_band', 'paper', .44, .03, .05, [x, y - .05, z + .24], '#e8d9a8');
+      cyl('dyn_fuse', 'cloth', .008, .2, [x + .1, y - .1, z + .27], '#231218', { seg: 6 });
+      anchor(nm, [x, y, z + .2]);
+    },
+    // CLUTTER: crates, sacks, barrels and paper stacks along the back of a room, so no wall is ever bare
+    clutter: (x, y, rot, spec = {}) => {
+      const n = spec.n ?? 5;
+      for (let k = 0; k < n; k++) { const kx = x + (k - (n - 1) / 2) * .62 + rnd(k + 40, -.1, .1), t = Math.floor(rnd(k + 70, 0, 4));
+        if (t === 0) box('clutter_crate', 'wood', .55, .5, .45 + rnd(k, 0, .2), [kx, y + rnd(k + 9, -.1, .1), 0], P.wood2, { mat: 'plywood' });
+        else if (t === 1) cyl('clutter_barrel', 'wood', .24, .7, [kx, y, 0], P.wood, { seg: 14 });
+        else if (t === 2) { const g = new THREE.Mesh(new THREE.SphereGeometry(.3, 10, 8), toon('#cbbf98')); g.scale.y = .8; g.position.copy(B2T([kx, y, .24])); add(g, 'clutter_sack', 'cloth'); }
+        else for (let j = 0; j < 4; j++) box('clutter_paper', 'paper', .36, .28, .04, [kx, y, j * .045], j % 2 ? '#efe6cf' : '#e2d6b4', { rot: j * .15 }); }
+    },
     // SIGN: a glowing screen or sign with readable words (Rick: "NO GO", "OFF COURSE" own the colour of a room)
     sign: (x, y, rot, spec = {}) => {
       const w = spec.w ?? 1.6, h = spec.h ?? .7, z = spec.z ?? 1.75, txt = String(spec.text || '').toUpperCase(), col = spec.color || '#ff4a3d';
@@ -445,6 +462,15 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
       makers.tree(x, y);
     }
     makers.fence(0, D / 2 - .7);
+    if (layout.camp) {          // tents, crates and a cannon: the field becomes a front line
+      for (const [x, y, c] of [[-4.2, 4.2, '#5d6a3c'], [3.8, 4.6, '#6a6a48'], [-1.2, 6.2, '#55603a']]) {
+        const t = new THREE.Mesh(new THREE.ConeGeometry(1.5, 1.8, 4), surface('tent', 'cloth', c, {}) || toon(c)); t.rotation.y = Math.PI / 4; t.position.copy(B2T([x, y, .9])); add(t, 'tent', 'cloth'); }
+      for (let k = 0; k < 4; k++) box('ammo_crate', 'wood', .7, .5, .45, [2.1 + (k % 2) * .75, 2.9 + Math.floor(k / 2) * .55, (k > 1 ? .45 : 0)], '#6a5a3a', { mat: 'plywood' });
+      box('cannon_carriage', 'wood', 1.2, .6, .4, [-2.6, 3.2, .45], '#4a3a2a');
+      const b = new THREE.Mesh(new THREE.CylinderGeometry(.16, .22, 2.0, 14), surface('barrel', 'metal', '#2b2f36', {}) || toon('#2b2f36')); b.rotation.z = Math.PI / 2; b.rotation.y = .35; b.position.copy(B2T([-2.4, 3.1, .95])); add(b, 'cannon_barrel', 'metal');
+      for (const sx of [-.55, .55]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(.45, .45, .1, 16), toon('#5a3a2a')); w.rotation.x = Math.PI / 2; w.position.copy(B2T([-2.6 + sx * .2, 3.2 + sx, .45])); add(w, 'cannon_wheel', 'wood'); }
+      anchor('camp', [-2.4, 2.8, .9]);
+    }
     anchor('field', [0, 1.5, 0]);
     anchor('door', [W / 2 - 2, D / 2 - 2.5, 0]);
   }
@@ -472,6 +498,18 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
     cyl('clock_face', 'metal', .38, .08, [-3, 3.4, 2.42], '#f5f0e2', { seg: 18, cast: false });
     box('bench_seat', 'wood', 1.9, .45, .08, [3, 3.2, .5], '#8a6a48');
     for (const sx of [-.75, .75]) box('bench_leg', 'wood', .1, .4, .5, [3 + sx, 3.2, 0], '#7a5a3e');
+    // a steam train on the far track: one big readable machine (2026-12, Rick's stations and roads have one)
+    const tx = layout.trainX ?? -1.5, red = '#7a2b26';
+    box('loco_body', 'metal', 5.2, 1.7, 1.9, [tx, 5.85, .55], '#2b2f36', { mat: 'metal' });
+    cyl('loco_boiler', 'metal', .85, 3.6, [tx - .6, 5.85, 2.45], '#2b2f36', { seg: 20 });
+    cyl('loco_chimney', 'metal', .22, .9, [tx - 2.0, 5.85, 2.45], '#1e2228', { seg: 12 });
+    box('loco_cab', 'metal', 1.7, 1.8, 1.6, [tx + 1.8, 5.85, 2.45], red);
+    flat('loco_cab_window_lens', 'lamp', new THREE.PlaneGeometry(.7, .6), '#ffe2a6', [tx + 1.8, 4.94, 3.2]);
+    for (let k = 0; k < 4; k++) { const w = new THREE.Mesh(new THREE.CylinderGeometry(.55, .55, .2, 20), surface('wheel', 'metal', '#a8302a', {}) || toon('#a8302a')); w.rotation.x = Math.PI / 2; w.position.copy(B2T([tx - 2 + k * 1.3, 4.95, .55])); add(w, 'loco_wheel', 'metal'); }
+    flat('loco_lamp_lens', 'lamp', new THREE.CircleGeometry(.2, 16), '#fff1c2', [tx - 2.65, 4.98, 1.9]);
+    for (let c = 0; c < 2; c++) { box('wagon', 'wood', 4.2, 1.7, 2.2, [tx + 5.2 + c * 4.5, 5.85, .55], c ? '#4a5a3a' : '#5a3a2a');
+      for (let k = 0; k < 3; k++) flat('wagon_window_lens', 'lamp', new THREE.PlaneGeometry(.6, .5), '#ffd98a', [tx + 3.9 + c * 4.5 + k * 1.3, 4.98, 2.0]); }
+    anchor('train', [tx, 5.0, 1.6]);
     anchor('clock', [-3, 3.0, 1.4]);
     anchor('bench', [3, 2.8, .55]);
     anchor('door', [0, 4.6, 0]);
