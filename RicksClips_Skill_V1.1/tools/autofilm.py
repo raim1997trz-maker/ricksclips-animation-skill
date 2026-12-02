@@ -851,14 +851,14 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
         for who in cast:
             acts.append({"who": who, "at": start if ti == 0 else {"s": start}, "pos": list(stage[who]),
                          "view": "front" if who == "hero" else "34", "dir": 1,
-                         "pose": "stand", "face": "standard", "look": "cam",
+                         "pose": "stand", "face": "k:standard", "look": "cam",
                          "visible": who in presence[ti]})
     used_moves = []
     for i, r in enumerate(rows):
         a, b = spans[i]
         who = r["who"]; t0, t1 = words[a]["s"], words[b]["e"]
         emo = r.get("emotion") or NEUTRAL
-        face = emo[1]
+        face = "k:" + emo[1]                 # "k:" = the kit face every character has; a bare name falls back to the role's own meme face
         view = "front" if who == "hero" else "34"
         act_row = r.get("action")
         explicit_act = r.get("_explicit_action")
