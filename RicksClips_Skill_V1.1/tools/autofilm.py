@@ -1156,6 +1156,7 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
         "takes": takes_out, "acts": acts, "sentences": sentences,
         "fx": fx, "moods": moods, "sound": sound, "kicks": kicks,
         "kit3d": True,          # real materials, sky and trees (templates/threejs_film/PBR_FEATURES.md); false = the old toon look
+        "post": {"sat": 0.72, "lift": 1.3},   # grade into Rick's measured range (luminance 101-119, saturation 0.27-0.50; analyze_video.py)
     }
     # a whip pan (drawn smear + whoosh) on every jump to a new place, centred on the cut
     trans = []
