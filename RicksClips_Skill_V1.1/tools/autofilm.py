@@ -122,6 +122,7 @@ OBJECT_WORDS = [
 
 
 # a story object the character can lift: the drawn hand prop (poses.mjs PROPS) that stands for it
+VOICE_OVER = True      # Rick: a narrator off screen; set False for a film where the cast speaks every line
 HOLDABLE = {"flask_set": "flask", "bottle": "bottle", "letter": "letter", "book_stack": "notebook", "coins": "coin",
             "bread": "bread", "chocolate": "chocolate", "popcorn": "popcorn"}
 OBJ_SIZE = {"trophy": 0.45, "microscope": 0.5, "flask_set": 0.32, "bottle": 0.26, "popcorn": 0.34, "clock": 0.34,
@@ -1085,8 +1086,15 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
             used_moves.append(move)
         elif r["prop"]:
             pose = "grip_box" if r["prop"][1] == "box" else "hold_out"
-        act = {"who": who, "at": {"s": round(max(0.02, t0 - 0.06), 2)}, "pose": pose, "face": face,
-               "say": [a, b], "look": "cam"}
+        act = {"who": who, "at": {"s": round(max(0.02, t0 - 0.06), 2)}, "pose": pose, "face": face, "look": "cam"}
+        # VOICE-OVER (Rick): the narrator tells the line and the character acts it with closed lips; only the words
+        # in double quotes are the character's own, and only on them does the mouth move (tools/assemble_voice.py)
+        qm = re.search(r'"([^"]+)"|\u201c([^\u201d]+)\u201d', r["text"])
+        if qm:
+            qa = a + len(words_of(r["text"][:qm.start()])); qb = min(b, qa + len(words_of(qm.group(1) or qm.group(2))) - 1)
+            acts.append({"who": who, "at": {"s": round(max(0.02, words[qa]["s"] - 0.05), 2)}, "say": [qa, qb], "look": "cam"})
+        elif not VOICE_OVER:
+            act["say"] = [a, b]
         if r["prop"] and not move:
             act["prop"] = r["prop"][0]; act["hand"] = "R"
         # the line is about a thing on the side table: turn to it and show it, then (after its insert) pick it up

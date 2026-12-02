@@ -1,15 +1,15 @@
-[hero scientist @room ~surprise !inspect]: One morning, a man opened his newspaper and read that he had died.
+[hero scientist @room ~surprise !inspect]: One morning, a man opened his newspaper and read that he had died. "Dead?"
 [hero scientist @room ~shock]: The page calls him the merchant of death.
 [hero scientist @lab #DANGER ~curious !build]: You see, he is a chemist, and he found a way to make a terrible liquid safe to carry: he soaks it into powder and rolls it into paper sticks.
 [hero scientist @station #PLATFORM_1 ~proud]: Railways buy his sticks to blast through mountains.
-[owner soldier @field ~fear]: Armies buy them by the ton.
+[owner soldier @field ~anger]: Armies buy them by the ton. "Fire!"
 [hero scientist @office ~proud]: And every stick makes him richer, until he is one of the richest men in Europe.
 [hero scientist @shop #CAFE ~confused !turn]: But he is not dead. His brother is, and the newspaper picked the wrong one.
-[friend merchant @shop ~laugh]: His friend laughs: congratulations, you are the first man to read your own obituary.
+[friend merchant @shop ~laugh]: His friend can't stop laughing. "Congratulations!"
 [hero scientist @room ~sad !sigh]: He does not laugh, because now he knows exactly how the world will remember him.
 [hero scientist @room ~curious !write]: So he does something nobody understands, and rewrites his will.
 [hero scientist @street ~happy !walk]: Almost his whole fortune goes to strangers.
-[friend merchant @class #COURT ~anger]: His family is furious and fights it in court.
+[friend merchant @class #COURT ~anger]: His family is furious and fights it in court. "Insane!"
 [hero scientist @class ~curious !idea]: You see, he does not want money for his name. He wants a new headline.
 [hero scientist @palace #NOBEL_PRIZE ~proud !celebrate]: Every year, his money rewards whoever did the most good for the world, in science, medicine, books and peace.
 [hero scientist @palace ~happy]: And the man who sold the sticks of dynamite is why we have the Nobel Prize.

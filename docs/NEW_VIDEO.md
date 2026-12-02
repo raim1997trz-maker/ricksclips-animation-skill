@@ -99,6 +99,22 @@ Bangla words match anywhere in the word, because Bangla adds endings.
 - The last line is the answer, then stop. No moral.
 - Full worked example with labels: `docs/example_story_nobel.txt`.
 
+### Narrator off screen, characters say one or two words (Rick)
+
+The narrator tells every line; the characters act it with closed lips. A character's own words go in double
+quotes at the end of their line, one or two words: `[friend merchant @shop ~laugh]: His friend can't stop laughing. "Congratulations!"`.
+Only quoted words move a mouth. Make the narration (all lines WITHOUT the quotes) in one voice and each quote in
+the character's own voice (ElevenLabs tags such as `[shouting] Fire!` set the delivery), then join them:
+
+```bash
+python tools/assemble_voice.py --script story.txt --narrator narrator.mp3 --narrator-words narrator_words.json \
+    --quote q1.mp3 --quote q2.mp3 --out voice/
+python tools/voice_to_episode.py episodes/<slug> --audio voice/voice.wav --words voice/words.json --script story.txt
+```
+
+Each quote lands in the pause after the narration before it. `VOICE_OVER = False` in autofilm.py brings back
+films where the cast speaks every line.
+
 ## 2. Make the voice
 
 Any TTS or a real recording works. With ElevenLabs text-to-speech, save the `words` list from the
