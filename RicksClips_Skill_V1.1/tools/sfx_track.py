@@ -89,7 +89,7 @@ ONESHOT = {"whoosh": (s_whoosh, -16), "ding": (s_ding, -18), "pop": (s_pop, -12)
 # ------------------------------------------------------------------ beds
 def bed(kind, light, dur, r):
     n = D.ns(dur)
-    if kind in ("field", "street", "station", "market"):
+    if kind in ("field", "street", "station", "market", "hospital", "graveyard"):
         y = mono(G.breeze(dur, r, level=0.7)) * 0.7
         if light == "night":
             y = y * 0.5 + mono(G.crickets(dur, r, voices=3)) * 0.35
@@ -98,7 +98,7 @@ def bed(kind, light, dur, r):
             if np.max(np.abs(b)) > 0:
                 y = y + norm(b) * 0.25
         return y[:n]
-    if kind == "lab":
+    if kind in ("lab", "morgue"):
         t = np.arange(n) / SR
         hum = 0.5 * np.sin(2 * np.pi * 100 * t) + 0.25 * np.sin(2 * np.pi * 200 * t) + 0.12 * np.sin(2 * np.pi * 300 * t)
         air = D.lp(D.colored(n, r, 1.0), 700)

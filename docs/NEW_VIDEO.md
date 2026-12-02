@@ -40,7 +40,12 @@ Put them inside the brackets, after the character. Each is optional; without it 
 - `@place` - where the line happens. A new place starts a new set with its own light, opened by a wide
   shot of the place and one long camera move to the character. Lines without a place stay where the
   story was. Kinds: `room`, `shop`, `office`, `kitchen`, `class`, `lab`, `street`, `market`, `field`,
-  `station`, or any place word below (`@hospital`, `@palace`, `@village`...).
+  `station`, `ward`, `morgue`, `hall`, `hospital`, `graveyard`, or any place word below (`@palace`, `@village`...).
+  Story places (2026-12): `ward` = a long room with two rows of iron beds, screens and tall windows; `morgue` = a tiled
+  dissection room with a covered body on a stone slab; `hall` = a lecture theatre with benches rising behind a lectern;
+  `hospital` = the front of a big hospital (columns, gate, two storeys of windows, its name from `#SIGN` over the gate);
+  `graveyard` = stones, crosses, an iron fence and a chapel. Give every line or two its own place from the real story:
+  each change is a cut, so keep it to about 12 places in 70 s (the cuts gate fails above 1.66 per 10 s).
 - `~emotion` - the face for the whole line, the feeling of the move and the light:
   `happy`, `laugh`, `proud`, `surprise`, `shock`, `fear`, `anger`, `sad`, `cry`, `worried`, `curious`,
   `confused`, `smug`, `neutral`. Without it, emotion words in the line decide (and a line ending in `!`
@@ -97,7 +102,7 @@ Bangla words match anywhere in the word, because Bangla adds endings.
 - One mocker with one joke to the hero's face.
 - "You see" either right after the hook (explains the world) or near the end (explains the trick), never in the middle.
 - The last line is the answer, then stop. No moral.
-- Full worked example with labels: `docs/example_story_nobel.txt`.
+- Full worked examples with labels: `docs/example_story_nobel.txt`, `docs/example_story_semmelweis.txt` (12 places).
 
 ### Narrator off screen, characters say one or two words (Rick)
 

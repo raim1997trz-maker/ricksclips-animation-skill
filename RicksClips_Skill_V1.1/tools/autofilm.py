@@ -35,7 +35,12 @@ PLACE_WORDS = [
     (("ঘর", "বাসা", "বাড়ি", "কামরা", "গুহা", "ঘরে", "home", "house", "room", "cave", "den", "hut", "bedroom", "apartment", "flat"), "room", "warm"),
     (("অফিস", "দফতর", "আদালত", "দরবার", "রাজপ্রাসাদ", "প্রাসাদ", "সভা", "office", "court", "palace", "throne", "chamber"), "office", "royal"),
     (("রান্নাঘর", "রান্না", "হেঁশেল", "kitchen", "cook", "hearth"), "kitchen", "warm"),
-    (("ল্যাব", "গবেষণাগার", "পরীক্ষাগার", "কারখানা", "lab", "laboratory", "workshop", "factory", "experiment", "radar", "engineer", "inventor", "hospital", "clinic", "ward"), "lab", "cool"),
+    (("ল্যাব", "গবেষণাগার", "পরীক্ষাগার", "কারখানা", "lab", "laboratory", "workshop", "factory", "experiment", "radar", "engineer", "inventor"), "lab", "cool"),
+    (("ওয়ার্ড", "ward", "wards", "maternity", "sickroom", "infirmary"), "ward", "cool"),
+    (("মর্গ", "morgue", "autopsy", "dissection", "corpse", "corpses"), "morgue", "cool"),
+    (("lecture", "auditorium", "theatre", "theater", "academy", "university"), "hall", "warm"),
+    (("হাসপাতাল", "hospital", "clinic", "asylum"), "hospital", "earth"),
+    (("কবর", "কবরস্থান", "grave", "graves", "cemetery", "graveyard", "funeral", "buried", "tomb"), "graveyard", "earth"),
     (("স্কুল", "ক্লাস", "শ্রেণি", "মাদ্রাসা", "বিদ্যালয়", "school", "class", "college", "lesson"), "class", "cool"),
     (("রাস্তা", "পথ", "মোড়", "চত্বর", "গলি", "street", "road", "square", "alley", "lane", "city", "town"), "street", "cool"),
     (("স্টেশন", "রেল", "ট্রেন", "প্লাটফর্ম", "station", "train", "platform", "railway"), "station", "cool"),
@@ -470,9 +475,11 @@ def build_cast(rows, size=3):
 
 
 # --------------------------------------------------------------------------- sets (data)
-SIZES = {"street": [22, 22], "field": [24, 22], "station": [16, 20], "market": [14, 10]}
-OUTDOOR = ("street", "field", "station", "market")
-SET_KINDS = ("room", "shop", "office", "kitchen", "class", "lab", "street", "market", "field", "station")
+SIZES = {"street": [22, 22], "field": [24, 22], "station": [16, 20], "market": [14, 10], "hospital": [22, 24], "graveyard": [26, 24],
+         "ward": [13, 9], "hall": [12, 10]}
+OUTDOOR = ("street", "field", "station", "market", "hospital", "graveyard")
+SET_KINDS = ("room", "shop", "office", "kitchen", "class", "lab", "street", "market", "field", "station",
+             "ward", "morgue", "hall", "hospital", "graveyard")
 
 
 def clear_stage(furniture, kind):
@@ -526,13 +533,28 @@ def layout_for(kind, palette, seed, variant=0):
         F = [dict(kind="crate", at=[2.2, 2.4])]
     elif kind == "station":
         F = [dict(kind="bench", at=[3.0, 3.2], rot=0), dict(kind="crate", at=[-4.0, 2.5])]
+    elif kind == "ward":       # two rows of iron beds down a long room, screens, tall windows
+        F = [dict(kind="hospital_bed", at=[x, y], rot=0) for x in (-5.2, -3.0, 3.0, 5.2) for y in (1.2, 3.2)]
+        F += [dict(kind="screen", at=[-4.1, 2.2], rot=0), dict(kind="screen", at=[4.1, 2.2], rot=0),
+              dict(kind="hospital_bed", at=[-0.9, 3.4], rot=0), dict(kind="hospital_bed", at=[0.9, 3.4], rot=0)]
+        door = "left"
+    elif kind == "morgue":     # a stone slab with a covered body right behind the cast, tiles, a bucket
+        F = [dict(kind="autopsy_table", at=[0.4, 2.55], rot=0), dict(kind="shelf", at=[-3.3, 2.6], rot=0)]
+    elif kind == "hall":       # a lecture theatre: rows of benches rising behind a lectern
+        F = [dict(kind="tiers", at=[0.0, 2.6], rot=0, rows=3, w=10), dict(kind="lectern", at=[2.6, 1.6], rot=0)]
+        door = "none"
+    elif kind == "hospital":
+        F = [dict(kind="bench", at=[4.2, 2.4], rot=0)]
+    elif kind == "graveyard":
+        F = []
     if variant:                                    # a second view of the same place: fewer, differently placed props
         F = F[1:] if len(F) > 2 else F
         for i, f in enumerate(F):
             f["at"] = [f["at"][0] * 0.8, f["at"][1] + 0.1 * (i % 2)]
-    if kind in ("room", "office", "kitchen", "class", "shop", "lab"):
+    if kind in ("room", "office", "kitchen", "class", "shop", "lab", "hall"):
         F.append(dict(kind="rug", at=[0.0, -0.30]))          # something under the camera's feet in a wide shot
-    F = clear_stage(F, kind)
+    if kind not in ("ward", "hall"):
+        F = clear_stage(F, kind)
     layout = {"kind": kind, "palette": palette, "size": [W, D], "door": door,
               "furniture": F, "seed": seed, "goods": "fruit" if kind == "market" else "jars"}
     return layout
@@ -542,6 +564,8 @@ FEATURES = {
     "room": ("window", "back"), "shop": ("counter", "counter"), "market": ("stall", "stall"),
     "office": ("desk", "desk"), "kitchen": ("stove", "stove"), "lab": ("machine", "machine"), "class": ("board", "board"),
     "street": ("street", "street"), "field": ("field", "field"), "station": ("clock", "clock"),
+    "ward": ("bed", "bed"), "morgue": ("autopsy_table", "autopsy_table"), "hall": ("tiers", "tiers"),
+    "hospital": ("facade", "facade"), "graveyard": ("graves", "graves"),
 }
 
 
@@ -568,6 +592,16 @@ def feature_point(kind, layout):
         return [0.0, 3.0, 0.80, "field"]
     if kind == "station":
         return [-3.0, 3.4, 1.40, "clock"]
+    if kind == "ward":
+        return [3.0, 3.2, 0.70, "bed"]
+    if kind == "morgue":
+        return [0.4, 2.55, 1.00, "autopsy_table"]
+    if kind == "hall":
+        return [0.0, 3.5, 1.40, "tiers"]
+    if kind == "hospital":
+        return [0.0, layout["size"][1] / 2 - 4.0, 2.40, "facade"]
+    if kind == "graveyard":
+        return [-2.8, 3.2, 0.70, "graves"]
     return [0.0, 2.6, 1.20, "table"]
 
 
@@ -629,11 +663,13 @@ PALETTE_CYCLE = ["warm", "cool", "earth", "royal", "night"]
 LIGHT_CYCLE = {"lab": ["lab", "night", "lab"], "room": ["interior", "evening", "night"], "office": ["evening", "interior", "golden"],
                "class": ["interior", "golden", "evening"], "kitchen": ["interior", "evening", "morning"], "shop": ["interior", "golden", "evening"],
                "street": ["morning", "golden", "night", "day"], "field": ["day", "golden", "night", "morning"],
-               "station": ["golden", "day", "night"], "market": ["day", "golden", "morning"]}
+               "station": ["golden", "day", "night"], "market": ["day", "golden", "morning"],
+               "ward": ["morning", "interior", "evening"], "morgue": ["lab", "night", "lab"], "hall": ["golden", "interior", "evening"],
+               "hospital": ["morning", "golden", "night", "day"], "graveyard": ["golden", "evening", "night"]}
 ARMY_WORDS = ("army", "armies", "soldier", "war", "battle", "front", "সৈন্য", "যুদ্ধ")
 
 
-def build_beat_places(rows, seq, cast=None, per=2, cap=12):
+def build_beat_places(rows, seq, cast=None, per=2, cap=16):
     """2026-12, Rick shows a new picture every ~3 s: every run of lines in one place is cut into sets of at most
     `per` lines, and each set is its own variant of that place (layout, light, palette, clutter). A new KIND of
     place is marked so only it gets the wide establishing move."""
@@ -672,7 +708,7 @@ def build_beat_places(rows, seq, cast=None, per=2, cap=12):
 
 
 HOSPITAL_WORDS = ("ward", "hospital", "mothers", "patient", "nurse", "clinic", "হাসপাতাল")
-INDOOR = ("room", "shop", "office", "kitchen", "class", "lab")
+INDOOR = ("room", "shop", "office", "kitchen", "class", "lab", "ward", "morgue", "hall")
 DRESS = {   # what makes a room read at first sight (Rick's sets are dense): extra makers per kind, beyond layout_for's furniture
     "lab": [("tiles", [0, 1.6], {"a": "#d9e2e6", "b": "#3a4a5a"}), ("pipes", [0, 3.2], {}), ("wall_shelf", [2.6, 3.17], {"z": 1.55}),
             ("pendant_lamp", [0.6, 1.6], {"color": "#d6ecff", "shade": "#2f3a46"}), ("pendant_lamp", [-2.4, 2.4], {"color": "#d6ecff"}), ("poster", [-0.9, 3.29], {"color": "#3e7fd2"})],
@@ -681,6 +717,11 @@ DRESS = {   # what makes a room read at first sight (Rick's sets are dense): ext
     "office": [("wall_shelf", [2.4, 3.17], {"z": 1.6}), ("poster", [-1.0, 3.29], {"color": "#8f2f3f"}), ("pendant_lamp", [0.3, 1.7], {"power": 2.6})],
     "class": [("poster", [2.6, 3.29], {"color": "#2f6a3f"}), ("pendant_lamp", [-0.6, 1.6], {}), ("pendant_lamp", [1.6, 2.2], {})],
     "shop": [("wall_shelf", [-2.0, 3.17], {"z": 1.7}), ("pendant_lamp", [0.0, 1.8], {})],
+    "ward": [("tall_window", [-4.4, 4.3], {}), ("tall_window", [-1.6, 4.3], {}), ("tall_window", [1.6, 4.3], {"color": "#fff1d6"}),
+             ("tall_window", [4.4, 4.3], {}), ("pendant_lamp", [0.0, 2.0], {"z": 3.2, "color": "#fff1d6"})],
+    "morgue": [("tiles", [0, 1.6], {"a": "#cfd6d2", "b": "#4a5550"}), ("pendant_lamp", [0.4, 2.55], {"z": 2.1, "color": "#e8fff4", "power": 4.2}),
+               ("pipes", [0, 3.2], {}), ("wall_shelf", [2.6, 3.17], {"z": 1.55})],
+    "hall": [("pendant_lamp", [-2.0, 2.0], {"z": 3.4}), ("pendant_lamp", [2.0, 2.0], {"z": 3.4}), ("blackboard", [-2.6, 4.8], {})],
 }
 DEFAULT_SIGN = {"lab": "LAB 3", "station": "PLATFORM 1", "shop": "OPEN"}
 INDOOR_LIGHTS = {"lab": ["lab", "lab", "night"], "class": ["interior", "evening", "golden"], "office": ["evening", "interior", "night"]}
@@ -693,16 +734,20 @@ def dress_places(rows, row_places, all_places, cast):
         lay, kind = p["layout"], p["kind"]
         n = seen_kind.get(kind, 0); seen_kind[kind] = n + 1
         if kind in INDOOR:
-            lay["size"] = [9, 7]
+            lay["size"] = SIZES.get(kind, [9, 7])
             for mk, at, opt in DRESS.get(kind, []):
                 lay["furniture"].append(dict(kind=mk, at=list(at), rot=0, **opt))
             side = -1 if p.get("variant") else 1
             lay["furniture"].append(dict(kind="clutter", at=[side * 2.9, 2.9], rot=0, n=4 + n % 3))
-        elif kind in ("street", "station", "market"):
+        elif kind in ("street", "station", "market", "hospital"):
             lay["furniture"].append(dict(kind="clutter", at=[-3.6 if n % 2 else 3.6, 3.4], rot=0, n=5))
             if "new_kind" not in p:                     # beat places already chose their own light
                 p["light"] = INDOOR_LIGHTS.get(kind, ["interior", "evening", "night"])[n % 3]
         text = next((r.get("sign") for r, rp in zip(rows, row_places) if rp is p and r.get("sign")), None) or DEFAULT_SIGN.get(kind)
+        if kind == "hospital":       # the hospital's name over its gate
+            lay["furniture"].append(dict(kind="sign", at=[0.0, lay["size"][1] / 2 - 3.6], rot=0, text=text or "GENERAL HOSPITAL",
+                                         color="#ffe2a6", z=4.0, w=3.4, h=.7))
+            text = None
         if text and kind in INDOOR + ("station",):
             col = {"lab": "#7dffb2", "class": "#ffd36b", "office": "#ff5c4a"}.get(kind, "#ff4a3d")
             lay["furniture"].append(dict(kind="sign", at=[-1.1 if kind != "lab" else 0.7, 3.27], rot=0, text=text, color=col, z=2.25, w=1.7, h=.62))
@@ -806,7 +851,7 @@ def cam_for(framing, subject, height, feature=None, deep=False, side=None, ang=0
     return pos, aim
 
 
-STAGE_Y = {"street": 1.30, "field": 1.10, "market": 1.15, "station": 1.10}
+STAGE_Y = {"street": 1.30, "field": 1.10, "market": 1.15, "station": 1.10, "hospital": 1.30, "graveyard": 1.10}
 SLOTS = {"hero": [0.00, 0.65], "partner": [-1.55, 1.30], "other": [1.55, 1.30]}
 
 

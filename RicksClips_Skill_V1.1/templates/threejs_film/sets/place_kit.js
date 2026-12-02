@@ -38,7 +38,7 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
   const { B2T, toon } = ctx;
   const P = PALETTES[layout.palette] || PALETTES.warm;
   const kind = layout.kind || 'room';
-  const [W, D] = layout.size || ({ street: [20, 26], field: [26, 24], station: [16, 22] }[kind] || [9, 7]);
+  const [W, D] = layout.size || ({ street: [20, 26], field: [26, 24], station: [16, 22], hospital: [22, 24], graveyard: [26, 24], ward: [13, 9], hall: [12, 10] }[kind] || [9, 7]);
   const anchors = {}; const n = {};
   const rnd = (i, lo, hi) => { const x = Math.sin((layout.seed || 1) * 12.9898 + i * 78.233) * 43758.5453; return lo + (hi - lo) * (x - Math.floor(x)); };
 
@@ -54,7 +54,7 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
   // Blender mat tag (relief: stone, tile, wood, plaster, brick, cobble, grass, mud; pbr: steel, iron, gold, brass),
   // so all generated sets look 3D without touching each maker. Off = the old toon colour.
   const RL = ctx.relief && ctx.relief.on ? ctx.relief : null, PB = ctx.pbr && ctx.pbr.on ? ctx.pbr : null;
-  const FLOOR = { lab: 'tile', kitchen: 'tile', class: 'wood', office: 'wood', room: 'wood', shop: 'wood', station: 'stone' };
+  const FLOOR = { lab: 'tile', kitchen: 'tile', class: 'wood', office: 'wood', room: 'wood', shop: 'wood', station: 'stone', ward: 'wood', morgue: 'tile', hall: 'wood' };
   const surface = (name, role, col, o) => {
     if (o.toon || o.opacity != null) return null;
     const n = name, m = o.mat || '';
@@ -63,7 +63,7 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
     if (PB && (role === 'metal' || m === 'metal')) return PB.metal(/lamp_post|pendant|sign_frame/.test(n) ? 'iron' : 'steel', { color: col, rough: .45 });
     if (!RL) return null;
     if (n === 'floor') return RL(FLOOR[kind] || 'wood', col, { normal: .8 });
-    if (n === 'ground') return RL(kind === 'field' ? 'grass' : kind === 'street' ? 'cobble' : 'mud', col);
+    if (n === 'ground') return RL(kind === 'field' || kind === 'graveyard' ? 'grass' : kind === 'street' || kind === 'hospital' ? 'cobble' : 'mud', col);
     if (n === 'road') return RL('stone', col, { normal: .5 });
     if (/building_body/.test(n)) return RL('brick', col);
     if (/^wall|skirting/.test(n) || role === 'plaster') return RL('plaster', col, { normal: .6 });
@@ -91,15 +91,15 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
   const anchor = (name, p) => { anchors[name] = [round3(p[0]), round3(p[1]), round3(p[2])]; };
 
   // ---------------------------------------------------------------- ground
-  if (kind === 'street' || kind === 'field' || kind === 'station') {
-    box('ground', 'ground', W, D, .2, [0, D / 2 - 2, -.2], kind === 'field' ? '#7f9a5a' : '#9a948a', { cast: false, mat: 'gravel' });
+  if (OUT.includes(kind) && kind !== 'market') {
+    box('ground', 'ground', W, D, .2, [0, D / 2 - 2, -.2], kind === 'field' || kind === 'graveyard' ? '#7f9a5a' : '#9a948a', { cast: false, mat: 'gravel' });
   } else {
     box('floor', 'stone', W, D, .2, [0, D / 2 - 1.4, -.2], P.floor, { cast: false, mat: 'plaster' });
   }
 
   // ---------------------------------------------------------------- shells
-  const wallH = 3.2;
-  const indoor = ['room', 'shop', 'office', 'kitchen', 'class', 'lab'].includes(kind);
+  const wallH = kind === 'ward' || kind === 'hall' ? 4.2 : 3.2;
+  const indoor = ['room', 'shop', 'office', 'kitchen', 'class', 'lab', 'ward', 'morgue', 'hall'].includes(kind);
   if (indoor) {
     const backY = D / 2;
     box('wall_back', 'plaster', W, .35, wallH, [0, backY, 0], P.wall, { cast: false });
@@ -465,6 +465,76 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
       for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if ((i + j) % 2) flat('tile', 'stone', new THREE.PlaneGeometry(s, s), b, [x + (i - n / 2 + .5) * s, y + (j - n / 2 + .5) * s, .013], { rot: [-Math.PI / 2, 0, 0] });
       flat('tile_base', 'stone', new THREE.PlaneGeometry(n * s, n * s), a, [x, y, .011], { rot: [-Math.PI / 2, 0, 0] });
     },
+
+    // 2026-12 places from real stories (a 19th-century hospital): the ward, the dissection room, the lecture theatre,
+    // the hospital's front and the graveyard. Each is one big readable thing behind the cast.
+    autopsy_table: (x, y, rot, spec = {}) => {     // a stone slab with a body under a sheet, a tray of instruments
+      const nm = spec.name || 'autopsy_table';
+      box('slab_leg', 'stone', .5, .5, .8, [x, y, 0], '#8c8f90', { mat: 'plaster' });
+      box('slab_top', 'stone', 2.1, .9, .12, [x, y, .8], '#b9bcbc', { mat: 'plaster' });
+      box('body_sheet', 'cloth', 1.75, .62, .2, [x, y, .92], '#eeeae0');
+      const head = new THREE.Mesh(new THREE.SphereGeometry(.17, 14, 10), toon('#eeeae0')); head.position.copy(B2T([x - .82, y, 1.08])); add(head, 'body_head', 'cloth');
+      box('tray', 'metal', .5, .32, .03, [x + 1.35, y - .2, .95], '#c9ced3', { mat: 'metal' });
+      cyl('tray_leg', 'metal', .03, .95, [x + 1.35, y - .2, 0], '#8a8f94', { seg: 8 });
+      for (let k = 0; k < 4; k++) box('instrument', 'metal', .03, .22, .012, [x + 1.2 + k * .1, y - .2, .985], '#e2e6ea', { mat: 'metal' });
+      box('bucket', 'metal', .3, .3, .36, [x - 1.3, y - .3, 0], '#6d7b8a', { mat: 'metal' });
+      anchor(nm, [x, y - .5, 1.0]);
+    },
+    tiers: (x, y, rot, spec = {}) => {            // a lecture theatre: benches rising in rows behind the cast
+      const rows = spec.rows ?? 4, w = spec.w ?? 9;
+      for (let k = 0; k < rows; k++) {
+        box('tier_step', 'wood', w, .9, .45 * (k + 1), [x, y + k * .9, 0], k % 2 ? P.wood : P.wood2, { mat: 'plywood', cast: false });
+        box('tier_rail', 'wood', w, .08, .5, [x, y + k * .9 - .4, .45 * (k + 1)], P.trim, { cast: false });
+      }
+      anchor('tiers', [x, y, 1.2]);
+    },
+    lectern: (x, y, rot) => {
+      box('lectern_post', 'wood', .2, .2, 1.0, [x, y, 0], P.trim);
+      box('lectern_top', 'wood', .7, .5, .08, [x, y, 1.0], P.wood, { rot: rot || 0 });
+      box('lectern_book', 'paper', .5, .35, .04, [x, y, 1.08], '#7a2b26');
+      anchor('lectern', [x, y - .4, 1.1]);
+    },
+    screen: (x, y, rot) => {                      // a ward's cloth screen between beds
+      for (let k = 0; k < 3; k++) {
+        box('screen_frame', 'metal', .04, .04, 1.7, [x - .6 + k * .6, y, 0], '#b8bec4', { mat: 'metal' });
+        if (k < 2) box('screen_cloth', 'cloth', .56, .02, 1.3, [x - .3 + k * .6, y, .3], '#e9efe8', { cast: false });
+      }
+    },
+    tall_window: (x, y, rot, spec = {}) => {       // a tall arched hospital window that throws daylight in
+      box('twin_frame', 'wood', 1.3, .1, 2.6, [x, y, 1.0], '#3a2c22', { cast: false });
+      flat('twin_light', 'lamp', new THREE.PlaneGeometry(1.1, 2.4), spec.color || '#eaf3ff', [x, y - .07, 2.3], { opacity: .8 });
+      box('twin_bar', 'wood', .06, .12, 2.6, [x, y - .08, 1.0], '#3a2c22', { cast: false });
+      const L = new THREE.PointLight(spec.color || '#eaf3ff', 2.2, 7, 1.6); L.position.copy(B2T([x, y - 1.2, 2.4])); scene.add(L);
+    },
+    facade: (x, y, rot, spec = {}) => {            // a long hospital front: two storeys of windows, columns, a big gate
+      const w = spec.w ?? 18, h = 7.5, c = spec.color || '#e3d6bd';
+      box('building_body_front', 'plaster', w, 3, h, [x, y + 1.5, 0], c, { cast: false });
+      box('facade_cornice', 'stone', w + .4, .5, .35, [x, y - .1, h - .4], '#cdbfa4', { cast: false });
+      box('facade_base', 'stone', w, .2, .9, [x, y - .05, 0], '#a99d88', { cast: false });
+      for (let i = 0; i < 8; i++) for (let j = 0; j < 2; j++) {
+        const wx = x - w / 2 + 1.3 + i * (w - 2.6) / 7;
+        if (Math.abs(wx - x) < 1.6 && j === 0) continue;
+        box('facade_window_frame', 'wood', 1.0, .08, 1.6, [wx, y - .05, 1.6 + j * 2.7], '#5a4a3a', { cast: false });
+        flat('facade_window', 'lamp', new THREE.PlaneGeometry(.85, 1.45), (i + j) % 3 ? '#cfe0ee' : '#ffe2a6', [wx, y - .11, 2.4 + j * 2.7]);
+      }
+      for (const sx of [-1.5, 1.5]) cyl('facade_column', 'stone', .26, 4.2, [x + sx, y - .5, 0], '#efe6d2', { seg: 16 });
+      box('facade_pediment', 'stone', 3.8, .7, .5, [x, y - .5, 4.2], '#efe6d2');
+      box('gate_dark', 'wood', 2.0, .1, 3.0, [x, y - .07, 0], '#2a2118', { cast: false });
+      for (const sx of [-2.2, -.8, .8, 2.2]) box('stairs', 'stone', 5.2 - Math.abs(sx), .5, .14, [x, y - .7 - Math.abs(sx) * .25, 0], '#b8ad98', { cast: false });
+      anchor('facade', [x, y - 1, 2.0]);
+      anchor('door', [x, y - .6, 0]);
+    },
+    tombstone: (x, y, rot, spec = {}) => {
+      const t = spec.type ?? 0;
+      if (t === 1) { box('cross_post', 'stone', .14, .14, 1.3, [x, y, 0], '#8c8c88'); box('cross_bar', 'stone', .6, .14, .14, [x, y, .95], '#8c8c88'); }
+      else { box('tomb_slab', 'stone', .7, .18, .95, [x, y, 0], '#9a9a94'); const top = new THREE.Mesh(new THREE.CylinderGeometry(.35, .35, .18, 16, 1, false, 0, Math.PI), surface('tomb', 'stone', '#9a9a94', {}) || toon('#9a9a94')); top.rotation.set(Math.PI / 2, 0, Math.PI / 2); top.position.copy(B2T([x, y, .95])); add(top, 'tomb_top', 'stone'); }
+      box('tomb_mound', 'ground', .8, 1.6, .12, [x, y - .9, 0], '#5d4a36', { cast: false });
+    },
+    iron_fence: (x, y, rot, spec = {}) => {
+      const w = spec.w ?? 10;
+      for (let k = 0; k <= w * 4; k++) cyl('fence_bar', 'metal', .02, 1.5, [x - w / 2 + k * .25, y, 0], '#1e2228', { seg: 6, cast: false });
+      for (const z of [.3, 1.3]) box('fence_rail_iron', 'metal', w, .04, .05, [x, y, z], '#1e2228', { cast: false });
+    },
     fence: (x, y) => {
       for (let k = 0; k < 6; k++) box('fence_post', 'wood', .1, .1, .9, [x - 2.5 + k, y, 0], P.trim, { cast: false });
       box('fence_rail', 'wood', 5.2, .08, .12, [x, y, .55], P.trim, { cast: false });
@@ -548,12 +618,32 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
     anchor('door', [0, 4.6, 0]);
   }
 
+
+  if (kind === 'hospital') {                       // the front of a big city hospital, a square of cobbles before it
+    makers.facade(0, D / 2 - 3, 0, { color: layout.facadeColor });
+    for (const x of [-7.5, 7.5]) makers.tree(x, D / 2 - 5.5);
+    for (const x of [-4.6, 4.6]) { cyl('lamp_post', 'metal', .06, 2.6, [x, .2, 0], P.metal, { seg: 8 }); flat('lamp_globe', 'lamp', new THREE.SphereGeometry(.17, 12, 8), '#ffeec0', [x, .2, 2.7]); }
+    anchor('street', [0, 1.5, 0]);
+  }
+  if (kind === 'graveyard') {                      // rows of stones and crosses, an iron fence, bare trees, a chapel
+    for (let r = 0; r < 3; r++) for (let k = 0; k < 6; k++) {
+      const x = -7 + k * 2.8 + (r % 2) * 1.2;
+      if (Math.abs(x) < 2.3 && r === 0) continue;
+      makers.tombstone(x, 3.2 + r * 2.2, 0, { type: (k + r) % 3 === 1 ? 1 : 0 });
+    }
+    makers.iron_fence(0, D / 2 - 3.5, 0, { w: 20 });
+    for (const x of [-9, 8.5]) makers.tree(x, D / 2 - 4.5);
+    box('chapel_body', 'plaster', 3.4, 3, 4.2, [5.5, D / 2 - 1.2, 0], '#cfc3ad', { cast: false });
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(2.6, 2.2, 4), toon('#5a3a2a')); roof.rotation.y = Math.PI / 4; roof.position.copy(B2T([5.5, D / 2 - 1.2, 5.3])); add(roof, 'chapel_roof', 'wood');
+    box('chapel_door', 'wood', .9, .1, 1.9, [5.5, D / 2 - 2.75, 0], '#2a2118', { cast: false });
+    anchor('graves', [0, 3.2, .6]);
+  }
   // ---------------------------------------------------------------- anchors
   anchor('center', [0, .6, 0]);
   anchor('back', [0, D / 2 - 1.6, 0]);
   // a real sky with lit clouds over every outdoor place by day (kit3d); night keeps the clean gradient
   const lightName = (ctx.place && ctx.place.light) || 'day';
-  if (ctx.sky && ctx.sky.on && ['street', 'field', 'station', 'market'].includes(kind) && lightName !== 'night')
+  if (ctx.sky && ctx.sky.on && OUT.includes(kind) && lightName !== 'night')
     ctx.sky.clouds({ kind: 'clear-day', seed: (layout.seed || 1) * 7, coverage: .8 });
   anchor('front', [0, -.6, 0]);
   for (const [k, v] of Object.entries(layout.anchors || {})) anchors[k] = v;
@@ -577,4 +667,5 @@ function defaultFurniture(kind) {
 
 function round3(v) { return Math.round(v * 1000) / 1000; }
 
-export const KINDS = ['room', 'shop', 'office', 'kitchen', 'class', 'lab', 'street', 'market', 'field', 'station'];
+export const KINDS = ['room', 'shop', 'office', 'kitchen', 'class', 'lab', 'street', 'market', 'field', 'station', 'ward', 'morgue', 'hall', 'hospital', 'graveyard'];
+const OUT = ['street', 'field', 'station', 'market', 'hospital', 'graveyard'];
