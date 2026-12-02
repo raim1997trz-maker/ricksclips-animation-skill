@@ -67,6 +67,7 @@ SPEAKER_RULES = [
     (("রাফি", "নায়ক", "hero", "protagonist"), "form:standard", 1.70),
     (("বর্ণনাকারী", "narrator", "voiceover", "voice over", "কথক"), "form:elder", 1.68),
     (("ভাগ্নে", "নephew", "nephew", "ছেলে", "kid", "child"), "form:kid", 1.20),
+    (("বন্ধু", "friend", "buddy", "elder", "grandpa"), "form:elder", 1.68),     # a second grown man who is not the "owner"
 ]
 
 
@@ -1067,8 +1068,10 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
         for other in cast:
             if other == who or other not in pres:
                 continue
+            # a shared feeling is shared (fear, surprise, grief); a laugh, a sneer or anger AT someone is not
+            reply = {"laugh": "k:skeptical", "smug": "k:annoyed", "anger": "k:worried"}.get(emo[0], face)
             acts.append({"who": other, "at": {"s": round(min(t1, t0 + 0.45 * (t1 - t0)), 2)},
-                         "face": face, "look": "cam"})
+                         "face": reply, "look": "cam"})
     # listeners breathe with a slow head tilt every few seconds (never a new face): a figure is never frozen,
     # and nothing flickers
     for who in cast:

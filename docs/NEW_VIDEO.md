@@ -20,6 +20,7 @@ The label in brackets picks the character:
 | `mother`, `mom` | woman |
 | `kid`, `boy`, `child`, `nephew` | child |
 | `hero` | standard adult |
+| `friend`, `buddy`, `elder` | an older man (a second man who is not the `owner`) |
 | `narrator` | voice only, nobody extra on stage |
 
 Add a role word to the label to set the costume: `scientist`, `merchant`, `fisherman`, `doctor`,
@@ -86,6 +87,17 @@ Words in the sentences choose the **place** and the **prop in the hand**:
 
 English words match at the start of a word (`pen` no longer fires inside "opened").
 Bangla words match anywhere in the word, because Bangla adds endings.
+
+### Write it like Rick (references/reports/RICK_SCRIPT_PATTERN_2026-11-13.md)
+
+- About 200-220 words, about 15 sentences of about 12 words: 55-67 s of voice.
+- Sentence 1 is the strange act with one odd exact detail ("a man opened his newspaper and read that he had died").
+- Past tense for that sentence, present tense after it.
+- No names or dates in the voice: "a man", "a chemist", "his friend". Describe the hero object, name it only in the payoff.
+- One mocker with one joke to the hero's face.
+- "You see" either right after the hook (explains the world) or near the end (explains the trick), never in the middle.
+- The last line is the answer, then stop. No moral.
+- Full worked example with labels: `docs/example_story_nobel.txt`.
 
 ## 2. Make the voice
 
