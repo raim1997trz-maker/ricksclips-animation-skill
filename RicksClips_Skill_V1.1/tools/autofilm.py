@@ -35,6 +35,7 @@ PLACE_WORDS = [
     (("ঘর", "বাসা", "বাড়ি", "কামরা", "গুহা", "ঘরে", "home", "house", "room", "cave", "den", "hut"), "room", "warm"),
     (("অফিস", "দফতর", "আদালত", "দরবার", "রাজপ্রাসাদ", "প্রাসাদ", "সভা", "office", "court", "palace", "throne", "chamber"), "office", "royal"),
     (("রান্নাঘর", "রান্না", "হেঁশেল", "kitchen", "cook", "hearth"), "kitchen", "warm"),
+    (("ল্যাব", "গবেষণাগার", "পরীক্ষাগার", "কারখানা", "lab", "laboratory", "workshop", "factory", "experiment", "radar", "engineer", "inventor"), "lab", "cool"),
     (("স্কুল", "ক্লাস", "শ্রেণি", "মাদ্রাসা", "বিদ্যালয়", "school", "class", "college", "lesson"), "class", "cool"),
     (("রাস্তা", "পথ", "মোড়", "চত্বর", "গলি", "street", "road", "square", "alley", "lane"), "street", "cool"),
     (("স্টেশন", "রেল", "ট্রেন", "প্লাটফর্ম", "station", "train", "platform", "railway"), "station", "cool"),
@@ -90,6 +91,13 @@ PROP_WORDS = [
     (("ভাত", "খাবার", "food", "rice", "bowl"), "bowl", "bowl"),
     (("চা", "tea", "cup"), "tea", "cup"),
     (("মাছ", "fish", "মৎস্য"), "fish", "fish"),
+    (("চকলেট", "chocolate", "candy"), "chocolate", "chocolate"),
+    (("পপকর্ন", "ভুট্টা", "popcorn", "corn", "kernel"), "popcorn", "popcorn"),
+    (("রুটি", "পাউরুটি", "bread", "loaf", "bun"), "bread", "bread"),
+    (("ফ্লাস্ক", "টেস্টটিউব", "flask", "beaker", "test tube", "potion"), "flask", "flask"),
+    (("আপেল", "ফল", "apple", "fruit"), "apple", "apple"),
+    (("চাবি", "key"), "key", "key"),
+    (("ঘড়ি", "watch"), "watch", "watch"),
 ]
 
 FACES = [
@@ -181,16 +189,28 @@ def fit_to_sentences(words, sentences):
     return bounds
 
 
+def key_at(low, key):
+    """Where a lexicon key starts in the lower-cased text, or -1.
+    Latin keys must start a word ("pen" must not fire inside "opened", "lab" inside "collaborate");
+    endings are free so plurals and verb forms still match. Bangla keys stay substrings, because
+    Bangla glues case endings and particles onto the word."""
+    k = key.lower()
+    if k.isascii():
+        m = re.search(r"(?<![a-z0-9])" + re.escape(k), low)
+        return m.start() if m else -1
+    return low.find(k)
+
+
 def has(text, keys):
     low = text.lower()
-    return any(k.lower() in low for k in keys)
+    return any(key_at(low, k) >= 0 for k in keys)
 
 
 def find_first(text, table):
     low = text.lower(); best = None
     for row in table:
         for k in row[0]:
-            i = low.find(k.lower())
+            i = key_at(low, k)
             if i >= 0 and (best is None or i < best[0]):
                 best = (i, row)
     return best[1] if best else None
@@ -218,7 +238,7 @@ def analyse(sentences):
     return rows
 
 
-def build_cast(rows):
+def build_cast(rows, size=3):
     counts = {}
     for r in rows:
         if r["cast"]:
@@ -236,13 +256,13 @@ def build_cast(rows):
             chosen.append((puppet, height))
     defaults = [("form:standard", 1.70), ("form:lady", 1.60), ("form:kid", 1.20), ("form:dad", 1.70)]
     for d in defaults:
-        if len(chosen) >= 3:
+        if len(chosen) >= size:
             break
         if all(p != d[0] for p, _ in chosen):
             chosen.append(d)
     names = ["hero", "partner", "other"]
     cast = {}
-    for (puppet, height), nm in zip(chosen[:3], names):
+    for (puppet, height), nm in zip(chosen[:size], names):
         cast[nm] = {"puppet": puppet, "height": height,
                     "heads_tall": 2.4 if height <= 1.3 else 2.8,
                     "head_aspect": HEAD_ASPECT}
@@ -307,6 +327,9 @@ def layout_for(kind, palette, seed, variant=0):
     elif kind == "kitchen":
         F = [dict(kind="stove", at=[-2.4, 2.9], rot=0), dict(kind="counter", at=[1.0, 3.0], rot=0),
              dict(kind="table", at=[1.8, 2.15], rot=0), dict(kind="shelf", at=[-3.2, 2.35], rot=0)]
+    elif kind == "lab":
+        F = [dict(kind="machine", at=[-2.3, 2.95], rot=0), dict(kind="lab_bench", at=[1.6, 2.9], rot=0),
+             dict(kind="shelf", at=[3.3, 2.4], rot=0), dict(kind="lamp", at=[-3.6, 1.6])]
     elif kind == "class":
         F = [dict(kind="blackboard", at=[0.0, 3.35]), dict(kind="desk", at=[-1.8, 2.65], rot=0),
              dict(kind="chair", at=[-1.8, 3.15], rot=0), dict(kind="bench", at=[1.7, 2.55], rot=0)]
@@ -321,7 +344,7 @@ def layout_for(kind, palette, seed, variant=0):
         F = F[1:] if len(F) > 2 else F
         for i, f in enumerate(F):
             f["at"] = [f["at"][0] * 0.8, f["at"][1] + 0.1 * (i % 2)]
-    if kind in ("room", "office", "kitchen", "class", "shop"):
+    if kind in ("room", "office", "kitchen", "class", "shop", "lab"):
         F.append(dict(kind="rug", at=[0.0, -0.30]))          # something under the camera's feet in a wide shot
     F = clear_stage(F, kind)
     layout = {"kind": kind, "palette": palette, "size": [W, D], "door": door,
@@ -331,7 +354,7 @@ def layout_for(kind, palette, seed, variant=0):
 
 FEATURES = {
     "room": ("window", "back"), "shop": ("counter", "counter"), "market": ("stall", "stall"),
-    "office": ("desk", "desk"), "kitchen": ("stove", "stove"), "class": ("board", "board"),
+    "office": ("desk", "desk"), "kitchen": ("stove", "stove"), "lab": ("machine", "machine"), "class": ("board", "board"),
     "street": ("street", "street"), "field": ("field", "field"), "station": ("clock", "clock"),
 }
 
@@ -349,6 +372,8 @@ def feature_point(kind, layout):
         return [0.3, 2.85, 0.80, "desk"]
     if kind == "kitchen":
         return [-2.4, 2.9, 0.90, "stove"]
+    if kind == "lab":
+        return [-2.3, 2.95, 1.30, "machine"]
     if kind == "class":
         return [0.0, 3.3, 1.65, "board"]
     if kind == "street":
@@ -885,6 +910,7 @@ def main():
     ap.add_argument("--reuse-cast", action="store_true", help="use the existing character library instead of drawing new cast from the script")
     ap.add_argument("--title", default=None)
     ap.add_argument("--lang", default="bn")
+    ap.add_argument("--cast-size", type=int, default=3, help="2 or 3 bodies on stage; 2 stops a filler character the script never names")
     ap.add_argument("--force", action="store_true", help="overwrite an existing film.json")
     a = ap.parse_args()
 
@@ -941,7 +967,7 @@ def main():
         if i < len(timed):
             r["speaker"] = timed[i]["speaker"]
             r["stamp"] = timed[i]["t"]
-    cast = build_cast(rows)
+    cast = build_cast(rows, size=max(2, min(3, a.cast_size)))
     title = a.title or (sents[0][:58] + ("..." if len(sents[0]) > 58 else ""))
     if not a.reuse_cast:
         import gen_cast

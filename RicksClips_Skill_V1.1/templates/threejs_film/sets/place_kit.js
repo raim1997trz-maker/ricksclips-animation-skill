@@ -6,7 +6,7 @@
 // camera). Every mesh is named and role-tagged so the Blender look pass can read it.
 //
 // layout = {
-//   kind: 'room' | 'shop' | 'office' | 'kitchen' | 'class' | 'street' | 'market' | 'field' | 'station',
+//   kind: 'room' | 'shop' | 'office' | 'kitchen' | 'class' | 'lab' | 'street' | 'market' | 'field' | 'station',
 //   palette: 'warm' | 'cool' | 'earth' | 'night' | 'royal',
 //   size: [width, depth],                                  // default per kind
 //   door: 'back' | 'left' | 'right' | 'none',
@@ -78,7 +78,7 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
 
   // ---------------------------------------------------------------- shells
   const wallH = 3.2;
-  const indoor = ['room', 'shop', 'office', 'kitchen', 'class'].includes(kind);
+  const indoor = ['room', 'shop', 'office', 'kitchen', 'class', 'lab'].includes(kind);
   if (indoor) {
     const backY = D / 2;
     box('wall_back', 'plaster', W, .35, wallH, [0, backY, 0], P.wall, { cast: false });
@@ -226,6 +226,27 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
       for (let j = 0; j < 3; j++) flat('tree_leaf', 'foliage', new THREE.CircleGeometry(1.05 - j * .18, 12), P.leaf, [x, y, 2.1 + j * .5]);
       anchor('tree', [x, y - .5, 1.0]);
     },
+    lab_bench: (x, y, rot) => {   // lab / workshop bench: top, cabinet, glassware that catches the light
+      box('lab_bench_top', 'stone', 2.2, .8, .08, [x, y, .88], '#2e3338', { mat: 'plaster', rot });
+      box('lab_bench_body', 'wood', 2.1, .72, .88, [x, y, 0], P.trim, { mat: 'plywood', rot });
+      const glass = ['#6fd3c4', '#f2b13c', '#e0453a', '#7aa9e8'];
+      for (let k = 0; k < 4; k++) {
+        const gx = x - .75 + k * .5;
+        cyl('lab_flask', 'glass', .1, .1, [gx, y - .05, .96], '#dfe9ee', { seg: 12, r2: .1 });
+        flat('lab_liquid', 'lamp', new THREE.SphereGeometry(.1, 10, 8), glass[k], [gx, y - .05, 1.04]);
+        cyl('lab_neck', 'glass', .03, .2, [gx, y - .05, 1.12], '#dfe9ee', { seg: 8 });
+      }
+      anchor('lab_bench', [x, y - .55, .95]);
+    },
+    machine: (x, y, rot) => {     // a big hero machine (radar set, generator, early computer): body, glowing screen, dials, lamps
+      box('machine_body', 'metal', 1.6, .8, 2.0, [x, y, 0], P.metal, { mat: 'metal', rot });
+      box('machine_panel', 'metal', 1.4, .06, 1.1, [x, y - .42, .7], '#3a4048', { rot });
+      flat('machine_screen', 'lamp', new THREE.PlaneGeometry(.62, .42), '#7dffb2', [x - .3, y - .46, 1.42]);
+      for (let k = 0; k < 3; k++) flat('machine_dial', 'lamp', new THREE.CircleGeometry(.09, 16), ['#ffd36b', '#ff7a5c', '#8fd3ff'][k], [x + .2 + k * .2, y - .46, 1.5], { rot: [0, 0, 0] });
+      for (let k = 0; k < 4; k++) flat('machine_lamp', 'lamp', new THREE.SphereGeometry(.045, 8, 6), k % 2 ? '#ff5c4a' : '#7dffb2', [x - .45 + k * .3, y - .46, .95]);
+      cyl('machine_tube', 'metal', .16, .5, [x + .5, y, 2.0], '#b87333', { seg: 14 });
+      anchor('machine', [x, y - .7, 1.3]);
+    },
     fence: (x, y) => {
       for (let k = 0; k < 6; k++) box('fence_post', 'wood', .1, .1, .9, [x - 2.5 + k, y, 0], P.trim, { cast: false });
       box('fence_rail', 'wood', 5.2, .08, .12, [x, y, .55], P.trim, { cast: false });
@@ -304,6 +325,7 @@ function defaultFurniture(kind) {
     office: ['desk', 'chair', 'cupboard', 'plant', 'lamp'],
     kitchen: ['stove', 'counter', 'table', 'shelf', 'crate'],
     class: ['blackboard', 'desk', 'chair', 'bench'],
+    lab: ['machine', 'lab_bench', 'shelf', 'lamp'],
     street: ['lamp', 'bench', 'crate'],
     market: ['stall', 'stall', 'crate', 'sacks'],
     field: ['tree', 'fence'],
@@ -313,4 +335,4 @@ function defaultFurniture(kind) {
 
 function round3(v) { return Math.round(v * 1000) / 1000; }
 
-export const KINDS = ['room', 'shop', 'office', 'kitchen', 'class', 'street', 'market', 'field', 'station'];
+export const KINDS = ['room', 'shop', 'office', 'kitchen', 'class', 'lab', 'street', 'market', 'field', 'station'];

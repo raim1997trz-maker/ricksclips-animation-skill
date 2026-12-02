@@ -126,6 +126,7 @@ and `tools/gen_cast.py` are also callable on their own.
 | doc | what |
 |---|---|
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | how the pipeline works, `film.json` schema, gates, kits, extension points |
+| [`docs/NEW_VIDEO.md`](docs/NEW_VIDEO.md) | a new video in one command: script with speakers + voice + word times → storyboard + animatic |
 | [`docs/PIPELINE.md`](docs/PIPELINE.md) | runbook: audio → words → plan → gates → storyboard → animatic → final |
 | [`docs/EPISODES.md`](docs/EPISODES.md) | episode index and status |
 | [`RicksClips_Skill_V1.1/START_HERE.md`](RicksClips_Skill_V1.1/START_HERE.md) | the original read order for the AI crew |
