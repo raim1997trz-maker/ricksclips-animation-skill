@@ -945,6 +945,26 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
                     rpos, raim = cam_for("M", stage[who], H)
                     make({"s": round(back, 2)}, "M", who, rpos, raim, lens=30)
                 stations.sort(key=_station_time)
+        # a character's own words (in quotes) are said ON camera: a medium on the speaker just before them,
+        # and nothing else moves the camera from a second before to a second after
+        for gi, (i, r, p) in enumerate(t):
+            qm = re.search(r'"([^"]+)"|\u201c([^\u201d]+)\u201d', r["text"])
+            if not qm:
+                continue
+            a_, b_ = spans[i]
+            qa = a_ + len(words_of(r["text"][:qm.start()]))
+            tq = round(max(words[a_]["s"], words[min(qa, b_)]["s"] - 0.35), 2)
+            who = r["who"]; H = cast[who]["height"] + lift[who]
+            qpos, qaim = cam_for("M", stage[who], H)
+            qb_ = min(b_, qa + len(words_of(qm.group(1) or qm.group(2))) - 1); q_end = words[qb_]["e"]
+            # nothing may arrive, or start travelling, while the character speaks: the next station waits until the words end
+            keep = [x for x in stations if not (tq - 1.0 < _station_time(x) < q_end + 1.4) or x["framing"] == "P" and _station_time(x) <= tq - 0.6]
+            stations[:] = keep
+            q = {"at": {"s": tq}, "pos": qpos, "aim": qaim, "lens": 30, "subject": who, "framing": "M",
+                 "shows": [who], "hold": 0.5, "travel": 0.9, "_quote": True, "_qend": q_end}
+            meta[id(q)] = (stage[who], H, p, who)
+            stations.append(q); stations.sort(key=_station_time)
+
         # every new place opens on the place itself, then ONE long flowing move carries the camera to the
         # character: the viewer learns where we are before the face, and the film gets its long travels
         if establish and stations and stations[0]["framing"] not in ("P", "O") and t[0][2].get("new_kind", True):   # a place that opens on its object needs no second opener
@@ -980,7 +1000,7 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
                 sub, H_, p_, who_ = meta[id(stations[j])]
                 stations[j]["pos"], stations[j]["aim"] = cam_for("M", sub, H_)
                 stations[j]["framing"] = "M"; stations[j]["subject"] = who_; stations[j]["lens"] = 30
-            if (stations[j]["framing"] not in ("O", "P")
+            if (stations[j]["framing"] not in ("O", "P") and not stations[j].get("_quote")
                     and _station_time(stations[j]) - _station_time(stations[j - 1]) < 0.9):
                 del stations[j]; continue                 # two stations closer than 0.9 s: the second is a jump, not a beat
             if stations[j - 1]["framing"] in ("O", "P"):
@@ -1007,6 +1027,7 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
             dist = math.dist(st["pos"], stations[j - 1]["pos"]) + 0.6 * math.dist(st["aim"], stations[j - 1]["aim"])
             near = "O" in (st["framing"], stations[j - 1]["framing"])     # beside a small thing every cm is many pixels
             tv = max(tv, min(max(0.25, gap - 0.3), dist / (1.0 if near else 2.0)))
+            st.pop("_quote", None)
             if st.pop("_establish", False):
                 tv = round(min(2.2, max(1.2, gap * 0.8)), 2)
             elif "P" in (st["framing"], stations[j - 1]["framing"]):
@@ -1015,8 +1036,13 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
                 tv = max(tv, round(min(max(0.3, gap - 0.35), max(0.7, gap * 0.5)), 2))    # to someone else: the lens swings across the stage
             elif st["framing"] == "O" or stations[j - 1]["framing"] == "O":
                 tv = max(tv, round(min(max(0.3, gap - 0.35), max(0.75, gap * 0.55)), 2))   # into and out of an insert: a real move, not a jump
+            pq = stations[j - 1].get("_qend")
+            if pq:                                        # the camera leaves a speaker only after the last word
+                tv = min(tv, max(0.35, cur_t - pq - 0.1))
             st["travel"] = round(tv, 2)
             st["hold"] = round(max(0.40, gap - tv - 0.05), 2)
+        for st in stations:
+            st.pop("_qend", None)
         # film_plan reads "hold" as the rest at THIS station before the NEXT one's travel starts: hold = gap to the next
         # minus the next travel (the old rule took the gap to the previous one, which ate the next travel)
         for j, st in enumerate(stations[:-1]):
