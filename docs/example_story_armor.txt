@@ -1,13 +1,14 @@
 [hero mathematician @airfield ^golden &airman7 ~smug !idea]: A man once told the army to put armor exactly where their planes had never been shot.
-[pilot gunner @airfield ^day &mechanic6 ~proud !inspect]: You see, every bomber that came back from a raid was full of bullet holes. In the wings, in the tail, all over the body.
+[pilot gunner @fuselage ~fear !backaway]: You see, every bomber that came back from a raid was full of bullet holes.
+[pilot gunner @sky ^day ~fear]: In the wings, in the tail, all over the body.
 [owner general @warroom &officer5 ~proud]: The generals marked every hole on a big chart and made a simple plan. "Armor where the holes are!"
 [hero mathematician @warroom ~curious !inspect]: But a quiet mathematician looked at the same chart and noticed something strange.
 [hero mathematician @warroom ~confused]: The engines were almost clean. Hardly a single hole.
 [owner general @warroom &officer5 ~laugh]: The generals laughed. "Lucky engines!"
 [hero mathematician @class ^evening ~smug !write]: So he asked one question. Where are the planes that didn't come back?
 [pilot gunner @airfield ^night &airman6 ~sad !wait]: Every night, the crews stood on the runway and counted the planes, and some never landed.
-[hero mathematician @airfield ^night ~sad]: Those were the ones hit in the engines. One bullet there, and the plane never made it home.
+[hero mathematician @sky ^golden ~sad]: Those were the ones hit in the engines. One bullet there, and the plane never made it home.
 [hero mathematician @airfield ^day &airman5 ~proud]: The holes on the planes that returned only showed where a bomber could be hit and still fly.
 [pilot gunner @airfield ^day &mechanic6 ~happy !build]: So the army armored the engines, the one place with no holes at all.
-[pilot gunner @airfield ^golden &airman8 ~happy !celebrate]: And more crews started coming home.
+[pilot gunner @sky ^golden ~happy]: And more crews started coming home.
 [hero mathematician @airfield ^golden ~smug]: The planes that taught him the most were the ones nobody ever saw again.

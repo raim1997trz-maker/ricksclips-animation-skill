@@ -30,6 +30,8 @@ HEAD_ASPECT = 0.95
 
 # --------------------------------------------------------------------------- lexicons
 PLACE_WORDS = [
+    (("sky", "in the air", "mid-air"), "sky", "cool"),
+    (("fuselage", "gunner seat", "inside the bomber"), "gunner", "night"),
     (("airfield", "airbase", "runway", "air base", "hangar"), "airfield", "cool"),
     (("war room", "warroom", "headquarters", "map room"), "warroom", "warm"),
     (("palace", "throne", "royal court", "versailles"), "palace", "royal"),
@@ -497,11 +499,11 @@ def build_cast(rows, size=3):
 
 
 # --------------------------------------------------------------------------- sets (data)
-SIZES = {"airfield": [28, 26], "warroom": [11, 8], "palace": [14, 11], "prison": [7, 6], "village": [24, 22], "street": [22, 22], "field": [24, 22], "station": [16, 20], "market": [14, 10], "hospital": [22, 24], "graveyard": [26, 24],
+SIZES = {"sky": [40, 40], "gunner": [4, 12], "airfield": [28, 26], "warroom": [11, 8], "palace": [14, 11], "prison": [7, 6], "village": [24, 22], "street": [22, 22], "field": [24, 22], "station": [16, 20], "market": [14, 10], "hospital": [22, 24], "graveyard": [26, 24],
          "ward": [13, 9], "hall": [12, 10]}
 OUTDOOR = ("street", "field", "station", "market", "hospital", "graveyard", "village", "airfield")
 SET_KINDS = ("room", "shop", "office", "kitchen", "class", "lab", "street", "market", "field", "station",
-             "ward", "morgue", "hall", "hospital", "graveyard", "palace", "prison", "village", "airfield", "warroom")
+             "ward", "morgue", "hall", "hospital", "graveyard", "palace", "prison", "village", "airfield", "warroom", "sky", "gunner")
 
 
 def clear_stage(furniture, kind):
@@ -578,6 +580,9 @@ def layout_for(kind, palette, seed, variant=0):
         F = []
     elif kind == "airfield":   # the bomber, tower and hangar are built by the set itself
         F = []
+    elif kind in ("sky", "gunner"):   # action in the air: everything is built (and animated) by the set
+        F = []
+        door = "none"
     elif kind == "warroom":    # the hole chart on the back wall and a map table are built by the set
         F = []
         door = "none"
@@ -589,7 +594,7 @@ def layout_for(kind, palette, seed, variant=0):
             f["at"] = [f["at"][0] * 0.8, f["at"][1] + 0.1 * (i % 2)]
     if kind in ("room", "office", "kitchen", "class", "shop", "lab", "hall"):
         F.append(dict(kind="rug", at=[0.0, -0.30]))          # something under the camera's feet in a wide shot
-    if kind not in ("ward", "hall", "palace", "warroom", "airfield"):
+    if kind not in ("ward", "hall", "palace", "warroom", "airfield", "sky", "gunner"):
         F = clear_stage(F, kind)
     layout = {"kind": kind, "palette": palette, "size": [W, D], "door": door,
               "furniture": F, "seed": seed, "goods": "fruit" if kind == "market" else "jars"}
@@ -602,7 +607,7 @@ FEATURES = {
     "street": ("street", "street"), "field": ("field", "field"), "station": ("clock", "clock"),
     "ward": ("bed", "bed"), "morgue": ("autopsy_table", "autopsy_table"), "hall": ("tiers", "tiers"),
     "hospital": ("facade", "facade"), "graveyard": ("graves", "graves"),
-    "airfield": ("bomber", "bomber"), "warroom": ("map", "map"), "palace": ("throne", "throne"), "prison": ("cell", "cell"), "village": ("village", "village"),
+    "sky": ("bomber", "bomber"), "gunner": ("gun", "gun"), "airfield": ("bomber", "bomber"), "warroom": ("map", "map"), "palace": ("throne", "throne"), "prison": ("cell", "cell"), "village": ("village", "village"),
 }
 
 
@@ -639,6 +644,10 @@ def feature_point(kind, layout):
         return [0.0, layout["size"][1] / 2 - 4.0, 2.40, "facade"]
     if kind == "graveyard":
         return [-2.8, 3.2, 0.70, "graves"]
+    if kind == "sky":
+        return [0.0, 3.2, 1.25, "bomber"]
+    if kind == "gunner":
+        return [-0.7, 2.6, 1.40, "gun"]
     if kind == "airfield":
         return [-1.0, 4.8, 1.80, "bomber"]
     if kind == "warroom":
@@ -713,7 +722,7 @@ LIGHT_CYCLE = {"lab": ["lab", "night", "lab"], "room": ["interior", "evening", "
                "station": ["golden", "day", "night"], "market": ["day", "golden", "morning"],
                "ward": ["morning", "interior", "evening"], "morgue": ["lab", "night", "lab"], "hall": ["golden", "interior", "evening"],
                "hospital": ["morning", "golden", "night", "day"], "graveyard": ["golden", "evening", "night"],
-               "airfield": ["day", "golden", "morning"], "warroom": ["interior", "evening", "interior"], "palace": ["golden", "interior", "evening"], "prison": ["night", "evening", "night"], "village": ["day", "morning", "golden"]}
+               "sky": ["day", "golden", "day"], "gunner": ["interior", "interior", "night"], "airfield": ["day", "golden", "morning"], "warroom": ["interior", "evening", "interior"], "palace": ["golden", "interior", "evening"], "prison": ["night", "evening", "night"], "village": ["day", "morning", "golden"]}
 CROP_WORDS = ("potato", "potatoes", "vegetable", "harvest", "crop")
 ARMY_WORDS = ("army", "armies", "soldier", "war", "battle", "front", "সৈন্য", "যুদ্ধ")
 
@@ -747,6 +756,10 @@ def build_beat_places(rows, seq, cast=None, per=2, cap=16):
             cur["layout"]["camp"] = True
         if k == "field" and crop:
             cur["layout"]["crop"] = True
+        if k == "sky" and has(r["text"], ("engine", "bullet there", "never made it", "shot down", "on fire")):
+            cur["layout"]["engineHit"] = True          # a hit engine burns and the plane goes down
+        if k == "sky" and has(r["text"], ("coming home", "came home", "formation", "flew home")):
+            cur["layout"]["formation"] = True          # no flak, no holes: the bombers fly home together
         if k == "warroom" and has(r["text"], ("engine", "clean", "no holes", "untouched")):
             cur["layout"]["circles"] = True          # the engines get circled once someone notices them
         last_kind = k
@@ -765,7 +778,7 @@ def build_beat_places(rows, seq, cast=None, per=2, cap=16):
 
 
 HOSPITAL_WORDS = ("ward", "hospital", "mothers", "patient", "nurse", "clinic", "হাসপাতাল")
-INDOOR = ("room", "shop", "office", "kitchen", "class", "lab", "ward", "morgue", "hall", "palace", "prison", "warroom")
+INDOOR = ("room", "shop", "office", "kitchen", "class", "lab", "ward", "morgue", "hall", "palace", "prison", "warroom", "gunner")
 DRESS = {   # what makes a room read at first sight (Rick's sets are dense): extra makers per kind, beyond layout_for's furniture
     "lab": [("tiles", [0, 1.6], {"a": "#d9e2e6", "b": "#3a4a5a"}), ("pipes", [0, 3.2], {}), ("wall_shelf", [2.6, 3.17], {"z": 1.55}),
             ("pendant_lamp", [0.6, 1.6], {"color": "#d6ecff", "shade": "#2f3a46"}), ("pendant_lamp", [-2.4, 2.4], {"color": "#d6ecff"}), ("poster", [-0.9, 3.29], {"color": "#3e7fd2"})],
@@ -816,6 +829,8 @@ def dress_places(rows, row_places, all_places, cast):
         sy = STAGE_Y.get(kind, 0.65)
         slots = [[0.95, sy + 0.30], [-0.95, sy + 0.30], [1.75, sy + 0.95], [-1.75, sy + 0.95]]
         objs = list(dict.fromkeys(r["object"][0] for r, rp in zip(rows, row_places) if rp is p and r.get("object")))
+        if kind in ("sky", "gunner"):       # action in the air: the set itself is the object (holes, fire, flak)
+            objs = []
         p["objects"] = {}
         for k, ob in enumerate(objs[:4]):
             x, y = slots[k]
@@ -910,7 +925,8 @@ def cam_for(framing, subject, height, feature=None, deep=False, side=None, ang=0
     return pos, aim
 
 
-STAGE_Y = {"airfield": 1.10, "village": 1.10, "street": 1.30, "field": 1.10, "market": 1.15, "station": 1.10, "hospital": 1.30, "graveyard": 1.10}
+NO_CAST_KINDS = ("sky",)   # 2026-12: places where nobody stands on stage
+STAGE_Y = {"sky": 2.4, "gunner": 0.9, "airfield": 1.10, "village": 1.10, "street": 1.30, "field": 1.10, "market": 1.15, "station": 1.10, "hospital": 1.30, "graveyard": 1.10}
 SLOTS = {"hero": [0.00, 0.65], "partner": [-1.55, 1.30], "other": [1.55, 1.30], "fourth": [-1.9, 1.0], "fifth": [1.9, 1.0]}
 
 
@@ -949,7 +965,7 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
             if _r.get("cast"):
                 pres.update(nm for nm, c in cast.items() if c["puppet"] == _r["cast"][0])
         for _i, _r, _p in t:
-            presence_rows[_i] = pres or {"hero"}
+            presence_rows[_i] = set() if _p["kind"] in NO_CAST_KINDS else (pres or {"hero"})
 
     # ---- stage: fixed slots, so nobody walks through anybody; short characters stand on a step
     lift = {who: (0.24 if c["height"] < 1.5 else 0.0) for who, c in cast.items()}
@@ -1178,6 +1194,8 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
     # Who is in each take: the characters who speak or are named in its lines. The others leave the stage
     # (visible False) and come back when the story brings them back (visible True on their next take).
     def present_in(t):
+        if t[0][2]["kind"] in NO_CAST_KINDS:         # the plane in the sky is the whole picture
+            return set()
         pres = set()
         for _, r, _p in t:
             pres.add(r["who"])

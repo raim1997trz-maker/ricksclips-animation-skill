@@ -38,7 +38,7 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
   const { B2T, toon } = ctx;
   const P = PALETTES[layout.palette] || PALETTES.warm;
   const kind = layout.kind || 'room';
-  const [W, D] = layout.size || ({ street: [20, 26], field: [26, 24], station: [16, 22], hospital: [22, 24], graveyard: [26, 24], ward: [13, 9], hall: [12, 10], palace: [14, 11], prison: [7, 6], village: [24, 22], airfield: [28, 26], warroom: [11, 8] }[kind] || [9, 7]);
+  const [W, D] = layout.size || ({ street: [20, 26], field: [26, 24], station: [16, 22], hospital: [22, 24], graveyard: [26, 24], ward: [13, 9], hall: [12, 10], palace: [14, 11], prison: [7, 6], village: [24, 22], airfield: [28, 26], warroom: [11, 8], sky: [40, 40], gunner: [4, 12] }[kind] || [9, 7]);
   const anchors = {}; const n = {};
   const rnd = (i, lo, hi) => { const x = Math.sin((layout.seed || 1) * 12.9898 + i * 78.233) * 43758.5453; return lo + (hi - lo) * (x - Math.floor(x)); };
 
@@ -93,7 +93,8 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
   const anchor = (name, p) => { anchors[name] = [round3(p[0]), round3(p[1]), round3(p[2])]; };
 
   // ---------------------------------------------------------------- ground
-  if (OUT.includes(kind) && kind !== 'market') {   // village and field: grass
+  if (kind === 'sky' || kind === 'gunner') {        // 2026-12: no ground in the air; the gunner's cabin builds its own floor
+  } else if (OUT.includes(kind) && kind !== 'market') {   // village and field: grass
     box('ground', 'ground', W, D, .2, [0, D / 2 - 2, -.2], kind === 'field' || kind === 'graveyard' || kind === 'village' || kind === 'airfield' ? '#7f9a5a' : '#9a948a', { cast: false, mat: 'gravel' });
   } else {
     box('floor', 'stone', W, D, .2, [0, D / 2 - 1.4, -.2], P.floor, { cast: false, mat: 'plaster' });
@@ -824,6 +825,94 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
 
 
 
+
+  // ---------------------------------------------------------------- action in the air (2026-12): animated by the place's own clock
+  const anims = [];                                  // fns (lt, t) called every frame with the time since this place came on screen
+  const additive = (col, op) => new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
+  const soft = (col, op) => new THREE.MeshLambertMaterial({ color: col, transparent: true, opacity: op, depthWrite: false });
+  const groupFrom = (i0, name, pivot = null, sc = 1) => { const g = new THREE.Group(); g.name = name; const moved = scene.children.slice(i0); for (const m of moved) { if (pivot) m.position.sub(pivot); g.add(m); } if (pivot) g.position.copy(pivot); g.scale.setScalar(sc); g.userData.home = g.position.clone(); scene.add(g); return g; };
+  const ballistic = (seed) => (i, lo, hi) => rnd(seed * 97 + i, lo, hi);
+  if (kind === 'sky') {
+    const night = (ctx.place && ctx.place.light) === 'night';
+    // the cloud floor far below and cloud banks racing past at flight level
+    const cloudMat = new THREE.MeshLambertMaterial({ color: night ? '#5a6688' : '#ffffff' });
+    const floor = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 2), cloudMat, 260), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Sv = new THREE.Vector3();
+    for (let i = 0; i < 260; i++) { const r = rnd(i + 1, 4, 13); M.compose(B2T([rnd(i + 300, -140, 140), rnd(i + 600, -20, 260), -38 + rnd(i + 900, -4, 3)]), Q, Sv.set(r * 1.8, r * .7, r * 1.6)); floor.setMatrixAt(i, M); }
+    floor.name = 'cloud_floor'; scene.add(floor);
+    const banks = [];
+    for (let k = 0; k < 9; k++) { const g = new THREE.Group(); for (let j = 0; j < 7; j++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 2), cloudMat); const r = rnd(k * 10 + j, 1.2, 2.6); m.scale.set(r * 1.5, r, r * 1.2); m.position.set(rnd(k * 20 + j, -3, 3), rnd(k * 30 + j, -.8, .8), rnd(k * 40 + j, -2, 2)); g.add(m); }
+      g.scale.setScalar(.45); g.userData = { x: (k % 2 ? 1 : -1) * rnd(k + 50, 4.5, 10), z: rnd(k + 60, -3.5, 1.5), y0: rnd(k + 70, 0, 40) }; scene.add(g); banks.push(g); }
+    anims.push(lt => { for (const g of banks) { const y = 30 - ((g.userData.y0 + lt * 7) % 40); g.position.copy(B2T([g.userData.x, y, g.userData.z])); } });
+    // our bomber, banking and bobbing; its holes appear one by one when the layout says so
+    const i0 = scene.children.length;
+    makers.bomber(0, 0, 0, { z: 0, holes: true });
+    const SC = .36, plane = groupFrom(i0, 'bomber_flying', B2T([0, 4.75, 0]), SC), holes = [];
+    plane.position.copy(B2T([0, 3.2, 1.25])); plane.userData.home = plane.position.clone(); plane.rotation.order = 'YXZ'; const yaw = layout.yaw ?? .5;
+    plane.traverse(o => { if (o.name === 'bullet_hole') holes.push(o); });
+    holes.sort((a, b) => a.id - b.id); const hrank = holes.map((h, i) => ({ h, at: rnd(i + 5000, 0, 1) })).sort((a, b) => a.at - b.at);
+    const props = []; plane.traverse(o => { if (o.name === 'bomber_prop_blade') props.push(o); });
+    const pivot = B2T([0, 5, .9]);
+    // escorts in formation, far out (no holes, smaller in the haze)
+    const escorts = [];
+    for (const [ex, ey, ez] of (layout.formation ? [[-4.5, 7.5, 2.2], [4.2, 9, 1.4], [-8, 14, 3.2], [8.5, 16, 2.6], [0, 20, 4]] : [[-6, 11, 2.6], [6.5, 14, 1.6], [-11, 22, 3.8]])) { const j0 = scene.children.length; makers.bomber(0, 0, 0, { z: 0, holes: false }); const e = groupFrom(j0, 'bomber_escort', B2T([0, 4.75, 0]), SC); e.position.copy(B2T([ex, ey, ez])); e.userData.home = e.position.clone(); e.rotation.y = layout.yaw ?? .5; escorts.push(e); }
+    // flak: a flash, then a black puff that grows and fades; tracers: hot streaks that zip past
+    const flak = [];
+    for (let k = 0; k < 16; k++) { const g = new THREE.Group(); const flash = new THREE.Mesh(new THREE.SphereGeometry(.9, 12, 10), additive('#ffb04a', 1)); const puff = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 2), soft(night ? '#14141a' : '#2a2a2e', .9));
+      g.add(flash, puff); g.visible = false; scene.add(g); g.scale.setScalar(.45); flak.push({ g, flash, puff, t0: .3 + k * .45 + rnd(k + 70, 0, .35), p: [rnd(k + 80, -5, 5), rnd(k + 90, 4, 14), rnd(k + 100, -.5, 4)] }); }
+    const tracers = [];
+    for (let k = 0; k < 14; k++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, 1.4, 6), additive('#ffd27a', 1)); m.visible = false; scene.add(m); tracers.push({ m, t0: .2 + k * .37, a: rnd(k + 120, -1, 1), y: rnd(k + 130, 0, 9) }); }
+    // a hit engine: fire at the cowling and a smoke trail streaming back
+    const hit = !!layout.engineHit, smoke = [];
+    const fire = new THREE.Group(); fire.visible = hit; plane.add(fire); const flames = [];
+    for (let k = 0; k < 7; k++) { const m = new THREE.Mesh(new THREE.ConeGeometry(.55 - k * .05, 3 + k * .6, 8), new THREE.MeshBasicMaterial({ color: k < 2 ? '#ffd23a' : k < 4 ? '#ff8a1a' : '#e8420e', transparent: true, opacity: .92, depthWrite: false, fog: false })); m.position.z = -.6 - k * .3; m.position.y = .5 + k * .15; m.renderOrder = 10 - k; m.position.x = (k % 2 ? .25 : -.25); fire.add(m); flames.push(m); }
+    const fireL = new THREE.PointLight('#ff8a2a', hit ? 14 : 0, 8, 1.6); fire.add(fireL);
+    fire.position.copy(B2T([-17 * .14, 3.3 - 2.1 - 4.75 + .8, -.1]));
+    if (hit) for (let k = 0; k < 40; k++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), soft('#3a3638', .75)); scene.add(m); smoke.push(m); }
+    const showHoles = layout.holesGrow !== false;
+    anims.push((lt, t) => {
+      const sink = hit ? Math.min(1, lt / 5) : 0;
+      plane.rotation.set(Math.sin(t * .9) * .03 - sink * .3, yaw, Math.sin(t * .6) * .06 + sink * .45); plane.position.copy(plane.userData.home); plane.position.y += Math.sin(t * 1.3) * .05 - sink * sink * 1.2;
+      for (const b of props) b.rotation.z += .9;
+      escorts.forEach((e, i) => { e.position.copy(e.userData.home); e.position.y += Math.sin(t * 1.1 + i) * .08; e.rotation.z = Math.sin(t * .7 + i) * .05; });
+      if (showHoles && !layout.formation) hrank.forEach(({ h, at }) => { h.visible = lt > .4 + at * 4.2; });
+      if (layout.formation) holes.forEach(h => { h.visible = false; });
+      for (const fk of flak) { if (layout.formation) { fk.g.visible = false; continue; } const k = ((lt - fk.t0) % 7.2 + 7.2) % 7.2; fk.g.visible = lt > fk.t0 && k < 2.6; if (!fk.g.visible) continue;
+        fk.g.position.copy(B2T(fk.p)); fk.flash.visible = k < .18; fk.flash.scale.setScalar(.6 + k * 6); const s = .5 + Math.min(1.6, k * 1.4); fk.puff.scale.set(s * 1.3, s, s * 1.2); fk.puff.material.opacity = Math.max(0, .9 - k * .32); }
+      for (const tr of tracers) { if (layout.formation) { tr.m.visible = false; continue; } const k = ((lt - tr.t0) % 5.1 + 5.1) % 5.1; tr.m.visible = lt > tr.t0 && k < .35; if (!tr.m.visible) continue;
+        const u = k / .35, x = -7 + 14 * u, y = 3 + tr.y * .6 + tr.a * 2 * u, z = 1.2 + tr.a - u * tr.a * .5; tr.m.position.copy(B2T([x, y, z])); tr.m.rotation.set(0, 0, Math.PI / 2 + tr.a * .25); }
+      if (hit) { flames.forEach((m, i) => { m.rotation.x = -Math.PI / 2 + .75 + .1 * Math.sin(t * 7 + i); m.rotation.z = (i % 2 ? .25 : -.25); m.scale.set(1, .75 + .35 * Math.sin(t * 29 + i * 1.7) + .15 * Math.sin(t * 13 + i), 1); }); fireL.intensity = 3.5 + 1.5 * Math.sin(t * 23); const fw = new THREE.Vector3(), tw = new THREE.Vector3(); fire.getWorldPosition(fw); plane.localToWorld(tw.copy(B2T([-17 * .14, 3.3 - 2.1 - 4.75 + 12, -.1]))); tw.sub(fw).normalize();
+        smoke.forEach((m, i) => { const a = ((lt * 2.2 + i * .25) % 10); m.position.copy(fw).addScaledVector(tw, a * .55); m.position.x += Math.sin(i * 2.3) * .05 * a; m.position.y += a * .06; m.scale.setScalar(.08 + a * .07); m.material.opacity = Math.max(0, .85 - a * .085); }); }
+    });
+    anchor('bomber', [0, 3.2, 1.25]); anchor('sky', [0, 3.2, 1.25]);
+  }
+  if (kind === 'gunner') {                            // inside the bomber's waist: ribs, a gun at an open window, and bullets punching through with beams of light
+    const R0 = 2.6, len = 13, mat = new THREE.MeshLambertMaterial({ color: '#7d8670', side: THREE.BackSide });
+    const shell = new THREE.Mesh(new THREE.CylinderGeometry(R0, R0, len, 28, 1, true), mat); shell.rotation.x = Math.PI / 2; shell.position.copy(B2T([0, len / 2 - 2.2, 1.2])); add(shell, 'fuselage_shell', 'metal');
+    box('cabin_floor', 'wood', 1.6, len, .1, [0, len / 2 - 2.2, -.1], '#6a5a40');
+    for (let k = 0; k < 14; k++) { const rib = new THREE.Mesh(new THREE.TorusGeometry(R0 - .05, .06, 6, 28), toon('#5f6854')); rib.position.copy(B2T([0, -2 + k * .85, 1.2])); add(rib, 'fuselage_rib', 'metal'); }
+    for (const sx of [-1, 1]) for (let k = 0; k < 3; k++) box('stringer', 'metal', .05, len, .05, [sx * (R0 - .1) * Math.cos(.4 + k * .45), len / 2 - 2.2, 1.2 + (R0 - .1) * Math.sin(.4 + k * .45)], '#5a6350');
+    // the waist window: a bright square of sky with a heavy gun on its mount
+    const wy = 2.6; flat('waist_window_sky', 'lamp', new THREE.PlaneGeometry(1.3, .9), (ctx.place && ctx.place.light) === 'night' ? '#2a3660' : '#bfe0ff', [-R0 + .15, wy, 1.6], { rot: [0, Math.PI / 2, 0] });
+    const gun = new THREE.Mesh(new THREE.CylinderGeometry(.05, .07, 1.6, 8), toon('#26282a')); gun.rotation.z = Math.PI / 2; gun.position.copy(B2T([-R0 + .7, wy, 1.45])); add(gun, 'waist_gun', 'metal');
+    box('gun_body', 'metal', .5, .2, .25, [-R0 + 1.45, wy, 1.33], '#2e3032'); box('gun_mount', 'metal', .08, .08, .7, [-R0 + 1.5, wy, .7], '#3a3c3e');
+    for (let k = 0; k < 3; k++) box('ammo_box', 'metal', .45, .3, .3, [R0 - .7, 1.4 + k * .5, 0], '#4f5a3a');
+    for (let k = 0; k < 5; k++) box('oxygen_bottle', 'metal', .16, .16, .5, [R0 - .55, 3.6 + k * .25, .5], '#c9a227');
+    const bulb = new THREE.PointLight('#ffcf8a', 2.2, 7, 1.6); bulb.position.copy(B2T([0, 1.5, 2.6])); scene.add(bulb);
+    // bullets punch through the skin: a bright hole and a beam of daylight across the dusty cabin
+    const shots = [];
+    for (let k = 0; k < 18; k++) {
+      const side = k % 2 ? 1 : -1, a = rnd(k + 10, .1, 1.1), y = rnd(k + 20, -.5, 6.5), hx = side * (R0 - .04) * Math.cos(a), hz = 1.2 + (R0 - .04) * Math.sin(a);
+      const dot = new THREE.Mesh(new THREE.CircleGeometry(.05, 10), new THREE.MeshBasicMaterial({ color: '#fffbe8', fog: false })); dot.position.copy(B2T([hx, y, hz])); dot.lookAt(B2T([0, y, 1.2])); dot.visible = false; scene.add(dot);
+      const beamL = 4.2, beam = new THREE.Mesh(new THREE.CylinderGeometry(.015, .07, beamL, 8, 1, true), additive('#fff0c8', .14));
+      const to = new THREE.Vector3(-hx * .9, rnd(k + 30, -1.2, 1.2), -1.0).normalize(); const from = B2T([hx, y, hz]); const dir3 = B2T([to.x, to.y, to.z]).sub(B2T([0, 0, 0])).normalize();
+      beam.position.copy(from.clone().add(dir3.clone().multiplyScalar(beamL / 2))); beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir3); beam.visible = false; scene.add(beam);
+      const spark = new THREE.Mesh(new THREE.SphereGeometry(.18, 8, 6), additive('#ffd27a', 1)); spark.position.copy(from); spark.visible = false; scene.add(spark);
+      shots.push({ dot, beam, spark, at: .5 + k * .32 + rnd(k + 40, 0, .2) });
+    }
+    anims.push((lt, t) => { for (const s2 of shots) { const on = lt > s2.at; s2.dot.visible = s2.beam.visible = on; const k = lt - s2.at; s2.spark.visible = on && k < .12; if (on) s2.beam.material.opacity = .1 + .04 * Math.sin(t * 3 + s2.at * 7); }
+      bulb.intensity = 2.2 + Math.sin(t * 23) * .3 * (lt > .5 ? 1 : 0); });
+    anchor('gun', [-R0 + 1.2, wy, 1.4]); anchor('gunner', [0, 2.6, 1.2]);
+  }
   if (kind === 'airfield') {                       // a WW2 bomber base: the bomber on the apron, a tower, a hangar, sandbags
     box('apron', 'apron', W, 9, .06, [0, 6.5, 0], '#a7a49a', { cast: false, mat: 'gravel' });
     box('runway', 'apron', W, 3.2, .07, [0, 13.5, 0], '#b3afa4', { cast: false, mat: 'gravel' });
@@ -900,7 +989,13 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
     ctx.sky.clouds({ kind: 'clear-day', seed: (layout.seed || 1) * 7, coverage: .8 });
   anchor('front', [0, -.6, 0]);
   for (const [k, v] of Object.entries(layout.anchors || {})) anchors[k] = v;
-  return { anchors, update: () => {} };
+  if (!anims.length) return { anchors, update: () => {} };
+  const myName = Object.keys(film.places || {}).find(k => film.places[k] === ctx.place);
+  let start = null;
+  return { anchors, update: (f, t, R) => {
+    if (start === null) { const i = R && R.cam ? R.cam.findIndex(c => c.place === myName) : -1; start = i >= 0 ? i / (R.fps || 30) : 0; }
+    const lt = Math.max(0, t - start); for (const a of anims) a(lt, t);
+  } };
 }
 
 function defaultFurniture(kind) {
@@ -920,5 +1015,5 @@ function defaultFurniture(kind) {
 
 function round3(v) { return Math.round(v * 1000) / 1000; }
 
-export const KINDS = ['room', 'shop', 'office', 'kitchen', 'class', 'lab', 'street', 'market', 'field', 'station', 'ward', 'morgue', 'hall', 'hospital', 'graveyard', 'palace', 'prison', 'village', 'airfield', 'warroom'];
+export const KINDS = ['sky', 'gunner', 'room', 'shop', 'office', 'kitchen', 'class', 'lab', 'street', 'market', 'field', 'station', 'ward', 'morgue', 'hall', 'hospital', 'graveyard', 'palace', 'prison', 'village', 'airfield', 'warroom'];
 const OUT = ['street', 'field', 'station', 'market', 'hospital', 'graveyard', 'village', 'airfield'];

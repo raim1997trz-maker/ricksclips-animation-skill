@@ -56,6 +56,11 @@ Put them inside the brackets, after the character. Each is optional; without it 
   runway lights and searchlights. `warroom` = the generals' room with the hole chart on the wall (a plane from above,
   red dots; once a line names the engines they are circled) and a map table. Crowds: `&airman`, `&mechanic`, `&officer`.
   Roles: `mathematician`, `general`, `pilot`/`gunner`, `mechanic`. Example: `docs/example_story_armor.txt`.
+  Action places: `@sky` (words "sky", "in the air") = the bomber flying above the clouds under fire: flak bursts,
+  tracers, holes appearing in the skin, escorts around it. A line that mentions the engine sets it on fire (flames, a
+  smoke trail, the plane sinks and banks); "more crews", "home", "formation" = a calm formation flying home. No actors
+  are placed in the sky. `@fuselage` ("gunner seat", "inside the bomber") = the gunner inside the plane: ribs, a waist
+  gun, ammo, and bullets punching through the skin as beams of light.
 - `^light` - the light of this line's place: `^day`, `^golden`, `^evening`, `^night`, `^morning`. A change of light in
   the same kind of place is a new set (day field -> night field).
 - `&roleN` - a crowd of N extras in this line's place: `&guard8` (musketeers in tricorns, in a line behind the actors),
