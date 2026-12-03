@@ -313,6 +313,11 @@ def parse_label(label, out=None):
     """'hero scientist @lab ~happy !walk #NO_GO' -> ('hero scientist', 'lab', 'happy', 'walk'); out["sign"] = 'NO GO'."""
     place = mood = act = None
     words = []
+    m = re.search(r'#(?:sign)?\s*"([^"]+)"', label or "")      # #sign "PRIZE|12 000 FRANCS": words on a sign or screen in this line's place, | = new line
+    if m:
+        if out is not None:
+            out["sign"] = m.group(1); out["_sign_line"] = True
+        label = label[:m.start()] + label[m.end():]
     for tok in (label or "").split():
         if tok.startswith("#") and len(tok) > 1 and out is not None:
             out["sign"] = tok[1:].replace("_", " ")
@@ -839,9 +844,20 @@ def dress_places(rows, row_places, all_places, cast):
             lay["furniture"].append(dict(kind="sign", at=[0.0, lay["size"][1] / 2 - 3.6], rot=0, text=text or "GENERAL HOSPITAL",
                                          color="#ffe2a6", z=4.0, w=3.4, h=.7))
             text = None
-        if text and kind in INDOOR + ("station",):
-            col = {"lab": "#7dffb2", "class": "#ffd36b", "office": "#ff5c4a"}.get(kind, "#ff4a3d")
-            lay["furniture"].append(dict(kind="sign", at=[-1.1 if kind != "lab" else 0.7, 3.27], rot=0, text=text, color=col, z=2.25, w=1.7, h=.62))
+        srow = next((r for r, rp in zip(rows, row_places) if rp is p and r.get("_sign_line")), None)
+        if text and (kind in INDOOR + ("station",) or srow):
+            col = {"lab": "#7dffb2", "class": "#ffd36b", "office": "#ff5c4a"}.get(kind, "#ffcf5a" if srow else "#ff4a3d")
+            nm = "sign_" + p["name"]
+            if kind in INDOOR + ("station",):
+                sx, sy, sz, posts = (-1.1 if kind != "lab" else 0.7), 3.27, 2.25, False
+            else:                                        # outdoors: a board on two posts beside the stage, facing the camera
+                sx, sy, sz, posts = (2.3 if n % 2 == 0 else -2.3), STAGE_Y.get(kind, 0.65) + 1.4, 1.95, True
+            lay["furniture"].append(dict(kind="sign", at=[sx, sy], rot=0, text=text, color=col, z=sz, w=1.7, h=.62 if "|" not in text else .9,
+                                         name=nm, posts=posts))
+            if srow:                                     # a #sign line: the sign is in the story, so it is an object of the place and the line's insert
+                p["_sign_obj"] = (nm, [sx, sy, sz])
+                if not srow.get("object"):
+                    srow["object"] = (nm, 0)
         texts = " ".join(r["text"] for r, rp in zip(rows, row_places) if rp is p)
         if kind in ("lab", "room", "class") and has(texts, HOSPITAL_WORDS):
             for bx in (-3.0, 3.0):
@@ -849,10 +865,10 @@ def dress_places(rows, row_places, all_places, cast):
         # story objects: side tables beside the stage, first on the hero's right, then left, then further back
         sy = STAGE_Y.get(kind, 0.65)
         slots = [[0.95, sy + 0.30], [-0.95, sy + 0.30], [1.75, sy + 0.95], [-1.75, sy + 0.95]]
-        objs = list(dict.fromkeys(r["object"][0] for r, rp in zip(rows, row_places) if rp is p and r.get("object")))
+        objs = list(dict.fromkeys(r["object"][0] for r, rp in zip(rows, row_places) if rp is p and r.get("object") and not r["object"][0].startswith("sign_")))
         if kind in ("sky", "gunner"):       # action in the air: the set itself is the object (holes, fire, flak)
             objs = []
-        p["objects"] = {}
+        p["objects"] = dict([p["_sign_obj"]]) if p.get("_sign_obj") else {}
         for k, ob in enumerate(objs[:4]):
             x, y = slots[k]
             if ob in FLOOR_OBJ:       # big objects stand on the floor, not on a side table
@@ -1058,7 +1074,7 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
             obj_at = None
             if ob and ob[0] in p.get("objects", {}) and (id(p), ob[0]) not in inserted:
                 wi = min(b, a + ob[1]); ta = round(max(t0, words[wi]["s"] - 0.12), 2)
-                if ta - last_insert[0] >= 4.0:              # an insert is an accent: the first time a thing is named, at most one per 4 s
+                if ta - last_insert[0] >= (3.0 if ob[0].startswith("sign_") else 4.0):   # an insert is an accent: the first time a thing is named, at most one per 4 s (a sign opens its line: 3 s)
                     obj_at = (ta, ob[0]); inserted.add((id(p), ob[0])); last_insert[0] = ta; r["_insert"] = True
             last_beat = n > 2 and take_i == len(takes) - 1 and gi == len(t) - 1
             if not last_beat:
@@ -1087,6 +1103,8 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
                 opos, oaim = cam_for("O", stage[who], H, feature=[ox, oy, oz, obj_at[1]])
                 for x in [x for x in stations if obj_at[0] - 1.2 < _station_time(x) <= obj_at[0] + 0.05]:
                     stations.remove(x)                   # no station just before the insert: the camera would have to jump
+                if obj_at[1].startswith("sign_"):        # a 1.7 m sign, not a 0.3 m prop: back off along the view so the whole board reads (measured: x2.6)
+                    opos = [round(oaim[j] + (opos[j] - oaim[j]) * 2.6, 3) for j in range(3)]
                 st = make({"s": obj_at[0]}, "O", obj_at[1], opos, oaim, lens=30)
                 st["shows"] = [obj_at[1]]
                 back = obj_at[0] + 1.35
@@ -1107,7 +1125,12 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
             qpos, qaim = cam_for("M", stage[who], H)
             qb_ = min(b_, qa + len(words_of(qm.group(1) or qm.group(2))) - 1); q_end = words[qb_]["e"]
             # nothing may arrive, or start travelling, while the character speaks: the next station waits until the words end
-            keep = [x for x in stations if not (tq - 1.0 < _station_time(x) < q_end + 1.4) or x["framing"] == "P" and _station_time(x) <= tq - 0.6]
+            ins = [_station_time(x) for x in stations if x["framing"] == "O" and tq - 1.25 < _station_time(x) <= tq]
+            if ins and ins[-1] + 1.25 < q_end - 0.5:
+                tq = round(ins[-1] + 1.25, 2)            # an insert just before the quote keeps its 1.25 s; the quote's face follows it
+            keep = [x for k_, x in enumerate(stations) if not (tq - 1.0 < _station_time(x) < q_end + 1.4)
+                    or (x["framing"] in ("P", "O") or k_ == 0) and _station_time(x) <= tq - 0.6
+                    or x["framing"] == "O" and _station_time(x) <= tq - 1.2]   # the line's opening station and its insert stay: the cut lands on the sentence, not on the quote
             stations[:] = keep
             q = {"at": {"s": tq}, "pos": qpos, "aim": qaim, "lens": 30, "subject": who, "framing": "M",
                  "shows": [who], "hold": 0.5, "travel": 0.9, "_quote": True, "_qend": q_end}
@@ -1122,8 +1145,9 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
             P = dict(s0, pos=pos, aim=aim, lens=21, framing="P", subject=p0["feature"][3])
             meta[id(P)] = meta[id(s0)]
             t_arr = _station_time(s0) + 2.0
-            keep = [x for x in stations[1:] if _station_time(x) >= t_arr + 0.8 or (x["framing"] == "O" and _station_time(x) >= t_arr - 0.6)]
-            if keep and keep[0]["framing"] == "O" and _station_time(keep[0]) < t_arr + 1.3:
+            keep = [x for x in stations[1:] if _station_time(x) >= t_arr + 0.8 or (x["framing"] == "O" or x.get("_quote")) and _station_time(x) >= min(t_arr - 0.6, _station_time(s0) + 1.0)
+                    or x.get("_quote") and _station_time(x) >= _station_time(s0) + 1.2]
+            if keep and (keep[0]["framing"] == "O" or keep[0].get("_quote")) and _station_time(keep[0]) < t_arr + 1.3:
                 keep[0]["_establish"] = True              # the place opens, then one move straight to its object
                 stations[:] = [P] + keep
             else:
@@ -1327,7 +1351,7 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
                "show": list(dict.fromkeys([x for x in cast if x in presence_rows[i]] + [p["feature"][3]] + ([r["prop"][0]] if r["prop"] else [])))}
         nouns = []
         ob = r.get("object")
-        if ob and ob[0] in p.get("objects", {}):
+        if ob and ob[0] in p.get("objects", {}) and r.get("_insert"):   # an object the 4-s insert rule skipped is not promised on its word
             row["show"].append(ob[0])
             wi = min(b, a + ob[1])
             nouns.append({"word": words[wi]["w"], "at": {"s": round(words[wi]["s"], 2)}, "show": ob[0]})
@@ -1392,11 +1416,28 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
         "post": {"sat": 0.72, "lift": 1.3},   # grade into Rick's measured range (luminance 101-119, saturation 0.27-0.50; analyze_video.py)
     }
     # a whip pan (drawn smear + whoosh) on every jump to a new place, centred on the cut
-    trans = []
+    # PASS-THROUGH TRANSITIONS (CB 2026-12, the 4 reference shorts: the camera flies into a window, a screen or the story object,
+    # dives into an eye, or a head sweeps past the lens; a plain whip only between them). The kind follows what the two pictures hold:
+    #   next take opens on an object (O / P)          -> "push": in through the old picture's subject, out of the new object
+    #   old take ends close on a character (M / C)    -> "pupil": into that character's eye, out of an oval
+    #   otherwise                                     -> "headpass" or "whip", alternating, never the same pass-through twice in a row
+    trans = []; last = None; plain = 0
     for k, t in enumerate(takes_out[1:], 1):
         st0 = t["stations"][0]
+        prev = takes_out[k - 1]["stations"][-1]
         tc = _station_time(st0)
-        trans.append({"at": {"s": round(tc, 2)}, "kind": "whip", "frames": 12, "dir": 1 if k % 2 else -1})
+        if st0["framing"] in ("O", "P") and last != "push":
+            kind = "push"
+        elif prev["framing"] in ("M", "C") and prev.get("subject") in cast and last != "pupil":
+            kind = "pupil"
+        else:
+            kind = "headpass" if plain % 2 == 0 and last != "headpass" else "whip"; plain += 1
+        tr = {"at": {"s": round(tc, 2)}, "kind": kind, "frames": 14 if kind in ("push", "pupil") else 12, "dir": 1 if k % 2 else -1}
+        if kind == "push":
+            tr.update({"from": prev.get("subject"), "to": st0.get("subject")})
+        elif kind == "pupil":
+            tr["from"] = prev.get("subject")
+        trans.append(tr); last = kind
         sound.append({"at": {"s": round(max(0.0, tc - 0.3), 2)}, "name": "whoosh"})
     if trans:
         film["transitions"] = trans

@@ -649,6 +649,48 @@ function drawTransition(g, e, k, f, W, H) {
     if (e.label) { g.fillStyle = '#fbf6e8'; g.font = `900 ${H * .05}px "Arial Black", Impact, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e.label, W / 2, H * .135); }
     g.fillStyle = INK; g.font = `900 ${H * .3}px "Arial Black", Impact, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(day), W / 2, H * .5);
     g.globalAlpha = .25; for (let i = 0; i < 3; i++) g.fillRect(W * .2, H * (.74 + i * .045), W * (i === 2 ? .35 : .6), H * .012); g.globalAlpha = 1;
+  } else if (/push|through|window|screen|pipe/.test(e.kind)) {           // PASS-THROUGH PUSH (CB 2026-12, measured in 4 reference shorts: the camera flies INTO a window, screen,
+    // pipe or object and comes out in the next place): the picture rushes toward the point named in "from", streaks radially and washes into
+    // the light of that opening; the cut sits in the wash, and the new picture rushes out from the point named in "to".
+    const src = R.renderer.domElement, closing = k < .5, b = closing ? k * 2 : (1 - k) * 2, eb = b * b * b, [px, py] = at(closing ? e.from : e.to);
+    const zoom = 1 + eb * (e.zoom || 4.5);
+    const draw = (z, al) => { g.globalAlpha = al; g.save(); g.translate(px, py); g.scale(z, z); g.translate(-px, -py); g.drawImage(src, 0, 0, W, H); g.restore(); };
+    draw(zoom, 1);
+    for (let i = 1; i <= 6; i++) draw(zoom * (1 + i * .07 * b), .32 / i);               // radial motion blur along the flight
+    const gr = g.createRadialGradient(px, py, 0, px, py, diag * (.15 + .9 * b)); const col = e.color || '#fff4dc';
+    gr.addColorStop(0, col); gr.addColorStop(1, col + '00'); g.globalAlpha = Math.min(1, eb * 1.15); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    g.globalAlpha = Math.max(0, (b - .82) / .18); g.fillStyle = col; g.fillRect(0, 0, W, H); g.globalAlpha = 1;
+  } else if (/pupil|eye/.test(e.kind)) {                                  // THROUGH THE EYE (reference v1 49 s: IRIS into a character's eye): the camera dives into the pupil named in
+    // "from"; the pupil grows black over the frame; the next picture opens from an oval in the middle of the frame, with a soft dark rim.
+    const src = R.renderer.domElement, closing = k < .5, b = closing ? k * 2 : (1 - k) * 2, eb = b * b * (3 - 2 * b);
+    if (closing) {
+      // one EYE of the character: head centre at 0.9 of the height, the eye a head-unit to the side (measured on the puppets: eyes sit level
+      // with the centre, 0.12 of the frame width apart in a medium)
+      const ch = e.from && R.cards[e.from], hh = ch ? (ch.entry.height || 1.7) : 0, st = ch && perfAt(R.perf[e.from], f);
+      const P = z => project(B2T([st.pos[0], st.pos[1], st.pos[2] + hh * z])), pp = ch && P(.9), pq = ch && P(.8);
+      const su = pp && pq ? Math.abs(pp[1] - pq[1]) * H : 0;
+      const [px, py] = pp && pp[0] > 0 && pp[0] < 1 && pp[1] > 0 && pp[1] < 1 ? [pp[0] * W + su * .95, pp[1] * H + su * .1] : at(e.from);
+      const z = 1 + eb * eb * 7; g.save(); g.translate(px, py); g.scale(z, z); g.translate(-px, -py); g.drawImage(src, 0, 0, W, H); g.restore();
+      const r = 4 * u * z + eb * eb * eb * diag * .75, ir = e.iris || '#6b4a2b';
+      let gr = g.createRadialGradient(px, py, r * .55, px, py, r * 1.9); gr.addColorStop(0, ir); gr.addColorStop(.7, ir + 'aa'); gr.addColorStop(1, ir + '00');
+      g.globalAlpha = Math.min(1, eb * 2); g.fillStyle = gr; g.beginPath(); g.arc(px, py, r * 1.9, 0, 7); g.fill();
+      gr = g.createRadialGradient(px, py, r * .7, px, py, r); gr.addColorStop(0, '#060507'); gr.addColorStop(1, '#06050700');
+      g.globalAlpha = 1; g.fillStyle = gr; g.beginPath(); g.arc(px, py, r, 0, 7); g.fill();
+      g.globalAlpha = Math.max(0, (b - .8) / .2); g.fillStyle = '#060507'; g.fillRect(0, 0, W, H);
+    } else {
+      const rx = eb * W * .95 + 6 * u, ry = rx * 1.3, cx = W / 2, cy = H * .47;
+      g.save(); g.translate(cx, cy); g.scale(1, ry / rx);
+      const gr = g.createRadialGradient(0, 0, rx * .82, 0, 0, rx * 1.12); gr.addColorStop(0, '#06050700'); gr.addColorStop(1, '#060507');
+      g.fillStyle = gr; g.beginPath(); g.rect(-W * 4, -H * 4, W * 8, H * 8); g.fill(); g.restore();
+    }
+    g.globalAlpha = 1;
+  } else if (/headpass|wipe|fg/.test(e.kind)) {                            // FOREGROUND PASS (reference v3, v4: a head, a shoulder or a post sweeps past the lens and hides the cut):
+    // a soft out-of-focus dark silhouette crosses the frame; at the middle frame it covers everything.
+    const dir = e.dir || 1, x = W / 2 + dir * (.5 - k) * W * 2.4, col = e.color || '#17131a';
+    g.save(); g.filter = `blur(${Math.round(18 * u)}px)`; g.fillStyle = col; g.globalAlpha = .98;
+    g.beginPath(); g.ellipse(x, H * .42, W * .62, H * .5, 0, 0, 7); g.fill();                  // the head, very close to the lens
+    g.beginPath(); g.ellipse(x - dir * W * .1, H * 1.05, W * 1.05, H * .42, 0, 0, 7); g.fill(); // the shoulder
+    g.restore(); g.globalAlpha = 1;
   } else if (/whip/.test(e.kind)) {                                       // WHIP PAN (2026-12, Rick: whips between places): the real picture smears sideways, faster
     // toward the middle frame, with thin air streaks in the scene's light; the cut hides inside the smear (at = the middle frame).
     const src = R.renderer.domElement, dir = e.dir || 1, sm = ez * W * .055, n = 9;

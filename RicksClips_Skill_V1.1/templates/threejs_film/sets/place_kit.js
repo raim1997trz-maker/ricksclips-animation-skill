@@ -476,7 +476,8 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
       g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = col; g.shadowBlur = fs * .35; g.fillStyle = col;
       lines.forEach((l, i) => g.fillText(l, cv.width / 2, cv.height * (lines.length > 1 ? (.33 + i * .36) : .52)));
       const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
-      box('sign_frame', 'metal', w + .1, .08, h + .1, [x, y + .05, z - h / 2 - .05], '#2a2f36', { cast: false });
+      box('sign_frame', 'metal', w + .1, .08, h + .1, [x, y + .05, z - h / 2 - .05], '#2a2f36', { cast: !!spec.posts });
+      if (spec.posts) for (const sx of [-1, 1]) box('sign_post', 'wood', .09, .09, z - h / 2, [x + sx * w * .4, y + .1, 0], '#4a3626');   // outdoors it stands on two posts
       const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
       m.position.copy(B2T([x, y - .002, z])); add(m, 'sign_screen', 'lamp', { cast: false });
       const glow = new THREE.PointLight(col, 1.6, 4.5, 2); glow.position.copy(B2T([x, y - .6, z])); scene.add(glow);

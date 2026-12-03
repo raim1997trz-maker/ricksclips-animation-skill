@@ -125,6 +125,41 @@ def write_wav(path, x):
         w.writeframes((st.T * 32767).astype(np.int16).tobytes())
 
 
+def lufs(path, af=None):
+    cmd = ["ffmpeg", "-hide_banner", "-nostats", "-i", path] + (["-af", af + ",ebur128"] if af else ["-af", "ebur128"]) + ["-f", "null", "-"]
+    e = subprocess.run(cmd, capture_output=True, text=True).stderr
+    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", e)[-1])
+
+
+VOICE_CHAIN = ("highpass=f=80,acompressor=threshold=-20dB:ratio=4:attack=5:release=60:makeup=2,"
+               "equalizer=f=4500:t=h:w=2000:g=3,equalizer=f=10000:t=h:w=4000:g=2")
+
+
+def master(stems, dst, has_voice=True, music_under=17.0, sfx_under=12.0, target=-14.0):
+    """Mix the stems like the reference shorts and master to -14 LUFS, LRA <= 3, true peak -1.5 dBTP.
+    Measured on the references: music bed 13.5-17.4 dB under the voice, effects a little louder than the bed.
+    1. brighten and even the voice (high-pass 80 Hz, 4:1 compressor, +3 dB shelf at 4.5 kHz, +2 dB at 10 kHz)
+    2. set music and effects by loudness relative to the processed voice; the music is side-chain ducked by the voice
+    3. two-pass loudnorm (linear when it can) to the target"""
+    v, m, s = (os.path.join(stems, k + ".wav") for k in ("voice", "music", "sfx"))
+    lv = lufs(v, VOICE_CHAIN) if has_voice else -20.0
+    gm = (lv - music_under) - lufs(m)
+    gs = (lv - sfx_under) - lufs(s)
+    graph = ("[0:a]%s,asplit=2[v][sc];[1:a]volume=%.2fdB[m];[m][sc]sidechaincompress=threshold=0.03:ratio=3:attack=30:release=300[md];"
+             "[2:a]volume=%.2fdB[s];[v][md][s]amix=inputs=3:normalize=0,acompressor=threshold=-22dB:ratio=2.5:attack=15:release=200:makeup=1[pre]" % (VOICE_CHAIN, gm, gs))
+    pre = dst.replace(".wav", "_premaster.wav")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", v, "-i", m, "-i", s, "-filter_complex", graph, "-map", "[pre]",
+                    "-ar", str(SR), "-c:a", "pcm_s24le", pre], check=True)
+    e = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", pre, "-af", "loudnorm=I=%g:LRA=3:TP=-3.0:print_format=json" % target,
+                        "-f", "null", "-"], capture_output=True, text=True).stderr
+    j = json.loads(e[e.rindex("{"):e.rindex("}") + 1])
+    ln = ("loudnorm=I=%g:LRA=3:TP=-3.0:measured_I=%s:measured_LRA=%s:measured_TP=%s:measured_thresh=%s:offset=%s"
+          % (target, j["input_i"], j["input_lra"], j["input_tp"], j["input_thresh"], j["target_offset"]))
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", pre, "-af", ln, "-ar", str(SR), "-c:a", "pcm_s16le", dst], check=True)
+    os.remove(pre)
+    print("master: voice %.1f LUFS, music %+.1f dB, sfx %+.1f dB -> %.1f LUFS" % (lv, gm, gs, lufs(dst)))
+
+
 def main():
     ep = os.path.abspath(sys.argv[1])
     film = json.load(open(os.path.join(ep, "film.json"), encoding="utf-8"))
@@ -192,9 +227,23 @@ def main():
     sfx = buf + norm(beds) * db(-30) * duck
     out = os.path.join(ep, "out"); os.makedirs(out, exist_ok=True)
     write_wav(os.path.join(out, "sfx.wav"), sfx)
-    mix = voice * db(-1.5) + sfx
-    mix = mix * (db(-1.0) / max(1e-6, float(np.max(np.abs(mix)))))      # peak at -1 dBFS
-    write_wav(os.path.join(out, "mix.wav"), mix)
+
+    # ---- underscore: one section per run of places with the same mood, at least ~5 s long
+    import underscore as U
+    secs = []
+    for name, a, b in segs:
+        md = U.mood_of(kinds.get(name, ("room", "day"))[1])
+        if secs and (secs[-1][2] == md or (b - a) / fps < 2.5 or secs[-1][1] - secs[-1][0] < 5.0):
+            secs[-1][1] = b / fps
+        else:
+            secs.append([a / fps, b / fps, md])
+    music = U.score([tuple(x) for x in secs], seed=int(film.get("music_seed", 3)))
+    music = np.pad(music, ((0, 0), (0, max(0, n - music.shape[1]))))[:, :n]
+    stems = os.path.join(out, "stems"); os.makedirs(stems, exist_ok=True)
+    write_wav(os.path.join(stems, "voice.wav"), voice); write_wav(os.path.join(stems, "sfx.wav"), sfx)
+    write_wav(os.path.join(stems, "music.wav"), norm(music, 0.8))
+    master(stems, os.path.join(out, "mix.wav"), has_voice=bool(np.any(voice)))
+    print("music: " + ", ".join("%.1f-%.1f %s" % tuple(x) for x in secs))
     print("sfx: %d effects, %d place beds -> %s" % (n_used, len(segs), os.path.join(out, "mix.wav")))
 
 

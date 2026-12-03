@@ -535,7 +535,7 @@ def check(F, cam=None, perf=None):
     pk = max(v) if v else 0
     gate("camera", "speed peak px/f", round(pk, 1), pk <= 60, pk <= 90, "<= 60 outside planned whips", "only passes and whips may exceed 40, for <= 10 f with motion blur")
     cuts = sum(1 for c in cam if c["cut"]); c10 = 10.0 * cuts / dur
-    gate("camera", "cuts per 10 s", round(c10, 2), c10 <= 0.9, c10 <= 1.66, "<= 0.9, aim 0.4 (Rick 0.4; CB: fewer cuts)", "merge takes: travel between framings inside one take, cut only on a place or time jump")
+    gate("camera", "cuts per 10 s", round(c10, 2), c10 <= 2.3, c10 <= 2.8, "<= 2.3, aim 1.5 (4 reference shorts, hand-checked: hard cuts 1.2-2.3 per 10 s, all boundaries 2.2-3.7)", "merge takes: travel between framings inside one take, cut only on a place or time jump")
     rr = [abs(cam[i]["roll"] - cam[i - 1]["roll"]) for i in live if i > 0 and not cam[i]["cut"] and not cam[i]["kick"]]
     rest_roll = max([abs(cam[i]["roll"]) for i in live if cam[i]["state"] == "rest" and settled[i] and not cam[i]["kick"]] or [0])
     gate("camera", "tilt while resting, deg", round(rest_roll, 2), rest_roll <= 0.5, rest_roll <= 1.8, "level (<= 0.5); tilt only inside a move (Rick: 0 % of holds)", "use travel_roll on the move instead of roll on the station")

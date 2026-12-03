@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased (2026-12)
+
+### New
+- `tools/voice_tighten.py`: narration to 210 words/min with pauses of at most 0.25 s, and exact word-time remap.
+- Synthesised underscore (`templates/audio/underscore.py`) that changes with the light of each act.
+- Voice chain and loudness master in `sfx_track.py`: −14 LUFS, LRA ≤ 3, music about 17 dB under the voice. Stems are kept.
+- Pass-through transitions:
+  - `push` (into an object or window and out of the next);
+  - `pupil` (through a character's eye and out of an oval);
+  - `headpass` (a foreground head hides the cut).
+- `#sign "TEXT"` script tag: a sign or screen in the set with the story's words, plus an insert on it.
+- See `docs/SOUND_TRANSITIONS_SIGNS.md`.
+
+### Changed
+- The cuts-per-10-s gate now uses the hand-checked references: pass at 2.3 or less, aim 1.5.
+- A character's quote no longer pushes the sentence's cut late. An insert just before a quote keeps its 1.25 s.
+- An object insert skipped by the 4-s rule is no longer counted as a promised noun.
+
 ## V1.1 (2026-11-15)
 
 ### New
