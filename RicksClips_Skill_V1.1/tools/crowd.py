@@ -17,8 +17,8 @@ film.json gets cast entries `x_<role>_<k>` and acts that show/hide/re-place them
 import json, os, random, zlib
 
 FPS = 30
-STAGE_Y = {"airfield": 1.10, "village": 1.10, "street": 1.30, "field": 1.10, "market": 1.15, "station": 1.10, "hospital": 1.30, "graveyard": 1.10}
-SIZES = {"airfield": [28, 26], "warroom": [11, 8], "palace": [14, 11], "prison": [7, 6], "village": [24, 22], "street": [20, 26], "field": [26, 24],
+STAGE_Y = {"battlefield": 1.10, "camp": 1.10, "snowfield": 1.10, "airfield": 1.10, "village": 1.10, "street": 1.30, "field": 1.10, "market": 1.15, "station": 1.10, "hospital": 1.30, "graveyard": 1.10}
+SIZES = {"battlefield": [28, 26], "camp": [26, 24], "snowfield": [28, 26], "tent": [9, 7], "airfield": [28, 26], "warroom": [11, 8], "palace": [14, 11], "prison": [7, 6], "village": [24, 22], "street": [20, 26], "field": [26, 24],
          "market": [20, 20], "hall": [12, 10], "ward": [13, 9], "kitchen": [9, 7]}
 HEIGHT = {"kid": 1.20, "lady": 1.60, "elder": 1.66, "standard": 1.70, "chad": 1.78, "dad": 1.72, "noodle": 1.74}
 
@@ -77,8 +77,17 @@ LOOKS.update({
         ("standard", "thin", "armyOfficer", "#5d6a3c", None, "confused", {"hat": "police", "hatCol": "#4f5a34", "stache": "pencil"}),
     ],
 })
+LOOKS.update({   # 2026-12 Napoleonic army: shakos, blue coats, moustaches; a few hungry thin ones
+    "grenadier": [
+        ("chad", "standard", "napoleonic", "#27365e", None, "strain", {"hat": "shako", "stache": "handlebar"}),
+        ("standard", "standard", "napoleonic", "#2a3a66", None, "standard", {"hat": "shako", "stache": "walrus"}),
+        ("standard", "thin", "napoleonic", "#27365e", None, "confused", {"hat": "shako"}),
+        ("chad", "standard", "napoleonic", "#24325a", None, "cool", {"hat": "shako", "stache": "pencil"}),
+        ("standard", "thin", "napoleonic", "#2c3c6a", None, "terrified", {"hat": "bicorne", "hatCol": "#2a2630"}),
+    ],
+})
 ALIAS = {"crew": "airman", "pilots": "airman", "airmen": "airman", "mechanics": "mechanic", "officers": "officer", "generals": "officer",
-         "guards": "guard", "soldier": "guard", "musketeer": "guard", "villager": "peasant", "farmer": "peasant",
+         "guards": "guard", "grenadiers": "grenadier", "army": "grenadier", "troops": "grenadier", "soldier": "guard", "musketeer": "guard", "villager": "peasant", "farmer": "peasant",
          "courtiers": "courtier", "noble": "courtier", "ladies": "lady", "thieves": "thief"}
 
 
@@ -124,7 +133,7 @@ def _positions(role, n, kind, rnd):
     sy = STAGE_Y.get(kind, 0.65)
     xmax = min(4.6, W / 2 - 0.8)
     pts = []
-    if role == "guard":                     # a line of guards behind the actors, a second row if long
+    if role in ("guard", "grenadier"):      # a line of guards behind the actors, a second row if long
         per = 7
         for k in range(n):
             row, col = divmod(k, per)

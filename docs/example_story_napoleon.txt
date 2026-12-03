@@ -1,0 +1,14 @@
+[hero napoleon @battlefield ^day &grenadier8 ~proud]: Napoleon had the biggest army in Europe. But it had one enemy that no cannon could beat.
+[partner grenadier @camp ^evening &grenadier6 ~sad !eat]: Rotten food. Meat went bad in days, and the bread was hard as a rock.
+[partner grenadier @snowfield ^morning &grenadier7 ~fear !walk]: On long marches, more soldiers fell to hunger and sickness than to bullets.
+[hero napoleon @tent ~angry]: So France offered a fortune. "Twelve thousand francs to anyone who can keep food fresh!"
+[owner confectioner @kitchen ~curious !idea]: A Paris sweets maker named Nicolas Appert decided to try.
+[owner confectioner @kitchen ~happy !build]: He packed food into champagne bottles, sealed them with cork and wax, and boiled them for hours.
+[owner confectioner @kitchen ~confused]: He had no idea why it worked. Nobody knew what made food go bad.
+[owner confectioner @kitchen ^night ~smug !write]: It took him fifteen years. But his bottles stayed fresh for months.
+[hero napoleon @palace &courtier6 ~happy !celebrate]: In eighteen ten, Appert won the prize. "Food for my army!"
+[partner grenadier @camp ^day &grenadier6 ~happy !eat]: Soldiers and sailors opened meals that had been sealed for months.
+[owner confectioner @shop ~curious !inspect]: Soon the British swapped the fragile glass for tin cans.
+[partner grenadier @battlefield ^golden &grenadier5 ~confused !inspect]: There was just one problem. The can opener wouldn't be invented for almost fifty years.
+[partner grenadier @battlefield ^golden &grenadier6 ~angry !build]: So soldiers attacked their dinner with bayonets, hammers, and sometimes a musket shot.
+[hero napoleon @tent ^golden ~smug *tin_cans]: Napoleon lost his empire. But his prize is still sitting in your kitchen.

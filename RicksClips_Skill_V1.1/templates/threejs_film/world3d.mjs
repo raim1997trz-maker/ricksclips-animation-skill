@@ -17,11 +17,12 @@ const FIELDS = {   // patchwork colours per light (fields, meadows, ploughed str
   day: ['#6f9a48', '#86a94e', '#a8b45a', '#5f8a3e', '#c9b86a', '#7a9a52', '#94a04c', '#b8a45a'],
   night: ['#1f2c3a', '#24333f', '#2a3644', '#1c2834', '#2e3a46', '#223040'],
 };
-const MOUNTAIN = { day: '#6f86a6', night: '#1a2236' };
+const MOUNTAIN = { day: '#6f86a6', night: '#1a2236', snow: '#c9d3df' };
+FIELDS.snow = ['#eef2f6', '#e6ecf2', '#f4f6f8', '#dde5ee', '#e9eef3'];
 
 export function buildWorld(THREE, scene, L, B2T, o = {}) {
   const W = o.W || 24, D = o.D || 22, night = !!o.night, seed = o.seed || 1;
-  const pal = night ? FIELDS.night : FIELDS.day, horizon = new THREE.Color(L.hor);
+  const snow = !!o.snow, pal = snow ? FIELDS.snow : night ? FIELDS.night : FIELDS.day, horizon = new THREE.Color(L.hor);
   // the set's own ground spans x in [-W/2, W/2], y in [-2, D-2]; the world must sit just under it there
   const x0 = -W / 2, x1 = W / 2, y0 = -2.5, y1 = D - 2;
   const outside = (x, y) => { const dx = Math.max(x0 - x, 0, x - x1), dy = Math.max(y0 - y, 0, y - y1); return Math.hypot(dx, dy); };
@@ -36,7 +37,7 @@ export function buildWorld(THREE, scene, L, B2T, o = {}) {
   };
   // ---- terrain: one big plane, vertex coloured
   const S = 520, N = 150, geo = new THREE.PlaneGeometry(S, S, N, N);
-  const pos = geo.attributes.position, col = [], c = new THREE.Color(), mc = new THREE.Color(night ? MOUNTAIN.night : MOUNTAIN.day);
+  const pos = geo.attributes.position, col = [], c = new THREE.Color(), mc = new THREE.Color(snow ? MOUNTAIN.snow : night ? MOUNTAIN.night : MOUNTAIN.day);
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i), y = pos.getY(i) + D / 2, h = height(x, y);
     pos.setXYZ(i, x, y, h);
@@ -46,7 +47,7 @@ export function buildWorld(THREE, scene, L, B2T, o = {}) {
     c.set(pal[Math.floor(hash(cell, 3, seed) * pal.length)]);
     const tone = .88 + .24 * fbm(x / 4, y / 4, seed + 2); c.multiplyScalar(tone);
     const edge = Math.min(Math.abs(((fx / 22) % 1 + 1) % 1 - .5), Math.abs(((fy / 14) % 1 + 1) % 1 - .5));   // hedgerows on the field edges
-    if (edge > .47 && outside(x, y) > 6) c.multiplyScalar(.62);
+    if (edge > .47 && outside(x, y) > 6) c.multiplyScalar(snow ? .9 : .62);
     const r = Math.hypot(x, y - D / 2), mt = Math.min(1, Math.max(0, (r - 150) / 60));
     c.lerp(mc, mt); if (h > 30) c.lerp(new THREE.Color(night ? '#3a4660' : '#eef2f6'), Math.min(1, (h - 30) / 12));   // snow caps
     col.push(c.r, c.g, c.b);
@@ -61,7 +62,7 @@ export function buildWorld(THREE, scene, L, B2T, o = {}) {
   const nT = o.trees ?? 420, trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(.18, .26, 1, 6), new THREE.MeshLambertMaterial({ color: night ? '#1a1612' : '#5a4030' }), nT);
   const crown = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshLambertMaterial({ color: '#ffffff' }), nT);
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), Sc = new THREE.Vector3(); let t = 0, tries = 0;
-  const leaf = night ? ['#1c2a26', '#22302a', '#1a2622'] : ['#3f6a32', '#4a7a3a', '#55803c', '#36602e', '#5f8a42'];
+  const leaf = snow ? ['#2a3a34', '#33443c', '#e8eef2'] : night ? ['#1c2a26', '#22302a', '#1a2622'] : ['#3f6a32', '#4a7a3a', '#55803c', '#36602e', '#5f8a42'];
   while (t < nT && tries < nT * 30) {
     tries++;
     const gx = (hash(tries, 1, seed) - .5) * 300, gy = hash(tries, 2, seed) * 230 - 30;
@@ -105,6 +106,6 @@ export function buildWorld(THREE, scene, L, B2T, o = {}) {
   }
 
   // ---- aerial haze: the near world is clear, hills soften, mountains sink into the sky colour
-  scene.fog = new THREE.Fog(horizon, night ? 20 : 40, night ? 220 : 420);
+  scene.fog = snow ? new THREE.Fog(new THREE.Color('#d9dee6'), 14, 150) : new THREE.Fog(horizon, night ? 20 : 40, night ? 220 : 420);
   return { height };
 }

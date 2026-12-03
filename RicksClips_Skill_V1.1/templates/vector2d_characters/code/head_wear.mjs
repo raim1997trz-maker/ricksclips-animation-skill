@@ -60,6 +60,22 @@ hat('tricorn', 'Tricorn', '1700s pirate captain, colonial officer', PP => { cons
   return o; });
 hat('kepi', 'Kepi', '1860s soldier, French officer, postman', PP => { const { v, y, w, top } = G(PP, 0, 2, 46), c = PP.wearCol || NAVY;
   return [P(CROWN.cyl(w, y, top, .84), c, 7), band(w, y, 16, shade(c, .7)), L(`M${f(-w * .84)},${f(top + 6)} Q0,${f(top - 2)} ${f(w * .84)},${f(top + 6)}`, 3, GOLD), ...(v === 'back' ? [] : [L(`M-12,${f(y - 40)} L12,${f(y - 24)} M12,${f(y - 40)} L-12,${f(y - 24)}`, 4, GOLD)]), ...peak(v, w, y, 40, BLACK)]; });
+// 2026-12 Napoleonic: the emperor's bicorne worn side to side (one big black crescent with a gold edge and a cockade), the grenadier's shako
+hat('bicorne', 'Bicorne', '1800 Napoleon, admiral', PP => { const { v, y, w, top } = G(PP, 4, 4, 30), c = PP.wearCol || BLACK, o = [];
+  if (v === 'side') return [P(`M${f(-w * .5)},${f(y + 2)} Q${f(-w * .7)},${f(top - 40)} ${f(0)},${f(top - 52)} Q${f(w * .7)},${f(top - 40)} ${f(w * .5)},${f(y + 2)} Q0,${f(y + 12)} ${f(-w * .5)},${f(y + 2)} Z`, c, 7), L(`M${f(-w * .42)},${f(y - 4)} Q0,${f(top - 44)} ${f(w * .42)},${f(y - 4)}`, 4, GOLD)];
+  const W = w + 70, d = `M${f(-W)},${f(y + 4)} Q${f(-W * .8)},${f(top - 30)} ${f(-w * .35)},${f(top - 54)} Q0,${f(top - 66)} ${f(w * .35)},${f(top - 54)} Q${f(W * .8)},${f(top - 30)} ${f(W)},${f(y + 4)} Q${f(w * .6)},${f(y - 22)} 0,${f(y - 22)} Q${f(-w * .6)},${f(y - 22)} ${f(-W)},${f(y + 4)} Z`;
+  o.push(P(d, c, 7.5), L(`M${f(-W + 10)},${f(y - 4)} Q${f(-W * .6)},${f(y - 28)} 0,${f(y - 30)} Q${f(W * .6)},${f(y - 28)} ${f(W - 10)},${f(y - 4)}`, 6, GOLD));
+  o.push(shine(-W * .7, y - 30, -W * .45, top - 40, -w * .2, top - 52, 7, '#8a8a9a'));
+  if (v !== 'back') o.push(ring(-w * .55, y - 50, 18, '#2f5fae', 4.5), ring(-w * .55, y - 50, 11, WHITE, 3.4), dot(-w * .55, y - 50, 5.5, RED));
+  return o; });
+hat('shako', 'Shako', '1800-1815 grenadier, infantry', PP => { const { v, y, w, top } = G(PP, 0, 2, 74), c = PP.wearCol || BLACK, o = [];
+  const crown = `M${f(-w * .86)},${f(y)} L${f(-w * 1.02)},${f(top)} Q0,${f(top - 10)} ${f(w * 1.02)},${f(top)} L${f(w * .86)},${f(y)} Q0,${f(y + 10)} ${f(-w * .86)},${f(y)} Z`;
+  o.push(P(crown, c, 7), L(`M${f(-w)},${f(top + 8)} Q0,${f(top - 2)} ${f(w)},${f(top + 8)}`, 6, '#c8322c'), band(w * .88, y, 12, shade(c, .7)));
+  if (v !== 'back') { o.push(P(`M0,${f(y - 58)} L${f(18)},${f(y - 40)} L${f(14)},${f(y - 18)} L0,${f(y - 12)} L${f(-14)},${f(y - 18)} L${f(-18)},${f(y - 40)} Z`, GOLD, 4), dot(0, y - 34, 5, shade(GOLD, .6)));
+    o.push(L(`M${f(-w * .86)},${f(y)} Q0,${f(y + 52)} ${f(w * .86)},${f(y)}`, 3.4, GOLD, .9)); }
+  o.push(P(`M-9,${f(top - 4)} Q-14,${f(top - 44)} 0,${f(top - 62)} Q14,${f(top - 44)} 9,${f(top - 4)} Z`, '#c8322c', 5), ring(0, top - 2, 9, WHITE, 4));
+  o.push(...peak(v, w * .86, y, 30, BLACK));
+  return o; });
 hat('bucket', 'Bucket hat', 'today: fisherman, festival, tourist', PP => { const { v, y, w, top } = G(PP, -6, 2, 30), c = PP.wearCol || '#7c9a5a';
   return [P(`M${f(-w - 34)},${f(y + 30)} Q0,${f(y + 54)} ${f(w + 34)},${f(y + 30)} L${f(w)},${f(y - 4)} Q0,${f(y - 14)} ${f(-w)},${f(y - 4)} Z`, c, 6.5), P(CROWN.cyl(w, y, top, .86), c, 7), L(`M${f(-w)},${f(y - 2)} Q0,${f(y + 8)} ${f(w)},${f(y - 2)}`, 3, shade(c, .7)), L(`M${f(-w - 26)},${f(y + 22)} Q0,${f(y + 44)} ${f(w + 26)},${f(y + 22)}`, 2.4, shade(c, .7), .8), ...(v === 'back' ? [] : [P(`M${f(-w * .2)},${f(y - 30)} l14,-4 l2,12 l-14,4 Z`, GOLD, 3)])]; });
 // ---- brimmed hats

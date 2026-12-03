@@ -61,6 +61,14 @@ Put them inside the brackets, after the character. Each is optional; without it 
   smoke trail, the plane sinks and banks); "more crews", "home", "formation" = a calm formation flying home. No actors
   are placed in the sky. `@fuselage` ("gunner seat", "inside the bomber") = the gunner inside the plane: ribs, a waist
   gun, ammo, and bullets punching through the skin as beams of light.
+  Napoleonic places: `@battlefield` = a battery of cannons that fire in turn behind the actors (flash, recoil,
+  rolling powder smoke), shells throwing up earth in the distance, tricolours; `@camp` = rows of army tents, a cooking
+  fire with a steaming pot, barrels, stacked muskets; `@snowfield` = the winter march: snow world, bare trees, an
+  abandoned cart and gun, snow blowing sideways; `@tent` = the emperor's striped campaign tent with a map table and
+  candles. Roles: `napoleon` (short, bicorne worn side to side), `grenadier` (shako), `confectioner`/`cook` (chef).
+  Crowd: `&grenadier8` stands in a line. Objects: `boiling_bottles`, `tin_cans`, `can_bayonet`.
+  Example: `docs/example_story_napoleon.txt`.
+- `*object` - force this line's story object by maker name (`*tin_cans`, `*trophy`), or `*none` for no object.
 - `^light` - the light of this line's place: `^day`, `^golden`, `^evening`, `^night`, `^morning`. A change of light in
   the same kind of place is a new set (day field -> night field).
 - `&roleN` - a crowd of N extras in this line's place: `&guard8` (musketeers in tricorns, in a line behind the actors),

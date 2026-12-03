@@ -38,7 +38,7 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
   const { B2T, toon } = ctx;
   const P = PALETTES[layout.palette] || PALETTES.warm;
   const kind = layout.kind || 'room';
-  const [W, D] = layout.size || ({ street: [20, 26], field: [26, 24], station: [16, 22], hospital: [22, 24], graveyard: [26, 24], ward: [13, 9], hall: [12, 10], palace: [14, 11], prison: [7, 6], village: [24, 22], airfield: [28, 26], warroom: [11, 8], sky: [40, 40], gunner: [4, 12] }[kind] || [9, 7]);
+  const [W, D] = layout.size || ({ street: [20, 26], field: [26, 24], station: [16, 22], hospital: [22, 24], graveyard: [26, 24], ward: [13, 9], hall: [12, 10], palace: [14, 11], prison: [7, 6], village: [24, 22], airfield: [28, 26], warroom: [11, 8], sky: [40, 40], gunner: [4, 12], battlefield: [28, 26], camp: [26, 24], snowfield: [28, 26], tent: [9, 7] }[kind] || [9, 7]);
   const anchors = {}; const n = {};
   const rnd = (i, lo, hi) => { const x = Math.sin((layout.seed || 1) * 12.9898 + i * 78.233) * 43758.5453; return lo + (hi - lo) * (x - Math.floor(x)); };
 
@@ -64,7 +64,7 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
     if (!RL) return null;
     if (n === 'floor') return RL(FLOOR[kind] || 'wood', col, { normal: .8 });
     if (n === 'apron' || n === 'runway') return RL('stone', col, { normal: .5 });
-    if (n === 'ground') return RL(kind === 'field' || kind === 'graveyard' || kind === 'village' || kind === 'airfield' ? 'grass' : kind === 'street' || kind === 'hospital' ? 'cobble' : 'mud', col);
+    if (n === 'ground') return kind === 'snowfield' ? null : RL(kind === 'field' || kind === 'graveyard' || kind === 'village' || kind === 'airfield' || kind === 'battlefield' || kind === 'camp' ? 'grass' : kind === 'street' || kind === 'hospital' ? 'cobble' : 'mud', col);
     if (n === 'road') return RL('stone', col, { normal: .5 });
     if (/building_body/.test(n)) return RL('brick', col);
     if (/^wall/.test(n) && kind === 'prison') return RL('stone', col, { normal: .9 });
@@ -95,7 +95,7 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
   // ---------------------------------------------------------------- ground
   if (kind === 'sky' || kind === 'gunner') {        // 2026-12: no ground in the air; the gunner's cabin builds its own floor
   } else if (OUT.includes(kind) && kind !== 'market') {   // village and field: grass
-    box('ground', 'ground', W, D, .2, [0, D / 2 - 2, -.2], kind === 'field' || kind === 'graveyard' || kind === 'village' || kind === 'airfield' ? '#7f9a5a' : '#9a948a', { cast: false, mat: 'gravel' });
+    box('ground', 'ground', W, D, .2, [0, D / 2 - 2, -.2], kind === 'snowfield' ? '#eef2f6' : kind === 'field' || kind === 'graveyard' || kind === 'village' || kind === 'airfield' || kind === 'battlefield' || kind === 'camp' ? '#7f9a5a' : '#9a948a', { cast: false, mat: 'gravel' });
   } else {
     box('floor', 'stone', W, D, .2, [0, D / 2 - 1.4, -.2], P.floor, { cast: false, mat: 'plaster' });
   }
@@ -588,6 +588,75 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
 
 
     // ---- airfield and war room (2026-12): a WW2 bomber full of bullet holes, a tower, a hangar; the hole map
+    // ---- Napoleonic war (2026-12): cannons, a camp, a winter march, the emperor's tent; preserved food
+    cannon: (x, y, rot = 0, spec = {}) => {     // a field gun on a wooden carriage, barrel toward the enemy (+y); returns its barrel for recoil
+      const g = new THREE.Group(); g.position.copy(B2T([x, y, 0])); g.rotation.y = rot;
+      const wood = toon(spec.wood || '#6a4a2e'), iron = toon('#2a2a2c'), bronze = toon('#8a6a3a');
+      const trail = new THREE.Mesh(new THREE.BoxGeometry(.32, .22, 2.2), wood); trail.position.set(0, .4, 1.0); trail.rotation.x = -.28; g.add(trail);
+      const cheek = new THREE.Mesh(new THREE.BoxGeometry(.5, .45, .9), wood); cheek.position.set(0, .78, -.1); g.add(cheek);
+      for (const sx of [-1, 1]) { const w = new THREE.Mesh(new THREE.TorusGeometry(.6, .06, 8, 24), wood); w.rotation.y = Math.PI / 2; w.position.set(sx * .42, .62, -.05); g.add(w);
+        const tyre = new THREE.Mesh(new THREE.TorusGeometry(.62, .03, 6, 24), iron); tyre.rotation.y = Math.PI / 2; tyre.position.copy(w.position); g.add(tyre);
+        for (let k = 0; k < 6; k++) { const sp = new THREE.Mesh(new THREE.BoxGeometry(.04, 1.16, .05), wood); sp.position.copy(w.position); sp.rotation.x = k * Math.PI / 6; g.add(sp); }
+        const hub = new THREE.Mesh(new THREE.CylinderGeometry(.1, .1, .14, 10), iron); hub.rotation.z = Math.PI / 2; hub.position.copy(w.position); g.add(hub); }
+      const axle = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .9, 8), iron); axle.rotation.z = Math.PI / 2; axle.position.set(0, .62, -.05); g.add(axle);
+      const barrel = new THREE.Group(); barrel.position.set(0, 1.04, -.1); g.add(barrel);
+      const tube = new THREE.Mesh(new THREE.CylinderGeometry(.13, .2, 1.9, 16), bronze); tube.rotation.x = Math.PI / 2; tube.position.z = -.75; barrel.add(tube);
+      for (const zz of [-1.65, -.3, .15]) { const r = new THREE.Mesh(new THREE.TorusGeometry(zz < -1 ? .15 : .21, .035, 6, 16), bronze); r.position.z = zz; barrel.add(r); }
+      const knob = new THREE.Mesh(new THREE.SphereGeometry(.11, 10, 8), bronze); knob.position.z = .28; barrel.add(knob);
+      barrel.rotation.x = .08; g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+      add(g, 'cannon', 'wood');
+      for (let k = 0; k < 6; k++) { const b = new THREE.Mesh(new THREE.SphereGeometry(.1, 10, 8), iron); const r = k < 3 ? 0 : k < 5 ? 1 : 2, i = k < 3 ? k : k < 5 ? k - 3 : 0; b.position.copy(B2T([x + 1.0 + (i - (2 - r) / 2) * .2, y + .6, .1 + r * .17])); add(b, 'cannonball', 'metal'); }
+      return { g, barrel, muzzle: () => { const v = new THREE.Vector3(0, 0, -1.75); return barrel.localToWorld(v); } };
+    },
+    musket_stack: (x, y) => { for (let k = 0; k < 3; k++) { const a = k / 3 * Math.PI * 2, m = new THREE.Mesh(new THREE.CylinderGeometry(.025, .03, 1.7, 6), toon('#4a3222')); m.position.copy(B2T([x + Math.cos(a) * .22, y + Math.sin(a) * .22, .8])); m.rotation.set(Math.sin(a) * .22, 0, -Math.cos(a) * .22); add(m, 'musket', 'wood');
+        const bay = new THREE.Mesh(new THREE.ConeGeometry(.015, .35, 4), toon('#c9ccd0')); bay.position.copy(B2T([x + Math.cos(a) * .04, y + Math.sin(a) * .04, 1.78])); add(bay, 'bayonet', 'metal'); } },
+    army_tent: (x, y, rot = 0, spec = {}) => { const c = spec.color || '#e9e2cc', w = spec.w ?? 2.6, l = spec.l ?? 3.0, h = spec.h ?? 2.0;
+      const s = new THREE.Shape(); s.moveTo(-w / 2, 0); s.lineTo(0, h); s.lineTo(w / 2, 0); s.lineTo(-w / 2, 0);
+      const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: l, bevelEnabled: false }), toon(c)); m.position.copy(B2T([x, y + l / 2, 0])); m.rotation.y = rot; add(m, 'army_tent', 'cloth');
+      const door = new THREE.Mesh(new THREE.ShapeGeometry((() => { const d = new THREE.Shape(); d.moveTo(-w * .22, 0); d.lineTo(0, h * .78); d.lineTo(w * .22, 0); return d; })()), new THREE.MeshBasicMaterial({ color: '#2a241c' })); door.position.copy(B2T([x, y - l / 2 - .01, 0])); door.rotation.y = rot; add(door, 'tent_door', 'set', { cast: false });
+      for (const sx of [-1, 1]) { const st = new THREE.Mesh(new THREE.CylinderGeometry(.015, .015, 1.4, 4), toon('#8a7a5a')); st.position.copy(B2T([x + sx * (w / 2 + .45), y - l / 2 + .2, .5])); st.rotation.z = sx * .9; add(st, 'tent_rope', 'cloth'); } },
+    barrel: (x, y, rot, spec = {}) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, .8, 14), toon(spec.color || '#7a5432')); m.scale.set(1, 1, 1); m.position.copy(B2T([x, y, .4])); add(m, 'barrel', 'wood');
+      for (const zz of [.15, .65]) { const r = new THREE.Mesh(new THREE.TorusGeometry(.305, .025, 6, 18), toon('#2e2e2e')); r.rotation.x = Math.PI / 2; r.position.copy(B2T([x, y, zz])); add(r, 'barrel_hoop', 'metal'); } },
+    cook_pot: (x, y) => { for (let k = 0; k < 3; k++) { const a = k / 3 * Math.PI * 2, m = new THREE.Mesh(new THREE.CylinderGeometry(.025, .025, 1.5, 5), toon('#4a3222')); m.position.copy(B2T([x + Math.cos(a) * .32, y + Math.sin(a) * .32, .68])); m.rotation.set(Math.sin(a) * .3, 0, -Math.cos(a) * .3); add(m, 'tripod_leg', 'wood'); }
+      const pot = new THREE.Mesh(new THREE.SphereGeometry(.28, 14, 10, 0, Math.PI * 2, Math.PI * .35, Math.PI * .65), toon('#2a2a2a')); pot.position.copy(B2T([x, y, .72])); add(pot, 'cook_pot', 'metal');
+      makers.campfire(x, y); anchor('fire', [x, y, .5]); },
+    bare_tree: (x, y, rot, spec = {}) => { const c = toon(spec.color || '#3a2e26'), h = spec.h ?? 4.2; const t = new THREE.Mesh(new THREE.CylinderGeometry(.08, .2, h, 7), c); t.position.copy(B2T([x, y, h / 2])); add(t, 'bare_tree', 'wood');
+      for (let k = 0; k < 7; k++) { const a = rnd(k + x * 7, 0, Math.PI * 2), z = h * (.45 + k * .07), b = new THREE.Mesh(new THREE.CylinderGeometry(.02, .06, 1.4 - k * .12, 5), c); b.position.copy(B2T([x + Math.cos(a) * .45, y + Math.sin(a) * .45, z + .35])); b.rotation.set(Math.sin(a) * .9, 0, -Math.cos(a) * .9); add(b, 'bare_branch', 'wood'); } },
+    broken_cart: (x, y) => { const wood = '#5a4030'; const bed = new THREE.Mesh(new THREE.BoxGeometry(1.4, .12, 2.4), toon(wood)); bed.position.copy(B2T([x, y, .45])); bed.rotation.set(0, .3, .25); add(bed, 'cart_bed', 'wood');
+      for (const sx of [-1, 1]) { const side = new THREE.Mesh(new THREE.BoxGeometry(.08, .45, 2.4), toon(wood)); side.position.copy(B2T([x + sx * .7, y, .7])); side.rotation.set(0, .3, .25); add(side, 'cart_side', 'wood'); }
+      const w = new THREE.Mesh(new THREE.TorusGeometry(.5, .06, 8, 20), toon(wood)); w.position.copy(B2T([x + 1.1, y - .6, .08])); w.rotation.x = Math.PI / 2; add(w, 'cart_wheel_fallen', 'wood');
+      const w2 = new THREE.Mesh(new THREE.TorusGeometry(.5, .06, 8, 20), toon(wood)); w2.position.copy(B2T([x - .8, y + .4, .5])); w2.rotation.y = Math.PI / 2 + .3; add(w2, 'cart_wheel', 'wood'); },
+    tricolor: (x, y, rot, spec = {}) => { const h = spec.h ?? 3.2; cyl('flag_pole', 'wood', .035, h, [x, y, 0], '#5a4030', { seg: 6 }); const g = new THREE.Group();
+      ['#2a4a9a', '#f2f0ea', '#c8322c'].forEach((c, i) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(.4, .8, 4, 1), new THREE.MeshLambertMaterial({ color: c, side: THREE.DoubleSide })); p.position.set(.2 + i * .4, 0, 0); g.add(p); });
+      const eagle = new THREE.Mesh(new THREE.SphereGeometry(.07, 8, 6), toon('#d9b24a')); eagle.position.set(0, .48, 0); g.add(eagle);
+      g.position.copy(B2T([x, y, h - .45])); g.rotation.y = rot || 0; add(g, 'tricolor_flag', 'cloth', { cast: false }); return g; },
+    candle: (x, y, rot, spec = {}) => { const z = spec.z ?? .86; cyl('candle', 'set', .03, .22, [x, y, z], '#f2ead2', { seg: 8 }); flat('candle_flame', 'lamp', new THREE.SphereGeometry(.03, 8, 6).scale(1, 1.8, 1), '#ffd27a', [x, y, z + .27]);
+      const L = new THREE.PointLight('#ffb560', spec.power ?? 1.6, 5, 1.8); L.position.copy(B2T([x, y, z + .4])); scene.add(L); return L; },
+    camp_bed: (x, y) => { box('camp_bed', 'wood', .9, 2.0, .42, [x, y, 0], '#5a4030'); box('camp_blanket', 'cloth', .86, 1.6, .08, [x, y + .15, .42], '#2a3a6a', { cast: false }); box('camp_pillow', 'cloth', .6, .3, .1, [x, y - .8, .42], '#efe6cf', { cast: false }); },
+    boiling_bottles: (x, y, rot, spec = {}) => {   // Appert's method: champagne bottles, corked and wired, boiling in a big copper pot
+      const z = spec.z ?? .86, nm = spec.name || 'boiling_bottles';
+      cyl('copper_pot', 'metal', .32, .36, [x, y, z], '#b8733a', { seg: 22, r2: .34 });
+      flat('pot_water', 'set', new THREE.CircleGeometry(.31, 22), '#9fc6cf', [x, y, z + .33], { rot: [-Math.PI / 2, 0, 0], opacity: .85 });
+      for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2 + .3, bx = x + Math.cos(a) * .17, by = y + Math.sin(a) * .17;
+        cyl('champagne_bottle', 'set', .05, .3, [bx, by, z + .12], '#2f4a2a', { seg: 10 }); cyl('bottle_neck', 'set', .022, .14, [bx, by, z + .42], '#2f4a2a', { seg: 8, r2: .02 });
+        cyl('bottle_cork', 'set', .024, .05, [bx, by, z + .56], '#c9a070', { seg: 8 }); flat('cork_wax', 'set', new THREE.SphereGeometry(.03, 8, 6), '#a8262a', [bx, by, z + .6]); }
+      for (let k = 0; k < 3; k++) { cyl('champagne_bottle', 'set', .05, .3, [x + .5 + k * .13, y - .1, z], '#2f4a2a', { seg: 10 }); cyl('bottle_neck', 'set', .022, .14, [x + .5 + k * .13, y - .1, z + .3], '#2f4a2a', { seg: 8 }); cyl('bottle_cork', 'set', .024, .05, [x + .5 + k * .13, y - .1, z + .44], '#c9a070', { seg: 8 }); }
+      anchor(nm, [x, y, z + .3]);
+    },
+    tin_cans: (x, y, rot, spec = {}) => {   // a pyramid of hand-made tin cans, soldered lids, paper labels
+      const z = spec.z ?? .86, nm = spec.name || 'tin_cans'; let k = 0;
+      for (let r = 0; r < 3; r++) for (let i = 0; i < 3 - r; i++) { const cx = x + (i - (2 - r) / 2) * .17, cz = z + r * .19;
+        cyl('tin_can', 'metal', .08, .18, [cx, y, cz], '#b9bcc0', { seg: 16 }); cyl('can_label', 'set', .082, .1, [cx, y, cz + .04], ['#c8322c', '#2a4a9a', '#d9b24a'][k++ % 3], { seg: 16, toon: true }); }
+      anchor(nm, [x, y, z + .25]);
+    },
+    can_bayonet: (x, y, rot, spec = {}) => {   // no can opener yet: a can stabbed open with a bayonet
+      const z = spec.z ?? .86, nm = spec.name || 'can_bayonet';
+      cyl('tin_can', 'metal', .1, .22, [x, y, z], '#b9bcc0', { seg: 16 }); cyl('can_label', 'set', .102, .12, [x, y, z + .05], '#c8322c', { seg: 16, toon: true });
+      const b = new THREE.Mesh(new THREE.ConeGeometry(.02, .5, 4), toon('#d9dce0')); b.position.copy(B2T([x + .05, y, z + .42])); b.rotation.z = -.5; add(b, 'bayonet_blade', 'metal');
+      const sock = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .14, 8), toon('#5a5a5a')); sock.position.copy(B2T([x + .2, y, z + .66])); sock.rotation.z = -.5; add(sock, 'bayonet_socket', 'metal');
+      for (let k = 0; k < 5; k++) flat('can_splash', 'set', new THREE.SphereGeometry(.025, 6, 5), '#8a3a2a', [x + rnd(k + 77, -.2, .2), y + rnd(k + 78, -.15, .15), z + .01]);
+      anchor(nm, [x, y, z + .18]);
+    },
     bomber: (x, y, rot, spec = {}) => {   // a B-17-like heavy bomber: fuselage along Y (nose toward the camera), wings along X; holes everywhere but the engines
       const L = spec.len ?? 9.6, z0 = spec.z ?? 1.9, H = spec.holes !== false, gear = spec.gear !== false, span = spec.span ?? 17, wy = 3.3;
       const OD = new THREE.Color(spec.color || '#6c7456'), GR = new THREE.Color('#9a9d94'), GLASS = '#b9d3df', FRAME = '#2b2e2a', hole = '#121212';
@@ -972,6 +1041,68 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
       bulb.intensity = 2.2 + Math.sin(t * 23) * .3 * (lt > .5 ? 1 : 0); });
     anchor('gun', [-R0 + 1.2, wy, 1.4]); anchor('gunner', [0, 2.6, 1.2]);
   }
+  // ---------------------------------------------------------------- Napoleonic places (2026-12)
+  const puffMat = (op = .8, col = '#e6e2da') => new THREE.MeshLambertMaterial({ color: col, transparent: true, opacity: op, depthWrite: false });
+  if (kind === 'battlefield') {                    // cannons in battery firing toward the enemy, smoke, earth thrown up by shells, tricolours
+    const guns = [[-2.7, 5.6, -.08], [3.0, 6.0, .08], [-6.6, 7.8, -.05], [6.8, 8.4, .05]].map(([gx, gy, r]) => makers.cannon(gx, gy, r));
+    for (const [fx, fy] of [[-3.8, 8.5], [4.2, 9.2]]) { const fl = makers.tricolor(fx, fy, 0, { h: 3.4 }); anims.push((lt, t) => { fl.rotation.y = Math.sin(t * 2.2 + fx) * .25; fl.children.forEach((p, i) => { p.rotation.y = Math.sin(t * 4 + i) * .18; }); }); }
+    makers.musket_stack(-3.6, 2.2); makers.barrel(3.4, 2.0); makers.barrel(3.9, 2.4, 0, { color: '#6a4a2e' }); makers.crate(-8.2, 4.8, 0);
+    for (let k = 0; k < 7; k++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), puffMat(.35, '#cfcac0')); m.scale.set(4 + k % 3, 1.6, 2.5); m.position.copy(B2T([-18 + k * 6, 22 + (k % 2) * 4, 1.2])); add(m, 'battle_haze', 'set', { cast: false }); }
+    guns.forEach((gun, gi) => {                     // fire in turn: flash, recoil, a cloud of white powder smoke that rolls forward
+      const flash = new THREE.Mesh(new THREE.SphereGeometry(.22, 12, 10), additive('#ffe08a', 1)), puffs = [], flashL = new THREE.PointLight('#ffb050', 0, 12, 1.6); scene.add(flashL);
+      scene.add(flash); for (let k = 0; k < 9; k++) { const p = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), puffMat(.85)); p.visible = false; scene.add(p); puffs.push(p); }
+      const period = 3.6, t0 = .4 + gi * .9, dir = new THREE.Vector3();
+      anims.push(lt => { const k = ((lt - t0) % period + period) % period, on = lt > t0;
+        gun.barrel.position.z = -.1 + (on && k < .3 ? .35 * (1 - k / .3) : 0); gun.g.updateMatrixWorld(true); const mz = gun.muzzle(); gun.g.getWorldDirection(dir);
+        flash.visible = on && k < .1; flash.position.copy(mz).addScaledVector(dir, -.3); flash.scale.set(1 + k * 8, 1 + k * 8, 2 + k * 30); flash.lookAt(mz); flashL.position.copy(mz); flashL.intensity = on && k < .15 ? 30 * (1 - k / .15) : 0;
+        puffs.forEach((p, i) => { const a = k - i * .03; p.visible = on && a > 0 && a < 3.2; if (!p.visible) return; const s = .25 + Math.min(1.1, a * .9) + i * .04;
+          p.position.copy(mz).addScaledVector(dir, -(.3 + a * (1.4 + i * .12))); p.position.x += Math.sin(i * 2.1) * .5 * a; p.position.y += .2 * a + (i % 3) * .15 * a; p.scale.set(s, s * .85, s); p.material.opacity = Math.max(0, .85 - a * .26); }); }); });
+    const spouts = [];                              // enemy shells landing far off: a flash and a fountain of earth
+    for (let k = 0; k < 6; k++) { const g = new THREE.Group(); const fl = new THREE.Mesh(new THREE.SphereGeometry(.8, 10, 8), additive('#ffb04a', 1)); g.add(fl);
+      const dirt = []; for (let i = 0; i < 10; i++) { const d = new THREE.Mesh(new THREE.IcosahedronGeometry(.25, 0), toon('#5a4632')); g.add(d); dirt.push(d); }
+      const sm = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), puffMat(.7, '#5a5048')); g.add(sm);
+      g.position.copy(B2T([rnd(k + 300, -14, 14), rnd(k + 310, 14, 24), 0])); g.visible = false; scene.add(g); spouts.push({ g, fl, dirt, sm, t0: 1 + k * 1.15 + rnd(k + 320, 0, .5) }); }
+    anims.push(lt => { for (const s of spouts) { const k = ((lt - s.t0) % 6.9 + 6.9) % 6.9; s.g.visible = lt > s.t0 && k < 2.4; if (!s.g.visible) continue;
+      s.fl.visible = k < .15; s.fl.scale.setScalar(1 + k * 8); s.dirt.forEach((d, i) => { const a = (i / 10) * Math.PI * 2, v = 3 + (i % 3); d.position.set(Math.cos(a) * k * 1.4, v * k - 4.9 * k * k, Math.sin(a) * k * 1.4); d.visible = d.position.y > -.2; });
+      const s2 = .6 + k * 1.3; s.sm.scale.set(s2, s2 * 1.4, s2); s.sm.position.y = 1 + k * 1.2; s.sm.material.opacity = Math.max(0, .7 - k * .28); } });
+    anchor('battlefield', [0, 3.0, 1.0]); anchor('cannon', [-2.7, 5.6, 1.0]);
+  }
+  if (kind === 'camp') {                           // the army's camp: rows of tents, a cooking fire with a pot, barrels, stacked muskets
+    for (const [tx, ty, tr] of [[-7.4, 7.0, .1], [-3.2, 9.5, 0], [2.4, 10.2, -.05], [7.2, 7.8, -.1], [-10.5, 11.5, .05], [10.6, 12.0, 0]]) makers.army_tent(tx, ty, tr, {});
+    makers.cook_pot(-2.6, 3.2); makers.barrel(3.2, 2.6); makers.barrel(3.8, 3.1); makers.crate(4.6, 2.4, 0); makers.musket_stack(5.8, 4.6); makers.musket_stack(-5.8, 4.4);
+    makers.tricolor(0.2, 7.6, 0, { h: 3.6 });
+    for (const [sx, sy] of [[-1.6, 2.6], [-3.6, 2.6]]) box('log_seat', 'wood', 1.2, .3, .3, [sx, sy, 0], '#5a4030');
+    const steam = []; for (let k = 0; k < 6; k++) { const p = new THREE.Mesh(new THREE.IcosahedronGeometry(.18, 1), puffMat(.5, '#d8d4cc')); scene.add(p); steam.push(p); }
+    anims.push(lt => steam.forEach((p, i) => { const a = (lt * .6 + i / 6) % 1; p.position.copy(B2T([-2.6 + Math.sin(i + lt) * .1 * a, 3.2, 1.0 + a * 1.8])); p.scale.setScalar(.6 + a * 1.6); p.material.opacity = .5 * (1 - a); }));
+    anchor('camp', [0, 3.2, 1.0]);
+  }
+  if (kind === 'snowfield') {                      // the winter march: deep snow, bare trees, an abandoned cart and gun, snow falling sideways
+    for (const [tx, ty] of [[-8, 6], [-11, 10], [9, 7.5], [12, 11], [-4.5, 13], [5, 14]]) makers.bare_tree(tx, ty, 0, { h: 4 + (tx % 3) });
+    makers.broken_cart(5.6, 4.2); const g = makers.cannon(-6.5, 5.5, .6, {}); g.barrel.rotation.x = -.15;
+    for (let k = 0; k < 8; k++) { const d = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), toon('#eef2f6')); d.scale.set(1.2 + k % 3, .35, 1); d.position.copy(B2T([rnd(k + 500, -11, 11), rnd(k + 510, 1.5, 12), -.15])); add(d, 'snow_drift', 'set'); }
+    for (let k = 0; k < 4; k++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(.025, .03, 1.6, 5), toon('#4a3222')); m.rotation.set(0, 0, Math.PI / 2 - .1); m.position.copy(B2T([rnd(k + 530, -4, 4), rnd(k + 540, .5, 3), .05])); add(m, 'dropped_musket', 'wood'); }
+    makers.tricolor(-2.4, 9.5, 0, { h: 2.6 });
+    const N = 2400, pos = new Float32Array(N * 3), seed = []; for (let i = 0; i < N; i++) seed.push([rnd(i + 700, -14, 14), rnd(i + 701, -3, 22), rnd(i + 702, 0, 8)]);
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const snow = new THREE.Points(geo, new THREE.PointsMaterial({ color: '#ffffff', size: .07, transparent: true, opacity: .9, depthWrite: false })); snow.name = 'snowfall'; snow.userData.role = 'set'; scene.add(snow);
+    anims.push((lt, t) => { for (let i = 0; i < N; i++) { const [sx, sy, sz] = seed[i], z = ((sz - t * 1.1) % 8 + 8) % 8, x = ((sx + t * 1.6 + Math.sin(t + i) * .2 + 14) % 28) - 14, v = B2T([x, sy, z]); pos[i * 3] = v.x; pos[i * 3 + 1] = v.y; pos[i * 3 + 2] = v.z; } geo.attributes.position.needsUpdate = true; });
+    anchor('snowfield', [0, 3.0, 1.0]);
+  }
+  if (kind === 'tent') {                           // the emperor's campaign tent: striped canvas walls and roof, a map table, candles, a camp bed
+    const cv = toon('#e8dcc0'), st = toon('#b8443a'), H = 2.6, R = 3.9;
+    const wallM = (w, h, at, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ color: '#e8dcc0', side: THREE.DoubleSide })); m.position.copy(B2T(at)); m.rotation.y = ry; add(m, 'tent_wall', 'cloth', { cast: false }); };
+    wallM(W, H, [0, D / 2 - .2, H / 2], 0); wallM(D, H, [-W / 2 + .1, D / 2 - 1.4, H / 2], Math.PI / 2); wallM(D, H, [W / 2 - .1, D / 2 - 1.4, H / 2], Math.PI / 2);
+    for (let k = 0; k < 9; k++) { const sx = -W / 2 + .5 + k * (W - 1) / 8; box('tent_stripe', 'cloth', .35, .02, H, [sx, D / 2 - .25, 0], '#b8443a', { cast: false }); }
+    { const s = new THREE.Shape(); s.moveTo(-W / 2, 0); s.lineTo(0, 1.6); s.lineTo(W / 2, 0); s.lineTo(-W / 2, 0); const rg = new THREE.ExtrudeGeometry(s, { depth: D + .4, bevelEnabled: false });
+      const roof = new THREE.Mesh(rg, new THREE.MeshLambertMaterial({ color: '#d8ccae', side: THREE.BackSide })); roof.position.copy(B2T([0, D - 1.2, H])); add(roof, 'tent_roof', 'cloth', { cast: false }); }
+    cyl('tent_pole', 'wood', .07, R + .3, [0, D / 2 - 1.8, 0], '#6a4a2e', { seg: 8 });
+    box('tent_rug', 'cloth', 4.2, 3.0, .02, [0, 2.4, 0], '#7a2a2a', { cast: false }); box('rug_border', 'cloth', 4.0, 2.8, .021, [0, 2.4, 0], '#b8933a', { cast: false }); box('rug_center', 'cloth', 3.7, 2.5, .022, [0, 2.4, 0], '#7a2a2a', { cast: false });
+    makers.map_table(-2.4, 3.2); makers.candle(-2.0, 3.0, 0, { z: .83, power: 2.2 }); makers.candle(-3.2, 3.4, 0, { z: .83, power: 1.6 });
+    makers.camp_bed(W / 2 - 1.0, 3.8); makers.tricolor(W / 2 - .6, D / 2 - .7, 0, { h: 2.4 });
+    box('travel_chest', 'wood', .9, .55, .55, [2.2, D / 2 - .7, 0], '#5a3a22'); box('chest_band', 'metal', .92, .57, .06, [2.2, D / 2 - .7, .3], '#b8933a');
+    const lamp = new THREE.PointLight('#ffc070', 3.2, 9, 1.6); lamp.position.copy(B2T([0, 2.4, 2.4])); scene.add(lamp); flat('lantern_glow', 'lamp', new THREE.SphereGeometry(.12, 10, 8), '#ffd890', [0, 2.4, 2.45]);
+    anchor('tent', [0, 3.0, 1.0]); anchor('map', [-2.4, 3.2, .9]);
+  }
   if (kind === 'airfield') {                       // a WW2 bomber base: the bomber on the apron, a tower, a hangar, sandbags
     box('apron', 'apron', W, 9, .06, [0, 6.5, 0], '#a7a49a', { cast: false, mat: 'gravel' });
     box('runway', 'apron', W, 3.2, .07, [0, 13.5, 0], '#b3afa4', { cast: false, mat: 'gravel' });
@@ -1035,16 +1166,16 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
     anchor('graves', [0, 3.2, .6]);
   }
   // ---------------------------------------------------------------- the world beyond (2026-12, world3d.mjs): hills, fields, mountains, 3D grass
-  if (ctx.world && ['field', 'village', 'airfield', 'graveyard'].includes(kind)) {
+  if (ctx.world && ['field', 'village', 'airfield', 'graveyard', 'battlefield', 'camp', 'snowfield'].includes(kind)) {
     const noGrass = kind === 'airfield' ? [[-W / 2, 1.95, W / 2, 15.3]] : kind === 'field' && layout.crop ? [[-8.2, 2.2, 8.2, 8.4]] : [];
-    ctx.world({ kind, W, D, night: (ctx.place && ctx.place.light) === 'night' || !!layout.night, seed: layout.seed || 1, noGrass });
+    ctx.world({ kind, W, D, night: (ctx.place && ctx.place.light) === 'night' || !!layout.night, seed: layout.seed || 1, noGrass, snow: kind === 'snowfield', grass: kind !== 'snowfield' });
   }
   // ---------------------------------------------------------------- anchors
   anchor('center', [0, .6, 0]);
   anchor('back', [0, D / 2 - 1.6, 0]);
   // a real sky with lit clouds over every outdoor place by day (kit3d); night keeps the clean gradient
   const lightName = (ctx.place && ctx.place.light) || 'day';
-  if (ctx.sky && ctx.sky.on && OUT.includes(kind) && lightName !== 'night')
+  if (ctx.sky && ctx.sky.on && OUT.includes(kind) && lightName !== 'night' && kind !== 'snowfield')
     ctx.sky.clouds({ kind: 'clear-day', seed: (layout.seed || 1) * 7, coverage: .8 });
   anchor('front', [0, -.6, 0]);
   for (const [k, v] of Object.entries(layout.anchors || {})) anchors[k] = v;
@@ -1074,5 +1205,5 @@ function defaultFurniture(kind) {
 
 function round3(v) { return Math.round(v * 1000) / 1000; }
 
-export const KINDS = ['sky', 'gunner', 'room', 'shop', 'office', 'kitchen', 'class', 'lab', 'street', 'market', 'field', 'station', 'ward', 'morgue', 'hall', 'hospital', 'graveyard', 'palace', 'prison', 'village', 'airfield', 'warroom'];
-const OUT = ['street', 'field', 'station', 'market', 'hospital', 'graveyard', 'village', 'airfield'];
+export const KINDS = ['battlefield', 'camp', 'snowfield', 'tent', 'sky', 'gunner', 'room', 'shop', 'office', 'kitchen', 'class', 'lab', 'street', 'market', 'field', 'station', 'ward', 'morgue', 'hall', 'hospital', 'graveyard', 'palace', 'prison', 'village', 'airfield', 'warroom'];
+const OUT = ['street', 'field', 'station', 'market', 'hospital', 'graveyard', 'village', 'airfield', 'battlefield', 'camp', 'snowfield'];

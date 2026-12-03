@@ -30,6 +30,10 @@ HEAD_ASPECT = 0.95
 
 # --------------------------------------------------------------------------- lexicons
 PLACE_WORDS = [
+    (("battlefield", "battle field", "battery", "front line"), "battlefield", "earth"),
+    (("snowfield", "snow field", "winter march", "the snow", "retreat"), "snowfield", "cool"),
+    (("army camp", "camp", "bivouac"), "camp", "earth"),
+    (("tent", "headquarters tent", "campaign tent"), "tent", "warm"),
     (("sky", "in the air", "mid-air"), "sky", "cool"),
     (("fuselage", "gunner seat", "inside the bomber"), "gunner", "night"),
     (("airfield", "airbase", "runway", "air base", "hangar"), "airfield", "cool"),
@@ -74,12 +78,13 @@ CAST_WORDS = [
 
 # When a script writes `00:04 [রাফি]: ...`, the label is a stronger casting clue than the words.
 SPEAKER_RULES = [
+    (("napoleon",), "form:standard", 1.52),          # Rick plays the emperor short
     (("চাচা", "কাকা", "মামা", "uncle", "boss", "মালিক", "owner", "সাহেব"), "form:dad", 1.70),
     (("মা", "মায়ের", "mother", "mom", "আম্মা"), "form:lady", 1.60),
     (("রাফি", "নায়ক", "hero", "protagonist"), "form:standard", 1.70),
     (("বর্ণনাকারী", "narrator", "voiceover", "voice over", "কথক"), "form:elder", 1.68),
     (("ভাগ্নে", "নephew", "nephew", "ছেলে", "kid", "child"), "form:kid", 1.20),
-    (("guard", "soldier", "musketeer", "pilot", "airman", "gunner"), "form:chad", 1.74),
+    (("guard", "soldier", "musketeer", "pilot", "airman", "gunner", "grenadier"), "form:chad", 1.74),
     (("বন্ধু", "friend", "buddy", "elder", "grandpa"), "form:elder", 1.68),     # a second grown man who is not the "owner"
 ]
 
@@ -129,6 +134,9 @@ OBJECT_WORDS = [
     (("সুইচবোর্ড", "switchboard"), "switchboard"),
     (("toilet", "seat", "tank", "flush", "valve", "bowl"), "toilet"),
     (("bullet hole", "holes on the plane"), "holed_panel"),
+    (("champagne bottle", "bottles", "boiled"), "boiling_bottles"),
+    (("tin can", "tin cans", "cans$", "tin$"), "tin_cans"),
+    (("bayonet", "bayonets"), "can_bayonet"),
     (("chamber pot", "chamberpot", "pot$", "pots$"), "chamber_pot"),     # "$": whole word, so "pot" does not fire inside "potato"
     (("s-bend", "bend", "bends the pipe", "pipe"), "s_trap"),
     (("বেসিন", "basin", "wash", "chlorine"), "basin"),
@@ -146,10 +154,10 @@ FLOOR_OBJ = {"toilet", "holed_panel"}   # story objects that stand on the floor
 VOICE_OVER = True      # Rick: a narrator off screen; set False for a film where the cast speaks every line
 HOLDABLE = {"flask_set": "flask", "bottle": "bottle", "letter": "letter", "book_stack": "notebook", "coins": "coin",
             "bread": "bread", "chocolate": "chocolate", "popcorn": "popcorn"}
-OBJ_SIZE = {"holed_panel": 1.1, "toilet": 0.9, "chamber_pot": 0.26, "s_trap": 0.36, "basin": 0.22, "switchboard": 0.9, "telephone": 0.3, "trophy": 0.45, "microscope": 0.5, "flask_set": 0.32, "bottle": 0.26, "popcorn": 0.34, "clock": 0.34,
+OBJ_SIZE = {"boiling_bottles": 0.45, "tin_cans": 0.4, "can_bayonet": 0.45, "holed_panel": 1.1, "toilet": 0.9, "chamber_pot": 0.26, "s_trap": 0.36, "basin": 0.22, "switchboard": 0.9, "telephone": 0.3, "trophy": 0.45, "microscope": 0.5, "flask_set": 0.32, "bottle": 0.26, "popcorn": 0.34, "clock": 0.34,
             "radio": 0.3, "book_stack": 0.3, "coins": 0.22, "bread": 0.3, "petri_dish": 0.2, "chocolate": 0.2, "letter": 0.25}
 # the anchor sits at the object's middle; objects are measured from the side-table top (0.86 m)
-OBJ_MID = {"holed_panel": 0.6, "toilet": 0.0, "chamber_pot": 0.1, "s_trap": 0.2, "switchboard": 0.45, "telephone": 0.14, "trophy": 0.22, "microscope": 0.28, "flask_set": 0.14, "bottle": 0.1, "popcorn": 0.18, "clock": 0.17, "radio": 0.11, "book_stack": 0.12}
+OBJ_MID = {"boiling_bottles": 0.3, "tin_cans": 0.25, "can_bayonet": 0.18, "holed_panel": 0.6, "toilet": 0.0, "chamber_pot": 0.1, "s_trap": 0.2, "switchboard": 0.45, "telephone": 0.14, "trophy": 0.22, "microscope": 0.28, "flask_set": 0.14, "bottle": 0.1, "popcorn": 0.18, "clock": 0.17, "radio": 0.11, "book_stack": 0.12}
 
 
 def object_of(text):
@@ -166,7 +174,7 @@ def object_of(text):
     return best[1], len(words_of(text[:best[0]]))
 
 
-OBJ_PRIORITY = {"holed_panel": 0, "s_trap": 0, "trophy": -1, "dynamite": 0, "petri_dish": 1, "microscope": 1}   # the story's hero object wins over money or paper in the same line
+OBJ_PRIORITY = {"boiling_bottles": -2, "tin_cans": -1, "can_bayonet": -2, "holed_panel": 0, "s_trap": 0, "trophy": -1, "dynamite": 0, "petri_dish": 1, "microscope": 1}   # the story's hero object wins over money or paper in the same line
 
 
 # A line's emotion. Each row: (mood, the face every cast character has (char2d FACES), the motion-library
@@ -314,6 +322,8 @@ def parse_label(label, out=None):
             mood = tok[1:]
         elif tok.startswith("!") and len(tok) > 1:
             act = tok[1:]
+        elif tok.startswith("*") and len(tok) > 1 and out is not None:     # *tin_cans: this line's story object, by maker name (*none: no object)
+            out["_obj"] = tok[1:]
         elif tok.startswith("^") and len(tok) > 1 and out is not None:     # ^night ^golden ^day ...: the light of this line's place
             out["light"] = tok[1:]
         elif tok.startswith("&") and len(tok) > 1 and out is not None:     # &guard8: a crowd of 8 guards in this line's place
@@ -499,11 +509,11 @@ def build_cast(rows, size=3):
 
 
 # --------------------------------------------------------------------------- sets (data)
-SIZES = {"sky": [40, 40], "gunner": [4, 12], "airfield": [28, 26], "warroom": [11, 8], "palace": [14, 11], "prison": [7, 6], "village": [24, 22], "street": [22, 22], "field": [24, 22], "station": [16, 20], "market": [14, 10], "hospital": [22, 24], "graveyard": [26, 24],
+SIZES = {"battlefield": [28, 26], "camp": [26, 24], "snowfield": [28, 26], "tent": [9, 7], "sky": [40, 40], "gunner": [4, 12], "airfield": [28, 26], "warroom": [11, 8], "palace": [14, 11], "prison": [7, 6], "village": [24, 22], "street": [22, 22], "field": [24, 22], "station": [16, 20], "market": [14, 10], "hospital": [22, 24], "graveyard": [26, 24],
          "ward": [13, 9], "hall": [12, 10]}
-OUTDOOR = ("street", "field", "station", "market", "hospital", "graveyard", "village", "airfield")
+OUTDOOR = ("street", "field", "station", "market", "hospital", "graveyard", "village", "airfield", "battlefield", "camp", "snowfield")
 SET_KINDS = ("room", "shop", "office", "kitchen", "class", "lab", "street", "market", "field", "station",
-             "ward", "morgue", "hall", "hospital", "graveyard", "palace", "prison", "village", "airfield", "warroom", "sky", "gunner")
+             "ward", "morgue", "hall", "hospital", "graveyard", "palace", "prison", "village", "airfield", "warroom", "sky", "gunner", "battlefield", "camp", "snowfield", "tent")
 
 
 def clear_stage(furniture, kind):
@@ -580,6 +590,9 @@ def layout_for(kind, palette, seed, variant=0):
         F = []
     elif kind == "airfield":   # the bomber, tower and hangar are built by the set itself
         F = []
+    elif kind in ("battlefield", "camp", "snowfield", "tent"):   # Napoleonic sets: built (and animated) by the set itself
+        F = []
+        door = "none"
     elif kind in ("sky", "gunner"):   # action in the air: everything is built (and animated) by the set
         F = []
         door = "none"
@@ -594,7 +607,7 @@ def layout_for(kind, palette, seed, variant=0):
             f["at"] = [f["at"][0] * 0.8, f["at"][1] + 0.1 * (i % 2)]
     if kind in ("room", "office", "kitchen", "class", "shop", "lab", "hall"):
         F.append(dict(kind="rug", at=[0.0, -0.30]))          # something under the camera's feet in a wide shot
-    if kind not in ("ward", "hall", "palace", "warroom", "airfield", "sky", "gunner"):
+    if kind not in ("ward", "hall", "palace", "warroom", "airfield", "sky", "gunner", "battlefield", "camp", "snowfield", "tent"):
         F = clear_stage(F, kind)
     layout = {"kind": kind, "palette": palette, "size": [W, D], "door": door,
               "furniture": F, "seed": seed, "goods": "fruit" if kind == "market" else "jars"}
@@ -607,7 +620,7 @@ FEATURES = {
     "street": ("street", "street"), "field": ("field", "field"), "station": ("clock", "clock"),
     "ward": ("bed", "bed"), "morgue": ("autopsy_table", "autopsy_table"), "hall": ("tiers", "tiers"),
     "hospital": ("facade", "facade"), "graveyard": ("graves", "graves"),
-    "sky": ("bomber", "bomber"), "gunner": ("gun", "gun"), "airfield": ("bomber", "bomber"), "warroom": ("map", "map"), "palace": ("throne", "throne"), "prison": ("cell", "cell"), "village": ("village", "village"),
+    "battlefield": ("cannon", "cannon"), "camp": ("fire", "fire"), "snowfield": ("snowfield", "snowfield"), "tent": ("map", "map"), "sky": ("bomber", "bomber"), "gunner": ("gun", "gun"), "airfield": ("bomber", "bomber"), "warroom": ("map", "map"), "palace": ("throne", "throne"), "prison": ("cell", "cell"), "village": ("village", "village"),
 }
 
 
@@ -644,6 +657,14 @@ def feature_point(kind, layout):
         return [0.0, layout["size"][1] / 2 - 4.0, 2.40, "facade"]
     if kind == "graveyard":
         return [-2.8, 3.2, 0.70, "graves"]
+    if kind == "battlefield":
+        return [-2.7, 5.6, 1.00, "cannon"]
+    if kind == "camp":
+        return [-2.6, 3.2, 0.80, "fire"]
+    if kind == "snowfield":
+        return [0.0, 3.0, 1.00, "snowfield"]
+    if kind == "tent":
+        return [-2.4, 3.2, 0.90, "map"]
     if kind == "sky":
         return [0.0, 3.2, 1.25, "bomber"]
     if kind == "gunner":
@@ -722,7 +743,7 @@ LIGHT_CYCLE = {"lab": ["lab", "night", "lab"], "room": ["interior", "evening", "
                "station": ["golden", "day", "night"], "market": ["day", "golden", "morning"],
                "ward": ["morning", "interior", "evening"], "morgue": ["lab", "night", "lab"], "hall": ["golden", "interior", "evening"],
                "hospital": ["morning", "golden", "night", "day"], "graveyard": ["golden", "evening", "night"],
-               "sky": ["day", "golden", "day"], "gunner": ["interior", "interior", "night"], "airfield": ["day", "golden", "morning"], "warroom": ["interior", "evening", "interior"], "palace": ["golden", "interior", "evening"], "prison": ["night", "evening", "night"], "village": ["day", "morning", "golden"]}
+               "battlefield": ["day", "golden", "evening"], "camp": ["evening", "night", "golden"], "snowfield": ["morning", "day", "evening"], "tent": ["interior", "evening", "night"], "sky": ["day", "golden", "day"], "gunner": ["interior", "interior", "night"], "airfield": ["day", "golden", "morning"], "warroom": ["interior", "evening", "interior"], "palace": ["golden", "interior", "evening"], "prison": ["night", "evening", "night"], "village": ["day", "morning", "golden"]}
 CROP_WORDS = ("potato", "potatoes", "vegetable", "harvest", "crop")
 ARMY_WORDS = ("army", "armies", "soldier", "war", "battle", "front", "সৈন্য", "যুদ্ধ")
 
@@ -778,7 +799,7 @@ def build_beat_places(rows, seq, cast=None, per=2, cap=16):
 
 
 HOSPITAL_WORDS = ("ward", "hospital", "mothers", "patient", "nurse", "clinic", "হাসপাতাল")
-INDOOR = ("room", "shop", "office", "kitchen", "class", "lab", "ward", "morgue", "hall", "palace", "prison", "warroom", "gunner")
+INDOOR = ("tent", "room", "shop", "office", "kitchen", "class", "lab", "ward", "morgue", "hall", "palace", "prison", "warroom", "gunner")
 DRESS = {   # what makes a room read at first sight (Rick's sets are dense): extra makers per kind, beyond layout_for's furniture
     "lab": [("tiles", [0, 1.6], {"a": "#d9e2e6", "b": "#3a4a5a"}), ("pipes", [0, 3.2], {}), ("wall_shelf", [2.6, 3.17], {"z": 1.55}),
             ("pendant_lamp", [0.6, 1.6], {"color": "#d6ecff", "shade": "#2f3a46"}), ("pendant_lamp", [-2.4, 2.4], {"color": "#d6ecff"}), ("poster", [-0.9, 3.29], {"color": "#3e7fd2"})],
@@ -926,7 +947,7 @@ def cam_for(framing, subject, height, feature=None, deep=False, side=None, ang=0
 
 
 NO_CAST_KINDS = ("sky",)   # 2026-12: places where nobody stands on stage
-STAGE_Y = {"sky": 2.4, "gunner": 0.9, "airfield": 1.10, "village": 1.10, "street": 1.30, "field": 1.10, "market": 1.15, "station": 1.10, "hospital": 1.30, "graveyard": 1.10}
+STAGE_Y = {"battlefield": 1.10, "camp": 1.10, "snowfield": 1.10, "sky": 2.4, "gunner": 0.9, "airfield": 1.10, "village": 1.10, "street": 1.30, "field": 1.10, "market": 1.15, "station": 1.10, "hospital": 1.30, "graveyard": 1.10}
 SLOTS = {"hero": [0.00, 0.65], "partner": [-1.55, 1.30], "other": [1.55, 1.30], "fourth": [-1.9, 1.0], "fifth": [1.9, 1.0]}
 
 
@@ -1683,6 +1704,9 @@ def main():
                     r["palette"] = (row[2] if row else None) or r.get("palette")
                 else:
                     print("WARNING: unknown place @%s (known: %s)" % (place, ", ".join(SET_KINDS)))
+            if r.get("_obj"):
+                o = r.pop("_obj")
+                r["object"] = None if o == "none" else (o, r["object"][1] if r.get("object") else max(0, len(words_of(r["text"])) - 4))
             if mood:
                 emo = emotion_of(r["text"], mood)
                 r["emotion"] = emo

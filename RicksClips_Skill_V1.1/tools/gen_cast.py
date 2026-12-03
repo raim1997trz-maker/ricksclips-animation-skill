@@ -45,10 +45,16 @@ ROLES = [
     (("general", "colonel", "commander"), "dad", "fat", "armyOfficer", "#5d6a3c", None, "proud"),
     (("pilot", "airman", "gunner"), "chad", "standard", "bomberPilot", "#6e4527", None, "cool"),
     (("mechanic",), "standard", "standard", "mechanic", "#3f5f96", None, "standard"),
+    (("napoleon", "emperor"), "standard", "standard", "napoleonic", "#27365e", None, "proud"),
+    (("grenadier",), "chad", "standard", "napoleonic", "#27365e", None, "strain"),
+    (("cook", "chef", "confectioner", "appert"), "standard", "fat", "chef", "#f4f2ec", None, "delight"),
 ]
 # HEADWEAR AND FACE GEAR (2026-12, Rick's cast reads at first sight: sheriff hat, miner helmet, top hat, moustache,
 # glasses). A role word in the label or the lines -> hat (head_wear HATS2 / hair_lib HATS), face accessories, moustache, beard.
 GEAR = [
+    (("napoleon",), {"hat": "bicorne", "hatCol": "#2a2630"}),
+    (("grenadier",), {"hat": "shako", "stache": "handlebar"}),
+    (("confectioner", "appert"), {"hat": "chef", "stache": "walrus"}),
     (("pilot", "airman", "gunner"), {"pieces": ["goggles"]}),
     (("general", "colonel", "commander"), {"hat": "police", "hatCol": "#4f5a34", "stache": "walrus"}),
     (("mathematician", "statistician"), {"acc": ["roundGlasses"]}),
