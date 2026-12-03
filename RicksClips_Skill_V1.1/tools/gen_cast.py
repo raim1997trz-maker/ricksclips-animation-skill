@@ -41,10 +41,18 @@ ROLES = [
     (("queen", "princess"), "standard", "standard", "rococo", "#c98aa8", "powderWig", ["female", "sassy"]),
     (("peasant", "villager"), "standard", "standard", "peasant", "#8a6a3a", None, "standard"),
     (("guard", "musketeer"), "chad", "standard", "musketeer", "#2f4a8a", None, "strain"),
+    (("mathematician", "statistician"), "standard", "thin", "threePiece", "#5a5f6e", None, "confused"),
+    (("general", "colonel", "commander"), "dad", "fat", "armyOfficer", "#5d6a3c", None, "proud"),
+    (("pilot", "airman", "gunner"), "chad", "standard", "bomberPilot", "#6e4527", None, "cool"),
+    (("mechanic",), "standard", "standard", "mechanic", "#3f5f96", None, "standard"),
 ]
 # HEADWEAR AND FACE GEAR (2026-12, Rick's cast reads at first sight: sheriff hat, miner helmet, top hat, moustache,
 # glasses). A role word in the label or the lines -> hat (head_wear HATS2 / hair_lib HATS), face accessories, moustache, beard.
 GEAR = [
+    (("pilot", "airman", "gunner"), {"pieces": ["goggles"]}),
+    (("general", "colonel", "commander"), {"hat": "police", "hatCol": "#4f5a34", "stache": "walrus"}),
+    (("mathematician", "statistician"), {"acc": ["roundGlasses"]}),
+    (("mechanic",), {"hat": "capBack", "hatCol": "#3f5f96"}),
     (("musketeer", "guard"), {"hat": "tricorn", "hatCol": "#1e1a22", "stache": "handlebar"}),
     (("apothecary", "pharmacist"), {"acc": ["monocle"]}),
     (("peasant", "villager"), {"hat": "farmStraw"}),

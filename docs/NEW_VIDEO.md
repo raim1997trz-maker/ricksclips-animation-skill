@@ -52,6 +52,10 @@ Put them inside the brackets, after the character. Each is optional; without it 
   Period places (2026-12): `palace` = a throne on a dais, red carpet, columns, banners, chandeliers; `prison` = a stone
   cell with bars, a barred window, chains, straw; `village` = cottages, a well, a haystack, a pig pen. In a story about a
   crop (potato, vegetable, harvest), every `field` is planted in rows with sacks and tents (torches at night).
+  `airfield` = a WW2 bomber covered in bullet holes (the engines clean), a control tower, a hangar, sandbags; at night
+  runway lights and searchlights. `warroom` = the generals' room with the hole chart on the wall (a plane from above,
+  red dots; once a line names the engines they are circled) and a map table. Crowds: `&airman`, `&mechanic`, `&officer`.
+  Roles: `mathematician`, `general`, `pilot`/`gunner`, `mechanic`. Example: `docs/example_story_armor.txt`.
 - `^light` - the light of this line's place: `^day`, `^golden`, `^evening`, `^night`, `^morning`. A change of light in
   the same kind of place is a new set (day field -> night field).
 - `&roleN` - a crowd of N extras in this line's place: `&guard8` (musketeers in tricorns, in a line behind the actors),

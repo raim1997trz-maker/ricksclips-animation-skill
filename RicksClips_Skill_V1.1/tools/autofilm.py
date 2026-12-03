@@ -30,6 +30,8 @@ HEAD_ASPECT = 0.95
 
 # --------------------------------------------------------------------------- lexicons
 PLACE_WORDS = [
+    (("airfield", "airbase", "runway", "air base", "hangar"), "airfield", "cool"),
+    (("war room", "warroom", "headquarters", "map room"), "warroom", "warm"),
     (("palace", "throne", "royal court", "versailles"), "palace", "royal"),
     (("prison", "jail", "dungeon", "cell", "captive"), "prison", "night"),
     (("village", "farmyard", "hamlet", "pigsty"), "village", "earth"),
@@ -75,7 +77,7 @@ SPEAKER_RULES = [
     (("রাফি", "নায়ক", "hero", "protagonist"), "form:standard", 1.70),
     (("বর্ণনাকারী", "narrator", "voiceover", "voice over", "কথক"), "form:elder", 1.68),
     (("ভাগ্নে", "নephew", "nephew", "ছেলে", "kid", "child"), "form:kid", 1.20),
-    (("guard", "soldier", "musketeer"), "form:chad", 1.74),
+    (("guard", "soldier", "musketeer", "pilot", "airman", "gunner"), "form:chad", 1.74),
     (("বন্ধু", "friend", "buddy", "elder", "grandpa"), "form:elder", 1.68),     # a second grown man who is not the "owner"
 ]
 
@@ -124,6 +126,7 @@ OBJECT_WORDS = [
     (("ডিনামাইট", "বিস্ফোরক", "dynamite", "explosive", "sticks"), "dynamite"),
     (("সুইচবোর্ড", "switchboard"), "switchboard"),
     (("toilet", "seat", "tank", "flush", "valve", "bowl"), "toilet"),
+    (("bullet hole", "holes on the plane"), "holed_panel"),
     (("chamber pot", "chamberpot", "pot$", "pots$"), "chamber_pot"),     # "$": whole word, so "pot" does not fire inside "potato"
     (("s-bend", "bend", "bends the pipe", "pipe"), "s_trap"),
     (("বেসিন", "basin", "wash", "chlorine"), "basin"),
@@ -137,14 +140,14 @@ OBJECT_WORDS = [
 
 
 # a story object the character can lift: the drawn hand prop (poses.mjs PROPS) that stands for it
-FLOOR_OBJ = {"toilet"}   # story objects that stand on the floor
+FLOOR_OBJ = {"toilet", "holed_panel"}   # story objects that stand on the floor
 VOICE_OVER = True      # Rick: a narrator off screen; set False for a film where the cast speaks every line
 HOLDABLE = {"flask_set": "flask", "bottle": "bottle", "letter": "letter", "book_stack": "notebook", "coins": "coin",
             "bread": "bread", "chocolate": "chocolate", "popcorn": "popcorn"}
-OBJ_SIZE = {"toilet": 0.9, "chamber_pot": 0.26, "s_trap": 0.36, "basin": 0.22, "switchboard": 0.9, "telephone": 0.3, "trophy": 0.45, "microscope": 0.5, "flask_set": 0.32, "bottle": 0.26, "popcorn": 0.34, "clock": 0.34,
+OBJ_SIZE = {"holed_panel": 1.1, "toilet": 0.9, "chamber_pot": 0.26, "s_trap": 0.36, "basin": 0.22, "switchboard": 0.9, "telephone": 0.3, "trophy": 0.45, "microscope": 0.5, "flask_set": 0.32, "bottle": 0.26, "popcorn": 0.34, "clock": 0.34,
             "radio": 0.3, "book_stack": 0.3, "coins": 0.22, "bread": 0.3, "petri_dish": 0.2, "chocolate": 0.2, "letter": 0.25}
 # the anchor sits at the object's middle; objects are measured from the side-table top (0.86 m)
-OBJ_MID = {"toilet": 0.0, "chamber_pot": 0.1, "s_trap": 0.2, "switchboard": 0.45, "telephone": 0.14, "trophy": 0.22, "microscope": 0.28, "flask_set": 0.14, "bottle": 0.1, "popcorn": 0.18, "clock": 0.17, "radio": 0.11, "book_stack": 0.12}
+OBJ_MID = {"holed_panel": 0.6, "toilet": 0.0, "chamber_pot": 0.1, "s_trap": 0.2, "switchboard": 0.45, "telephone": 0.14, "trophy": 0.22, "microscope": 0.28, "flask_set": 0.14, "bottle": 0.1, "popcorn": 0.18, "clock": 0.17, "radio": 0.11, "book_stack": 0.12}
 
 
 def object_of(text):
@@ -161,7 +164,7 @@ def object_of(text):
     return best[1], len(words_of(text[:best[0]]))
 
 
-OBJ_PRIORITY = {"s_trap": 0, "trophy": -1, "dynamite": 0, "petri_dish": 1, "microscope": 1}   # the story's hero object wins over money or paper in the same line
+OBJ_PRIORITY = {"holed_panel": 0, "s_trap": 0, "trophy": -1, "dynamite": 0, "petri_dish": 1, "microscope": 1}   # the story's hero object wins over money or paper in the same line
 
 
 # A line's emotion. Each row: (mood, the face every cast character has (char2d FACES), the motion-library
@@ -494,11 +497,11 @@ def build_cast(rows, size=3):
 
 
 # --------------------------------------------------------------------------- sets (data)
-SIZES = {"palace": [14, 11], "prison": [7, 6], "village": [24, 22], "street": [22, 22], "field": [24, 22], "station": [16, 20], "market": [14, 10], "hospital": [22, 24], "graveyard": [26, 24],
+SIZES = {"airfield": [28, 26], "warroom": [11, 8], "palace": [14, 11], "prison": [7, 6], "village": [24, 22], "street": [22, 22], "field": [24, 22], "station": [16, 20], "market": [14, 10], "hospital": [22, 24], "graveyard": [26, 24],
          "ward": [13, 9], "hall": [12, 10]}
-OUTDOOR = ("street", "field", "station", "market", "hospital", "graveyard", "village")
+OUTDOOR = ("street", "field", "station", "market", "hospital", "graveyard", "village", "airfield")
 SET_KINDS = ("room", "shop", "office", "kitchen", "class", "lab", "street", "market", "field", "station",
-             "ward", "morgue", "hall", "hospital", "graveyard", "palace", "prison", "village")
+             "ward", "morgue", "hall", "hospital", "graveyard", "palace", "prison", "village", "airfield", "warroom")
 
 
 def clear_stage(furniture, kind):
@@ -573,6 +576,11 @@ def layout_for(kind, palette, seed, variant=0):
         door = "none"
     elif kind == "village":
         F = []
+    elif kind == "airfield":   # the bomber, tower and hangar are built by the set itself
+        F = []
+    elif kind == "warroom":    # the hole chart on the back wall and a map table are built by the set
+        F = []
+        door = "none"
     elif kind == "graveyard":
         F = []
     if variant:                                    # a second view of the same place: fewer, differently placed props
@@ -581,7 +589,7 @@ def layout_for(kind, palette, seed, variant=0):
             f["at"] = [f["at"][0] * 0.8, f["at"][1] + 0.1 * (i % 2)]
     if kind in ("room", "office", "kitchen", "class", "shop", "lab", "hall"):
         F.append(dict(kind="rug", at=[0.0, -0.30]))          # something under the camera's feet in a wide shot
-    if kind not in ("ward", "hall", "palace"):
+    if kind not in ("ward", "hall", "palace", "warroom", "airfield"):
         F = clear_stage(F, kind)
     layout = {"kind": kind, "palette": palette, "size": [W, D], "door": door,
               "furniture": F, "seed": seed, "goods": "fruit" if kind == "market" else "jars"}
@@ -594,7 +602,7 @@ FEATURES = {
     "street": ("street", "street"), "field": ("field", "field"), "station": ("clock", "clock"),
     "ward": ("bed", "bed"), "morgue": ("autopsy_table", "autopsy_table"), "hall": ("tiers", "tiers"),
     "hospital": ("facade", "facade"), "graveyard": ("graves", "graves"),
-    "palace": ("throne", "throne"), "prison": ("cell", "cell"), "village": ("village", "village"),
+    "airfield": ("bomber", "bomber"), "warroom": ("map", "map"), "palace": ("throne", "throne"), "prison": ("cell", "cell"), "village": ("village", "village"),
 }
 
 
@@ -631,6 +639,10 @@ def feature_point(kind, layout):
         return [0.0, layout["size"][1] / 2 - 4.0, 2.40, "facade"]
     if kind == "graveyard":
         return [-2.8, 3.2, 0.70, "graves"]
+    if kind == "airfield":
+        return [-1.0, 4.8, 1.80, "bomber"]
+    if kind == "warroom":
+        return [0.0, 3.6, 2.00, "map"]
     if kind == "palace":
         return [0.0, 3.9, 1.20, "throne"]
     if kind == "prison":
@@ -701,7 +713,7 @@ LIGHT_CYCLE = {"lab": ["lab", "night", "lab"], "room": ["interior", "evening", "
                "station": ["golden", "day", "night"], "market": ["day", "golden", "morning"],
                "ward": ["morning", "interior", "evening"], "morgue": ["lab", "night", "lab"], "hall": ["golden", "interior", "evening"],
                "hospital": ["morning", "golden", "night", "day"], "graveyard": ["golden", "evening", "night"],
-               "palace": ["golden", "interior", "evening"], "prison": ["night", "evening", "night"], "village": ["day", "morning", "golden"]}
+               "airfield": ["day", "golden", "morning"], "warroom": ["interior", "evening", "interior"], "palace": ["golden", "interior", "evening"], "prison": ["night", "evening", "night"], "village": ["day", "morning", "golden"]}
 CROP_WORDS = ("potato", "potatoes", "vegetable", "harvest", "crop")
 ARMY_WORDS = ("army", "armies", "soldier", "war", "battle", "front", "সৈন্য", "যুদ্ধ")
 
@@ -735,6 +747,8 @@ def build_beat_places(rows, seq, cast=None, per=2, cap=16):
             cur["layout"]["camp"] = True
         if k == "field" and crop:
             cur["layout"]["crop"] = True
+        if k == "warroom" and has(r["text"], ("engine", "clean", "no holes", "untouched")):
+            cur["layout"]["circles"] = True          # the engines get circled once someone notices them
         last_kind = k
     for p in places:
         p.pop("_n", None)
@@ -751,7 +765,7 @@ def build_beat_places(rows, seq, cast=None, per=2, cap=16):
 
 
 HOSPITAL_WORDS = ("ward", "hospital", "mothers", "patient", "nurse", "clinic", "হাসপাতাল")
-INDOOR = ("room", "shop", "office", "kitchen", "class", "lab", "ward", "morgue", "hall", "palace", "prison")
+INDOOR = ("room", "shop", "office", "kitchen", "class", "lab", "ward", "morgue", "hall", "palace", "prison", "warroom")
 DRESS = {   # what makes a room read at first sight (Rick's sets are dense): extra makers per kind, beyond layout_for's furniture
     "lab": [("tiles", [0, 1.6], {"a": "#d9e2e6", "b": "#3a4a5a"}), ("pipes", [0, 3.2], {}), ("wall_shelf", [2.6, 3.17], {"z": 1.55}),
             ("pendant_lamp", [0.6, 1.6], {"color": "#d6ecff", "shade": "#2f3a46"}), ("pendant_lamp", [-2.4, 2.4], {"color": "#d6ecff"}), ("poster", [-0.9, 3.29], {"color": "#3e7fd2"})],
@@ -896,7 +910,7 @@ def cam_for(framing, subject, height, feature=None, deep=False, side=None, ang=0
     return pos, aim
 
 
-STAGE_Y = {"village": 1.10, "street": 1.30, "field": 1.10, "market": 1.15, "station": 1.10, "hospital": 1.30, "graveyard": 1.10}
+STAGE_Y = {"airfield": 1.10, "village": 1.10, "street": 1.30, "field": 1.10, "market": 1.15, "station": 1.10, "hospital": 1.30, "graveyard": 1.10}
 SLOTS = {"hero": [0.00, 0.65], "partner": [-1.55, 1.30], "other": [1.55, 1.30], "fourth": [-1.9, 1.0], "fifth": [1.9, 1.0]}
 
 

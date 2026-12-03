@@ -17,8 +17,8 @@ film.json gets cast entries `x_<role>_<k>` and acts that show/hide/re-place them
 import json, os, random, zlib
 
 FPS = 30
-STAGE_Y = {"village": 1.10, "street": 1.30, "field": 1.10, "market": 1.15, "station": 1.10, "hospital": 1.30, "graveyard": 1.10}
-SIZES = {"palace": [14, 11], "prison": [7, 6], "village": [24, 22], "street": [20, 26], "field": [26, 24],
+STAGE_Y = {"airfield": 1.10, "village": 1.10, "street": 1.30, "field": 1.10, "market": 1.15, "station": 1.10, "hospital": 1.30, "graveyard": 1.10}
+SIZES = {"airfield": [28, 26], "warroom": [11, 8], "palace": [14, 11], "prison": [7, 6], "village": [24, 22], "street": [20, 26], "field": [26, 24],
          "market": [20, 20], "hall": [12, 10], "ward": [13, 9], "kitchen": [9, 7]}
 HEIGHT = {"kid": 1.20, "lady": 1.60, "elder": 1.66, "standard": 1.70, "chad": 1.78, "dad": 1.72, "noodle": 1.74}
 
@@ -58,7 +58,27 @@ LOOKS = {
         ("standard", "standard", "farmer", "#4a3a2a", None, "standard", {"hat": "farmStraw"}),
     ],
 }
-ALIAS = {"guards": "guard", "soldier": "guard", "musketeer": "guard", "villager": "peasant", "farmer": "peasant",
+LOOKS.update({
+    "airman": [
+        ("chad", "standard", "bomberPilot", "#6e4527", None, "cool", {"pieces": ["goggles"]}),
+        ("standard", "standard", "bomberPilot", "#5e3a20", None, "standard", {"hat": "flatcap", "hatCol": "#4a3a2a"}),
+        ("standard", "thin", "bomberPilot", "#7a4f2e", None, "confused", {"pieces": ["goggles"], "stache": "pencil"}),
+        ("chad", "standard", "ww2Soldier", "#5d6a3c", None, "strain", {"hat": "helmet", "hatCol": "#5d6a3c"}),
+    ],
+    "mechanic": [
+        ("standard", "standard", "mechanic", "#3f5f96", None, "standard", {"hat": "capBack", "hatCol": "#3f5f96"}),
+        ("standard", "fat", "mechanic", "#4f6f86", None, "delight", {"hat": "flatcap", "hatCol": "#3a3a3a"}),
+        ("lady", "standard", "mechanic", "#3f5f96", "lowBun", ["female", "sassy"], {"hat": "headscarf", "hatCol": "#c8302a"}),
+    ],
+    "officer": [
+        ("dad", "fat", "armyOfficer", "#5d6a3c", None, "proud", {"hat": "police", "hatCol": "#4f5a34", "stache": "walrus"}),
+        ("standard", "standard", "airForce", "#3a4a6a", None, "cool", {"hat": "police", "hatCol": "#2a3a5a"}),
+        ("elder", "standard", "armyOfficer", "#56623a", "gramps", ["elder", "sweetSmile"], {"hat": "police", "hatCol": "#4f5a34", "acc": ["monocle"]}),
+        ("standard", "thin", "armyOfficer", "#5d6a3c", None, "confused", {"hat": "police", "hatCol": "#4f5a34", "stache": "pencil"}),
+    ],
+})
+ALIAS = {"crew": "airman", "pilots": "airman", "airmen": "airman", "mechanics": "mechanic", "officers": "officer", "generals": "officer",
+         "guards": "guard", "soldier": "guard", "musketeer": "guard", "villager": "peasant", "farmer": "peasant",
          "courtiers": "courtier", "noble": "courtier", "ladies": "lady", "thieves": "thief"}
 
 

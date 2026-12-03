@@ -38,7 +38,7 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
   const { B2T, toon } = ctx;
   const P = PALETTES[layout.palette] || PALETTES.warm;
   const kind = layout.kind || 'room';
-  const [W, D] = layout.size || ({ street: [20, 26], field: [26, 24], station: [16, 22], hospital: [22, 24], graveyard: [26, 24], ward: [13, 9], hall: [12, 10], palace: [14, 11], prison: [7, 6], village: [24, 22] }[kind] || [9, 7]);
+  const [W, D] = layout.size || ({ street: [20, 26], field: [26, 24], station: [16, 22], hospital: [22, 24], graveyard: [26, 24], ward: [13, 9], hall: [12, 10], palace: [14, 11], prison: [7, 6], village: [24, 22], airfield: [28, 26], warroom: [11, 8] }[kind] || [9, 7]);
   const anchors = {}; const n = {};
   const rnd = (i, lo, hi) => { const x = Math.sin((layout.seed || 1) * 12.9898 + i * 78.233) * 43758.5453; return lo + (hi - lo) * (x - Math.floor(x)); };
 
@@ -54,7 +54,7 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
   // Blender mat tag (relief: stone, tile, wood, plaster, brick, cobble, grass, mud; pbr: steel, iron, gold, brass),
   // so all generated sets look 3D without touching each maker. Off = the old toon colour.
   const RL = ctx.relief && ctx.relief.on ? ctx.relief : null, PB = ctx.pbr && ctx.pbr.on ? ctx.pbr : null;
-  const FLOOR = { lab: 'tile', kitchen: 'tile', class: 'wood', office: 'wood', room: 'wood', shop: 'wood', station: 'stone', ward: 'wood', morgue: 'tile', hall: 'wood', palace: 'tile', prison: 'stone' };
+  const FLOOR = { lab: 'tile', kitchen: 'tile', class: 'wood', office: 'wood', room: 'wood', shop: 'wood', station: 'stone', ward: 'wood', morgue: 'tile', hall: 'wood', palace: 'tile', prison: 'stone', warroom: 'wood' };
   const surface = (name, role, col, o) => {
     if (o.toon || o.opacity != null) return null;
     const n = name, m = o.mat || '';
@@ -63,7 +63,8 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
     if (PB && (role === 'metal' || m === 'metal')) return PB.metal(/lamp_post|pendant|sign_frame/.test(n) ? 'iron' : 'steel', { color: col, rough: .45 });
     if (!RL) return null;
     if (n === 'floor') return RL(FLOOR[kind] || 'wood', col, { normal: .8 });
-    if (n === 'ground') return RL(kind === 'field' || kind === 'graveyard' || kind === 'village' ? 'grass' : kind === 'street' || kind === 'hospital' ? 'cobble' : 'mud', col);
+    if (n === 'apron' || n === 'runway') return RL('stone', col, { normal: .5 });
+    if (n === 'ground') return RL(kind === 'field' || kind === 'graveyard' || kind === 'village' || kind === 'airfield' ? 'grass' : kind === 'street' || kind === 'hospital' ? 'cobble' : 'mud', col);
     if (n === 'road') return RL('stone', col, { normal: .5 });
     if (/building_body/.test(n)) return RL('brick', col);
     if (/^wall/.test(n) && kind === 'prison') return RL('stone', col, { normal: .9 });
@@ -93,14 +94,14 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
 
   // ---------------------------------------------------------------- ground
   if (OUT.includes(kind) && kind !== 'market') {   // village and field: grass
-    box('ground', 'ground', W, D, .2, [0, D / 2 - 2, -.2], kind === 'field' || kind === 'graveyard' || kind === 'village' ? '#7f9a5a' : '#9a948a', { cast: false, mat: 'gravel' });
+    box('ground', 'ground', W, D, .2, [0, D / 2 - 2, -.2], kind === 'field' || kind === 'graveyard' || kind === 'village' || kind === 'airfield' ? '#7f9a5a' : '#9a948a', { cast: false, mat: 'gravel' });
   } else {
     box('floor', 'stone', W, D, .2, [0, D / 2 - 1.4, -.2], P.floor, { cast: false, mat: 'plaster' });
   }
 
   // ---------------------------------------------------------------- shells
   const wallH = kind === 'palace' ? 5.2 : kind === 'ward' || kind === 'hall' ? 4.2 : 3.2;
-  const indoor = ['room', 'shop', 'office', 'kitchen', 'class', 'lab', 'ward', 'morgue', 'hall', 'palace', 'prison'].includes(kind);
+  const indoor = ['room', 'shop', 'office', 'kitchen', 'class', 'lab', 'ward', 'morgue', 'hall', 'palace', 'prison', 'warroom'].includes(kind);
   if (indoor) {
     const backY = D / 2;
     box('wall_back', 'plaster', W, .35, wallH, [0, backY, 0], P.wall, { cast: false });
@@ -117,7 +118,7 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
       box('door_lintel', 'wood', 1.3, .45, .14, [dx, backY - .3, 2.38], P.trim);
       anchor('door', [dx, backY - .3, 0]);
     }
-    if (kind !== 'shop' && kind !== 'prison' && kind !== 'palace') {
+    if (kind !== 'shop' && kind !== 'prison' && kind !== 'palace' && kind !== 'warroom') {
       const wx = -W * .28;
       box('window_dark', 'wood', 1.6, .1, 1.15, [wx, backY - .17, 1.2], '#241d16', { cast: false });
       box('window_sill', 'wood', 1.85, .5, .1, [wx, backY - .35, 1.1], P.trim);
@@ -385,6 +386,17 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
       cyl('wc_pipe', 'metal', .025, .2, [x, y + .32, .25], '#c9a24a', { seg: 10 });
       anchor(nm, [x, y, .5]);
     },
+    holed_panel: (x, y, rot, spec = {}) => {    // a torn-off piece of bomber wing on a trestle, riddled with bullet holes
+      const nm = spec.name || 'holed_panel', c = '#7a8466';
+      for (const sx of [-.55, .55]) box('trestle_leg', 'wood', .06, .3, .72, [x + sx, y + .1, 0], '#5a3e28');
+      const pnl = new THREE.Mesh(new THREE.BoxGeometry(1.6, .9, .06), toon(c)); pnl.rotation.x = -.3; pnl.position.copy(B2T([x, y + .05, 1.15])); add(pnl, 'wing_panel', 'metal');
+      for (const side of [1, -1]) for (let i = 0; i < 24; i++) {   // holes as children of the panel, on both faces: whatever way it turns, they show
+        const u = rnd(i + 600, -.72, .72), v = rnd(i + 650, -.38, .38), rr = .03 + rnd(i + 700, 0, .025);
+        const h = new THREE.Mesh(new THREE.CircleGeometry(rr, 10), new THREE.MeshBasicMaterial({ color: '#0c0c0c' })); h.position.set(u, v, side * .034); if (side < 0) h.rotation.y = Math.PI; add(h, 'bullet_hole', 'set', { cast: false, parent: pnl });
+        const r = new THREE.Mesh(new THREE.RingGeometry(rr, rr + .025, 10), new THREE.MeshBasicMaterial({ color: '#d8d2bc' })); r.position.set(u, v, side * .033); if (side < 0) r.rotation.y = Math.PI; add(r, 'hole_rim', 'set', { cast: false, parent: pnl }); }
+      const st = new THREE.Mesh(new THREE.CircleGeometry(.14, 5), new THREE.MeshBasicMaterial({ color: '#e8e6dc' })); st.position.set(.55, .25, .035); add(st, 'panel_star', 'set', { cast: false, parent: pnl });
+      anchor(nm, [x, y, 1.05]);
+    },
     chamber_pot: (x, y, rot, spec = {}) => {    // the pot everyone used before: a china pot with a handle and a lid
       const z = spec.z ?? .86, nm = spec.name || 'chamber_pot';
       cyl('pot_body', 'set', .1, .16, [x, y, z], '#f2efe6', { seg: 20, r2: .13 });
@@ -573,6 +585,72 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
       anchor('fence', [x, y - .5, .5]);
     },
 
+
+    // ---- airfield and war room (2026-12): a WW2 bomber full of bullet holes, a tower, a hangar; the hole map
+    bomber: (x, y, rot, spec = {}) => {   // fuselage along Y (nose toward the camera), wings along X; holes everywhere but the engines
+      const c = spec.color || '#7a8466', L = spec.len ?? 9.5, z0 = spec.z ?? 1.9, hole = '#141414', H = spec.holes !== false;
+      const lay = (geo, name, col, at, rx = 0, ry = 0, rz = 0, role = 'metal') => { const m = new THREE.Mesh(geo, toon(col)); m.rotation.set(rx, ry, rz); m.position.copy(B2T(at)); return add(m, name, role); };
+      lay(new THREE.CylinderGeometry(.78, .62, L, 20), 'bomber_fuselage', c, [x, y + L / 2, z0], Math.PI / 2);
+      lay(new THREE.SphereGeometry(.78, 18, 12), 'bomber_nose', '#9fb4c2', [x, y, z0]).scale.set(1, 1, 1.5);
+      lay(new THREE.SphereGeometry(.36, 12, 10), 'bomber_turret_glass', '#b8d0dc', [x, y + 2.4, z0 + .75]);
+      lay(new THREE.BoxGeometry(.12, 2.4, 2.0), 'bomber_tail_fin', c, [x, y + L - .4, z0 + 1.6]);
+      lay(new THREE.BoxGeometry(5.2, .14, 1.2), 'bomber_tail_wing', c, [x, y + L - .6, z0 + .5]);
+      const span = spec.span ?? 17, wy = y + 3.3;
+      lay(new THREE.BoxGeometry(span, .2, 2.2), 'bomber_wing', c, [x, wy, z0 - .15]);
+      flat('bomber_star_roundel', 'set', new THREE.CircleGeometry(.5, 20), '#e8e6dc', [x - span * .34, wy, z0 - .03], { rot: [-Math.PI / 2, 0, 0] });
+      flat('bomber_star_center', 'set', new THREE.CircleGeometry(.28, 5), '#2f4a8a', [x - span * .34, wy, z0 - .02], { rot: [-Math.PI / 2, 0, 0] });
+      const engines = [-span * .3, -span * .14, span * .14, span * .3];
+      for (const ex of engines) {   // clean engines: nacelle, cowling ring, three-blade prop
+        lay(new THREE.CylinderGeometry(.42, .36, 1.9, 16), 'bomber_engine', '#5d6652', [x + ex, wy - .9, z0 - .1], Math.PI / 2);
+        lay(new THREE.TorusGeometry(.42, .07, 8, 18), 'bomber_engine_cowl', '#3a3f36', [x + ex, wy - 1.85, z0 - .1], 0);
+        for (let k = 0; k < 3; k++) lay(new THREE.BoxGeometry(.12, .04, 1.3), 'bomber_prop_blade', '#26282a', [x + ex, wy - 1.95, z0 - .1], 0, 0, k * 2.094).position.copy(B2T([x + ex, wy - 1.95, z0 - .1]));
+        lay(new THREE.SphereGeometry(.14, 10, 8), 'bomber_prop_hub', '#c9a227', [x + ex, wy - 1.98, z0 - .1]);
+      }
+      for (const sx of [-1, 1]) { cyl('bomber_gear_leg', 'metal', .07, z0 - .6, [x + sx * span * .22, wy - .3, .55], '#3a3a3a', { seg: 8 });
+        lay(new THREE.CylinderGeometry(.5, .5, .3, 16), 'bomber_wheel', '#1e1e1e', [x + sx * span * .22, wy - .3, .5], 0, 0, Math.PI / 2, 'rubber'); }
+      if (H) {   // bullet holes: on the wings, the body and the tail, never on an engine (that is the story)
+        let k = 0; const dot = (px, py, pz, nx) => { const g = new THREE.SphereGeometry(.1 + rnd(k++ + 900, 0, .06), 8, 6); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: hole })); m.position.copy(B2T([px, py, pz])); add(m, 'bullet_hole', 'set', { cast: false }); };
+        for (let i = 0; i < 70; i++) { let px = x + rnd(i, -span / 2 + .3, span / 2 - .3); if (engines.some(ex => Math.abs(px - x - ex) < .55)) px += .7;
+          const py = wy + rnd(i + 50, -1.0, 1.0); dot(px, py, z0 - .04, 0); if (i % 2) dot(px + .2, py - .4, z0 - .26, 0); }
+        for (let i = 0; i < 40; i++) { const py = y + 1.2 + rnd(i + 200, 0, L - 1.6), a = rnd(i + 300, -1.2, 1.2); dot(x + Math.sin(a) * .74, py, z0 + Math.cos(a) * .7, 0); }
+        for (let i = 0; i < 14; i++) dot(x + rnd(i + 400, -.08, .08) + (i % 2 ? .07 : -.07), y + L - .4 + rnd(i + 410, -.9, .9), z0 + 1.0 + rnd(i + 420, 0, 1.4), 0);
+      }
+      anchor('bomber', [x + engines[2], wy - 1.4, z0]);
+      anchor('engine', [x + engines[2], wy - 1.4, z0]);
+    },
+    control_tower: (x, y) => { box('tower_body', 'plaster', 3.2, 3.2, 4.4, [x, y, 0], '#d9d2bf', { cast: false });
+      box('tower_cab', 'metal', 3.6, 3.6, .2, [x, y, 4.4], '#4a4a4a'); flat('tower_glass', 'lamp', new THREE.PlaneGeometry(3.0, 1.0), '#ffe9a8', [x, y - 1.62, 5.1], { opacity: .85 });
+      box('tower_roof', 'metal', 3.8, 3.8, .2, [x, y, 5.7], '#4a4a4a'); cyl('tower_mast', 'metal', .04, 1.6, [x + 1.2, y, 5.9], '#3a3a3a', { seg: 6 }); },
+    hangar: (x, y, rot, spec = {}) => { const r = spec.r ?? 4.2, len = spec.len ?? 9; const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 24, 1, false, 0, Math.PI), toon('#8a8f86')); m.rotation.set(0, 0, Math.PI / 2); m.rotation.y = 0;
+      m.position.copy(B2T([x, y, 0])); m.rotation.set(Math.PI / 2, Math.PI / 2, 0); add(m, 'hangar_roof', 'metal'); box('hangar_dark_door', 'wood', len * .0 + r * 1.6, .1, r * .8, [x, y - len / 2 + .05, 0], '#1e1f22', { cast: false }); },
+    sandbags: (x, y, rot, spec = {}) => { const n = spec.n ?? 6; for (let r = 0; r < 3; r++) for (let k = 0; k < n - r; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(.28, 10, 8), toon(k % 2 ? '#b8a57a' : '#a8956a')); m.scale.set(1.5, .9, .55); m.position.copy(B2T([x + (k - (n - r - 1) / 2) * .78, y, .15 + r * .3])); add(m, 'sandbag', 'cloth'); } },
+    fuel_drums: (x, y) => { for (const [dx, dy, c] of [[0, 0, '#8a3a2a'], [.65, .1, '#4a5a3a'], [.3, .6, '#8a3a2a'], [-.6, .3, '#4a5a3a']]) cyl('fuel_drum', 'metal', .28, .9, [x + dx, y + dy, 0], c, { seg: 14 }); },
+    windsock: (x, y) => { cyl('windsock_pole', 'metal', .04, 3.2, [x, y, 0], '#d9d9d9', { seg: 6 }); const m = new THREE.Mesh(new THREE.CylinderGeometry(.22, .1, 1.1, 10, 1, true), toon('#e8742a')); m.rotation.z = Math.PI / 2 - .25; m.position.copy(B2T([x + .6, y, 3.0])); add(m, 'windsock', 'cloth'); },
+    runway_lights: (x, y, rot, spec = {}) => { const n = spec.n ?? 12, len = spec.len ?? 26; for (let k = 0; k < n; k++) { const px = x - len / 2 + k * len / (n - 1); flat('runway_light_globe', 'lamp', new THREE.SphereGeometry(.09, 8, 6), '#ffd27a', [px, y, .1]); }
+      if (spec.lit) for (const px of [x - len / 3, x + len / 3]) { const L = new THREE.PointLight('#ffc070', 4, 9, 1.6); L.position.copy(B2T([px, y, .6])); scene.add(L); } },
+    searchlight: (x, y, rot, spec = {}) => { box('searchlight_base', 'metal', .7, .7, .5, [x, y, 0], '#3a3f36'); const beam = new THREE.Mesh(new THREE.ConeGeometry(1.4, 14, 16, 1, true), new THREE.MeshBasicMaterial({ color: '#dfe8ff', transparent: true, opacity: .12, side: THREE.DoubleSide, depthWrite: false }));
+      beam.position.copy(B2T([x + (spec.lean ?? .3) * 6, y + 3, 7.4])); beam.rotation.set(-.35, 0, -(spec.lean ?? .3)); add(beam, 'searchlight_beam', 'lamp', { cast: false }); },
+    hole_map: (x, y, rot, spec = {}) => {   // the hole chart: a plane seen from above, red dots on wings, body and tail; the engines clean
+      const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 640; const g = cv.getContext('2d');
+      g.fillStyle = '#efe6cc'; g.fillRect(0, 0, 1024, 640); g.strokeStyle = '#c9bc98'; g.lineWidth = 2; for (let i = 0; i < 1024; i += 64) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 640); g.stroke(); } for (let i = 0; i < 640; i += 64) { g.beginPath(); g.moveTo(0, i); g.lineTo(1024, i); g.stroke(); }
+      g.fillStyle = '#6a7462'; g.strokeStyle = '#2a2a2a'; g.lineWidth = 6;
+      const shape = () => { g.beginPath(); g.ellipse(512, 330, 46, 270, 0, 0, Math.PI * 2); g.moveTo(120, 280); g.lineTo(904, 280); g.lineTo(904, 350); g.lineTo(120, 350); g.closePath();
+        g.moveTo(390, 540); g.lineTo(634, 540); g.lineTo(634, 580); g.lineTo(390, 580); g.closePath(); };
+      shape(); g.fill(); shape(); g.stroke();
+      const eng = [230, 370, 654, 794]; g.fillStyle = '#4a5246'; for (const ex of eng) { g.beginPath(); g.ellipse(ex, 270, 26, 56, 0, 0, Math.PI * 2); g.fill(); g.stroke(); }
+      g.fillStyle = '#d42a2a'; let s = 7; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+      for (let i = 0; i < 90; i++) { let px = 130 + r() * 764, py = 286 + r() * 58; if (eng.some(ex => Math.abs(px - ex) < 34)) continue; g.beginPath(); g.arc(px, py, 7, 0, Math.PI * 2); g.fill(); }
+      for (let i = 0; i < 50; i++) { const py = 130 + r() * 380, px = 512 + (r() - .5) * 60; g.beginPath(); g.arc(px, py, 7, 0, Math.PI * 2); g.fill(); }
+      for (let i = 0; i < 22; i++) { g.beginPath(); g.arc(400 + r() * 224, 548 + r() * 26, 7, 0, Math.PI * 2); g.fill(); }
+      if (spec.circles) { g.strokeStyle = '#1a5ad4'; g.lineWidth = 9; for (const ex of eng) { g.beginPath(); g.arc(ex, 270, 66, 0, Math.PI * 2); g.stroke(); } }
+      const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+      const w = spec.w ?? 3.6, h = w * 640 / 1024, z = spec.z ?? 1.0;
+      box('map_board_frame', 'wood', w + .2, .08, h + .2, [x, y, z - .1], '#4a3626', { cast: false });
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex })); m.position.copy(B2T([x, y - .06, z + h / 2 - .1])); add(m, 'hole_map_face', 'lamp', { cast: false });
+      anchor('map', [x, y - .5, z + h / 2]);
+    },
+    map_table: (x, y) => { box('map_table', 'wood', 2.6, 1.5, .8, [x, y, 0], '#5a3e28'); box('map_table_felt', 'cloth', 2.4, 1.3, .03, [x, y, .8], '#3f5a3a', { cast: false });
+      for (let k = 0; k < 6; k++) { const m = new THREE.Mesh(new THREE.ConeGeometry(.07, .3, 3), toon(k % 2 ? '#2f4a8a' : '#8a2a2a')); m.rotation.x = Math.PI / 2; m.position.copy(B2T([x + rnd(k + 70, -1, 1), y + rnd(k + 80, -.5, .5), .88])); add(m, 'plane_token', 'set'); } },
     // ---- palace (2026-12): a throne room
     column: (x, y, rot, spec = {}) => {
       const h = spec.h ?? 4.8;
@@ -745,6 +823,24 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
   }
 
 
+
+  if (kind === 'airfield') {                       // a WW2 bomber base: the bomber on the apron, a tower, a hangar, sandbags
+    box('apron', 'apron', W, 9, .06, [0, 6.5, 0], '#a7a49a', { cast: false, mat: 'gravel' });
+    box('runway', 'apron', W, 3.2, .07, [0, 13.5, 0], '#b3afa4', { cast: false, mat: 'gravel' });
+    for (let k = 0; k < 9; k++) box('runway_stripe', 'set', 1.4, .2, .02, [-W / 2 + 2 + k * 3.2, 13.5, .07], '#e8e6dc', { cast: false });
+    makers.bomber(layout.bomberX ?? -3.6, 3.4, 0, { holes: layout.holes !== false });
+    makers.control_tower(9.5, 12.5); makers.hangar(-10.5, 11, 0, {}); makers.windsock(6.2, 10.5);
+    makers.sandbags(5.4, 2.4, 0, { n: 5 }); makers.fuel_drums(7.6, 3.6);
+    makers.runway_lights(0, 11.8, 0, { lit: !!layout.night });
+    if (layout.night) { makers.searchlight(-6, 12, 0, { lean: .35 }); makers.searchlight(7, 12.5, 0, { lean: -.3 }); }
+    anchor('airfield', [0, 3.0, 1.0]);
+  }
+  if (kind === 'warroom') {                        // generals' map room: the hole chart on the wall, a map table, lamps
+    makers.hole_map(0, D / 2 - .2, 0, { w: 4.4, z: .95, circles: !!layout.circles });
+    makers.map_table(-2.6, 2.6);
+    for (const sx of [-1, 1]) { box('flag_pole', 'metal', .05, .05, 2.4, [sx * 3.6, D / 2 - .4, 0], '#b8a24a'); flat('flag_cloth', 'cloth', new THREE.PlaneGeometry(.9, .6), sx < 0 ? '#2f4a8a' : '#8a2a2a', [sx * 3.6 + .47, D / 2 - .42, 2.05]); }
+    for (const sx of [-1.8, 1.8]) { cyl('pendant_cord', 'metal', .01, .8, [sx, 2.2, 2.4], '#2a2a2a', { seg: 4 }); const sh = new THREE.Mesh(new THREE.ConeGeometry(.35, .3, 16, 1, true), toon('#3f5a3a')); sh.position.copy(B2T([sx, 2.2, 2.35])); add(sh, 'pendant_shade', 'metal'); const L = new THREE.PointLight('#ffd9a0', 3, 6, 1.6); L.position.copy(B2T([sx, 2.2, 2.1])); scene.add(L); }
+  }
   if (kind === 'palace') {                         // a throne room: dais and throne, columns, banners, a red carpet, chandeliers
     for (const sx of [-1, 1]) { for (const yy of [.6, 2.6, 4.4]) makers.column(sx * (W / 2 - 1.1), yy, 0); }
     makers.banner(-2.8, D / 2 - .2, 0, {}); makers.banner(2.8, D / 2 - .2, 0, { color: '#8a1f2a' });
@@ -819,5 +915,5 @@ function defaultFurniture(kind) {
 
 function round3(v) { return Math.round(v * 1000) / 1000; }
 
-export const KINDS = ['room', 'shop', 'office', 'kitchen', 'class', 'lab', 'street', 'market', 'field', 'station', 'ward', 'morgue', 'hall', 'hospital', 'graveyard', 'palace', 'prison', 'village'];
-const OUT = ['street', 'field', 'station', 'market', 'hospital', 'graveyard', 'village'];
+export const KINDS = ['room', 'shop', 'office', 'kitchen', 'class', 'lab', 'street', 'market', 'field', 'station', 'ward', 'morgue', 'hall', 'hospital', 'graveyard', 'palace', 'prison', 'village', 'airfield', 'warroom'];
+const OUT = ['street', 'field', 'station', 'market', 'hospital', 'graveyard', 'village', 'airfield'];
