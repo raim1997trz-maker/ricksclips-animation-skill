@@ -588,36 +588,94 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
 
 
     // ---- airfield and war room (2026-12): a WW2 bomber full of bullet holes, a tower, a hangar; the hole map
-    bomber: (x, y, rot, spec = {}) => {   // fuselage along Y (nose toward the camera), wings along X; holes everywhere but the engines
-      const c = spec.color || '#7a8466', L = spec.len ?? 9.5, z0 = spec.z ?? 1.9, hole = '#141414', H = spec.holes !== false;
-      const lay = (geo, name, col, at, rx = 0, ry = 0, rz = 0, role = 'metal') => { const m = new THREE.Mesh(geo, toon(col)); m.rotation.set(rx, ry, rz); m.position.copy(B2T(at)); return add(m, name, role); };
-      lay(new THREE.CylinderGeometry(.78, .62, L, 20), 'bomber_fuselage', c, [x, y + L / 2, z0], Math.PI / 2);
-      lay(new THREE.SphereGeometry(.78, 18, 12), 'bomber_nose', '#9fb4c2', [x, y, z0]).scale.set(1, 1, 1.5);
-      lay(new THREE.SphereGeometry(.36, 12, 10), 'bomber_turret_glass', '#b8d0dc', [x, y + 2.4, z0 + .75]);
-      lay(new THREE.BoxGeometry(.12, 2.4, 2.0), 'bomber_tail_fin', c, [x, y + L - .4, z0 + 1.6]);
-      lay(new THREE.BoxGeometry(5.2, .14, 1.2), 'bomber_tail_wing', c, [x, y + L - .6, z0 + .5]);
-      const span = spec.span ?? 17, wy = y + 3.3;
-      lay(new THREE.BoxGeometry(span, .2, 2.2), 'bomber_wing', c, [x, wy, z0 - .15]);
-      flat('bomber_star_roundel', 'set', new THREE.CircleGeometry(.5, 20), '#e8e6dc', [x - span * .34, wy, z0 - .03], { rot: [-Math.PI / 2, 0, 0] });
-      flat('bomber_star_center', 'set', new THREE.CircleGeometry(.28, 5), '#2f4a8a', [x - span * .34, wy, z0 - .02], { rot: [-Math.PI / 2, 0, 0] });
+    bomber: (x, y, rot, spec = {}) => {   // a B-17-like heavy bomber: fuselage along Y (nose toward the camera), wings along X; holes everywhere but the engines
+      const L = spec.len ?? 9.6, z0 = spec.z ?? 1.9, H = spec.holes !== false, gear = spec.gear !== false, span = spec.span ?? 17, wy = 3.3;
+      const OD = new THREE.Color(spec.color || '#6c7456'), GR = new THREE.Color('#9a9d94'), GLASS = '#b9d3df', FRAME = '#2b2e2a', hole = '#121212';
+      const P2T = new THREE.Matrix4().set(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1);   // geometry built in plan coords (x, y fwd->tail, z up) -> three
+      const mat = (col, o = {}) => { const m = toon(col); if (o.vc) { m.color.set('#ffffff'); m.vertexColors = true; } if (o.opacity != null) { m.transparent = true; m.opacity = o.opacity; m.depthWrite = false; } return m; };
+      const mk = (geo, name, col, at = [0, 0, 0], o = {}) => { geo.applyMatrix4(P2T); geo.computeVertexNormals(); const m = new THREE.Mesh(geo, mat(col, o)); m.position.copy(B2T([x + at[0], y + at[1], z0 + at[2]])); return add(m, name, o.role || 'metal', { cast: o.cast ?? true }); };
+      const twoTone = (geo, zc = 0) => { const p = geo.attributes.position, c = []; for (let i = 0; i < p.count; i++) { const col = p.getZ(i) < zc ? GR : OD; c.push(col.r, col.g, col.b); } geo.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); return geo; };
+      const raise = yy => Math.max(0, yy - 5.6) * .09;          // the rear fuselage sweeps up to the tail
+      const PROF = [[0, 0], [.03, .3], [.15, .5], [.45, .65], [.95, .74], [1.6, .8], [3, .82], [4.8, .8], [6, .72], [7.3, .55], [8.5, .36], [9.3, .2], [L, 0]];
+      const rf = yy => { for (let i = 1; i < PROF.length; i++) if (yy <= PROF[i][0]) { const [a, ra] = PROF[i - 1], [b, rb] = PROF[i]; return ra + (rb - ra) * (yy - a) / (b - a); } return 0; };
+      const lathe = (pts, seg = 28) => { const g = new THREE.LatheGeometry(pts.map(([yy, r]) => new THREE.Vector2(Math.max(r, .001), yy)), seg); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const yy = p.getY(i); p.setXYZ(i, p.getX(i), yy, p.getZ(i) + raise(yy)); } return g; };
+      // ---- fuselage: a smooth body, glazed nose, panel rings
+      mk(twoTone(lathe(PROF.filter(p => p[0] >= .95)), -.3), 'bomber_fuselage', '#ffffff', [0, 0, 0], { vc: true });
+      mk(lathe(PROF.filter(p => p[0] <= .95), 20), 'bomber_nose_glass', GLASS);
+      for (const yy of [.42, .75]) mk(new THREE.TorusGeometry(rf(yy) + .01, .022, 6, 24).rotateX(Math.PI / 2), 'bomber_nose_frame', FRAME, [0, yy, 0], { cast: false });
+      for (const yy of [1.7, 3.6, 5.0, 6.6, 7.9]) mk(new THREE.TorusGeometry(rf(yy) + .006, .012, 5, 30).rotateX(Math.PI / 2), 'bomber_panel_line', '#4a5040', [0, yy, raise(yy)], { cast: false });
+      mk(new THREE.CylinderGeometry(.035, .035, .7, 6).rotateX(Math.PI / 2), 'bomber_nose_gun', FRAME, [.18, -.1, -.12]);
+      // ---- cockpit: a stepped canopy with framing
+      mk(new THREE.SphereGeometry(1, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2).scale(.5, .85, .36), 'bomber_cockpit_glass', GLASS, [0, 2.05, .66]);
+      for (const xx of [-.26, 0, .26]) mk(new THREE.BoxGeometry(.03, 1.5, .03), 'bomber_cockpit_frame', FRAME, [xx, 2.05, .66 + .33 * Math.sqrt(1 - (xx / .5) ** 2)], { cast: false });
+      mk(new THREE.TorusGeometry(.5, .022, 6, 24, Math.PI).scale(1, 1, .72), 'bomber_cockpit_frame', FRAME, [0, 1.75, .66], { cast: false });
+      // ---- turrets and guns: top turret, ball turret, waist windows, tail gunner
+      mk(new THREE.SphereGeometry(.36, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), 'bomber_top_turret', GLASS, [0, 2.95, .74]);
+      for (const sx of [-.09, .09]) mk(new THREE.CylinderGeometry(.03, .03, .9, 6).rotateX(Math.PI / 2), 'bomber_turret_gun', FRAME, [sx, 3.35, .98]);
+      mk(new THREE.SphereGeometry(.42, 16, 12), 'bomber_ball_turret', '#4c5048', [0, 5.3, -.72]);
+      mk(new THREE.CircleGeometry(.2, 14).rotateX(Math.PI / 2), 'bomber_ball_glass', GLASS, [0, 4.87, -.72], { cast: false });
+      for (const sx of [-.1, .1]) mk(new THREE.CylinderGeometry(.03, .03, .9, 6).rotateX(Math.PI / 2), 'bomber_ball_gun', FRAME, [sx, 4.6, -.85]);
+      for (const sx of [-1, 1]) { const r = rf(6.2) + .01; mk(new THREE.BoxGeometry(.04, .65, .36), 'bomber_waist_window', '#1c2024', [sx * r * .97, 6.2, .1 + raise(6.2)], { cast: false });
+        mk(new THREE.CylinderGeometry(.028, .028, .8, 6).rotateZ(Math.PI / 2), 'bomber_waist_gun', FRAME, [sx * (r + .35), 6.2, .15 + raise(6.2)]); }
+      mk(new THREE.BoxGeometry(.36, .5, .36), 'bomber_tail_gunner', GLASS, [0, L - .25, raise(L - .25) - .05]);
+      for (const sx of [-.08, .08]) mk(new THREE.CylinderGeometry(.028, .028, .7, 6).rotateX(Math.PI / 2), 'bomber_tail_gun', FRAME, [sx, L + .2, raise(L) - .08]);
+      // ---- wings: tapered, rounded tips, slight dihedral; olive top, grey underside
+      const ws = span / 2, wz = -.32, dih = .05;
+      const wing = new THREE.Shape(); wing.moveTo(-ws, wy - .5); wing.lineTo(-.8, wy - 1.45); wing.lineTo(.8, wy - 1.45); wing.lineTo(ws, wy - .5); wing.quadraticCurveTo(ws + .35, wy - .05, ws, wy + .4); wing.lineTo(.8, wy + 1.6); wing.lineTo(-.8, wy + 1.6); wing.lineTo(-ws, wy + .4); wing.quadraticCurveTo(-ws - .35, wy - .05, -ws, wy - .5);
+      const wg = new THREE.ExtrudeGeometry(wing, { depth: .2, bevelEnabled: true, bevelThickness: .05, bevelSize: .05, bevelSegments: 2, curveSegments: 8 });
+      { const p = wg.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) + Math.abs(p.getX(i)) * dih); }
+      mk(twoTone(wg, Math.abs(0) + .08), 'bomber_wing', '#ffffff', [0, 0, wz], { vc: true });
+      const wingTop = xx => wz + .25 + Math.abs(xx) * dih, le = xx => { const a = Math.min(1, Math.abs(xx) / ws); return [wy - 1.45 + .95 * a, wy + 1.6 - 1.2 * a]; };
+      for (const sx of [-1, 1]) { mk(new THREE.BoxGeometry(ws * .45, .9, .02), 'bomber_aileron_line', '#4a5040', [sx * ws * .7, wy + .05 + .0, wingTop(ws * .7) + .002], { cast: false }); }
+      // ---- engines: long nacelles ahead of the wing, dark cowling ring, spinner, three paddle blades
       const engines = [-span * .3, -span * .14, span * .14, span * .3];
-      for (const ex of engines) {   // clean engines: nacelle, cowling ring, three-blade prop
-        lay(new THREE.CylinderGeometry(.42, .36, 1.9, 16), 'bomber_engine', '#5d6652', [x + ex, wy - .9, z0 - .1], Math.PI / 2);
-        lay(new THREE.TorusGeometry(.42, .07, 8, 18), 'bomber_engine_cowl', '#3a3f36', [x + ex, wy - 1.85, z0 - .1], 0);
-        for (let k = 0; k < 3; k++) lay(new THREE.BoxGeometry(.12, .04, 1.3), 'bomber_prop_blade', '#26282a', [x + ex, wy - 1.95, z0 - .1], 0, 0, k * 2.094).position.copy(B2T([x + ex, wy - 1.95, z0 - .1]));
-        lay(new THREE.SphereGeometry(.14, 10, 8), 'bomber_prop_hub', '#c9a227', [x + ex, wy - 1.98, z0 - .1]);
+      for (const ex of engines) {
+        const ez = wz + .1 + Math.abs(ex) * dih;
+        mk(twoTone(lathe([[-2.25, .3], [-2.15, .4], [-1.6, .42], [-.4, .38], [.6, .3], [1.4, .1], [1.6, 0]], 18).translate(0, wy, 0), -.05), 'bomber_engine', '#ffffff', [ex, 0, ez], { vc: true });
+        mk(new THREE.TorusGeometry(.38, .07, 8, 22).rotateX(Math.PI / 2), 'bomber_engine_cowl', '#2f332c', [ex, wy - 2.2, ez]);
+        mk(new THREE.CircleGeometry(.33, 18).rotateX(Math.PI / 2), 'bomber_engine_intake', '#1a1c1a', [ex, wy - 2.24, ez], { cast: false });
+        mk(new THREE.CylinderGeometry(.06, .06, .5, 6).rotateX(Math.PI / 2), 'bomber_exhaust', '#3a3026', [ex + .3, wy - 1.2, ez - .3]);
+        mk(new THREE.ConeGeometry(.15, .38, 12).rotateX(Math.PI / 2), 'bomber_spinner', '#3a3c38', [ex, wy - 2.45, ez]);
+        const prop = new THREE.Group(); prop.position.copy(B2T([x + ex, y + wy - 2.4, z0 + ez]));
+        for (let k = 0; k < 3; k++) { const b = new THREE.Shape(); b.moveTo(-.07, .12); b.lineTo(.07, .12); b.lineTo(.09, .85); b.quadraticCurveTo(0, 1.02, -.09, .85); b.closePath();
+          const bmat = toon('#1e2022'); if (spec.blur) { bmat.transparent = true; bmat.opacity = .5; bmat.depthWrite = false; } const bm = new THREE.Mesh(new THREE.ExtrudeGeometry(b, { depth: .025, bevelEnabled: false }), bmat); bm.rotation.z = k * 2.094; bm.castShadow = true; prop.add(bm);
+          const tip = new THREE.Mesh(new THREE.PlaneGeometry(.18, .1), new THREE.MeshBasicMaterial({ color: '#d9b928', side: THREE.DoubleSide })); tip.position.set(0, .93, .03); const tg = new THREE.Group(); tg.add(tip); tg.rotation.z = k * 2.094; prop.add(tg); }
+        if (spec.blur) prop.add(new THREE.Mesh(new THREE.CircleGeometry(1.0, 32), new THREE.MeshBasicMaterial({ color: '#cfd4d0', transparent: true, opacity: .2, depthWrite: false, side: THREE.DoubleSide })));
+        add(prop, 'bomber_propeller', 'metal', { cast: true });
       }
-      for (const sx of [-1, 1]) { cyl('bomber_gear_leg', 'metal', .07, z0 - .6, [x + sx * span * .22, wy - .3, .55], '#3a3a3a', { seg: 8 });
-        lay(new THREE.CylinderGeometry(.5, .5, .3, 16), 'bomber_wheel', '#1e1e1e', [x + sx * span * .22, wy - .3, .5], 0, 0, Math.PI / 2, 'rubber'); }
-      if (H) {   // bullet holes: on the wings, the body and the tail, never on an engine (that is the story)
-        let k = 0; const dot = (px, py, pz, nx) => { const g = new THREE.SphereGeometry(.1 + rnd(k++ + 900, 0, .06), 8, 6); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: hole })); m.position.copy(B2T([px, py, pz])); add(m, 'bullet_hole', 'set', { cast: false }); };
-        for (let i = 0; i < 70; i++) { let px = x + rnd(i, -span / 2 + .3, span / 2 - .3); if (engines.some(ex => Math.abs(px - x - ex) < .55)) px += .7;
-          const py = wy + rnd(i + 50, -1.0, 1.0); dot(px, py, z0 - .04, 0); if (i % 2) dot(px + .2, py - .4, z0 - .26, 0); }
-        for (let i = 0; i < 40; i++) { const py = y + 1.2 + rnd(i + 200, 0, L - 1.6), a = rnd(i + 300, -1.2, 1.2); dot(x + Math.sin(a) * .74, py, z0 + Math.cos(a) * .7, 0); }
-        for (let i = 0; i < 14; i++) dot(x + rnd(i + 400, -.08, .08) + (i % 2 ? .07 : -.07), y + L - .4 + rnd(i + 410, -.9, .9), z0 + 1.0 + rnd(i + 420, 0, 1.4), 0);
+      // ---- tail: the tall curved fin with its long dorsal fillet, tapered stabilisers
+      const fin = new THREE.Shape(); fin.moveTo(L - 4.8, .62); fin.lineTo(L - 2.1, 1.0); fin.quadraticCurveTo(L - 1.3, 1.7, L - 1.0, 2.6); fin.quadraticCurveTo(L - .7, 3.05, L - .25, 2.95); fin.quadraticCurveTo(L + .1, 2.6, L - .02, 1.6); fin.lineTo(L - .15, .5); fin.lineTo(L - 4.8, .4);
+      const fg = new THREE.ExtrudeGeometry(fin, { depth: .12, bevelEnabled: true, bevelThickness: .03, bevelSize: .03, bevelSegments: 1, curveSegments: 10 });
+      { const p = fg.attributes.position; for (let i = 0; i < p.count; i++) { const a = p.getX(i), b = p.getY(i), c = p.getZ(i); p.setXYZ(i, c - .06, a, b); } }
+      mk(fg, 'bomber_tail_fin', OD.getStyle());
+      mk(new THREE.BoxGeometry(.15, .025, 2.0), 'bomber_rudder_line', '#4a5040', [0, L - .55, 1.9], { cast: false });
+      const stab = new THREE.Shape(); stab.moveTo(-2.8, L - 1.1); stab.lineTo(-.3, L - 2.1); stab.lineTo(.3, L - 2.1); stab.lineTo(2.8, L - 1.1); stab.quadraticCurveTo(3.0, L - .75, 2.75, L - .45); stab.lineTo(.3, L - .3); stab.lineTo(-.3, L - .3); stab.lineTo(-2.75, L - .45); stab.quadraticCurveTo(-3.0, L - .75, -2.8, L - 1.1);
+      mk(twoTone(new THREE.ExtrudeGeometry(stab, { depth: .1, bevelEnabled: true, bevelThickness: .03, bevelSize: .03, bevelSegments: 1 }), .05), 'bomber_tail_wing', '#ffffff', [0, 0, raise(L - 1) + .05], { vc: true });
+      // ---- markings: stars on the wing and both sides, a white tail letter
+      const star = r => { const s = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .4 : r; i ? s.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : s.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); } return new THREE.ShapeGeometry(s); };
+      const insignia = (at, rot, sc = 1) => { const g = new THREE.Group(); const d = new THREE.Mesh(new THREE.CircleGeometry(.42 * sc, 24), new THREE.MeshBasicMaterial({ color: '#2a3f78', side: THREE.DoubleSide }));
+        for (const sx of [-1, 1]) { const bar = new THREE.Mesh(new THREE.PlaneGeometry(.42 * sc, .2 * sc), new THREE.MeshBasicMaterial({ color: '#e9e6da', side: THREE.DoubleSide })); bar.position.set(sx * .58 * sc, 0, -.002); g.add(bar); }
+        const st = new THREE.Mesh(star(.4 * sc), new THREE.MeshBasicMaterial({ color: '#e9e6da', side: THREE.DoubleSide })); st.position.z = .002; g.add(d, st); g.position.copy(B2T([x + at[0], y + at[1], z0 + at[2]])); g.rotation.set(...rot); add(g, 'bomber_star_roundel', 'set', { cast: false }); };
+      insignia([-ws * .62, wy + .05, wingTop(ws * .62) + .01], [-Math.PI / 2, 0, 0]);
+      for (const sx of [-1, 1]) insignia([sx * (rf(7.0) + .02), 7.0, raise(7.0) + .02], [0, sx * Math.PI / 2, 0], .75);
+      const cv = document.createElement('canvas'); cv.width = 256; cv.height = 256; const g2 = cv.getContext('2d'); g2.fillStyle = '#e9e6da'; g2.beginPath(); g2.moveTo(128, 18); g2.lineTo(238, 228); g2.lineTo(18, 228); g2.closePath(); g2.fill(); g2.fillStyle = '#20242a'; g2.font = 'bold 120px Arial'; g2.textAlign = 'center'; g2.fillText('K', 128, 205);
+      const tex = new THREE.CanvasTexture(cv); for (const sx of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(.8, .8), new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.FrontSide })); m.position.copy(B2T([x + sx * .1, y + L - .95, z0 + 2.05])); m.rotation.y = sx * Math.PI / 2; add(m, 'bomber_tail_letter', 'set', { cast: false }); }
+      // ---- landing gear (on the ground only): main wheels under the inner nacelles, a tail wheel
+      if (gear) { for (const ex of [engines[1], engines[2]]) { const ez = wz + .1 + Math.abs(ex) * dih;
+          cyl('bomber_gear_leg', 'metal', .07, z0 + ez - .6, [x + ex, y + wy - .9, .55], '#3a3a3a', { seg: 8 });
+          const w = new THREE.Mesh(new THREE.TorusGeometry(.38, .17, 10, 22), toon('#1c1c1c')); w.rotation.y = Math.PI / 2; w.position.copy(B2T([x + ex, y + wy - .9, .55])); add(w, 'bomber_wheel', 'rubber');
+          const hub = new THREE.Mesh(new THREE.CylinderGeometry(.22, .22, .2, 14), toon('#8a8c86')); hub.rotation.z = Math.PI / 2; hub.position.copy(w.position); add(hub, 'bomber_wheel_hub', 'metal'); }
+        cyl('bomber_gear_leg', 'metal', .05, z0 + raise(L - 1.6) - .5, [x, y + L - 1.6, .22], '#3a3a3a', { seg: 8 });
+        const tw = new THREE.Mesh(new THREE.TorusGeometry(.15, .07, 8, 16), toon('#1c1c1c')); tw.rotation.y = Math.PI / 2; tw.position.copy(B2T([x, y + L - 1.6, .22])); add(tw, 'bomber_wheel', 'rubber'); }
+      // ---- bullet holes: on the wings, the body and the tail, never on an engine (that is the story)
+      if (H) { let k = 0; const dot = (px, py, pz, s = 1) => { const m = new THREE.Mesh(new THREE.SphereGeometry((.07 + rnd(k++ + 900, 0, .05)) * s, 8, 6), new THREE.MeshBasicMaterial({ color: hole })); m.position.copy(B2T([x + px, y + py, z0 + pz])); add(m, 'bullet_hole', 'set', { cast: false }); };
+        for (let i = 0; i < 70; i++) { let px = rnd(i, -ws + .4, ws - .4); if (engines.some(ex => Math.abs(px - ex) < .6)) px += .8 * Math.sign(px || 1); if (Math.abs(px) > ws - .3) continue; const [a, b] = le(px); const py = rnd(i + 50, a + .25, b - .2); dot(px, py, wingTop(px)); }
+        for (let i = 0; i < 42; i++) { const py = rnd(i + 200, 1.3, 8.6), a = rnd(i + 300, -1.7, 1.7), r = rf(py); if (Math.abs(py - 2.05) < .9 && Math.abs(a) < .7) continue; dot(Math.sin(a) * r, py, Math.cos(a) * r + raise(py)); }
+        for (let i = 0; i < 14; i++) { const py = rnd(i + 410, L - 2.0, L - .5), pz = rnd(i + 420, 1.1, 2.4); for (const sx of [-.09, .09]) if (i % 2 || sx > 0) dot(sx, py, pz, .8); }
+        for (let i = 0; i < 10; i++) { const px = rnd(i + 450, -2.4, 2.4); if (Math.abs(px) < .4) continue; dot(px, rnd(i + 460, L - 1.6, L - .6), raise(L - 1) + .2, .8); }
       }
-      anchor('bomber', [x + engines[2], wy - 1.4, z0]);
-      anchor('engine', [x + engines[2], wy - 1.4, z0]);
+      anchor('bomber', [x + engines[2], y + wy - 1.4, z0]);
+      anchor('engine', [x + engines[2], y + wy - 1.4, z0]);
     },
     control_tower: (x, y) => { box('tower_body', 'plaster', 3.2, 3.2, 4.4, [x, y, 0], '#d9d2bf', { cast: false });
       box('tower_cab', 'metal', 3.6, 3.6, .2, [x, y, 4.4], '#4a4a4a'); flat('tower_glass', 'lamp', new THREE.PlaneGeometry(3.0, 1.0), '#ffe9a8', [x, y - 1.62, 5.1], { opacity: .85 });
@@ -845,16 +903,16 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
     anims.push(lt => { for (const g of banks) { const y = 30 - ((g.userData.y0 + lt * 7) % 40); g.position.copy(B2T([g.userData.x, y, g.userData.z])); } });
     // our bomber, banking and bobbing; its holes appear one by one when the layout says so
     const i0 = scene.children.length;
-    makers.bomber(0, 0, 0, { z: 0, holes: true });
+    makers.bomber(0, 0, 0, { z: 0, holes: true, gear: false, blur: true });
     const SC = .36, plane = groupFrom(i0, 'bomber_flying', B2T([0, 4.75, 0]), SC), holes = [];
     plane.position.copy(B2T([0, 3.2, 1.25])); plane.userData.home = plane.position.clone(); plane.rotation.order = 'YXZ'; const yaw = layout.yaw ?? .5;
-    plane.traverse(o => { if (o.name === 'bullet_hole') holes.push(o); });
+    plane.traverse(o => { if (o.name.startsWith('bullet_hole')) holes.push(o); });
     holes.sort((a, b) => a.id - b.id); const hrank = holes.map((h, i) => ({ h, at: rnd(i + 5000, 0, 1) })).sort((a, b) => a.at - b.at);
-    const props = []; plane.traverse(o => { if (o.name === 'bomber_prop_blade') props.push(o); });
+    const props = []; for (const g of [plane]) g.traverse(o => { if (o.name.startsWith('bomber_propeller')) props.push(o); });
     const pivot = B2T([0, 5, .9]);
     // escorts in formation, far out (no holes, smaller in the haze)
     const escorts = [];
-    for (const [ex, ey, ez] of (layout.formation ? [[-4.5, 7.5, 2.2], [4.2, 9, 1.4], [-8, 14, 3.2], [8.5, 16, 2.6], [0, 20, 4]] : [[-6, 11, 2.6], [6.5, 14, 1.6], [-11, 22, 3.8]])) { const j0 = scene.children.length; makers.bomber(0, 0, 0, { z: 0, holes: false }); const e = groupFrom(j0, 'bomber_escort', B2T([0, 4.75, 0]), SC); e.position.copy(B2T([ex, ey, ez])); e.userData.home = e.position.clone(); e.rotation.y = layout.yaw ?? .5; escorts.push(e); }
+    for (const [ex, ey, ez] of (layout.formation ? [[-4.5, 7.5, 2.2], [4.2, 9, 1.4], [-8, 14, 3.2], [8.5, 16, 2.6], [0, 20, 4]] : [[-6, 11, 2.6], [6.5, 14, 1.6], [-11, 22, 3.8]])) { const j0 = scene.children.length; makers.bomber(0, 0, 0, { z: 0, holes: false, gear: false, blur: true }); const e = groupFrom(j0, 'bomber_escort', B2T([0, 4.75, 0]), SC); e.position.copy(B2T([ex, ey, ez])); e.userData.home = e.position.clone(); e.rotation.y = layout.yaw ?? .5; escorts.push(e); }
     // flak: a flash, then a black puff that grows and fades; tracers: hot streaks that zip past
     const flak = [];
     for (let k = 0; k < 16; k++) { const g = new THREE.Group(); const flash = new THREE.Mesh(new THREE.SphereGeometry(.9, 12, 10), additive('#ffb04a', 1)); const puff = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 2), soft(night ? '#14141a' : '#2a2a2e', .9));
@@ -866,13 +924,14 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
     const fire = new THREE.Group(); fire.visible = hit; plane.add(fire); const flames = [];
     for (let k = 0; k < 7; k++) { const m = new THREE.Mesh(new THREE.ConeGeometry(.55 - k * .05, 3 + k * .6, 8), new THREE.MeshBasicMaterial({ color: k < 2 ? '#ffd23a' : k < 4 ? '#ff8a1a' : '#e8420e', transparent: true, opacity: .92, depthWrite: false, fog: false })); m.position.z = -.6 - k * .3; m.position.y = .5 + k * .15; m.renderOrder = 10 - k; m.position.x = (k % 2 ? .25 : -.25); fire.add(m); flames.push(m); }
     const fireL = new THREE.PointLight('#ff8a2a', hit ? 14 : 0, 8, 1.6); fire.add(fireL);
-    fire.position.copy(B2T([-17 * .14, 3.3 - 2.1 - 4.75 + .8, -.1]));
+    fire.position.copy(B2T([-17 * .14, 3.3 - 2.0 - 4.75 + .8, .15]));
     if (hit) for (let k = 0; k < 40; k++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), soft('#3a3638', .75)); scene.add(m); smoke.push(m); }
     const showHoles = layout.holesGrow !== false;
     anims.push((lt, t) => {
       const sink = hit ? Math.min(1, lt / 5) : 0;
       plane.rotation.set(Math.sin(t * .9) * .03 - sink * .3, yaw, Math.sin(t * .6) * .06 + sink * .45); plane.position.copy(plane.userData.home); plane.position.y += Math.sin(t * 1.3) * .05 - sink * sink * 1.2;
-      for (const b of props) b.rotation.z += .9;
+      for (const b of props) b.rotation.z = t * 37;
+      for (const e of escorts) e.traverse(o => { if (o.name.startsWith('bomber_propeller')) o.rotation.z = t * 37 + 1; });
       escorts.forEach((e, i) => { e.position.copy(e.userData.home); e.position.y += Math.sin(t * 1.1 + i) * .08; e.rotation.z = Math.sin(t * .7 + i) * .05; });
       if (showHoles && !layout.formation) hrank.forEach(({ h, at }) => { h.visible = lt > .4 + at * 4.2; });
       if (layout.formation) holes.forEach(h => { h.visible = false; });
