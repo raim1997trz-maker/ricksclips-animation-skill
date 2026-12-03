@@ -104,6 +104,9 @@ def main():
     ap.add_argument("--no-storyboard", action="store_true")
     ap.add_argument("--no-sfx", action="store_true", help="skip the synthesised sound effects (out/mix.wav)")
     ap.add_argument("--force", action="store_true", help="overwrite an existing film.json")
+    ap.add_argument("--classic", action="store_true", help="old pipeline: no environment director / cinematographer / continuity, no production QC")
+    ap.add_argument("--qc-stills", action="store_true", help="scene QC also renders one still per shot and measures empty backgrounds")
+    ap.add_argument("--render-anyway", action="store_true", help="render the animatic even if scene QC fails")
     a = ap.parse_args()
 
     ep = os.path.abspath(a.episode)
@@ -153,7 +156,19 @@ def main():
         cmd += ["--title", a.title]
     if a.force:
         cmd += ["--force"]
+    if a.classic:
+        cmd += ["--classic"]
     run(cmd, ROOT)
+
+    # ---- environment-first production documents and QC BEFORE any render (tools/production, 2026-12)
+    if not a.classic:
+        prod = os.path.join(HERE, "production")
+        run([sys.executable, os.path.join(prod, "shot_list.py"), ep], ROOT)
+        pr = subprocess.run([sys.executable, os.path.join(prod, "prop_designer.py"), ep], cwd=ROOT)
+        qc = subprocess.run([sys.executable, os.path.join(prod, "scene_qc.py"), ep, "--script", a.script] + (["--stills"] if a.qc_stills else []), cwd=ROOT)
+        if (qc.returncode or pr.returncode) and a.animatic and not a.render_anyway:
+            sys.exit("scene QC or prop check FAILED - see %s/production/qc_report.md and prop_inventory.md; fix the scene "
+                     "or pass --render-anyway" % ep)
 
     film = os.path.join(ep, "film.json")
     render = os.path.join(ROOT, "templates", "threejs_film", "render.mjs")

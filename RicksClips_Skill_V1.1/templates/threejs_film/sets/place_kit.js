@@ -345,6 +345,34 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
       const m = new THREE.Mesh(new THREE.SphereGeometry(.06, 12, 8), toon('#4a2616')); m.scale.y = .25; m.position.copy(B2T([x - .1, y - .05, z + .01])); add(m, 'choc_melt', 'cloth');
       anchor(nm, [x, y, z + .03]);
     },
+    // COFFEE SET (coffee film, 2026-12): a tall copper pot with a spout and a black knob, two cups of black coffee on saucers, a wisp of steam
+    coffee_set: (x, y, rot, spec = {}) => {
+      const z = spec.z ?? .86, nm = spec.name || 'coffee_set';
+      cyl('coffee_pot', 'metal', .075, .22, [x - .06, y, z], '#b8743a', { seg: 18, r2: .055 });
+      cyl('coffee_pot_lid', 'metal', .058, .03, [x - .06, y, z + .22], '#8a5228', { seg: 16, r2: .03 });
+      const kn = new THREE.Mesh(new THREE.SphereGeometry(.022, 10, 8), toon('#231218')); kn.position.copy(B2T([x - .06, y, z + .265])); add(kn, 'coffee_pot_knob', 'wood');
+      box('coffee_spout', 'metal', .1, .025, .025, [x + .02, y, z + .15], '#b8743a', { rot: .0 });
+      box('coffee_handle', 'wood', .02, .03, .13, [x - .15, y, z + .05], '#3a2418');
+      for (const [cx, cy] of [[x + .12, y - .06], [x + .1, y + .1]]) {
+        cyl('coffee_saucer', 'ceramic', .065, .012, [cx, cy, z], '#f4efe6', { seg: 20 });
+        cyl('coffee_cup', 'ceramic', .042, .06, [cx, cy, z + .012], '#f4efe6', { seg: 16, r2: .036 });
+        flat('coffee_black', 'cloth', new THREE.CircleGeometry(.038, 16), '#2a160c', [cx, cy, z + .071], { rot: [-Math.PI / 2, 0, 0] });
+      }
+      if (!(layout.ambient || []).some(a => a.type === 'steam')) for (let k = 0; k < 3; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(.03 + k * .012, 10, 8), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .09 - k * .025, depthWrite: false })); m.position.copy(B2T([x + .12, y - .06, z + .11 + k * .05])); scene.add(m); }
+      anchor(nm, [x, y, z + .12]);
+    },
+    // TEA SET: a round white teapot with a blue band and one cup of amber tea
+    tea_set: (x, y, rot, spec = {}) => {
+      const z = spec.z ?? .86, nm = spec.name || 'tea_set';
+      const pot = new THREE.Mesh(new THREE.SphereGeometry(.09, 18, 12), toon('#f6f3ec')); pot.scale.z = .8; pot.position.copy(B2T([x - .05, y, z + .075])); add(pot, 'tea_pot', 'ceramic');
+      cyl('tea_band', 'ceramic', .091, .025, [x - .05, y, z + .06], '#2f5d9a', { seg: 18 });
+      cyl('tea_lid', 'ceramic', .04, .025, [x - .05, y, z + .14], '#f6f3ec', { seg: 14, r2: .02 });
+      box('tea_spout', 'ceramic', .09, .022, .022, [x + .06, y, z + .09], '#f6f3ec');
+      cyl('tea_saucer', 'ceramic', .06, .012, [x + .12, y + .04, z], '#f6f3ec', { seg: 20 });
+      cyl('tea_cup', 'ceramic', .04, .05, [x + .12, y + .04, z + .012], '#f6f3ec', { seg: 16, r2: .034 });
+      flat('tea_amber', 'cloth', new THREE.CircleGeometry(.036, 16), '#b8661f', [x + .12, y + .04, z + .061], { rot: [-Math.PI / 2, 0, 0] });
+      anchor(nm, [x, y, z + .1]);
+    },
     popcorn: (x, y, rot, spec = {}) => {
       const z = spec.z ?? .86, nm = spec.name || 'popcorn';
       cyl('popcorn_bucket', 'paper', .11, .22, [x, y, z], '#f7f0de', { seg: 16, r2: .14 });
@@ -871,6 +899,12 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
       flat('tent_flag', 'cloth', new THREE.PlaneGeometry(.4, .25), '#2a3f8a', [x + .2, y, 2.2]); cyl('tent_pole', 'wood', .02, .5, [x, y, 1.95], '#5a3e28', { seg: 5 }); },
     campfire: (x, y) => { for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2; box('fire_log', 'wood', .5, .1, .1, [x + Math.cos(a) * .15, y + Math.sin(a) * .15, .05], '#4a2e1a'); }
       flat('fire_flame_globe', 'lamp', new THREE.ConeGeometry(.22, .55, 8), '#ffb347', [x, y, .35]); const L = new THREE.PointLight('#ff9a3a', 5, 8, 1.5); L.position.copy(B2T([x, y, .8])); scene.add(L); anchor('fire', [x, y, .5]); },
+    // LANTERN POST (ENV-DIRECTOR 2026-12): an 18th-century oil street lantern - a wooden post, an iron arm and a glazed box with a flame.
+    // Period streets (layout.era < 1850) get these instead of the modern globe lamp posts.
+    lantern_post: (x, y, rot, spec = {}) => { const h = spec.h ?? 2.6; cyl('lantern_pole', 'wood', .07, h, [x, y, 0], '#3a2c22', { seg: 8 });
+      box('lantern_arm', 'metal', .5, .04, .04, [x + .22, y, h - .1], '#2a2a2e'); box('lantern_cap', 'metal', .26, .26, .06, [x + .45, y, h - .2], '#2a2a2e');
+      box('lantern_glass', 'glass', .2, .2, .3, [x + .45, y, h - .5], '#ffe2a0', { opacity: .55 }); flat('lantern_flame_globe', 'lamp', new THREE.SphereGeometry(.05, 8, 6).scale(1, 1.6, 1), '#ffc46a', [x + .45, y, h - .36]);
+      const L = new THREE.PointLight('#ffb866', spec.power ?? 3, 7, 1.6); L.position.copy(B2T([x + .45, y - .2, h - .4])); scene.add(L); anchor('lantern', [x, y, h - .4]); },
     torch_post: (x, y) => { cyl('torch_pole', 'wood', .04, 1.9, [x, y, 0], '#5a3e28', { seg: 6 }); flat('torch_flame_globe', 'lamp', new THREE.SphereGeometry(.1, 8, 6), '#ffb347', [x, y, 2.0]);
       const L = new THREE.PointLight('#ff9a3a', 3.5, 6, 1.6); L.position.copy(B2T([x, y, 2.0])); scene.add(L); },
   };
@@ -920,6 +954,7 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
       box('building_door', 'wood', .9, .12, 1.9, [x + 1.3, D / 2 - 2.6, 0], '#3a2c22', { cast: false });
     }
     for (const x of [-4.6, 4.6]) {        // 2026-12: was -6, 0, 6 - the middle post stood between the lens and the cast
+      if (layout.era && layout.era < 1850) { makers.lantern_post(x, .2, 0, {}); continue; }   // ENV-DIRECTOR: a period street has oil lanterns, not globes
       cyl('lamp_post', 'metal', .06, 2.6, [x, .2, 0], P.metal, { seg: 8 });
       flat('lamp_globe', 'lamp', new THREE.SphereGeometry(.17, 12, 8), '#ffeec0', [x, .2, 2.7]);
     }
@@ -1170,6 +1205,76 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
   if (ctx.world && ['field', 'village', 'airfield', 'graveyard', 'battlefield', 'camp', 'snowfield'].includes(kind)) {
     const noGrass = kind === 'airfield' ? [[-W / 2, 1.95, W / 2, 15.3]] : kind === 'field' && layout.crop ? [[-8.2, 2.2, 8.2, 8.4]] : [];
     ctx.world({ kind, W, D, night: (ctx.place && ctx.place.light) === 'night' || !!layout.night, seed: layout.seed || 1, noGrass, snow: kind === 'snowfield', grass: kind !== 'snowfield' });
+  }
+  // ---------------------------------------------------------------- ambient life (ENV-DIRECTOR 2026-12)
+  // layout.ambient = [{ type, ...}] written by tools/production/environment_director.py: no set stands still. Every element is a
+  // pure function of the place's local time (same frame = same picture, so the animatic and the Blender pass agree) and is
+  // tagged noExport where it is preview-only particles. Types: flicker (every practical flame), dust (motes in a light beam),
+  // smoke (a rising column), steam (the cup's wisp), sway (leaves, banners, cloth), mist (ground fog sheets), leaves (falling),
+  // birds (a flock crossing the sky), clouds (slow sky sheets), shaft (a volumetric light beam from a window), water (a ripple ring).
+  {
+    const fx = (m) => { m.userData.noExport = true; m.castShadow = false; m.receiveShadow = false; scene.add(m); return m; };
+    const hash = (i) => { const v = Math.sin(i * 91.7 + (layout.seed || 1) * 3.1) * 43758.5453; return v - Math.floor(v); };
+    const basic = (col, op, add) => new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: op, depthWrite: false, fog: true, side: THREE.DoubleSide, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending });
+    // soft puffs: a radial falloff texture, so mist, cloud, smoke and steam have no hard edge (a flat disc reads as a grey plate)
+    const softTex = (() => { const N = 64, d = new Uint8Array(N * N * 4); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const r = Math.hypot(i - N / 2 + .5, j - N / 2 + .5) / (N / 2), a = Math.max(0, 1 - r); const k = (j * N + i) * 4; d[k] = d[k + 1] = d[k + 2] = 255; d[k + 3] = Math.round(255 * a * a * (3 - 2 * a)); } const t = new THREE.DataTexture(d, N, N, THREE.RGBAFormat); t.needsUpdate = true; return t; })();
+    const soft = (col, op) => { const m = basic(col, op); m.map = softTex; return m; };
+    for (const [ai, a] of (layout.ambient || []).entries()) {
+      const at = a.at || [0, 2, 1.5];
+      if (a.type === 'flicker') {                       // practical flames breathe: candles, torches, campfires, chandeliers
+        const ls = []; scene.traverse(o => { if (o.isPointLight) { const c = o.color; if (c.r > c.b * 1.25) ls.push([o, o.intensity, ls.length]); } });
+        const gl = []; scene.traverse(o => { if (o.isMesh && /flame/.test(o.name)) gl.push([o, o.scale.clone(), gl.length]); });
+        const amt = a.amount ?? .18;
+        anims.push((lt) => {
+          for (const [o, i0, k] of ls) o.intensity = i0 * (1 - amt + amt * (Math.sin(lt * 9.1 + k * 2.3) * .5 + Math.sin(lt * 23.7 + k) * .3 + .8));
+          for (const [o, s0, k] of gl) { const q = 1 + .12 * Math.sin(lt * 11 + k * 1.7) + .06 * Math.sin(lt * 27 + k); o.scale.set(s0.x * (2 - q) ** .5, s0.y * q, s0.z * (2 - q) ** .5); }
+        });
+      } else if (a.type === 'dust') {                   // motes hanging in a beam of light, drifting up and sideways
+        const N = a.n ?? 90, [w, d, h] = a.size || [2.4, 1.6, 2.2], pos = new Float32Array(N * 3), base = [];
+        for (let i = 0; i < N; i++) base.push([at[0] + (hash(i + ai * 999) - .5) * w, at[1] + (hash(i * 3 + 7) - .5) * d, at[2] + (hash(i * 5 + 11) - .5) * h]);
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        const pts = fx(new THREE.Points(g, new THREE.PointsMaterial({ color: a.color || '#fff1cc', size: a.px ?? .025, transparent: true, opacity: a.opacity ?? .55, depthWrite: false })));
+        pts.name = 'ambient_dust';
+        anims.push((lt) => { for (let i = 0; i < N; i++) { const b = base[i], u = ((lt * .05 + hash(i)) % 1); const v = B2T([b[0] + Math.sin(lt * .4 + i) * .08, b[1] + Math.cos(lt * .3 + i * .7) * .05, b[2] - h / 2 + ((b[2] - at[2] + h / 2) / h + u) % 1 * h]); pos[i * 3] = v.x; pos[i * 3 + 1] = v.y; pos[i * 3 + 2] = v.z; } g.attributes.position.needsUpdate = true; });
+      } else if (a.type === 'smoke' || a.type === 'steam') {   // puffs that rise, swell and fade, then start again
+        const N = a.n ?? (a.type === 'steam' ? 5 : 9), col = a.color || (a.type === 'steam' ? '#ffffff' : '#7a7470'), rise = a.rise ?? (a.type === 'steam' ? .35 : 3.2), r0 = a.r ?? (a.type === 'steam' ? .02 : .25), op = a.opacity ?? (a.type === 'steam' ? .10 : .28);
+        const ps = []; for (let i = 0; i < N; i++) { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: softTex, color: col, transparent: true, opacity: op, depthWrite: false, fog: true })); m.userData.noExport = true; scene.add(m); m.name = 'ambient_' + a.type; ps.push(m); }
+        const per = a.period ?? (a.type === 'steam' ? 2.4 : 6);
+        anims.push((lt) => ps.forEach((m, i) => { const u = ((lt / per) + i / N) % 1; m.position.copy(B2T([at[0] + Math.sin(u * 5 + i) * r0 * 1.5 + u * (a.wind ?? .3) * rise * .3, at[1], at[2] + u * rise])); m.scale.setScalar(2.4 * r0 * (.6 + u * 2.2)); m.material.opacity = op * Math.sin(Math.PI * u); }));
+      } else if (a.type === 'sway') {                   // leaves, banners, cloth: a slow sway about their own pivot
+        const re = new RegExp(a.match || 'tree_leaf|banner_cloth|banner_emblem|bare_tree|cloth|curtain|flag'), ms = [];
+        scene.traverse(o => { if (o.isMesh && re.test(o.name)) ms.push([o, o.rotation.clone(), o.position.clone(), ms.length]); });
+        const amp = a.amount ?? .05;
+        anims.push((lt) => { for (const [o, r, p0, k] of ms) { const w = Math.sin(lt * (1.1 + (k % 5) * .13) + k * 1.3) * amp + Math.sin(lt * 3.1 + k) * amp * .25; o.rotation.z = r.z + w; o.position.x = p0.x + w * .15; } });
+      } else if (a.type === 'mist') {                   // low sheets of ground fog sliding across the set
+        const N = a.n ?? 5, ms = [];
+        for (let i = 0; i < N; i++) { const m = fx(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), soft(a.color || '#c9d2dc', a.opacity ?? .10))); m.rotation.x = -Math.PI / 2; m.scale.set(3.5 + hash(i) * 3, 1.2 + hash(i + 3), 1); m.name = 'ambient_mist'; ms.push(m); }
+        const [w, d] = a.size || [W, 10];
+        anims.push((lt) => ms.forEach((m, i) => { const x = ((hash(i * 7) * w + lt * (a.speed ?? .25)) % w) - w / 2; m.position.copy(B2T([at[0] + x, at[1] + (hash(i * 5) - .5) * d, .08 + i * .04])); }));
+      } else if (a.type === 'leaves') {                 // a few leaves falling and turning
+        const N = a.n ?? 14, [w, d, h] = a.size || [10, 6, 5], ls = [];
+        for (let i = 0; i < N; i++) { const m = fx(new THREE.Mesh(new THREE.PlaneGeometry(.09, .06), basic(['#8a5a2a', '#a8763a', '#6a4a22'][i % 3], .95))); m.name = 'ambient_leaf'; ls.push(m); }
+        anims.push((lt) => ls.forEach((m, i) => { const u = ((lt * (a.speed ?? .09)) + hash(i)) % 1; m.position.copy(B2T([at[0] + (hash(i * 3) - .5) * w + Math.sin(lt * 1.3 + i) * .4, at[1] + (hash(i * 7) - .5) * d, at[2] + h * (1 - u)])); m.rotation.set(lt * 2 + i, lt * 1.3 + i * 2, 0); }));
+      } else if (a.type === 'birds') {                  // a loose flock crossing the far sky, wings beating
+        const N = a.n ?? 5, bs = [];
+        for (let i = 0; i < N; i++) { const g = new THREE.Group(); for (const s of [-1, 1]) { const wg = new THREE.Mesh(new THREE.PlaneGeometry(.5, .08), basic(a.color || '#2a2630', .9)); wg.position.x = s * .24; wg.userData.s = s; g.add(wg); } g.name = 'ambient_bird'; g.userData.noExport = true; scene.add(g); bs.push(g); }
+        const span = a.span ?? 60, per = a.period ?? 14;
+        anims.push((lt) => bs.forEach((g, i) => { const u = ((lt / per) + hash(i) * .25) % 1; g.position.copy(B2T([at[0] - span / 2 + u * span + i * 1.3, at[1] + i * .8, at[2] + Math.sin(i * 2.1) * .9 + Math.sin(lt * .8 + i) * .3])); g.children.forEach(wg => { wg.rotation.z = wg.userData.s * Math.sin(lt * 9 + i) * .55; }); }));
+      } else if (a.type === 'clouds') {                 // slow cloud sheets high up (dusk, night, overcast), moving with the wind
+        const N = a.n ?? 6, cs = [];
+        for (let i = 0; i < N; i++) { const m = fx(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), soft(a.color || '#5a5a6e', a.opacity ?? .5))); m.scale.set(9 + hash(i) * 8, 2 + hash(i + 1) * 1.5, 1); m.name = 'ambient_cloud'; cs.push(m); }
+        anims.push((lt) => cs.forEach((m, i) => { const x = ((hash(i * 11) * 120 + lt * (a.speed ?? .8)) % 120) - 60; m.position.copy(B2T([x, at[1] + i * 6, at[2] + hash(i * 13) * 8])); }));
+      } else if (a.type === 'shaft') {                  // a volumetric light beam from a window or a grate down to the floor, breathing slowly
+        const to = a.to || [at[0] + .8, at[1] - 2.5, 0], A = B2T(at), Bv = B2T(to), len = A.distanceTo(Bv);
+        const geo = new THREE.CylinderGeometry(a.r0 ?? .35, a.r1 ?? 1.1, len, 18, 1, true); geo.translate(0, -len / 2, 0);
+        const m = fx(new THREE.Mesh(geo, basic(a.color || '#ffe7b0', a.opacity ?? .07, true))); m.name = 'ambient_shaft';
+        m.position.copy(A); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), Bv.clone().sub(A).normalize());
+        const op = a.opacity ?? .07; anims.push((lt) => { m.material.opacity = op * (.8 + .2 * Math.sin(lt * .7 + ai)); });
+      } else if (a.type === 'water') {                  // a ripple ring spreading on a bucket, trough or puddle
+        const m = fx(new THREE.Mesh(new THREE.RingGeometry(.8, 1, 24), basic('#dfe9f2', .5))); m.rotation.x = -Math.PI / 2; m.name = 'ambient_ripple';
+        anims.push((lt) => { const u = (lt / (a.period ?? 2.2)) % 1; m.position.copy(B2T(at)); m.scale.setScalar((a.r ?? .3) * (.1 + u)); m.material.opacity = .5 * (1 - u); });
+      }
+    }
   }
   // ---------------------------------------------------------------- anchors
   anchor('center', [0, .6, 0]);

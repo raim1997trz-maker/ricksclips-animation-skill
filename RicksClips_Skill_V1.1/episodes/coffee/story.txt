@@ -1,0 +1,13 @@
+[boss king gustav @palace ^day &courtier6 ~angry *none]: In the seventeen hundreds, the King of Sweden was sure of one thing. Coffee was poison. "Coffee is killing my people!"
+[boss king gustav @palace ~smug *coffee_set]: Sweden taxed it, then banned it. Officers took away cups and kettles. And people still drank it in secret.
+[boss king gustav @palace ^evening ~confused]: But how do you prove that a drink is deadly?
+[elder twin peasant @prison ^night &guard5 ~fear]: Gustav had an idea. He found two identical twins, both sentenced to death.
+[boss king gustav @prison ^night ~smug *coffee_set #sign "DEATH|SENTENCE"]: He made them a deal. No execution. Instead, one twin had to drink three pots of coffee every single day. The other, three pots of tea. For the rest of their lives.
+[hero doctor @ward ^interior ~curious #sign "COFFEE|VS TEA"]: Two doctors were sent to watch them and write down who died first.
+[elder twin peasant @ward ~happy *coffee_set !eat]: The coffee twin drank and drank, cup after cup, and felt great.
+[elder twin peasant @ward ~confused *tea_set]: The tea twin? Also great.
+[hero doctor @graveyard ^evening ~sad]: Years passed. Then the first doctor died. Then the second doctor died. The twins kept drinking.
+[boss king gustav @street ^night ~fear]: And the king? In seventeen ninety two, he was shot at a masked ball, before he ever saw the result.
+[elder twin peasant @ward ^golden ~smug]: The experiment just kept going without anyone in charge. Finally, the tea twin died first, as a very old man.
+[elder twin peasant @village ^golden ~happy *coffee_set]: The coffee twin outlived the doctors, the king who wanted to prove him wrong, and his own brother.
+[elder twin peasant @palace ^golden &courtier6 ~smug !celebrate]: And today, Swedes drink more coffee than almost anyone on Earth. "Another cup!"

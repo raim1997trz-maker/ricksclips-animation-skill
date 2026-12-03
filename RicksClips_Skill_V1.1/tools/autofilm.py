@@ -137,6 +137,8 @@ OBJECT_WORDS = [
     (("champagne bottle", "bottles", "boiled"), "boiling_bottles"),
     (("tin can", "tin cans", "cans$", "tin$"), "tin_cans"),
     (("bayonet", "bayonets"), "can_bayonet"),
+    (("coffee", "kettles", "kettle"), "coffee_set"),               # before "pot": "pots of coffee" is coffee, not a chamber pot
+    (("tea$", "teapot", "tea twin"), "tea_set"),
     (("chamber pot", "chamberpot", "pot$", "pots$"), "chamber_pot"),     # "$": whole word, so "pot" does not fire inside "potato"
     (("s-bend", "bend", "bends the pipe", "pipe"), "s_trap"),
     (("বেসিন", "basin", "wash", "chlorine"), "basin"),
@@ -153,11 +155,11 @@ OBJECT_WORDS = [
 FLOOR_OBJ = {"toilet", "holed_panel"}   # story objects that stand on the floor
 VOICE_OVER = True      # Rick: a narrator off screen; set False for a film where the cast speaks every line
 HOLDABLE = {"flask_set": "flask", "bottle": "bottle", "letter": "letter", "book_stack": "notebook", "coins": "coin",
-            "bread": "bread", "chocolate": "chocolate", "popcorn": "popcorn"}
-OBJ_SIZE = {"boiling_bottles": 0.45, "tin_cans": 0.4, "can_bayonet": 0.45, "holed_panel": 1.1, "toilet": 0.9, "chamber_pot": 0.26, "s_trap": 0.36, "basin": 0.22, "switchboard": 0.9, "telephone": 0.3, "trophy": 0.45, "microscope": 0.5, "flask_set": 0.32, "bottle": 0.26, "popcorn": 0.34, "clock": 0.34,
+            "bread": "bread", "chocolate": "chocolate", "popcorn": "popcorn", "coffee_set": "cup", "tea_set": "cup"}
+OBJ_SIZE = {"coffee_set": 0.4, "tea_set": 0.36, "boiling_bottles": 0.45, "tin_cans": 0.4, "can_bayonet": 0.45, "holed_panel": 1.1, "toilet": 0.9, "chamber_pot": 0.26, "s_trap": 0.36, "basin": 0.22, "switchboard": 0.9, "telephone": 0.3, "trophy": 0.45, "microscope": 0.5, "flask_set": 0.32, "bottle": 0.26, "popcorn": 0.34, "clock": 0.34,
             "radio": 0.3, "book_stack": 0.3, "coins": 0.22, "bread": 0.3, "petri_dish": 0.2, "chocolate": 0.2, "letter": 0.25}
 # the anchor sits at the object's middle; objects are measured from the side-table top (0.86 m)
-OBJ_MID = {"boiling_bottles": 0.3, "tin_cans": 0.25, "can_bayonet": 0.18, "holed_panel": 0.6, "toilet": 0.0, "chamber_pot": 0.1, "s_trap": 0.2, "switchboard": 0.45, "telephone": 0.14, "trophy": 0.22, "microscope": 0.28, "flask_set": 0.14, "bottle": 0.1, "popcorn": 0.18, "clock": 0.17, "radio": 0.11, "book_stack": 0.12}
+OBJ_MID = {"coffee_set": 0.12, "tea_set": 0.1, "boiling_bottles": 0.3, "tin_cans": 0.25, "can_bayonet": 0.18, "holed_panel": 0.6, "toilet": 0.0, "chamber_pot": 0.1, "s_trap": 0.2, "switchboard": 0.45, "telephone": 0.14, "trophy": 0.22, "microscope": 0.28, "flask_set": 0.14, "bottle": 0.1, "popcorn": 0.18, "clock": 0.17, "radio": 0.11, "book_stack": 0.12}
 
 
 def object_of(text):
@@ -855,7 +857,7 @@ def dress_places(rows, row_places, all_places, cast):
             lay["furniture"].append(dict(kind="sign", at=[sx, sy], rot=0, text=text, color=col, z=sz, w=1.7, h=.62 if "|" not in text else .9,
                                          name=nm, posts=posts))
             if srow:                                     # a #sign line: the sign is in the story, so it is an object of the place and the line's insert
-                p["_sign_obj"] = (nm, [sx, sy, sz])
+                p["_sign_obj"] = (nm, [sx, sy, sz]); p["_sign_text"] = text
                 if not srow.get("object"):
                     srow["object"] = (nm, 0)
         texts = " ".join(r["text"] for r, rp in zip(rows, row_places) if rp is p)
@@ -1104,7 +1106,8 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
                 for x in [x for x in stations if obj_at[0] - 1.2 < _station_time(x) <= obj_at[0] + 0.05]:
                     stations.remove(x)                   # no station just before the insert: the camera would have to jump
                 if obj_at[1].startswith("sign_"):        # a 1.7 m sign, not a 0.3 m prop: back off along the view so the whole board reads (measured: x2.6)
-                    opos = [round(oaim[j] + (opos[j] - oaim[j]) * 2.6, 3) for j in range(3)]
+                    k_ = 4.2 if "|" in str(p.get("_sign_text", "")) else 2.6      # a two-line board is taller: back off more (measured on COFFEE|VS TEA)
+                    opos = [round(oaim[j] + (opos[j] - oaim[j]) * k_, 3) for j in range(3)]
                 st = make({"s": obj_at[0]}, "O", obj_at[1], opos, oaim, lens=30)
                 st["shows"] = [obj_at[1]]
                 back = obj_at[0] + 1.35
@@ -1343,6 +1346,8 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
     places_out = {}
     for p in (all_places or places):
         places_out[p["name"]] = {"set": "set_" + p["name"], "light": p["light"], "backdrop": 9.0 if p["kind"] != "field" else 24.0}
+        if p.get("light_over"):                          # the Environment Director's lighting design for this location
+            places_out[p["name"]]["light_over"] = p["light_over"]
     sentences = []
     for i, r in enumerate(rows):
         a, b = spans[i]
@@ -1670,6 +1675,7 @@ def main():
     ap.add_argument("--lang", default="bn")
     ap.add_argument("--cast-size", type=int, default=3, help="2 to 5 characters (each place shows only the ones whose lines are there); 2 stops a filler character the script never names")
     ap.add_argument("--force", action="store_true", help="overwrite an existing film.json")
+    ap.add_argument("--classic", action="store_true", help="skip the environment-first production modules (continuity, environment director, cinematographer)")
     a = ap.parse_args()
 
     ep = os.path.abspath(a.episode)
@@ -1767,7 +1773,15 @@ def main():
         all_places, primary = build_places(rows, os.path.basename(ep), cast)
     places = assign_places(rows, all_places)          # one place per sentence
     dress_places(rows, places, all_places, cast)
+    prod = {}
+    if not a.classic:                                  # ENVIRONMENT-FIRST (2026-12): design every location before the camera is planned
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "production"))
+        import continuity as CM, environment_director as ED, cinematographer as CG
+        prod["continuity"] = CM.unify(rows, places, all_places, dict(STAGE_Y=STAGE_Y, FLOOR_OBJ=FLOOR_OBJ, OBJ_MID=OBJ_MID))
+        prod["bible"] = ED.direct(rows, places, all_places, cast, " ".join(sents))
     film, meta = build_film(rows, places, cast, words, title, all_places, audio_report)
+    if not a.classic:
+        prod["camera"] = CG.direct(film, all_places, film.get("fps", 30)) + CG.keep_alive(film, film.get("fps", 30))
     if not a.reuse_cast:
         film["puppet_pkg"] = ["cast", "../../templates/vector2d_characters/code"]
 
@@ -1782,6 +1796,15 @@ def main():
         save(ep, film)
         out, result = run_check(ep)
         print("crowd: %d extras added; %s" % (n, result))
+
+    if prod:                                           # production documents: environment bible, continuity, camera log
+        import continuity as CM, environment_director as ED
+        ED.write_bible(ep, prod["bible"], film)
+        md, _iss = CM.report(film, all_places, prod["continuity"], prod["bible"])
+        open(os.path.join(ep, "production", "continuity_report.md"), "w").write(md)
+        open(os.path.join(ep, "production", "camera_log.md"), "w").write("# Cinematographer log\n\n" + "\n".join("- " + x for x in prod["camera"]) + "\n")
+        print("production: %d locations designed, %d continuity fixes, %d camera decisions" % (
+            len(prod["bible"]["places"]), sum(1 for e in prod["continuity"] if not e.get("canonical")), len(prod["camera"])))
 
     # ---- SCRIPT.md
     final_words = json.load(open(os.path.join(ep, "voice", "words.json"), encoding="utf-8"))

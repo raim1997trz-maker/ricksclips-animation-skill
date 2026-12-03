@@ -1,0 +1,51 @@
+# Cinematographer log
+
+- t1: dropped a M re-frame of partner at 10.27 s (1.35 s after the last, 0.99 s before the next)
+- t1: high corner establishing in the palace (camera at 2.6 m)
+- t1: low angle on partner (W)
+- t1: high angle on partner (W)
+- t2: dropped a M re-frame of partner at 12.34 s (1.08 s after the last, 0.85 s before the next)
+- t2: low angle on partner (W)
+- t3: dropped a M re-frame of partner at 23.80 s (1.62 s after the last, 2.19 s before the next)
+- t3: high corner establishing in the prison (camera at 2.6 m)
+- t3: partner over hero's shoulder (OTS)
+- t3: coffee_set insert as hero's point of view
+- t3: high angle on partner (M)
+- t3: moved FG bucket out of the lens path to x=-1.58
+- t4: dropped a M re-frame of hero at 30.07 s (1.13 s after the last, 1.01 s before the next)
+- t4: dropped a W re-frame of hero at 31.08 s (2.14 s after the last, 1.00 s before the next)
+- t4: low angle on hero (M)
+- t6: dropped a W re-frame of other at 37.99 s (1.10 s after the last, 1.48 s before the next)
+- t6: dropped a M re-frame of other at 39.47 s (2.58 s after the last, 1.36 s before the next)
+- t6: high establishing over the graveyard (camera at 3.2 m; 2.0 s too short for a crane)
+- t7: dropped a W re-frame of partner at 44.94 s (1.33 s after the last, 1.40 s before the next)
+- t7: aerial establishing over the street (camera at 4.6 m), crane down to partner over 2.4 s
+- t7: low angle on partner (W)
+- t8: dropped a M re-frame of hero at 51.05 s (1.35 s after the last, 1.07 s before the next)
+- t8: high corner establishing in the ward (camera at 2.6 m)
+- t9: dropped a W re-frame of hero at 55.37 s (1.04 s after the last, 1.11 s before the next)
+- t9: high establishing over the village (camera at 3.2 m; 2.2 s too short for a crane)
+- t10: high corner establishing in the palace (camera at 2.6 m)
+- t3: hard cut into the OTS at 17.10 s
+- t3: hard cut into the POV at 20.83 s
+- t1: panned to bring partner in from the frame edge (-0.08 -> 0.15)
+- hero reacts (k:confused) at 15.21 s inside a 6.5 s still stretch
+- hero reacts (k:standard) at 17.16 s inside a 6.5 s still stretch
+- hero reacts (k:smirk) at 19.11 s inside a 6.5 s still stretch
+- hero reacts (k:smirk) at 30.96 s inside a 3.9 s still stretch
+- hero reacts (k:standard) at 48.36 s inside a 5.7 s still stretch
+- hero reacts (k:smirk) at 50.31 s inside a 5.7 s still stretch
+- hero reacts (k:smirk) at 54.14 s inside a 4.3 s still stretch
+- hero reacts (k:standard) at 58.50 s inside a 3.0 s still stretch
+- partner reacts (k:confused) at 1.97 s inside a 4.2 s still stretch
+- partner reacts (k:standard) at 8.15 s inside a 5.1 s still stretch
+- partner reacts (k:smirk) at 10.10 s inside a 5.1 s still stretch
+- partner reacts (k:standard) at 19.12 s inside a 8.7 s still stretch
+- partner reacts (k:smirk) at 21.07 s inside a 8.7 s still stretch
+- partner reacts (k:standard) at 23.02 s inside a 8.7 s still stretch
+- partner reacts (k:smirk) at 24.97 s inside a 8.7 s still stretch
+- partner reacts (k:confused) at 42.85 s inside a 5.4 s still stretch
+- partner reacts (k:standard) at 44.80 s inside a 5.4 s still stretch
+- other reacts (k:standard) at 27.88 s inside a 4.1 s still stretch
+- other reacts (k:standard) at 36.91 s inside a 5.9 s still stretch
+- other reacts (k:smirk) at 38.86 s inside a 5.9 s still stretch

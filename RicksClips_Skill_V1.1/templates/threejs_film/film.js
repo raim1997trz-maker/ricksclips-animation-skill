@@ -370,10 +370,13 @@ function baseLight(scene, L) {
   const top = new THREE.Color(L.top), hor = new THREE.Color(L.hor), pos = sky.geometry.attributes.position, col = [];
   for (let i = 0; i < pos.count; i++) { const t = Math.max(0, Math.min(1, pos.getY(i) / 400 * 2.2)), c = hor.clone().lerp(top, Math.pow(t, .7)); col.push(c.r, c.g, c.b); }
   sky.geometry.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); sky.userData.noExport = true; scene.add(sky);
-  scene.fog = new THREE.Fog(L.hor, 30, 260);                                          // fog = horizon colour, so far things sink into the sky
+  scene.fog = L.fog ? new THREE.Fog(L.fog[2] || L.hor, L.fog[0], L.fog[1]) : new THREE.Fog(L.hor, 30, 260);   // fog = horizon colour, so far things sink into the sky; light_over.fog [near, far, colour?] = the place's own atmospheric depth (environment_director)
   scene.add(new THREE.HemisphereLight(L.amb, '#6b6258', L.ai));
   const sun = new THREE.DirectionalLight(L.sun, L.si); sun.position.set(...L.dir).multiplyScalar(3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: .5, far: 90 }); sun.shadow.bias = -.0008; sun.shadow.radius = 3; scene.add(sun);
+  // ENV-DIRECTOR 2026-12: a three-point design per place (light_over.fill / light_over.rim = { color, i, dir }), no shadows: the fill lifts the shadow side,
+  // the rim comes from behind the set (+Y Blender = -Z three) and draws a bright edge that separates characters and props from the background
+  for (const k of ['fill', 'rim']) { const o = L[k]; if (!o) continue; const l = new THREE.DirectionalLight(o.color || '#ffffff', o.i ?? .6); l.position.set(...(o.dir || (k === 'rim' ? [2, 6, -9] : [6, 3, 5]))).multiplyScalar(3); l.name = 'light_' + k; scene.add(l); }
 }
 
 async function texture(key, svg, scale) {

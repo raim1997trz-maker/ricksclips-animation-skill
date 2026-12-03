@@ -2,6 +2,42 @@
 
 ## Unreleased (2026-12)
 
+### New: environment-first directing
+- New production modules run inside `tools/autofilm.py`, so the camera is planned inside a finished world. See `docs/ENVIRONMENT_FIRST.md`.
+  - `tools/production/continuity.py` (Continuity Manager): one kind of place is one location. Revisits share architecture, story objects at fixed coordinates and signs. Time of day only moves forward.
+  - `tools/production/environment_director.py` (Environment Director):
+    - the story's era, with period swaps (electric pendant lamp → candle chandelier, globe lamp → oil lantern);
+    - time, weather and season;
+    - FG/MG/BG prop packs per kind, with dependent props standing on their support;
+    - a light design per location (key, fill, rim, fog);
+    - ambient animation.
+  - `tools/production/cinematographer.py` (Cinematographer):
+    - drops station churn;
+    - aerial establishing with a crane down, or a high corner indoors;
+    - low, eye and high angle cycle per subject;
+    - OTS and POV as hard cuts within a cut budget;
+    - faces on thirds, with a frame-safety check;
+    - repeated compositions orbited apart round the subject;
+    - characters half-cut by the edge panned in;
+    - foreground props moved out of the lens path;
+    - `keep_alive` reactions, so no character stays frozen.
+- These modules run after the build, in `tools/voice_to_episode.py`, before any render:
+  - `tools/production/shot_list.py`: shot list with 12 fields per composition;
+  - `tools/production/prop_designer.py`: prop inventory, with checks for floating props, era and overlap;
+  - `tools/production/scene_qc.py`: 16 diversity, repetition and world checks, plus an empty-background check with `--qc-stills`. A FAIL blocks `--animatic` unless you pass `--render-anyway`.
+- `--classic` keeps the old pipeline.
+- `place_kit.js`:
+  - `layout.ambient` layer: flicker, dust, smoke, steam, sway, mist, leaves, birds, clouds, light shafts, water ripples;
+  - `lantern_post` maker;
+  - period streets (`layout.era` < 1850) use lanterns.
+- `film.js`: `light_over.fill`, `light_over.rim` and `light_over.fog` (near, far, colour).
+- Coffee film test, same script and voice:
+  - Scene QC went from 6 FAIL / 3 WARN to 0 FAIL / 0 WARN.
+  - Shot classes went from 5 to 9.
+  - Dead-centre faces went from 97 % to 40 %.
+  - Dressed objects went from 91 to 199.
+  - `film_plan` stays at 0 FAIL / 9 WARN.
+
 ### New
 - `tools/voice_tighten.py`: narration to 210 words/min with pauses of at most 0.25 s, and exact word-time remap.
 - Synthesised underscore (`templates/audio/underscore.py`) that changes with the light of each act.
