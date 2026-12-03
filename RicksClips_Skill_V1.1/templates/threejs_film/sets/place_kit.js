@@ -886,6 +886,11 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
     box('chapel_door', 'wood', .9, .1, 1.9, [5.5, D / 2 - 2.75, 0], '#2a2118', { cast: false });
     anchor('graves', [0, 3.2, .6]);
   }
+  // ---------------------------------------------------------------- the world beyond (2026-12, world3d.mjs): hills, fields, mountains, 3D grass
+  if (ctx.world && ['field', 'village', 'airfield', 'graveyard'].includes(kind)) {
+    const noGrass = kind === 'airfield' ? [[-W / 2, 1.95, W / 2, 15.3]] : kind === 'field' && layout.crop ? [[-8.2, 2.2, 8.2, 8.4]] : [];
+    ctx.world({ kind, W, D, night: (ctx.place && ctx.place.light) === 'night' || !!layout.night, seed: layout.seed || 1, noGrass });
+  }
   // ---------------------------------------------------------------- anchors
   anchor('center', [0, .6, 0]);
   anchor('back', [0, D / 2 - 1.6, 0]);
