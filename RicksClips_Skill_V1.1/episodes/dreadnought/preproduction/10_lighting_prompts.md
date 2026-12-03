@@ -1,0 +1,62 @@
+# 10. Lighting prompts
+
+- **00** overcast, low sun behind clouds, cold haze. Location base: overcast winter daylight, low sun breaking through, cold sea haze. Palette: steel grey, slate blue, cold white, a touch of brass.
+- **01** same; sun glints on wet steel. Location base: overcast winter daylight, low sun breaking through, cold sea haze. Palette: steel grey, slate blue, cold white, a touch of brass.
+- **02** flat sea light, cold rim from the sky. Location base: flat sea light with a cold rim from the sky. Palette: navy, gold lace, grey steel, teak deck.
+- **03** grey daylight, water reflections on faces. Location base: overcast winter daylight, low sun breaking through, cold sea haze. Palette: steel grey, slate blue, cold white, a touch of brass.
+- **04** soft daylight, gold lace glints. Location base: flat sea light with a cold rim from the sky. Palette: navy, gold lace, grey steel, teak deck.
+- **05** soft key from the sky, warm skin. Location base: flat sea light with a cold rim from the sky. Palette: navy, gold lace, grey steel, teak deck.
+- **06** grey diffuse light, warm shop windows. Location base: soft grey diffuse light, warm shop windows. Palette: wet grey, sepia brick, warm amber windows.
+- **07** grey light with warm window spill. Location base: soft grey diffuse light, warm shop windows. Palette: wet grey, sepia brick, warm amber windows.
+- **08** warm window light on his face. Location base: soft grey diffuse light, warm shop windows. Palette: wet grey, sepia brick, warm amber windows.
+- **09** amber window glow + cool street reflection. Location base: soft grey diffuse light, warm shop windows. Palette: wet grey, sepia brick, warm amber windows.
+- **10** warm gaslight, hard shadows. Location base: warm gaslight, hard shadows, mirror glints. Palette: mahogany, deep red velvet, gold, warm amber.
+- **11** warm lamp. Location base: warm gaslight, hard shadows, mirror glints. Palette: mahogany, deep red velvet, gold, warm amber.
+- **12** cool window light + green lamp. Location base: cool window light + green lamp. Palette: dark wood, brass, green.
+- **13** cool light. Location base: cool window light + green lamp. Palette: dark wood, brass, green.
+- **14** even light. Location base: cool window light + green lamp. Palette: dark wood, brass, green.
+- **15** warm lamp + cold porthole. Location base: warm lamp + cold porthole light. Palette: teak, brass, navy.
+- **16** rim light from porthole. Location base: warm lamp + cold porthole light. Palette: teak, brass, navy.
+- **17** same. Location base: warm lamp + cold porthole light. Palette: teak, brass, navy.
+- **18** warm gaslight, mirror glints. Location base: warm gaslight, hard shadows, mirror glints. Palette: mahogany, deep red velvet, gold, warm amber.
+- **19** warm, specular highlights. Location base: warm gaslight, hard shadows, mirror glints. Palette: mahogany, deep red velvet, gold, warm amber.
+- **20** warm. Location base: warm gaslight, hard shadows, mirror glints. Palette: mahogany, deep red velvet, gold, warm amber.
+- **21** soft warm key, cool fill. Location base: warm gaslight, hard shadows, mirror glints. Palette: mahogany, deep red velvet, gold, warm amber.
+- **22** swinging lamp light. Location base: warm gaslight, hard shadows, mirror glints. Palette: mahogany, deep red velvet, gold, warm amber.
+- **23** warm. Location base: warm gaslight, hard shadows, mirror glints. Palette: mahogany, deep red velvet, gold, warm amber.
+- **24** warm, swinging shadows. Location base: warm gaslight, hard shadows, mirror glints. Palette: mahogany, deep red velvet, gold, warm amber.
+- **25** hard shafts through the roof cut by steam. Location base: hard light through the glass roof cut by steam. Palette: soot black, green loco, cream steam.
+- **26** steam-filtered light. Location base: hard light through the glass roof cut by steam. Palette: soot black, green loco, cream steam.
+- **27** moving window light. Location base: moving window light. Palette: mahogany, green velvet.
+- **28** low winter sun. Location base: hard light through the glass roof cut by steam. Palette: soot black, green loco, cream steam.
+- **29** grey daylight. Location base: hard light through the glass roof cut by steam. Palette: soot black, green loco, cream steam.
+- **30** grey daylight. Location base: hard light through the glass roof cut by steam. Palette: soot black, green loco, cream steam.
+- **31** silver light on the water. Location base: overcast winter daylight, low sun breaking through, cold sea haze. Palette: steel grey, slate blue, cold white, a touch of brass.
+- **32** flat daylight. Location base: flat sea light with a cold rim from the sky. Palette: navy, gold lace, grey steel, teak deck.
+- **33** cold rim light. Location base: flat sea light with a cold rim from the sky. Palette: navy, gold lace, grey steel, teak deck.
+- **34** backlit sky. Location base: flat sea light with a cold rim from the sky. Palette: navy, gold lace, grey steel, teak deck.
+- **35** silver water. Location base: overcast winter daylight, low sun breaking through, cold sea haze. Palette: steel grey, slate blue, cold white, a touch of brass.
+- **36** wind, grey light. Location base: flat sea light with a cold rim from the sky. Palette: navy, gold lace, grey steel, teak deck.
+- **37** soft daylight. Location base: flat sea light with a cold rim from the sky. Palette: navy, gold lace, grey steel, teak deck.
+- **38** even light. Location base: flat sea light with a cold rim from the sky. Palette: navy, gold lace, grey steel, teak deck.
+- **39** cold daylight. Location base: flat sea light with a cold rim from the sky. Palette: navy, gold lace, grey steel, teak deck.
+- **40** hard rim from the sky. Location base: flat sea light with a cold rim from the sky. Palette: navy, gold lace, grey steel, teak deck.
+- **41** same. Location base: flat sea light with a cold rim from the sky. Palette: navy, gold lace, grey steel, teak deck.
+- **42** daylight to dark. Location base: deep shadows, bare bulbs, a blue spark glow. Palette: steel grey, brass, electric blue.
+- **43** blue spark glow, bare bulbs. Location base: deep shadows, bare bulbs, a blue spark glow. Palette: steel grey, brass, electric blue.
+- **44** electric blue. Location base: deep shadows, bare bulbs, a blue spark glow. Palette: steel grey, brass, electric blue.
+- **45** blue + warm bulb. Location base: deep shadows, bare bulbs, a blue spark glow. Palette: steel grey, brass, electric blue.
+- **46** low hard light. Location base: deep shadows, bare bulbs, a blue spark glow. Palette: steel grey, brass, electric blue.
+- **47** warm bulb. Location base: deep shadows, bare bulbs, a blue spark glow. Palette: steel grey, brass, electric blue.
+- **48** bright patch of sun. Location base: flat sea light with a cold rim from the sky. Palette: navy, gold lace, grey steel, teak deck.
+- **49** sun breaks through behind. Location base: flat sea light with a cold rim from the sky. Palette: navy, gold lace, grey steel, teak deck.
+- **50** same. Location base: flat sea light with a cold rim from the sky. Palette: navy, gold lace, grey steel, teak deck.
+- **51** soft. Location base: flat sea light with a cold rim from the sky. Palette: navy, gold lace, grey steel, teak deck.
+- **52** soft. Location base: flat sea light with a cold rim from the sky. Palette: navy, gold lace, grey steel, teak deck.
+- **53** warm industrial lamps, hard shadows. Location base: warm industrial lamps, hard shadows. Palette: ink black, newsprint cream, warm orange.
+- **54** warm. Location base: warm industrial lamps, hard shadows. Palette: ink black, newsprint cream, warm orange.
+- **55** grey street + warm shop. Location base: warm industrial lamps, hard shadows. Palette: ink black, newsprint cream, warm orange.
+- **56** morning porthole light. Location base: morning porthole light. Palette: white linen, navy, brass.
+- **57** flash then warm. Location base: warm industrial lamps, hard shadows. Palette: ink black, newsprint cream, warm orange.
+- **58** fading cold light. Location base: overcast winter daylight, low sun breaking through, cold sea haze. Palette: steel grey, slate blue, cold white, a touch of brass.
+- **59** soft. Location base: overcast winter daylight, low sun breaking through, cold sea haze. Palette: steel grey, slate blue, cold white, a touch of brass.

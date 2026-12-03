@@ -2,6 +2,37 @@
 
 ## Unreleased (2026-12)
 
+### New: 1910 location library (`sets/era1910.js`) built from a reference sheet
+- Nine full 3D locations for stories set 1890-1925, each a walk-round set (floor, four inward walls and a ceiling indoors), FG/MG/BG dressed, animated:
+  `street` (London at dusk), `costumier`, `telegraph` (new kind), `station` (GWR train shed with a 4-4-0), `carriage` (new kind: GWR saloon),
+  `harbour`, `anchorage` (new kind: the battleship at anchor from a pinnace), `deck` (standing on the ship) and `engine` (new kind: turbine room).
+- One `dreadnought()` model (160 m, 1906 layout: A turret, bridge, fore funnel, tripod, wing turrets P/Q, after funnel, mainmast, X/Y) is shared by harbour, anchorage and deck, so the ship never changes shape.
+- `use1910(kind, layout)`: `place_kit.js` hands these kinds to `build1910` when the layout's era is 1890-1925 (street and station only with an explicit era).
+- Pipeline: the four new kinds are registered in `autofilm`, `crowd`, Environment Director (light design, key light, packs, ambient), Cinematographer and scene QC.
+  - Cinematographer `ROOM_BOX`: in the carriage, engine room, telegraph office and on deck the lens stays between the walls / turrets and under the ceiling; a rest pushes along the room instead of sliding sideways.
+  - `FILM_LENGTH_S` env var: hold the last shot so the film runs exactly that long (the brief's 60.0 s).
+  - p90-speed repair also shortens long establishing travels by a quarter.
+- `film.js`: no halo sprite on a merged batch of lamps (a batch of eight globes was getting one 290 m halo that veiled the whole frame).
+- `episodes/dreadnought/environment/`: reference analysis, location sheets (reference tile beside four rendered angles), per-shot environment table, environment bible, test-episode generator.
+
+### New: naval sets and the Dreadnought Hoax (1910) episode
+- `place_kit.js` NAVAL kinds:
+  - `deck`: a teak deck with turret, guns, funnels, tripod mast, boats and fleet ships, on an animated sea.
+  - `harbour`: a stone jetty, a bobbing steam launch, HMS Dreadnought at anchor and Portland cliffs.
+  - `cabin`, `costumier`, `wireless` (animated spark transmitter, torpedo) and `press` (rotating rollers, flying sheets).
+  - A `battleship()` builder (160 m hull, five twin turrets) and a White Ensign flag.
+- Roles in `autofilm`, `gen_cast` and `crowd`:
+  - cast: prankster, interpreter, admiral (bicorne), and turbaned "prince" disguises;
+  - crowd looks: sailor, naval, prince and gent.
+  - On deck, the guard of honour stands in two files.
+- A hard cut after a quoted line, so no pass-through transition lands on a quote.
+- Fixed in `align_transitions`: it now maps transitions and whooshes to the nearest cut by time, not by list order. The old zip misaligned them when cuts were dropped.
+- Cinematographer:
+  - The high establishing shot steps the camera back 1.8 m and aims deeper into the set, so heads clear the caption band.
+  - No low angle over a crowd, and an eye camera stays at 1.05 m or higher over a crowd.
+- Environment Director: FG/MG/BG packs, light and ambient animation for the six naval kinds.
+- `episodes/dreadnought/`: story, film, sets, production reports and the pre-production package (fact sheet, per-second script, prompts).
+
 ### New: environment-first directing
 - New production modules run inside `tools/autofilm.py`, so the camera is planned inside a finished world. See `docs/ENVIRONMENT_FIRST.md`.
   - `tools/production/continuity.py` (Continuity Manager): one kind of place is one location. Revisits share architecture, story objects at fixed coordinates and signs. Time of day only moves forward.

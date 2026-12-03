@@ -1,0 +1,62 @@
+# 09. Camera prompts
+
+- **00** reveal / extreme wide. camera 0.6 m above the water, 300 m off the beam, 24 mm; a slow push-in starts on the cut. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **01** aerial tracking. drone-style dolly-in from 300 m to 40 m, height 6 m dropping to 3 m, slight bank. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **02** side-follow tracking. camera at chest height 1.4 m, tracks left along the line at walking speed, 28 mm. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **03** low-angle medium. camera at water level 0.3 m, 6 m off, 35 mm, slow tilt up from the bow wave to their faces. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **04** over-the-shoulder medium. camera behind the officer's right shoulder 1.6 m, 40 mm, small push-in. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **05** extreme close-up. static 85 mm-look at 0.5 m, rack focus already landed. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **06** crane down. crane from 12 m to 2 m, 24 mm, moving forward. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **07** side-follow tracking. camera tracks beside him at 1.5 m, 32 mm. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **08** medium dolly-in. dolly in from 3 m to 1.5 m, 35 mm. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **09** close-up through glass (rack focus). static, focus pulls from beard to reflection. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **10** high-angle insert. overhead 2 m, slow rotate 15 deg. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **11** extreme close-up. macro, slow push. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **12** macro insert. macro 0.2 m, tiny dolly along the key. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **13** over-the-shoulder medium. camera behind the sender's shoulder 1.5 m, 35 mm, slight push. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **14** insert. top-down, follows the paper then holds. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **15** medium. camera at desk height 1.2 m, 30 mm, slow orbit 10 deg. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **16** low-angle close-up. camera 0.8 m looking up, 40 mm, push-in. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **17** dolly-out reveal. dolly back from the door 2 m, 24 mm. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **18** wide reveal (mirror). start on the mirror, dolly out and arc 30 deg to reveal the room, 24 mm. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **19** macro tracking. macro slide 0.4 m, 60 mm. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **20** mirror medium. camera over the mirror frame 1.5 m, 35 mm, slight drift. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **21** close-up. static 50 mm, shallow focus. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **22** low-angle medium. camera 0.6 m looking up, 24 mm. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **23** POV pan. handheld POV pan left-to-right at eye height 1.75 m, 28 mm. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **24** static high angle. static 2.2 m high, 28 mm. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **25** low-angle wide. camera at rail height 0.4 m, 20 mm, the loco passes the lens. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **26** medium two-shot. camera 1.5 m, 35 mm, slow arc 15 deg. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **27** side medium. camera at the window 1.2 m, 28 mm, gentle sway. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **28** aerial. aerial 40 m tracking alongside, 24 mm. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **29** tracking. camera tracks backwards in front of them 1.4 m, 28 mm. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **30** medium. camera 1.6 m, 35 mm, slight push. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **31** crane-up reveal. crane up from 1 m to 15 m, 24 mm. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **32** high-angle wide. camera from the bridge wing 8 m up, 24 mm. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **33** tracking. dolly along the line at 1.6 m, 35 mm. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **34** low-angle insert. camera at deck level looking up, 24 mm, slow tilt. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **35** top-down aerial. top-down 20 m, slow descent. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **36** low-angle medium. camera on the ladder 1 m below, 28 mm, tilt up. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **37** medium with rack focus. camera 1.6 m, 50 mm, focus pulls from Fisher to Adrian and Virginia. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **38** symmetrical wide. camera centred 1.5 m, 24 mm, static. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **39** side-follow. camera tracks sideways 1.5 m, 28 mm. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **40** extreme low angle. camera at deck level 0.3 m, 18 mm, slow push. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **41** medium. camera 1.4 m, 35 mm, quick push. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **42** follow through doorway. camera passes through the doorway 1.5 m, 24 mm. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **43** wide interior. camera in the corner 2 m, 20 mm, slow pan. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **44** extreme close-up. macro, static. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **45** two-shot. camera 1.5 m, 32 mm, slow arc. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **46** medium wide. camera 1.3 m, 24 mm, dolly along the torpedo. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **47** close-up dolly-in. dolly in 1.2 m -> 0.6 m, 50 mm. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **48** wide. camera 1.6 m, 24 mm, slow push. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **49** low-angle close-up. camera 1.0 m looking up, 40 mm, static. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **50** whip pan. fast whip pan along the line, 28 mm. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **51** close-up. static 50 mm. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **52** rack-focus chain. static 60 mm, three focus pulls. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **53** wide. camera 2 m, 20 mm, push along the press. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **54** insert. top-down, papers drop toward lens. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **55** tracking. camera tracks backwards 1.2 m, 24 mm. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **56** close-up. static 40 mm, slight push. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **57** dolly-out. dolly out 0.3 -> 1.5 m, 50 mm. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **58** aerial dolly-out. aerial pull back 50 m -> 300 m, rising. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.
+- **59** title card over fog. static. Subject placement on thirds unless symmetric by design; 9:16 safe area for captions in the lower 20%.

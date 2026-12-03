@@ -1,0 +1,15 @@
+[hero prankster cole @anchorage ^golden ~smug]: In nineteen ten, six pranksters talked their way aboard Britain's mightiest battleship, and the Navy saluted them.
+[hero prankster cole @street ^evening &gent6 ~smug !walk #sign "THEATRICAL|COSTUMIER"]: The mastermind was Horace de Vere Cole, a notorious practical joker with a taste for costumes.
+[narrator @telegraph &gent3 *none]: A friend wired the fleet in the Foreign Office's name: an Abyssinian prince wished to see HMS Dreadnought.
+[boss prince buxton @costumier &prince2 ~happy !inspect]: A theatrical costumier gave them robes, turbans and false beards.
+[lady prince virginia @costumier ~smug]: One of the princes was Virginia Stephen, later Virginia Woolf.
+[hero prankster cole @station ^day &gent5 ~smug #sign "PADDINGTON"]: Posing as a Foreign Office official, Cole demanded a special carriage at Paddington,
+[boss prince buxton @carriage ^day &prince2 ~proud]: and the train took them to Weymouth.
+[elder admiral may @harbour ^day &naval4 &sailor8 ~proud]: The admiral ordered full dress and a guard of honour.
+[interpreter adrian @deck ^day &naval4 ~fear]: Their own cousin, serving aboard, didn't recognise them.
+[boss prince buxton @deck ^day &naval3 &prince2 ~curious !inspect]: The papers said they were shown the guns,
+[interpreter adrian @engine &naval2 &prince2 ~happy !inspect]: the wireless and the torpedoes, while Adrian Stephen translated pure gibberish.
+[boss prince buxton @deck ^golden &naval4 &prince2 ~proud]: Impressed, they reportedly cried: "Bunga bunga!"
+[hero prankster cole @press ~smug !write #sign "DREADNOUGHT|HOAX"]: Then Cole tipped off the papers,
+[hero prankster cole @street ^evening &gent7 ~happy !celebrate]: and all of Britain laughed at the Navy.
+[elder admiral may @deck ^golden &sailor6 ~confused]: Fooled by a costume party.

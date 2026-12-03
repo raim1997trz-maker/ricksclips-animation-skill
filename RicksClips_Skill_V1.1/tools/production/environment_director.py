@@ -25,7 +25,7 @@ sys.path.insert(0, HERE)
 from scene_qc import INVENTED, era_of   # noqa: E402
 
 SUPPORT_KINDS = ("side_table", "table", "crate", "wall_shelf", "bench", "barrel")
-OUTDOOR = ("street", "field", "station", "market", "hospital", "graveyard", "village", "airfield", "battlefield", "camp", "snowfield")
+OUTDOOR = ("street", "field", "station", "market", "hospital", "graveyard", "village", "airfield", "battlefield", "camp", "snowfield", "deck", "harbour", "anchorage")
 
 # period swaps: object kind -> (replacement kind, extra spec) when the story is older than the object
 PERIOD_SWAP = {"pendant_lamp": ("chandelier", {"z": 3.3}), "lamp": ("lantern_post", {}), "telephone": ("letter", {}),
@@ -55,6 +55,21 @@ PACKS = {
                ("MG", "broken_cart", (0.62, 2.8), {}), ("BG", "barrel", (0.10, 9.3), {}), ("BG", "sign", (-0.36, 9.0), {"text": "TAVERN", "z": 2.6, "w": 2.0, "h": .5}),
                ("BG", "bench", (0.30, 8.6), {})],
 }
+PACKS.update({   # 1910 Dreadnought sets: ship's gear on deck and jetty, period furniture indoors (no plants on a battleship)
+    "deck": [("FG", "bucket", (-0.62, 0.10), {}), ("FG", "crate", (0.55, 0.25), {}), ("MG", "barrel", (0.60, 2.6), {}), ("MG", "bucket", (-0.50, 2.9), {})],
+    "harbour": [("FG", "barrel", (-0.22, 0.05), {}), ("FG", "sack", (0.20, 0.25), {}), ("MG", "crate", (-0.55, 1.8), {}), ("MG", "sack", (0.62, 2.2), {}), ("BG", "crate", (-0.20, 4.6), {}), ("BG", "barrel", (0.18, 10.5), {})],
+    "cabin": [("FG", "side_table", (-0.80, 0.25), {"z": .86}), ("FG", "book_stack", "on", {"z": .86}), ("MG", "chair", (-0.45, 2.0), {}),
+              ("BG", "clock", (0.62, None), {"z": 1.9}), ("BG", "wall_shelf", (-0.62, None), {"z": 1.6}), ("BG", "bottle", "on", {"z": 1.62, "dx": .3})],
+    "costumier": [("FG", "chair", (0.70, 0.30), {}), ("FG", "side_table", (-0.78, 0.25), {"z": .86}), ("FG", "candle", "on", {"z": .86}),
+                  ("MG", "chair", (-0.55, 2.0), {}), ("BG", "clock", (0.10, None), {"z": 2.3})],
+    "wireless": [("FG", "bucket", (0.75, 0.25), {}), ("FG", "crate", (-0.80, 0.20), {}), ("MG", "chair", (-0.30, 2.2), {}), ("BG", "clock", (0.30, None), {"z": 2.2})],
+    "telegraph": [("FG", "side_table", (-0.80, 0.25), {"z": .86}), ("FG", "book_stack", "on", {"z": .86}), ("MG", "chair", (-0.55, 2.0), {})],
+    "carriage": [("FG", "book_stack", (0.45, 0.30), {})],
+    "anchorage": [],
+    "engine": [("FG", "bucket", (0.60, 0.25), {}), ("FG", "crate", (-0.62, 0.20), {}), ("MG", "barrel", (0.62, 2.4), {})],
+    "press": [("FG", "crate", (-0.75, 0.20), {}), ("FG", "sacks", (0.78, 0.25), {}), ("MG", "bench", (0.62, 2.0), {}),
+              ("BG", "clock", (-0.62, None), {"z": 2.3}), ("BG", "wall_shelf", (0.62, None), {"z": 1.7}), ("BG", "book_stack", "on", {"z": 1.72})],
+})
 FG_GENERIC = [("FG", "plant", (-0.80, 0.10), {}), ("FG", "crate", (0.80, 0.15), {}), ("MG", "chair", (0.55, 2.0), {}), ("BG", "wall_shelf", (0.40, None), {"z": 1.6})]
 
 # lighting design: (kind, light) -> light_over. Each location owns its temperature, key direction, fill, rim and air.
@@ -68,11 +83,40 @@ DESIGN = {
     "graveyard": dict(src="low sun behind the chapel", fill=("#8a90c0", .3), rim=("#ff9050", 1.1), fog=(9, 60, "#6e6274")),
     "street":    dict(src="oil lanterns + moon", fill=("#4a5a8a", .3), rim=("#ffb060", .8), fog=(8, 45, "#1c2236")),
     "village":   dict(src="low golden sun across the fields", fill=("#a8b0e0", .3), rim=("#ffc070", 1.0), fog=(18, 95, "#f0c08a")),
+    "deck":      dict(src="overcast winter sky over the Channel, a low sun breaking through", fill=("#b8c8dc", .45), rim=("#fff2d8", 1.1), fog=(60, 520, "#a8b6c4")),
+    "telegraph": dict(src="tall street windows on the right + green-shaded pendant lamps", fill=("#d8e0e8", .4), rim=("#ffd8a0", .9), fog=(10, 40, None)),
+    "carriage":  dict(src="moving daylight through the compartment windows, flickering past trees", fill=("#dfe6ee", .45), rim=("#fff0d0", 1.0), fog=(8, 60, "#b8b0a0")),
+    "station":   dict(src="daylight through the glazed train-shed roof, locomotive steam haze", fill=("#c0c8d4", .38), rim=("#fff0d0", .85), fog=(25, 160, "#8a949e")),
+    "anchorage": dict(src="low golden sun over Portland, warm haze on the water", fill=("#b8b8d0", .4), rim=("#ffd8a0", 1.1), fog=(120, 1200, "#c8bcc8")),
+    "engine":    dict(src="caged bulkhead lamps, hot orange spill, steam haze", fill=("#ffb870", .3), rim=("#ffd090", .9), fog=(6, 26, "#2a2018")),
+    "harbour":   dict(src="silver light on the bay, sea haze toward Portland", fill=("#b0c4d8", .45), rim=("#ffe8c0", 1.0), fog=(70, 620, "#b4c0cc")),
+    "cabin":     dict(src="cold porthole light + a warm brass desk lamp", fill=("#c8d8ea", .35), rim=("#ffd08a", .8), fog=(8, 30, None)),
+    "costumier": dict(src="warm gas brackets, hard shadows, mirror glints", fill=("#ffd0a0", .3), rim=("#ffb870", .9), fog=(8, 28, "#3a2418")),
+    "wireless":  dict(src="bare bulbs + the blue glow of the spark gap", fill=("#7fa8ff", .35), rim=("#9fd0ff", 1.0), fog=(5, 22, "#141a24")),
+    "press":     dict(src="green-shaded work lamps, hard industrial shadows", fill=("#ffcf8a", .3), rim=("#ffb060", .9), fog=(7, 26, "#20180f")),
 }
 TIME_TINT = {"day": 1.0, "morning": .95, "interior": .9, "golden": .85, "evening": .75, "night": .55, "lab": .6}
-KEY_DIR = {"palace": [-6, 7, 3], "prison": [-2, 8, -6], "ward": [3, 7, -6], "graveyard": [8, 3, -8], "street": [-3, 9, -4], "village": [-9, 3.5, 1]}
+KEY_DIR = {"anchorage": [-6, -9, 5], "telegraph": [6, 7, -2], "carriage": [6, 6, 0], "engine": [1, 8, -2], "deck": [-6, 9, 4], "harbour": [-8, 6, 2], "cabin": [3, 6, -5], "costumier": [-4, 7, -3], "wireless": [1, 8, -2], "press": [-2, 8, -4], "palace": [-6, 7, 3], "prison": [-2, 8, -6], "ward": [3, 7, -6], "graveyard": [8, 3, -8], "street": [-3, 9, -4], "village": [-9, 3.5, 1]}
 
 AMBIENT = {
+    "deck": [dict(type="smoke", at=[0, 23, 24], rise=9, r=1.1, n=10, color="#4a4a4e"), dict(type="smoke", at=[0, -11, 24], rise=9, r=1.1, n=10, color="#4a4a4e"),
+             dict(type="sway", match="flag|ensign|signal_flag", amount=.12), dict(type="birds", at=[0, 40, 14], n=6, color="#e8e8ea"),
+             dict(type="clouds", at=[0, 160, 40], n=6, color="#c8ced6"), dict(type="mist", at=[0, 60], size=[200, 40], n=5, color="#c9d2dc", opacity=.08)],
+    "harbour": [dict(type="smoke", at=[-24, 150, 26], rise=14, r=2.2, n=10, color="#55555a"), dict(type="smoke", at=[-12, 150, 26], rise=14, r=2.2, n=10, color="#55555a"),
+                dict(type="smoke", at=[5.6, 4.8, 1.4], rise=2.2, r=.18, n=7, color="#6a6a6e"), dict(type="birds", at=[0, 30, 9], n=7, color="#f0f0f2"),
+                dict(type="clouds", at=[0, 200, 45], n=7, color="#c8ced6"), dict(type="mist", at=[0, 90], size=[300, 60], n=6, color="#d0d8e0", opacity=.09),
+                dict(type="sway", match="flag|ensign", amount=.1)],
+    "cabin": [dict(type="flicker", amount=.08), dict(type="shaft", at=[2.5, 3.2, 1.8], to=[1.6, 1.2, 0], r0=.25, r1=.8, color="#cfe0f0", opacity=.06),
+              dict(type="shaft", at=[-2.5, 3.2, 1.8], to=[-1.6, 1.2, 0], r0=.25, r1=.8, color="#cfe0f0", opacity=.06), dict(type="dust", at=[0, 2.0, 1.5], size=[4, 2, 2], n=60)],
+    "telegraph": [dict(type="dust", at=[0, 2.5, 1.8], size=[6, 3, 2.4], n=90, color="#fff0d0")],
+    "carriage": [dict(type="dust", at=[0, 1.5, 1.4], size=[2.4, 3, 1.6], n=60, color="#fff0d0")],
+    "anchorage": [dict(type="birds", at=[0, 30, 9], n=6, color="#f0f0f2"), dict(type="mist", at=[0, 120], size=[300, 60], n=6, color="#d8c8c8", opacity=.08)],
+    "engine": [dict(type="flicker", amount=.12), dict(type="dust", at=[0, 2.5, 1.6], size=[4, 3, 2], n=80, color="#ffcf90")],
+    "costumier": [dict(type="flicker", amount=.22), dict(type="dust", at=[0, 2.0, 1.6], size=[5, 2.5, 2.2], n=110, color="#ffdca8"),
+                  dict(type="sway", match="robe_cloth|curtain", amount=.02)],
+    "wireless": [dict(type="flicker", amount=.12), dict(type="steam", at=[3.6, 3.0, 2.9], rise=.6, r=.08, n=5), dict(type="dust", at=[0, 2.0, 1.6], size=[4, 2, 2], n=60, color="#cfe0ff")],
+    "press": [dict(type="flicker", amount=.1), dict(type="dust", at=[0, 2.0, 1.8], size=[6, 3, 2.4], n=140, color="#fff0d0"),
+              dict(type="shaft", at=[-3.6, 3.3, 2.6], to=[-2.4, 1.0, 0], r0=.5, r1=1.3, color="#e8edf0", opacity=.06), dict(type="sway", match="drive_belt", amount=.01)],
     "palace": [dict(type="flicker"), dict(type="sway", match="banner_cloth|banner_emblem|banner_lily", amount=.025),
                dict(type="shaft", at=["$W*-.33", "$D/2-.3", 3.4], to=["$W*-.25", 1.2, 0], r0=.5, r1=1.4, opacity=.06),
                dict(type="shaft", at=["$W*.33", "$D/2-.3", 3.4], to=["$W*.25", 1.2, 0], r0=.5, r1=1.4, opacity=.06),

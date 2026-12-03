@@ -559,6 +559,7 @@ def check(F, cam=None, perf=None):
                 if a < n and not all(settled[k] for k in range(max(0, a - 1), min(n, a + 3))): late.append("%s@%d" % (s.get("word") or s["at"][0], a))
     gate("camera", "word stations not at rest on their word", len(late), not late, len(late) <= 1, "0: key nouns land with the camera at rest, 0-6 f before the word (CB's rule)", "too little time before: %s. Drop a station or shorten the travel into it" % ", ".join(late[:6]))
     # ---------------- framing, from the baked camera + character positions
+    global _DBG; _DBG = {}
     face = [False] * n; headw = []; heady = []; figh = []; feety = []; heads_all = 0; band_all = 0; cutn = 0; fitn = 0; facen = 0; inband = 0; rest_face = 0
     mix = dict(W=0, M=0, C=0, P=0, O=0)
     for i, c in enumerate(cam):
@@ -572,7 +573,8 @@ def check(F, cam=None, perf=None):
             w = hw / p[2] * (0.5 / math.tan(math.radians(c["fov_v"]) / 2)) * PXH / PXW; h_ = w * PXW / PXH * hh / hw
             if not (-w / 2 < p[0] < 1 + w / 2 and -h_ / 2 < p[1] < 1 + h_ / 2) or w < 0.04: continue
             cut = p[0] - w / 2 < 0 or p[0] + w / 2 > 1 or p[1] - h_ / 2 < 0 or p[1] + h_ / 2 > 1
-            if 0 <= p[0] <= 1 and 0 <= p[1] <= 1: heads_all += 1; band_all += CAPTION_BAND[0] <= p[1] <= CAPTION_BAND[1]      # every head counts here: a short character's face under the caption is still a hidden face
+            if 0 <= p[0] <= 1 and 0 <= p[1] <= 1: heads_all += 1; band_all += CAPTION_BAND[0] <= p[1] <= CAPTION_BAND[1]
+            if os.environ.get("DEBUG_BAND") and 0 <= p[0] <= 1 and CAPTION_BAND[0] <= p[1] <= CAPTION_BAND[1]: _DBG.setdefault((c.get("place"), who[:9]), []).append(i)      # every head counts here: a short character's face under the caption is still a hidden face
             feet = project(c, st["pos"]); fits = (not cut) and feet is not None and 0 <= feet[1] <= 1 and 0 <= feet[0] <= 1
             if best is None or w > best[0]: best = (w, p[1], cut, fits, (feet[1] - (p[1] - h_ / 2)) if feet else None, feet[1] if feet else None)
         if best:

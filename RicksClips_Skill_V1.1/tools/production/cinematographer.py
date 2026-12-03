@@ -24,7 +24,10 @@ Every change is logged (returned and written to production/camera_log.md by voic
 import math
 
 MIN_HOLD = 1.7
-OUTDOOR = ("street", "field", "station", "market", "hospital", "graveyard", "village", "airfield", "battlefield", "camp", "snowfield")
+ROOM_BOX = {"carriage": {"x": (-0.95, 0.95), "z": 2.15, "y0": -4.6, "push": 0.6}, "engine": {"x": (-3.0, 3.0), "z": 5.6, "y0": -4.6},
+            "telegraph": {"x": (-5.0, 5.0), "z": 3.6, "y0": None},
+            "deck": {"x": (-3.0, 3.0), "z": 6.0, "y0": None, "push": 0.35}}   # between the wing-turret houses (x -3.6 / +3.6)
+OUTDOOR = ("street", "field", "station", "market", "hospital", "graveyard", "village", "airfield", "battlefield", "camp", "snowfield", "deck", "harbour", "anchorage")
 POWER = ("king", "boss", "dad", "chad", "general", "emperor", "queen", "captain", "guard")
 
 
@@ -150,6 +153,12 @@ def direct(film, all_places, fps=30):
                 log.append("%s: aerial establishing over the %s (camera at 4.6 m), crane down to %s over %.1f s" % (tk["id"], kind, st[k + 1].get("subject"), st[k + 1]["travel"]))
             elif out:
                 s["pos"][2] = round(max(s["pos"][2], 3.2), 3)
+                dx, dy = s["pos"][0] - s["aim"][0], s["pos"][1] - s["aim"][1]
+                dl = max((dx * dx + dy * dy) ** .5, 1e-6)
+                s["pos"][0] = round(s["pos"][0] + dx / dl * 1.8, 3); s["pos"][1] = round(s["pos"][1] + dy / dl * 1.8, 3)   # step back: near heads sit at a shallower angle, above the band
+                s["aim"] = [s["aim"][0], round(s["aim"][1] + 3.0, 3), round(min(s["aim"][2], 0.7), 3)]   # look down past the crowd into the set: heads rise above the caption band
+                if kind == "anchorage":          # open water: looking down shows only sea; hold the horizon so the battleship fills the frame
+                    s["aim"][2] = 1.4
                 log.append("%s: high establishing over the %s (camera at 3.2 m; %.1f s too short for a crane)" % (tk["id"], kind, gap))
             else:
                 s["pos"][2] = round(min(3.0, max(s["pos"][2], 2.6)), 3)
@@ -192,8 +201,12 @@ def direct(film, all_places, fps=30):
             if fr in ("W", "M"):
                 order = ["low", "eye", "high"] if _power(cast.get(sub, {})) else ["eye", "low", "high"]
                 want = order[n % 3]
+            if want == "low" and place_of.get(tk.get("place"), {}).get("_crowd"):
+                want = "eye"                       # a low angle drops the heads of a crowd behind the cast into the caption band
+            if want == "eye" and place_of.get(tk.get("place"), {}).get("_crowd") and s["pos"][2] < 1.0:
+                s["pos"][2] = 1.05                 # over a crowd an eye-level camera stands at least at chest height
             if want == "low":
-                _set_pitch(s, 19); log.append("%s: low angle on %s (%s)" % (tk["id"], sub, fr))
+                _set_pitch(s, 19 if fr != "W" else 16); log.append("%s: low angle on %s (%s)" % (tk["id"], sub, fr))
             elif want == "high":
                 s["pos"][2] = round(min(3.1 if not out else 4.0, s["aim"][2] + math.tan(math.radians(22)) * max(_hd(s["pos"], s["aim"]), 1.2)), 3)
                 log.append("%s: high angle on %s (%s)" % (tk["id"], sub, fr))
@@ -249,6 +262,22 @@ def direct(film, all_places, fps=30):
             if math.dist(a["pos"], b["pos"]) < 0.6 and abs(((ya - yb + 180) % 360) - 180) < 12:
                 _orbit(b, 28 if (j % 2) else -28)
                 log.append("%s: orbited a %s station 28 deg away from a repeat of %s" % (tb["id"], b.get("framing"), ta["id"]))
+    # ---- 8b. tight interiors built by era1910.js: the lens stays inside the walls and under the ceiling (x range, z max)
+    kind_by_place = {tk["place"]: kind_of.get(tk["place"], "") for tk in takes}
+    for tk in takes:
+        box = ROOM_BOX.get(kind_by_place.get(tk["place"], ""))
+        if not box:
+            continue
+        for s in tk["stations"]:
+            p0 = list(s["pos"])
+            s["pos"][0] = round(min(box["x"][1], max(box["x"][0], s["pos"][0])), 3)
+            s["pos"][2] = round(min(box["z"], s["pos"][2]), 3)
+            if box.get("y0") is not None:
+                s["pos"][1] = round(max(box["y0"], s["pos"][1]), 3)
+            if box.get("push"):
+                s["drift"] = [0.0, box["push"], 0.0]     # the rest moves down the room, never sideways through a wall
+            if p0 != s["pos"]:
+                log.append("%s: camera kept inside the %s (%s -> %s)" % (tk["id"], kind_by_place[tk["place"]], p0, s["pos"]))
     # ---- 9. safety: every character subject still inside the frame (0.18-0.82 across), else the thirds shift is halved / undone
     for tk in takes:
         for s in tk["stations"]:

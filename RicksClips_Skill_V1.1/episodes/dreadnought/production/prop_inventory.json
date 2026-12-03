@@ -1,0 +1,1758 @@
+{
+ "era": 1910,
+ "items": [
+  {
+   "place": "p2",
+   "location": "street",
+   "name": "lamp",
+   "kind": "lamp",
+   "description": "globe street lamp",
+   "dims": [
+    0.3,
+    0.3,
+    2.9
+   ],
+   "materials": "steel, glass",
+   "color": "#6d7b8a",
+   "at": [
+    -5.0,
+    1.45,
+    0
+   ],
+   "zone": "MG",
+   "purpose": "base dressing of the street",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p2",
+   "location": "street",
+   "name": "bench",
+   "kind": "bench",
+   "description": "plank bench",
+   "dims": [
+    1.4,
+    0.35,
+    0.45
+   ],
+   "materials": "wood",
+   "color": "#6a4a2a",
+   "at": [
+    4.2,
+    2.15,
+    0
+   ],
+   "zone": "MG",
+   "purpose": "base dressing of the street",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p2",
+   "location": "street",
+   "name": "crate",
+   "kind": "crate",
+   "description": "wooden crate",
+   "dims": [
+    0.6,
+    0.6,
+    0.55
+   ],
+   "materials": "pine",
+   "color": "#8a6a48",
+   "at": [
+    2.4,
+    2.75,
+    0
+   ],
+   "zone": "BG",
+   "purpose": "base dressing of the street",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p2",
+   "location": "street",
+   "name": "clutter",
+   "kind": "clutter",
+   "description": "small clutter (pots, rags, tools)",
+   "dims": [
+    0.8,
+    0.5,
+    0.3
+   ],
+   "materials": "mixed",
+   "color": "mixed",
+   "at": [
+    3.6,
+    3.4,
+    0
+   ],
+   "zone": "BG",
+   "purpose": "base dressing of the street",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p2",
+   "location": "street",
+   "name": "sign_p2",
+   "kind": "sign",
+   "description": "painted sign board",
+   "dims": [
+    1.7,
+    0.06,
+    0.6
+   ],
+   "materials": "painted wood",
+   "color": "#ffcf5a",
+   "at": [
+    2.3,
+    2.7,
+    1.95
+   ],
+   "zone": "BG",
+   "purpose": "story object: shown in line(s) 2",
+   "animation": "-",
+   "continuity": "same position on every visit: p12, p2"
+  },
+  {
+   "place": "p2",
+   "location": "street",
+   "name": "barrel",
+   "kind": "barrel",
+   "description": "oak barrel",
+   "dims": [
+    0.6,
+    0.6,
+    0.8
+   ],
+   "materials": "oak, iron",
+   "color": "#7a5432",
+   "at": [
+    -4.24,
+    0.1,
+    0
+   ],
+   "zone": "FG",
+   "purpose": "foreground framing / depth",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p2",
+   "location": "street",
+   "name": "crate",
+   "kind": "crate",
+   "description": "wooden crate",
+   "dims": [
+    0.6,
+    0.6,
+    0.55
+   ],
+   "materials": "pine",
+   "color": "#8a6a48",
+   "at": [
+    4.45,
+    0.15,
+    0
+   ],
+   "zone": "FG",
+   "purpose": "foreground framing / depth",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p2",
+   "location": "street",
+   "name": "stall",
+   "kind": "stall",
+   "description": "market stall with awning",
+   "dims": [
+    2.0,
+    1.0,
+    2.2
+   ],
+   "materials": "wood, canvas",
+   "color": "#a8473e",
+   "at": [
+    -5.83,
+    2.4,
+    0
+   ],
+   "zone": "MG",
+   "purpose": "middle-ground life around the cast",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p2",
+   "location": "street",
+   "name": "sacks",
+   "kind": "sacks",
+   "description": "pile of sacks",
+   "dims": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "materials": "burlap",
+   "color": "#b89a6a",
+   "at": [
+    -5.83,
+    3.2,
+    0
+   ],
+   "zone": "MG",
+   "purpose": "middle-ground life around the cast",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p2",
+   "location": "street",
+   "name": "broken_cart",
+   "kind": "broken_cart",
+   "description": "tipped farm cart",
+   "dims": [
+    1.4,
+    2.4,
+    1.0
+   ],
+   "materials": "wood, iron",
+   "color": "#5a4030",
+   "at": [
+    6.57,
+    2.8,
+    0
+   ],
+   "zone": "MG",
+   "purpose": "middle-ground life around the cast",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p2",
+   "location": "street",
+   "name": "barrel",
+   "kind": "barrel",
+   "description": "oak barrel",
+   "dims": [
+    0.6,
+    0.6,
+    0.8
+   ],
+   "materials": "oak, iron",
+   "color": "#7a5432",
+   "at": [
+    1.06,
+    9.3,
+    0
+   ],
+   "zone": "BG",
+   "purpose": "background depth, tells the place",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p2",
+   "location": "street",
+   "name": "sign",
+   "kind": "sign",
+   "description": "painted sign board",
+   "dims": [
+    1.7,
+    0.06,
+    0.6
+   ],
+   "materials": "painted wood",
+   "color": "per text",
+   "at": [
+    -3.82,
+    9.0,
+    2.6
+   ],
+   "zone": "BG",
+   "purpose": "in-world text: TAVERN",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p2",
+   "location": "street",
+   "name": "bench",
+   "kind": "bench",
+   "description": "plank bench",
+   "dims": [
+    1.4,
+    0.35,
+    0.45
+   ],
+   "materials": "wood",
+   "color": "#6a4a2a",
+   "at": [
+    3.18,
+    8.6,
+    0
+   ],
+   "zone": "BG",
+   "purpose": "background depth, tells the place",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p3",
+   "location": "telegraph",
+   "name": "clutter",
+   "kind": "clutter",
+   "description": "small clutter (pots, rags, tools)",
+   "dims": [
+    0.8,
+    0.5,
+    0.3
+   ],
+   "materials": "mixed",
+   "color": "mixed",
+   "at": [
+    2.9,
+    2.9,
+    0
+   ],
+   "zone": "BG",
+   "purpose": "base dressing of the telegraph",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p3",
+   "location": "telegraph",
+   "name": "side_table",
+   "kind": "side_table",
+   "description": "small round side table",
+   "dims": [
+    0.5,
+    0.5,
+    0.86
+   ],
+   "materials": "turned wood",
+   "color": "#7a5a3e",
+   "at": [
+    -4.08,
+    0.25,
+    0.86
+   ],
+   "zone": "FG",
+   "purpose": "foreground framing / depth",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p3",
+   "location": "telegraph",
+   "name": "book_stack",
+   "kind": "book_stack",
+   "description": "stack of bound books",
+   "dims": [
+    0.3,
+    0.22,
+    0.2
+   ],
+   "materials": "leather, paper",
+   "color": "#5a3a2a",
+   "at": [
+    -4.08,
+    0.25,
+    0.86
+   ],
+   "zone": "FG",
+   "purpose": "foreground framing / depth",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p3",
+   "location": "telegraph",
+   "name": "chair",
+   "kind": "chair",
+   "description": "high-backed chair",
+   "dims": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "materials": "wood, leather",
+   "color": "#7a5a3e",
+   "at": [
+    -2.81,
+    2.0,
+    0
+   ],
+   "zone": "MG",
+   "purpose": "middle-ground life around the cast",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p4",
+   "location": "costumier",
+   "name": "clutter",
+   "kind": "clutter",
+   "description": "small clutter (pots, rags, tools)",
+   "dims": [
+    0.8,
+    0.5,
+    0.3
+   ],
+   "materials": "mixed",
+   "color": "mixed",
+   "at": [
+    2.9,
+    2.9,
+    0
+   ],
+   "zone": "BG",
+   "purpose": "base dressing of the costumier",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p4",
+   "location": "costumier",
+   "name": "chair",
+   "kind": "chair",
+   "description": "high-backed chair",
+   "dims": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "materials": "wood, leather",
+   "color": "#7a5a3e",
+   "at": [
+    3.22,
+    0.3,
+    0
+   ],
+   "zone": "FG",
+   "purpose": "foreground framing / depth",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p4",
+   "location": "costumier",
+   "name": "side_table",
+   "kind": "side_table",
+   "description": "small round side table",
+   "dims": [
+    0.5,
+    0.5,
+    0.86
+   ],
+   "materials": "turned wood",
+   "color": "#7a5a3e",
+   "at": [
+    -3.59,
+    0.25,
+    0.86
+   ],
+   "zone": "FG",
+   "purpose": "foreground framing / depth",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p4",
+   "location": "costumier",
+   "name": "candle",
+   "kind": "candle",
+   "description": "tallow candle in a holder",
+   "dims": [
+    0.06,
+    0.06,
+    0.25
+   ],
+   "materials": "wax, brass",
+   "color": "#f2ead2",
+   "at": [
+    -3.59,
+    0.25,
+    0.86
+   ],
+   "zone": "FG",
+   "purpose": "foreground framing / depth",
+   "animation": "flame flicker",
+   "continuity": "-"
+  },
+  {
+   "place": "p4",
+   "location": "costumier",
+   "name": "chair",
+   "kind": "chair",
+   "description": "high-backed chair",
+   "dims": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "materials": "wood, leather",
+   "color": "#7a5a3e",
+   "at": [
+    -2.53,
+    2.0,
+    0
+   ],
+   "zone": "MG",
+   "purpose": "middle-ground life around the cast",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p4",
+   "location": "costumier",
+   "name": "clock",
+   "kind": "clock",
+   "description": "wall clock",
+   "dims": [
+    0.5,
+    0.1,
+    0.6
+   ],
+   "materials": "wood, brass",
+   "color": "#7a5a3e",
+   "at": [
+    0.46,
+    3.15,
+    2.3
+   ],
+   "zone": "BG",
+   "purpose": "story object: shown in line(s) 6",
+   "animation": "-",
+   "continuity": "same position on every visit: p11, p4"
+  },
+  {
+   "place": "p5",
+   "location": "station",
+   "name": "bench",
+   "kind": "bench",
+   "description": "plank bench",
+   "dims": [
+    1.4,
+    0.35,
+    0.45
+   ],
+   "materials": "wood",
+   "color": "#6a4a2a",
+   "at": [
+    3.0,
+    3.2,
+    0
+   ],
+   "zone": "BG",
+   "purpose": "base dressing of the station",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p5",
+   "location": "station",
+   "name": "crate",
+   "kind": "crate",
+   "description": "wooden crate",
+   "dims": [
+    0.6,
+    0.6,
+    0.55
+   ],
+   "materials": "pine",
+   "color": "#8a6a48",
+   "at": [
+    -4.0,
+    2.5,
+    0
+   ],
+   "zone": "MG",
+   "purpose": "base dressing of the station",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p5",
+   "location": "station",
+   "name": "clutter",
+   "kind": "clutter",
+   "description": "small clutter (pots, rags, tools)",
+   "dims": [
+    0.8,
+    0.5,
+    0.3
+   ],
+   "materials": "mixed",
+   "color": "mixed",
+   "at": [
+    3.6,
+    3.4,
+    0
+   ],
+   "zone": "BG",
+   "purpose": "base dressing of the station",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p5",
+   "location": "station",
+   "name": "sign_p5",
+   "kind": "sign",
+   "description": "painted sign board",
+   "dims": [
+    1.7,
+    0.06,
+    0.6
+   ],
+   "materials": "painted wood",
+   "color": "#ffcf5a",
+   "at": [
+    -1.1,
+    3.27,
+    2.25
+   ],
+   "zone": "BG",
+   "purpose": "story object: shown in line(s) 6",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p5",
+   "location": "station",
+   "name": "plant",
+   "kind": "plant",
+   "description": "potted orange tree",
+   "dims": [
+    0.6,
+    0.6,
+    1.3
+   ],
+   "materials": "terracotta, leaves",
+   "color": "#4e7a3e",
+   "at": [
+    -6.08,
+    0.1,
+    0
+   ],
+   "zone": "FG",
+   "purpose": "foreground framing / depth",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p5",
+   "location": "station",
+   "name": "crate",
+   "kind": "crate",
+   "description": "wooden crate",
+   "dims": [
+    0.6,
+    0.6,
+    0.55
+   ],
+   "materials": "pine",
+   "color": "#8a6a48",
+   "at": [
+    6.08,
+    0.15,
+    0
+   ],
+   "zone": "FG",
+   "purpose": "foreground framing / depth",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p5",
+   "location": "station",
+   "name": "chair",
+   "kind": "chair",
+   "description": "high-backed chair",
+   "dims": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "materials": "wood, leather",
+   "color": "#7a5a3e",
+   "at": [
+    4.18,
+    2.0,
+    0
+   ],
+   "zone": "MG",
+   "purpose": "middle-ground life around the cast",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p5",
+   "location": "station",
+   "name": "wall_shelf",
+   "kind": "wall_shelf",
+   "description": "wall shelf with jars and books",
+   "dims": [
+    1.4,
+    0.3,
+    0.5
+   ],
+   "materials": "pine",
+   "color": "#7a5a3e",
+   "at": [
+    3.04,
+    9.65,
+    1.6
+   ],
+   "zone": "BG",
+   "purpose": "background depth, tells the place",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p6",
+   "location": "carriage",
+   "name": "clutter",
+   "kind": "clutter",
+   "description": "small clutter (pots, rags, tools)",
+   "dims": [
+    0.8,
+    0.5,
+    0.3
+   ],
+   "materials": "mixed",
+   "color": "mixed",
+   "at": [
+    2.9,
+    2.9,
+    0
+   ],
+   "zone": "BG",
+   "purpose": "base dressing of the carriage",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p6",
+   "location": "carriage",
+   "name": "book_stack",
+   "kind": "book_stack",
+   "description": "stack of bound books",
+   "dims": [
+    0.3,
+    0.22,
+    0.2
+   ],
+   "materials": "leather, paper",
+   "color": "#5a3a2a",
+   "at": [
+    -0.36,
+    0.3,
+    0
+   ],
+   "zone": "FG",
+   "purpose": "foreground framing / depth",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p7",
+   "location": "harbour",
+   "name": "barrel",
+   "kind": "barrel",
+   "description": "oak barrel",
+   "dims": [
+    0.6,
+    0.6,
+    0.8
+   ],
+   "materials": "oak, iron",
+   "color": "#7a5432",
+   "at": [
+    -2.55,
+    0.05,
+    0
+   ],
+   "zone": "FG",
+   "purpose": "foreground framing / depth",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p7",
+   "location": "harbour",
+   "name": "sack",
+   "kind": "sack",
+   "description": "tied sack",
+   "dims": [
+    0.6,
+    0.6,
+    0.8
+   ],
+   "materials": "burlap",
+   "color": "#b89a6a",
+   "at": [
+    1.42,
+    0.25,
+    0
+   ],
+   "zone": "FG",
+   "purpose": "foreground framing / depth",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p7",
+   "location": "harbour",
+   "name": "crate",
+   "kind": "crate",
+   "description": "wooden crate",
+   "dims": [
+    0.6,
+    0.6,
+    0.55
+   ],
+   "materials": "pine",
+   "color": "#8a6a48",
+   "at": [
+    -6.38,
+    1.8,
+    0
+   ],
+   "zone": "MG",
+   "purpose": "middle-ground life around the cast",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p7",
+   "location": "harbour",
+   "name": "sack",
+   "kind": "sack",
+   "description": "tied sack",
+   "dims": [
+    0.6,
+    0.6,
+    0.8
+   ],
+   "materials": "burlap",
+   "color": "#b89a6a",
+   "at": [
+    7.19,
+    2.2,
+    0
+   ],
+   "zone": "MG",
+   "purpose": "middle-ground life around the cast",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p7",
+   "location": "harbour",
+   "name": "crate",
+   "kind": "crate",
+   "description": "wooden crate",
+   "dims": [
+    0.6,
+    0.6,
+    0.55
+   ],
+   "materials": "pine",
+   "color": "#8a6a48",
+   "at": [
+    -2.32,
+    4.6,
+    0
+   ],
+   "zone": "BG",
+   "purpose": "background depth, tells the place",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p7",
+   "location": "harbour",
+   "name": "barrel",
+   "kind": "barrel",
+   "description": "oak barrel",
+   "dims": [
+    0.6,
+    0.6,
+    0.8
+   ],
+   "materials": "oak, iron",
+   "color": "#7a5432",
+   "at": [
+    2.09,
+    10.5,
+    0
+   ],
+   "zone": "BG",
+   "purpose": "background depth, tells the place",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p8",
+   "location": "deck",
+   "name": "bucket",
+   "kind": "bucket",
+   "description": "wooden bucket",
+   "dims": [
+    0.4,
+    0.4,
+    0.32
+   ],
+   "materials": "oak staves, iron band",
+   "color": "#6a4a2a",
+   "at": [
+    -6.57,
+    0.1,
+    0
+   ],
+   "zone": "FG",
+   "purpose": "foreground framing / depth",
+   "animation": "water ripples",
+   "continuity": "-"
+  },
+  {
+   "place": "p8",
+   "location": "deck",
+   "name": "crate",
+   "kind": "crate",
+   "description": "wooden crate",
+   "dims": [
+    0.6,
+    0.6,
+    0.55
+   ],
+   "materials": "pine",
+   "color": "#8a6a48",
+   "at": [
+    5.83,
+    0.25,
+    0
+   ],
+   "zone": "FG",
+   "purpose": "foreground framing / depth",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p8",
+   "location": "deck",
+   "name": "barrel",
+   "kind": "barrel",
+   "description": "oak barrel",
+   "dims": [
+    0.6,
+    0.6,
+    0.8
+   ],
+   "materials": "oak, iron",
+   "color": "#7a5432",
+   "at": [
+    6.36,
+    2.6,
+    0
+   ],
+   "zone": "MG",
+   "purpose": "middle-ground life around the cast",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p8",
+   "location": "deck",
+   "name": "bucket",
+   "kind": "bucket",
+   "description": "wooden bucket",
+   "dims": [
+    0.4,
+    0.4,
+    0.32
+   ],
+   "materials": "oak staves, iron band",
+   "color": "#6a4a2a",
+   "at": [
+    -5.3,
+    2.9,
+    0
+   ],
+   "zone": "MG",
+   "purpose": "middle-ground life around the cast",
+   "animation": "water ripples",
+   "continuity": "-"
+  },
+  {
+   "place": "p9",
+   "location": "engine",
+   "name": "clutter",
+   "kind": "clutter",
+   "description": "small clutter (pots, rags, tools)",
+   "dims": [
+    0.8,
+    0.5,
+    0.3
+   ],
+   "materials": "mixed",
+   "color": "mixed",
+   "at": [
+    2.9,
+    2.9,
+    0
+   ],
+   "zone": "BG",
+   "purpose": "base dressing of the engine",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p9",
+   "location": "engine",
+   "name": "bucket",
+   "kind": "bucket",
+   "description": "wooden bucket",
+   "dims": [
+    0.4,
+    0.4,
+    0.32
+   ],
+   "materials": "oak staves, iron band",
+   "color": "#6a4a2a",
+   "at": [
+    1.86,
+    0.25,
+    0
+   ],
+   "zone": "FG",
+   "purpose": "foreground framing / depth",
+   "animation": "water ripples",
+   "continuity": "-"
+  },
+  {
+   "place": "p9",
+   "location": "engine",
+   "name": "crate",
+   "kind": "crate",
+   "description": "wooden crate",
+   "dims": [
+    0.6,
+    0.6,
+    0.55
+   ],
+   "materials": "pine",
+   "color": "#8a6a48",
+   "at": [
+    -1.02,
+    0.2,
+    0
+   ],
+   "zone": "FG",
+   "purpose": "foreground framing / depth",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p9",
+   "location": "engine",
+   "name": "barrel",
+   "kind": "barrel",
+   "description": "oak barrel",
+   "dims": [
+    0.6,
+    0.6,
+    0.8
+   ],
+   "materials": "oak, iron",
+   "color": "#7a5432",
+   "at": [
+    1.92,
+    2.4,
+    0
+   ],
+   "zone": "MG",
+   "purpose": "middle-ground life around the cast",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p10",
+   "location": "deck",
+   "name": "bucket",
+   "kind": "bucket",
+   "description": "wooden bucket",
+   "dims": [
+    0.4,
+    0.4,
+    0.32
+   ],
+   "materials": "oak staves, iron band",
+   "color": "#6a4a2a",
+   "at": [
+    -6.57,
+    0.1,
+    0
+   ],
+   "zone": "FG",
+   "purpose": "foreground framing / depth",
+   "animation": "water ripples",
+   "continuity": "-"
+  },
+  {
+   "place": "p10",
+   "location": "deck",
+   "name": "crate",
+   "kind": "crate",
+   "description": "wooden crate",
+   "dims": [
+    0.6,
+    0.6,
+    0.55
+   ],
+   "materials": "pine",
+   "color": "#8a6a48",
+   "at": [
+    5.83,
+    0.25,
+    0
+   ],
+   "zone": "FG",
+   "purpose": "foreground framing / depth",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p10",
+   "location": "deck",
+   "name": "barrel",
+   "kind": "barrel",
+   "description": "oak barrel",
+   "dims": [
+    0.6,
+    0.6,
+    0.8
+   ],
+   "materials": "oak, iron",
+   "color": "#7a5432",
+   "at": [
+    6.36,
+    2.6,
+    0
+   ],
+   "zone": "MG",
+   "purpose": "middle-ground life around the cast",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p10",
+   "location": "deck",
+   "name": "bucket",
+   "kind": "bucket",
+   "description": "wooden bucket",
+   "dims": [
+    0.4,
+    0.4,
+    0.32
+   ],
+   "materials": "oak staves, iron band",
+   "color": "#6a4a2a",
+   "at": [
+    -5.3,
+    2.9,
+    0
+   ],
+   "zone": "MG",
+   "purpose": "middle-ground life around the cast",
+   "animation": "water ripples",
+   "continuity": "-"
+  },
+  {
+   "place": "p11",
+   "location": "press",
+   "name": "clutter",
+   "kind": "clutter",
+   "description": "small clutter (pots, rags, tools)",
+   "dims": [
+    0.8,
+    0.5,
+    0.3
+   ],
+   "materials": "mixed",
+   "color": "mixed",
+   "at": [
+    2.9,
+    2.9,
+    0
+   ],
+   "zone": "BG",
+   "purpose": "base dressing of the press",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p11",
+   "location": "press",
+   "name": "sign_p11",
+   "kind": "sign",
+   "description": "painted sign board",
+   "dims": [
+    1.7,
+    0.06,
+    0.6
+   ],
+   "materials": "painted wood",
+   "color": "#ffcf5a",
+   "at": [
+    -1.1,
+    3.27,
+    2.25
+   ],
+   "zone": "BG",
+   "purpose": "story object: shown in line(s) 13",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p11",
+   "location": "press",
+   "name": "crate",
+   "kind": "crate",
+   "description": "wooden crate",
+   "dims": [
+    0.6,
+    0.6,
+    0.55
+   ],
+   "materials": "pine",
+   "color": "#8a6a48",
+   "at": [
+    -4.2,
+    0.2,
+    0
+   ],
+   "zone": "FG",
+   "purpose": "foreground framing / depth",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p11",
+   "location": "press",
+   "name": "sacks",
+   "kind": "sacks",
+   "description": "pile of sacks",
+   "dims": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "materials": "burlap",
+   "color": "#b89a6a",
+   "at": [
+    4.37,
+    0.25,
+    0
+   ],
+   "zone": "FG",
+   "purpose": "foreground framing / depth",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p11",
+   "location": "press",
+   "name": "bench",
+   "kind": "bench",
+   "description": "plank bench",
+   "dims": [
+    1.4,
+    0.35,
+    0.45
+   ],
+   "materials": "wood",
+   "color": "#6a4a2a",
+   "at": [
+    3.47,
+    2.0,
+    0
+   ],
+   "zone": "MG",
+   "purpose": "middle-ground life around the cast",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p11",
+   "location": "press",
+   "name": "clock",
+   "kind": "clock",
+   "description": "wall clock",
+   "dims": [
+    0.5,
+    0.1,
+    0.6
+   ],
+   "materials": "wood, brass",
+   "color": "#7a5a3e",
+   "at": [
+    -3.47,
+    3.15,
+    2.3
+   ],
+   "zone": "BG",
+   "purpose": "story object: shown in line(s) 6",
+   "animation": "-",
+   "continuity": "same position on every visit: p11, p4"
+  },
+  {
+   "place": "p11",
+   "location": "press",
+   "name": "wall_shelf",
+   "kind": "wall_shelf",
+   "description": "wall shelf with jars and books",
+   "dims": [
+    1.4,
+    0.3,
+    0.5
+   ],
+   "materials": "pine",
+   "color": "#7a5a3e",
+   "at": [
+    3.47,
+    3.15,
+    1.7
+   ],
+   "zone": "BG",
+   "purpose": "background depth, tells the place",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p11",
+   "location": "press",
+   "name": "book_stack",
+   "kind": "book_stack",
+   "description": "stack of bound books",
+   "dims": [
+    0.3,
+    0.22,
+    0.2
+   ],
+   "materials": "leather, paper",
+   "color": "#5a3a2a",
+   "at": [
+    3.47,
+    3.15,
+    1.72
+   ],
+   "zone": "BG",
+   "purpose": "background depth, tells the place",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p12",
+   "location": "street",
+   "name": "lamp",
+   "kind": "lamp",
+   "description": "globe street lamp",
+   "dims": [
+    0.3,
+    0.3,
+    2.9
+   ],
+   "materials": "steel, glass",
+   "color": "#6d7b8a",
+   "at": [
+    -5.0,
+    1.45,
+    0
+   ],
+   "zone": "MG",
+   "purpose": "base dressing of the street",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p12",
+   "location": "street",
+   "name": "bench",
+   "kind": "bench",
+   "description": "plank bench",
+   "dims": [
+    1.4,
+    0.35,
+    0.45
+   ],
+   "materials": "wood",
+   "color": "#6a4a2a",
+   "at": [
+    4.2,
+    2.15,
+    0
+   ],
+   "zone": "MG",
+   "purpose": "base dressing of the street",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p12",
+   "location": "street",
+   "name": "crate",
+   "kind": "crate",
+   "description": "wooden crate",
+   "dims": [
+    0.6,
+    0.6,
+    0.55
+   ],
+   "materials": "pine",
+   "color": "#8a6a48",
+   "at": [
+    2.4,
+    2.75,
+    0
+   ],
+   "zone": "BG",
+   "purpose": "base dressing of the street",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p12",
+   "location": "street",
+   "name": "clutter",
+   "kind": "clutter",
+   "description": "small clutter (pots, rags, tools)",
+   "dims": [
+    0.8,
+    0.5,
+    0.3
+   ],
+   "materials": "mixed",
+   "color": "mixed",
+   "at": [
+    3.6,
+    3.4,
+    0
+   ],
+   "zone": "BG",
+   "purpose": "base dressing of the street",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p12",
+   "location": "street",
+   "name": "sign_p2",
+   "kind": "sign",
+   "description": "painted sign board",
+   "dims": [
+    1.7,
+    0.06,
+    0.6
+   ],
+   "materials": "painted wood",
+   "color": "#ffcf5a",
+   "at": [
+    2.3,
+    2.7,
+    1.95
+   ],
+   "zone": "BG",
+   "purpose": "story object: shown in line(s) 2",
+   "animation": "-",
+   "continuity": "same position on every visit: p12, p2"
+  },
+  {
+   "place": "p12",
+   "location": "street",
+   "name": "barrel",
+   "kind": "barrel",
+   "description": "oak barrel",
+   "dims": [
+    0.6,
+    0.6,
+    0.8
+   ],
+   "materials": "oak, iron",
+   "color": "#7a5432",
+   "at": [
+    -4.24,
+    0.1,
+    0
+   ],
+   "zone": "FG",
+   "purpose": "foreground framing / depth",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p12",
+   "location": "street",
+   "name": "crate",
+   "kind": "crate",
+   "description": "wooden crate",
+   "dims": [
+    0.6,
+    0.6,
+    0.55
+   ],
+   "materials": "pine",
+   "color": "#8a6a48",
+   "at": [
+    4.45,
+    0.15,
+    0
+   ],
+   "zone": "FG",
+   "purpose": "foreground framing / depth",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p12",
+   "location": "street",
+   "name": "stall",
+   "kind": "stall",
+   "description": "market stall with awning",
+   "dims": [
+    2.0,
+    1.0,
+    2.2
+   ],
+   "materials": "wood, canvas",
+   "color": "#a8473e",
+   "at": [
+    -5.83,
+    2.4,
+    0
+   ],
+   "zone": "MG",
+   "purpose": "middle-ground life around the cast",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p12",
+   "location": "street",
+   "name": "sacks",
+   "kind": "sacks",
+   "description": "pile of sacks",
+   "dims": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "materials": "burlap",
+   "color": "#b89a6a",
+   "at": [
+    -5.83,
+    3.2,
+    0
+   ],
+   "zone": "MG",
+   "purpose": "middle-ground life around the cast",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p12",
+   "location": "street",
+   "name": "broken_cart",
+   "kind": "broken_cart",
+   "description": "tipped farm cart",
+   "dims": [
+    1.4,
+    2.4,
+    1.0
+   ],
+   "materials": "wood, iron",
+   "color": "#5a4030",
+   "at": [
+    6.57,
+    2.8,
+    0
+   ],
+   "zone": "MG",
+   "purpose": "middle-ground life around the cast",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p12",
+   "location": "street",
+   "name": "barrel",
+   "kind": "barrel",
+   "description": "oak barrel",
+   "dims": [
+    0.6,
+    0.6,
+    0.8
+   ],
+   "materials": "oak, iron",
+   "color": "#7a5432",
+   "at": [
+    1.06,
+    9.3,
+    0
+   ],
+   "zone": "BG",
+   "purpose": "background depth, tells the place",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p12",
+   "location": "street",
+   "name": "sign",
+   "kind": "sign",
+   "description": "painted sign board",
+   "dims": [
+    1.7,
+    0.06,
+    0.6
+   ],
+   "materials": "painted wood",
+   "color": "per text",
+   "at": [
+    -3.82,
+    9.0,
+    2.6
+   ],
+   "zone": "BG",
+   "purpose": "in-world text: TAVERN",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p12",
+   "location": "street",
+   "name": "bench",
+   "kind": "bench",
+   "description": "plank bench",
+   "dims": [
+    1.4,
+    0.35,
+    0.45
+   ],
+   "materials": "wood",
+   "color": "#6a4a2a",
+   "at": [
+    3.18,
+    8.6,
+    0
+   ],
+   "zone": "BG",
+   "purpose": "background depth, tells the place",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p13",
+   "location": "deck",
+   "name": "bucket",
+   "kind": "bucket",
+   "description": "wooden bucket",
+   "dims": [
+    0.4,
+    0.4,
+    0.32
+   ],
+   "materials": "oak staves, iron band",
+   "color": "#6a4a2a",
+   "at": [
+    -6.57,
+    0.1,
+    0
+   ],
+   "zone": "FG",
+   "purpose": "foreground framing / depth",
+   "animation": "water ripples",
+   "continuity": "-"
+  },
+  {
+   "place": "p13",
+   "location": "deck",
+   "name": "crate",
+   "kind": "crate",
+   "description": "wooden crate",
+   "dims": [
+    0.6,
+    0.6,
+    0.55
+   ],
+   "materials": "pine",
+   "color": "#8a6a48",
+   "at": [
+    5.83,
+    0.25,
+    0
+   ],
+   "zone": "FG",
+   "purpose": "foreground framing / depth",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p13",
+   "location": "deck",
+   "name": "barrel",
+   "kind": "barrel",
+   "description": "oak barrel",
+   "dims": [
+    0.6,
+    0.6,
+    0.8
+   ],
+   "materials": "oak, iron",
+   "color": "#7a5432",
+   "at": [
+    6.36,
+    2.6,
+    0
+   ],
+   "zone": "MG",
+   "purpose": "middle-ground life around the cast",
+   "animation": "-",
+   "continuity": "-"
+  },
+  {
+   "place": "p13",
+   "location": "deck",
+   "name": "bucket",
+   "kind": "bucket",
+   "description": "wooden bucket",
+   "dims": [
+    0.4,
+    0.4,
+    0.32
+   ],
+   "materials": "oak staves, iron band",
+   "color": "#6a4a2a",
+   "at": [
+    -5.3,
+    2.9,
+    0
+   ],
+   "zone": "MG",
+   "purpose": "middle-ground life around the cast",
+   "animation": "water ripples",
+   "continuity": "-"
+  }
+ ],
+ "checks": {
+  "floating": [],
+  "era": [],
+  "overlap": []
+ }
+}

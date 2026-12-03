@@ -48,10 +48,20 @@ ROLES = [
     (("napoleon", "emperor"), "standard", "standard", "napoleonic", "#27365e", None, "proud"),
     (("grenadier",), "chad", "standard", "napoleonic", "#27365e", None, "strain"),
     (("cook", "chef", "confectioner", "appert"), "standard", "fat", "chef", "#f4f2ec", None, "delight"),
+    (("prankster", "cole"), "standard", "thin", "victorianGent", "#1c1c22", None, "cool"),
+    (("interpreter", "adrian"), "noodle", "thin", "threePiece", "#2e2e34", None, "confused"),
+    (("admiral",), "elder", "standard", "navyOfficer", "#1d2440", None, "proud"),
+    (("virginia",), "standard", "standard", "persian", "#2a3f8a", None, "cool"),
+    (("prince", "buxton"), "dad", "standard", "ottoman", "#8f2f3f", None, "proud"),
 ]
 # HEADWEAR AND FACE GEAR (2026-12, Rick's cast reads at first sight: sheriff hat, miner helmet, top hat, moustache,
 # glasses). A role word in the label or the lines -> hat (head_wear HATS2 / hair_lib HATS), face accessories, moustache, beard.
 GEAR = [
+    (("virginia",), {"hat": "turban", "hatCol": "#f2ede2", "beard": "full"}),            # disguised as a 'prince': turban and a false beard (no skin make-up)
+    (("prince", "buxton"), {"hat": "turban", "hatCol": "#f2ede2", "beard": "full"}),
+    (("prankster", "cole"), {"hat": "stovepipe", "hatCol": "#1c1c22", "stache": "walrus"}),
+    (("interpreter", "adrian"), {"hat": "bowler", "hatCol": "#1e1e22", "acc": ["roundGlasses"], "beard": "short"}),
+    (("admiral",), {"hat": "bicorne", "hatCol": "#1a1a22", "stache": "walrus"}),
     (("napoleon",), {"hat": "bicorne", "hatCol": "#2a2630"}),
     (("grenadier",), {"hat": "shako", "stache": "handlebar"}),
     (("confectioner", "appert"), {"hat": "chef", "stache": "walrus"}),

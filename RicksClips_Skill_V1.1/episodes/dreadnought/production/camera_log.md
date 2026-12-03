@@ -1,0 +1,51 @@
+# Cinematographer log
+
+- t1: dropped a W re-frame of hero at 3.47 s (1.47 s after the last, 1.74 s before the next)
+- t1: high establishing over the anchorage (camera at 3.2 m; 1.0 s too short for a crane)
+- t1: low angle on hero (M)
+- t2: dropped a W re-frame of hero at 9.99 s (1.69 s after the last, 1.52 s before the next)
+- t3: dropped a W re-frame of hero at 16.29 s (1.40 s after the last, 1.63 s before the next)
+- t3: high corner establishing in the telegraph (camera at 2.6 m)
+- t4: dropped a W re-frame of partner at 22.57 s (1.01 s after the last, 2.50 s before the next)
+- t4: dropped a W re-frame of fifth at 26.42 s (1.35 s after the last, 1.11 s before the next)
+- t4: high corner establishing in the costumier (camera at 2.6 m)
+- t5: dropped a W re-frame of hero at 30.66 s (1.78 s after the last, 0.92 s before the next)
+- t6: dropped a W re-frame of partner at 33.58 s (2.00 s after the last, 0.02 s before the next)
+- t6: high corner establishing in the carriage (camera at 2.6 m)
+- t6: moved FG book_stack out of the lens path to x=-0.36
+- t7: dropped a W re-frame of other at 35.70 s (2.10 s after the last, 0.63 s before the next)
+- t7: high establishing over the harbour (camera at 3.2 m; 0.0 s too short for a crane)
+- t7: moved FG sack out of the lens path to x=1.42
+- t8: dropped a W re-frame of partner at 41.53 s (2.00 s after the last, 0.16 s before the next)
+- t8: high establishing over the deck (camera at 3.2 m; 2.0 s too short for a crane)
+- t8: high establishing over the deck (camera at 3.2 m; 0.0 s too short for a crane)
+- t9: dropped a M re-frame of fourth at 45.72 s (2.03 s after the last, 1.17 s before the next)
+- t9: high corner establishing in the engine (camera at 2.6 m)
+- t9: moved FG crate out of the lens path to x=-1.02
+- t10: high establishing over the deck (camera at 3.2 m; 2.2 s too short for a crane)
+- t12: dropped a W re-frame of hero at 54.89 s (2.12 s after the last, 0.64 s before the next)
+- t12: high establishing over the street (camera at 3.2 m; 0.0 s too short for a crane)
+- t13: high establishing over the deck (camera at 3.2 m; 2.0 s too short for a crane)
+- t8: orbited a P station 28 deg away from a repeat of t8
+- t6: camera kept inside the carriage ([0.61, -3.7, 2.6] -> [0.61, -3.7, 2.15])
+- t8: camera kept inside the deck ([-4.718, -0.785, 3.2] -> [-3.0, -0.785, 3.2])
+- t6: panned to bring partner in from the frame edge (-0.04 -> 0.17)
+- t12: panned to bring hero in from the frame edge (-0.06 -> 0.13)
+- hero reacts (k:standard) at 1.97 s inside a 6.8 s still stretch
+- hero reacts (k:smirk) at 3.92 s inside a 6.8 s still stretch
+- hero reacts (k:standard) at 5.87 s inside a 6.8 s still stretch
+- hero reacts (k:standard) at 8.84 s inside a 6.0 s still stretch
+- hero reacts (k:smirk) at 10.79 s inside a 6.0 s still stretch
+- hero reacts (k:smirk) at 14.91 s inside a 6.5 s still stretch
+- hero reacts (k:standard) at 16.86 s inside a 6.5 s still stretch
+- hero reacts (k:smirk) at 18.81 s inside a 6.5 s still stretch
+- hero reacts (k:standard) at 29.42 s inside a 4.1 s still stretch
+- hero reacts (k:smirk) at 54.79 s inside a 2.7 s still stretch
+- partner reacts (k:smirk) at 21.45 s inside a 5.9 s still stretch
+- partner reacts (k:standard) at 23.40 s inside a 5.9 s still stretch
+- other reacts (k:standard) at 35.62 s inside a 2.7 s still stretch
+- other reacts (k:standard) at 58.87 s inside a 3.1 s still stretch
+- fourth reacts (k:confused) at 38.35 s inside a 4.1 s still stretch
+- fourth reacts (k:smirk) at 43.71 s inside a 5.1 s still stretch
+- fourth reacts (k:standard) at 45.66 s inside a 5.1 s still stretch
+- fifth reacts (k:standard) at 25.46 s inside a 3.9 s still stretch

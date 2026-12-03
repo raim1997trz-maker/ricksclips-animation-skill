@@ -17,8 +17,8 @@ film.json gets cast entries `x_<role>_<k>` and acts that show/hide/re-place them
 import json, os, random, zlib
 
 FPS = 30
-STAGE_Y = {"battlefield": 1.10, "camp": 1.10, "snowfield": 1.10, "airfield": 1.10, "village": 1.10, "street": 1.30, "field": 1.10, "market": 1.15, "station": 1.10, "hospital": 1.30, "graveyard": 1.10}
-SIZES = {"battlefield": [28, 26], "camp": [26, 24], "snowfield": [28, 26], "tent": [9, 7], "airfield": [28, 26], "warroom": [11, 8], "palace": [14, 11], "prison": [7, 6], "village": [24, 22], "street": [20, 26], "field": [26, 24],
+STAGE_Y = {"deck": 1.20, "harbour": 1.20, "anchorage": 0.9, "telegraph": 1.20, "carriage": 0.9, "engine": 1.20, "battlefield": 1.10, "camp": 1.10, "snowfield": 1.10, "airfield": 1.10, "village": 1.10, "street": 1.30, "field": 1.10, "market": 1.15, "station": 1.10, "hospital": 1.30, "graveyard": 1.10}
+SIZES = {"deck": [22, 30], "harbour": [24, 30], "telegraph": [11, 9], "carriage": [3.2, 9], "anchorage": [24, 30], "engine": [7, 14], "cabin": [9, 7], "costumier": [10, 7], "wireless": [9, 7], "press": [12, 7], "battlefield": [28, 26], "camp": [26, 24], "snowfield": [28, 26], "tent": [9, 7], "airfield": [28, 26], "warroom": [11, 8], "palace": [14, 11], "prison": [7, 6], "village": [24, 22], "street": [20, 26], "field": [26, 24],
          "market": [20, 20], "hall": [12, 10], "ward": [13, 9], "kitchen": [9, 7]}
 HEIGHT = {"kid": 1.20, "lady": 1.60, "elder": 1.66, "standard": 1.70, "chad": 1.78, "dad": 1.72, "noodle": 1.74}
 
@@ -86,9 +86,35 @@ LOOKS.update({   # 2026-12 Napoleonic army: shakos, blue coats, moustaches; a fe
         ("standard", "thin", "napoleonic", "#2c3c6a", None, "terrified", {"hat": "bicorne", "hatCol": "#2a2630"}),
     ],
 })
+LOOKS.update({   # 2026-12 Dreadnought hoax, 1910: Royal Navy sailors and officers in full dress, the extra 'princes' (robes, turbans,
+                 # false beards - never darkened skin), and Edwardian Londoners
+    "sailor": [
+        ("standard", "standard", "sailor", "#1d2440", None, "standard", {"hat": "sailor", "hatCol": "#1d2440"}),
+        ("chad", "standard", "sailor", "#1f2748", None, "strain", {"hat": "sailor", "hatCol": "#1d2440", "stache": "walrus"}),
+        ("standard", "thin", "sailor", "#1d2440", None, "confused", {"hat": "sailor", "hatCol": "#1d2440"}),
+        ("standard", "fat", "sailor", "#222a4a", None, "cool", {"hat": "sailor", "hatCol": "#1d2440", "beard": "short"}),
+    ],
+    "naval": [
+        ("standard", "standard", "navyOfficer", "#1d2440", None, "proud", {"hat": "bicorne", "hatCol": "#1a1a22"}),
+        ("dad", "standard", "navyOfficer", "#1d2440", None, "cool", {"hat": "bicorne", "hatCol": "#1a1a22", "stache": "walrus"}),
+        ("standard", "thin", "navyOfficer", "#20284a", None, "confused", {"hat": "bicorne", "hatCol": "#1a1a22", "stache": "pencil"}),
+    ],
+    "prince": [
+        ("standard", "thin", "persian", "#3e6a4a", None, "delight", {"hat": "turban", "hatCol": "#f2ede2", "beard": "full"}),      # Duncan Grant
+        ("standard", "standard", "ottoman", "#c26a2a", None, "jawdrop", {"hat": "turban", "hatCol": "#f2ede2", "beard": "full"}),   # Guy Ridley
+    ],
+    "gent": [
+        ("standard", "standard", "victorianGent", "#2a2630", None, "standard", {"hat": "bowler", "hatCol": "#1e1e22", "stache": "walrus"}),
+        ("lady", "standard", "victorianLady", "#6a4a5a", "lowBun", ["female", "sassy"], {}),
+        ("standard", "thin", "newsboy", "#6a5a3a", None, "delight", {"hat": "flatcap", "hatCol": "#4a3a2a"}),
+        ("elder", "standard", "victorianGent", "#3a3a3a", "gramps", ["elder", "sweetSmile"], {"hat": "stovepipe", "hatCol": "#1c1c22"}),
+        ("standard", "thin", "conductor", "#2a3a5a", None, "cool", {"hat": "police", "hatCol": "#2a3a5a"}),
+        ("lady", "standard", "victorianLady", "#3a5a6a", "lowBun", ["female", "sassy"], {}),
+    ],
+})
 ALIAS = {"crew": "airman", "pilots": "airman", "airmen": "airman", "mechanics": "mechanic", "officers": "officer", "generals": "officer",
          "guards": "guard", "grenadiers": "grenadier", "army": "grenadier", "troops": "grenadier", "soldier": "guard", "musketeer": "guard", "villager": "peasant", "farmer": "peasant",
-         "courtiers": "courtier", "noble": "courtier", "ladies": "lady", "thieves": "thief"}
+         "courtiers": "courtier", "noble": "courtier", "ladies": "lady", "thieves": "thief", "sailors": "sailor", "princes": "prince", "londoner": "gent", "crowd": "gent"}
 
 
 def _spec(role, k):
@@ -133,7 +159,14 @@ def _positions(role, n, kind, rnd):
     sy = STAGE_Y.get(kind, 0.65)
     xmax = min(4.6, W / 2 - 0.8)
     pts = []
-    if role in ("guard", "grenadier"):      # a line of guards behind the actors, a second row if long
+    if role in ("sailor", "naval") and kind in ("deck", "harbour"):   # 1910 guard of honour: two files lining the gangway, left and right of the guests
+        for k in range(n):
+            side = -1 if k % 2 else 1
+            j = k // 2
+            w0 = 2.5 if kind == "deck" else 3.3          # on deck the files stand between the wing-turret barbettes (x +-3.3)
+            pts.append([round(side * (w0 + 0.45 * (j % 2)), 2), round(sy + 1.2 + j * 1.0, 2)])
+        return pts
+    if role in ("guard", "grenadier", "sailor", "naval"):      # a line of guards behind the actors, a second row if long (1910: the guard of honour)
         per = 7
         for k in range(n):
             row, col = divmod(k, per)
@@ -142,7 +175,8 @@ def _positions(role, n, kind, rnd):
             if abs(x) < 0.9:
                 x = 0.9 if x >= 0 else -0.9
                 x += 0.35 * (1 if col % 2 else -1)
-            pts.append([round(x, 2), round(sy + 1.7 + row * 1.1, 2)])
+            back = 3.4 if role in ("sailor", "naval") and D >= 20 else 0.0      # a guard of honour on a big deck/jetty stands well back from the lens
+            pts.append([round(x, 2), round(sy + 1.7 + back + row * 1.1, 2)])
         return pts
     if role == "thief":                     # scattered across the field, they run through
         for k in range(n):
@@ -155,7 +189,7 @@ def _positions(role, n, kind, rnd):
         tries += 1
         side = -1 if len(pts) % 2 else 1
         x = side * rnd.uniform(1.35, xmax)
-        y = sy + rnd.uniform(0.9, min(3.2, D / 2))
+        y = sy + rnd.uniform(0.9, min(3.2, D / 2)) + (2.2 if role == "gent" else 1.2 if role == "prince" else 0.0)   # 1910 extras stand back from the lens
         if all((x - q[0]) ** 2 + (y - q[1]) ** 2 > 0.55 ** 2 for q in pts):
             pts.append([round(x, 2), round(y, 2)])
     return pts

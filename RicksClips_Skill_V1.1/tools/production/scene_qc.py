@@ -33,9 +33,12 @@ WALL_OR_CEILING = {"sign", "poster", "wall_shelf", "pendant_lamp", "chandelier",
 FLOOR_WITH_TOP = {"side_table", "table", "counter", "desk", "map_table", "lab_bench", "stall"}   # their z is the height of the top
 SUPPORTS = {"side_table", "table", "counter", "desk", "shelf", "lab_bench", "stall", "map_table", "bench", "cupboard", "crate", "barrel", "trough", "wall_shelf"}
 # built-in dressing of sets that build their own world (counted as objects; read from place_kit.js)
-BUILTIN = {"battlefield": 14, "camp": 12, "snowfield": 8, "tent": 9, "sky": 6, "gunner": 6, "airfield": 10, "warroom": 6,
+BUILTIN = {"telegraph": 30, "carriage": 20, "anchorage": 20, "engine": 30, "deck": 40, "harbour": 30, "cabin": 14, "costumier": 30, "wireless": 22, "press": 18, "battlefield": 14, "camp": 12, "snowfield": 8, "tent": 9, "sky": 6, "gunner": 6, "airfield": 10, "warroom": 6,
            "palace": 6, "prison": 5, "ward": 4, "graveyard": 4, "village": 3, "street": 4, "hospital": 4}
-BUILTIN_ANIM = {"battlefield": 4, "camp": 3, "snowfield": 2, "sky": 3, "gunner": 2, "airfield": 1}
+# layers the set code itself builds across the stage (era1910.js): the anchorage's pinnace runs from under the lens to 7 m out
+# (gunwale, thwarts, crew = FG/MG); the carriage's seat bays and tables repeat every 1.6 m down the compartment
+BUILTIN_LAYERS = {"anchorage": ("FG", "MG"), "carriage": ("FG", "MG"), "engine": ("FG", "MG"), "telegraph": ("MG",)}
+BUILTIN_ANIM = {"telegraph": 3, "carriage": 3, "anchorage": 3, "engine": 3, "deck": 2, "harbour": 3, "wireless": 1, "press": 3, "battlefield": 4, "camp": 3, "snowfield": 2, "sky": 3, "gunner": 2, "airfield": 1}
 # first year each object kind could appear in a story (ERA check); None = timeless
 INVENTED = {"telephone": 1876, "switchboard": 1878, "radio": 1920, "bomber": 1915, "control_tower": 1920, "hangar": 1910,
             "runway_lights": 1930, "windsock": 1910, "fuel_drums": 1900, "searchlight": 1880, "tin_cans": 1810, "can_bayonet": 1810,
@@ -160,7 +163,7 @@ def run(ep, stills=False, script_text=""):
         dens[nm] = cnt
         ys = [f["at"][1] for f in F if "at" in f]
         lay = {"FG": any(y < 0.6 for y in ys), "MG": any(0.6 <= y <= 2.6 for y in ys), "BG": any(y > 2.6 for y in ys) or kind in BUILTIN}
-        miss = [k for k, v in lay.items() if not v]
+        miss = [k for k, v in lay.items() if not v and k not in BUILTIN_LAYERS.get(kind, ())]
         if miss:
             layer_miss.append("%s(%s): no %s" % (nm, kind, "/".join(miss)))
         sup = [f for f in F if f.get("kind") in SUPPORTS]

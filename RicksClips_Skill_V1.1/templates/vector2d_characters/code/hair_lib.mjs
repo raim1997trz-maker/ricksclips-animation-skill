@@ -461,10 +461,11 @@ export const HATS = {
       ...[-2, -1, 0, 1, 2].map(k => L(`M${f(k * w * .4)},${f(y - 22)} L${f(k * w * .38)},${f(top + 8)}`, 2.2, '#c49a3e'))]; },
 
   // head coverings by culture (v3): cover the hair, so only what shows at the face edge is drawn
-  turban: Pp => { const y = Pp.brimY + 10, w = Pp.widthAt(y) + 16, top = Pp.crownY - 86, c = '#e08a2e', d = shade(c, .76);   // Sikh dastar / Rajasthan pagri: wrapped layers, a peak at the front
+  turban: Pp => { const y = Pp.brimY + 10, w = Pp.widthAt(y) + 16, top = Pp.crownY - 86, c = Pp.wearCol || '#e08a2e', d = shade(c, .76);   // 2026-12: wearCol re-colours it (the Dreadnought 'princes' wear white)   // Sikh dastar / Rajasthan pagri: wrapped layers, a peak at the front
     const dome = P(`M${f(-w)},${f(y)} C${f(-w - 8)},${f(top - 10)} ${f(w + 8)},${f(top - 10)} ${f(w)},${f(y)} Q0,${f(y + 12)} ${f(-w)},${f(y)} Z`, c, 7.5);
     const folds = Pp.view === 'back' ? [1, 2, 3].map(k => L(`M${f(-w + 6)},${f(y - k * 18)} Q0,${f(y - k * 18 + 10)} ${f(w - 6)},${f(y - k * 18)}`, 3.2, d)) : Pp.view === 'side' ? [1, 2, 3].map(k => L(`M${f(-w + 6)},${f(y - k * 20 + 8)} Q${f(10)},${f(y - k * 24)} ${f(w - 4)},${f(y - k * 12 - 10)}`, 3.2, d)) : [1, 2, 3].map(k => L(`M${f(-w + 6)},${f(y - k * 16)} L0,${f(y - k * 16 - 26)} L${f(w - 6)},${f(y - k * 16)}`, 3.2, d));
-    return [dome, ...folds, brush(-w * .62, y - 30, -w * .6, y - 70, -w * .3, y - 96, 6, { col: tint(c, .35) })]; },
+    const jewel = Pp.wearCol && Pp.view !== 'back' ? `<circle cx="${f(Pp.view === 'side' ? w * .55 : 0)}" cy="${f(y - 34)}" r="11" fill="#c23d33" stroke="#2a1a12" stroke-width="4"/><circle cx="${f(Pp.view === 'side' ? w * .55 : 0)}" cy="${f(y - 34)}" r="16" fill="none" stroke="#d8a93a" stroke-width="5"/>` : '';
+    return [dome, ...folds, brush(-w * .62, y - 30, -w * .6, y - 70, -w * .3, y - 96, 6, { col: tint(c, .35) }), jewel]; },
   hijab: Pp => { const c = '#3f7f8c', d = shade(c, .75), lt = tint(c, .3);   // covers the hair and neck; the face stays open
     if (Pp.view === 'back') return [P('M-112,-20 C-120,-150 120,-150 112,-20 C116,60 100,140 0,160 C-100,140 -116,60 -112,-20 Z', c, 7.5), L('M-60,40 Q0,70 60,40', 3.2, d), brush(-80, -60, -70, -110, -30, -126, 7, { col: lt })];
     if (Pp.view === 'side') return [P('M60,-76 C40,-150 -120,-140 -116,-20 C-114,70 -60,150 20,150 C60,140 70,120 64,100 C30,96 0,70 -6,40 C-10,0 20,-40 60,-60 Z', c, 7.5), L('M-80,20 Q-50,90 10,120', 3.2, d), brush(-60, -100, -20, -128, 30, -110, 7, { col: lt })];

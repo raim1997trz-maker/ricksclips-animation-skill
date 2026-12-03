@@ -1,0 +1,714 @@
+{
+ "episode": "dreadnought",
+ "duration_s": 60.0,
+ "shots": 27,
+ "era": 1910,
+ "gates": [
+  {
+   "group": "world",
+   "name": "distinct visual zones (place kind x light)",
+   "value": 11,
+   "status": "WARN",
+   "target": "5-7 per 60 s [brief]; references 5-8 places",
+   "fix": "split a long place into zones (other side of the room, outside the door, from above)"
+  },
+  {
+   "group": "camera",
+   "name": "median composition length, s",
+   "value": 2.07,
+   "status": "PASS",
+   "target": "2-4 s [brief]; refs 2.2-3.7 boundaries/10 s",
+   "fix": ""
+  },
+  {
+   "group": "camera",
+   "name": "compositions held longer than 6 s",
+   "value": 0,
+   "status": "PASS",
+   "target": "0",
+   "fix": ""
+  },
+  {
+   "group": "camera",
+   "name": "distinct shot classes",
+   "value": "5: establishing, insert, low-angle, medium, wide",
+   "status": "WARN",
+   "target": ">= 6 of establishing, aerial, wide, medium, close, insert, low/high angle, OTS, POV",
+   "fix": "the Cinematographer adds aerial, low/high angle, OTS and POV"
+  },
+  {
+   "group": "camera",
+   "name": "distinct camera moves",
+   "value": "5: crane down, crane up, dolly in, orbit, tracking",
+   "status": "PASS",
+   "target": ">= 5 of dolly in/out, tracking, orbit, crane, pan/tilt, static",
+   "fix": ""
+  },
+  {
+   "group": "camera",
+   "name": "repeated compositions (same set, camera within 0.6 m, same direction)",
+   "value": 0,
+   "status": "PASS",
+   "target": "0",
+   "fix": ""
+  },
+  {
+   "group": "camera",
+   "name": "same shot class on the same subject in a row",
+   "value": 1,
+   "status": "PASS",
+   "target": "<= 2",
+   "fix": ""
+  },
+  {
+   "group": "story",
+   "name": "character-dominant time (medium/close on a character), %",
+   "value": 28,
+   "status": "PASS",
+   "target": "<= 45 [brief: the world tells the story]",
+   "fix": ""
+  },
+  {
+   "group": "camera",
+   "name": "character shots with the face dead centre, %",
+   "value": 18,
+   "status": "PASS",
+   "target": "<= 60: use thirds, let the place share the frame",
+   "fix": ""
+  },
+  {
+   "group": "world",
+   "name": "places with fewer than 12 dressed objects",
+   "value": "0 of 13 {}",
+   "status": "PASS",
+   "target": ">= 12 per place",
+   "fix": ""
+  },
+  {
+   "group": "world",
+   "name": "places missing a foreground, middle or background layer",
+   "value": 0,
+   "status": "PASS",
+   "target": "0",
+   "fix": ""
+  },
+  {
+   "group": "world",
+   "name": "floating props",
+   "value": 0,
+   "status": "PASS",
+   "target": "0",
+   "fix": ""
+  },
+  {
+   "group": "world",
+   "name": "objects from after the story's era (1910)",
+   "value": 0,
+   "status": "PASS",
+   "target": "0",
+   "fix": ""
+  },
+  {
+   "group": "world",
+   "name": "places with fewer than 2 animated environment elements",
+   "value": "0 of 13",
+   "status": "PASS",
+   "target": ">= 2 per place (dust, smoke, flames, leaves, cloth, clouds...)",
+   "fix": ""
+  },
+  {
+   "group": "world",
+   "name": "light designs shared by different locations",
+   "value": 0,
+   "status": "PASS",
+   "target": "0: every location has its own key, fill, rim and atmosphere",
+   "fix": ""
+  },
+  {
+   "group": "story",
+   "name": "lines where the speaker walks, handles a prop or acts physically, %",
+   "value": 80,
+   "status": "PASS",
+   "target": ">= 50",
+   "fix": ""
+  }
+ ],
+ "shot_table": [
+  {
+   "i": 0,
+   "f0": 0,
+   "f1": 54,
+   "t0": 0.0,
+   "t1": 1.83,
+   "dur": 1.83,
+   "take": "t1",
+   "station": 0,
+   "place": "p1",
+   "subject": "dreadnought",
+   "framing": "P",
+   "shows": [
+    "hero",
+    "dreadnought"
+   ],
+   "cut_in": true,
+   "cls": "establishing",
+   "move": "crane down"
+  },
+  {
+   "i": 1,
+   "f0": 55,
+   "f1": 150,
+   "t0": 1.83,
+   "t1": 5.03,
+   "dur": 3.2,
+   "take": "t1",
+   "station": 1,
+   "place": "p1",
+   "subject": "hero",
+   "framing": "W",
+   "shows": [
+    "hero",
+    "dreadnought"
+   ],
+   "cut_in": false,
+   "cls": "wide",
+   "move": "orbit"
+  },
+  {
+   "i": 2,
+   "f0": 151,
+   "f1": 202,
+   "t0": 5.03,
+   "t1": 6.77,
+   "dur": 1.73,
+   "take": "t1",
+   "station": 2,
+   "place": "p1",
+   "subject": "hero",
+   "framing": "M",
+   "shows": [
+    "hero",
+    "dreadnought"
+   ],
+   "cut_in": false,
+   "cls": "low-angle medium",
+   "move": "tracking"
+  },
+  {
+   "i": 3,
+   "f0": 203,
+   "f1": 243,
+   "t0": 6.77,
+   "t1": 8.13,
+   "dur": 1.37,
+   "take": "t2",
+   "station": 0,
+   "place": "p2",
+   "subject": "sign_p2",
+   "framing": "O",
+   "shows": [
+    "sign_p2"
+   ],
+   "cut_in": true,
+   "cls": "insert",
+   "move": "crane down"
+  },
+  {
+   "i": 4,
+   "f0": 244,
+   "f1": 339,
+   "t0": 8.13,
+   "t1": 11.33,
+   "dur": 3.2,
+   "take": "t2",
+   "station": 1,
+   "place": "p2",
+   "subject": "hero",
+   "framing": "M",
+   "shows": [
+    "hero",
+    "street",
+    "sign_p2"
+   ],
+   "cut_in": false,
+   "cls": "medium",
+   "move": "orbit"
+  },
+  {
+   "i": 5,
+   "f0": 340,
+   "f1": 381,
+   "t0": 11.33,
+   "t1": 12.73,
+   "dur": 1.4,
+   "take": "t2",
+   "station": 2,
+   "place": "p2",
+   "subject": "hero",
+   "framing": "W",
+   "shows": [
+    "hero",
+    "street",
+    "sign_p2"
+   ],
+   "cut_in": false,
+   "cls": "wide",
+   "move": "tracking"
+  },
+  {
+   "i": 6,
+   "f0": 382,
+   "f1": 441,
+   "t0": 12.73,
+   "t1": 14.73,
+   "dur": 2.0,
+   "take": "t3",
+   "station": 0,
+   "place": "p3",
+   "subject": "morse_key",
+   "framing": "P",
+   "shows": [
+    "hero",
+    "morse_key"
+   ],
+   "cut_in": true,
+   "cls": "establishing",
+   "move": "crane down"
+  },
+  {
+   "i": 7,
+   "f0": 442,
+   "f1": 532,
+   "t0": 14.73,
+   "t1": 17.77,
+   "dur": 3.03,
+   "take": "t3",
+   "station": 1,
+   "place": "p3",
+   "subject": "hero",
+   "framing": "W",
+   "shows": [
+    "hero",
+    "morse_key"
+   ],
+   "cut_in": false,
+   "cls": "wide",
+   "move": "orbit"
+  },
+  {
+   "i": 8,
+   "f0": 533,
+   "f1": 577,
+   "t0": 17.77,
+   "t1": 19.27,
+   "dur": 1.5,
+   "take": "t3",
+   "station": 2,
+   "place": "p3",
+   "subject": "hero",
+   "framing": "M",
+   "shows": [
+    "hero",
+    "morse_key"
+   ],
+   "cut_in": false,
+   "cls": "medium",
+   "move": "tracking"
+  },
+  {
+   "i": 9,
+   "f0": 578,
+   "f1": 641,
+   "t0": 19.27,
+   "t1": 21.4,
+   "dur": 2.13,
+   "take": "t4",
+   "station": 0,
+   "place": "p4",
+   "subject": "mirror",
+   "framing": "P",
+   "shows": [
+    "partner",
+    "fifth",
+    "mirror"
+   ],
+   "cut_in": true,
+   "cls": "establishing",
+   "move": "tracking"
+  },
+  {
+   "i": 10,
+   "f0": 642,
+   "f1": 746,
+   "t0": 21.4,
+   "t1": 24.9,
+   "dur": 3.5,
+   "take": "t4",
+   "station": 1,
+   "place": "p4",
+   "subject": "partner",
+   "framing": "W",
+   "shows": [
+    "partner",
+    "fifth",
+    "mirror"
+   ],
+   "cut_in": false,
+   "cls": "wide",
+   "move": "tracking"
+  },
+  {
+   "i": 11,
+   "f0": 747,
+   "f1": 820,
+   "t0": 24.9,
+   "t1": 27.37,
+   "dur": 2.47,
+   "take": "t4",
+   "station": 2,
+   "place": "p4",
+   "subject": "fifth",
+   "framing": "M",
+   "shows": [
+    "partner",
+    "fifth",
+    "mirror"
+   ],
+   "cut_in": false,
+   "cls": "medium",
+   "move": "tracking"
+  },
+  {
+   "i": 12,
+   "f0": 821,
+   "f1": 860,
+   "t0": 27.37,
+   "t1": 28.7,
+   "dur": 1.33,
+   "take": "t5",
+   "station": 0,
+   "place": "p5",
+   "subject": "sign_p5",
+   "framing": "O",
+   "shows": [
+    "sign_p5"
+   ],
+   "cut_in": true,
+   "cls": "insert",
+   "move": "crane down"
+  },
+  {
+   "i": 13,
+   "f0": 861,
+   "f1": 941,
+   "t0": 28.7,
+   "t1": 31.4,
+   "dur": 2.7,
+   "take": "t5",
+   "station": 1,
+   "place": "p5",
+   "subject": "hero",
+   "framing": "M",
+   "shows": [
+    "hero",
+    "clock",
+    "sign_p5"
+   ],
+   "cut_in": false,
+   "cls": "medium",
+   "move": "tracking"
+  },
+  {
+   "i": 14,
+   "f0": 942,
+   "f1": 1002,
+   "t0": 31.4,
+   "t1": 33.43,
+   "dur": 2.03,
+   "take": "t6",
+   "station": 0,
+   "place": "p6",
+   "subject": "window",
+   "framing": "P",
+   "shows": [
+    "partner",
+    "window"
+   ],
+   "cut_in": true,
+   "cls": "establishing",
+   "move": "dolly in"
+  },
+  {
+   "i": 15,
+   "f0": 1003,
+   "f1": 1084,
+   "t0": 33.43,
+   "t1": 36.17,
+   "dur": 2.73,
+   "take": "t7",
+   "station": 0,
+   "place": "p7",
+   "subject": "launch",
+   "framing": "P",
+   "shows": [
+    "other",
+    "launch"
+   ],
+   "cut_in": true,
+   "cls": "establishing",
+   "move": "tracking"
+  },
+  {
+   "i": 16,
+   "f0": 1085,
+   "f1": 1144,
+   "t0": 36.17,
+   "t1": 38.17,
+   "dur": 2.0,
+   "take": "t8",
+   "station": 0,
+   "place": "p8",
+   "subject": "turret",
+   "framing": "P",
+   "shows": [
+    "partner",
+    "fourth",
+    "turret"
+   ],
+   "cut_in": true,
+   "cls": "establishing",
+   "move": "crane down"
+  },
+  {
+   "i": 17,
+   "f0": 1145,
+   "f1": 1180,
+   "t0": 38.17,
+   "t1": 39.37,
+   "dur": 1.2,
+   "take": "t8",
+   "station": 1,
+   "place": "p8",
+   "subject": "fourth",
+   "framing": "W",
+   "shows": [
+    "partner",
+    "fourth",
+    "turret"
+   ],
+   "cut_in": false,
+   "cls": "wide",
+   "move": "crane up"
+  },
+  {
+   "i": 18,
+   "f0": 1181,
+   "f1": 1245,
+   "t0": 39.37,
+   "t1": 41.53,
+   "dur": 2.17,
+   "take": "t8",
+   "station": 2,
+   "place": "p8",
+   "subject": "turret",
+   "framing": "P",
+   "shows": [
+    "partner",
+    "fourth",
+    "turret"
+   ],
+   "cut_in": false,
+   "cls": "establishing",
+   "move": "dolly in"
+  },
+  {
+   "i": 19,
+   "f0": 1246,
+   "f1": 1305,
+   "t0": 41.53,
+   "t1": 43.53,
+   "dur": 2.0,
+   "take": "t9",
+   "station": 0,
+   "place": "p9",
+   "subject": "wheel",
+   "framing": "P",
+   "shows": [
+    "fourth",
+    "wheel"
+   ],
+   "cut_in": true,
+   "cls": "establishing",
+   "move": "dolly in"
+  },
+  {
+   "i": 20,
+   "f0": 1306,
+   "f1": 1401,
+   "t0": 43.53,
+   "t1": 46.73,
+   "dur": 3.2,
+   "take": "t9",
+   "station": 1,
+   "place": "p9",
+   "subject": "fourth",
+   "framing": "M",
+   "shows": [
+    "fourth",
+    "wheel"
+   ],
+   "cut_in": false,
+   "cls": "medium",
+   "move": "tracking"
+  },
+  {
+   "i": 21,
+   "f0": 1402,
+   "f1": 1468,
+   "t0": 46.73,
+   "t1": 48.97,
+   "dur": 2.23,
+   "take": "t10",
+   "station": 0,
+   "place": "p10",
+   "subject": "turret",
+   "framing": "P",
+   "shows": [
+    "partner",
+    "turret",
+    "bread"
+   ],
+   "cut_in": true,
+   "cls": "establishing",
+   "move": "crane down"
+  },
+  {
+   "i": 22,
+   "f0": 1469,
+   "f1": 1530,
+   "t0": 48.97,
+   "t1": 51.03,
+   "dur": 2.07,
+   "take": "t10",
+   "station": 1,
+   "place": "p10",
+   "subject": "partner",
+   "framing": "M",
+   "shows": [
+    "partner"
+   ],
+   "cut_in": false,
+   "cls": "medium",
+   "move": "dolly in"
+  },
+  {
+   "i": 23,
+   "f0": 1531,
+   "f1": 1577,
+   "t0": 51.03,
+   "t1": 52.6,
+   "dur": 1.57,
+   "take": "t11",
+   "station": 0,
+   "place": "p11",
+   "subject": "sign_p11",
+   "framing": "O",
+   "shows": [
+    "sign_p11"
+   ],
+   "cut_in": true,
+   "cls": "insert",
+   "move": "tracking"
+  },
+  {
+   "i": 24,
+   "f0": 1578,
+   "f1": 1660,
+   "t0": 52.6,
+   "t1": 55.37,
+   "dur": 2.77,
+   "take": "t12",
+   "station": 0,
+   "place": "p12",
+   "subject": "street",
+   "framing": "P",
+   "shows": [
+    "hero",
+    "street"
+   ],
+   "cut_in": true,
+   "cls": "establishing",
+   "move": "tracking"
+  },
+  {
+   "i": 25,
+   "f0": 1661,
+   "f1": 1720,
+   "t0": 55.37,
+   "t1": 57.37,
+   "dur": 2.0,
+   "take": "t13",
+   "station": 0,
+   "place": "p13",
+   "subject": "turret",
+   "framing": "P",
+   "shows": [
+    "other",
+    "turret"
+   ],
+   "cut_in": true,
+   "cls": "establishing",
+   "move": "crane down"
+  },
+  {
+   "i": 26,
+   "f0": 1721,
+   "f1": 1799,
+   "t0": 57.37,
+   "t1": 60.0,
+   "dur": 2.63,
+   "take": "t13",
+   "station": 1,
+   "place": "p13",
+   "subject": "other",
+   "framing": "W",
+   "shows": [
+    "other",
+    "turret"
+   ],
+   "cut_in": false,
+   "cls": "wide",
+   "move": "dolly in"
+  }
+ ],
+ "density": {
+  "p1": 20,
+  "p2": 21,
+  "p3": 37,
+  "p4": 39,
+  "p5": 12,
+  "p6": 25,
+  "p7": 36,
+  "p8": 44,
+  "p9": 37,
+  "p10": 44,
+  "p11": 29,
+  "p12": 21,
+  "p13": 44
+ },
+ "animated": {
+  "p1": 5,
+  "p2": 4,
+  "p3": 4,
+  "p4": 3,
+  "p5": 2,
+  "p6": 4,
+  "p7": 10,
+  "p8": 8,
+  "p9": 5,
+  "p10": 8,
+  "p11": 7,
+  "p12": 4,
+  "p13": 8
+ }
+}

@@ -25,11 +25,22 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))     # RicksClips_Skill_V1.1
 KIT = os.path.join(ROOT, "templates", "threejs_film")
 FPS = 30
+QUOTE_ENDS = []     # end times (s) of the characters' quoted words, filled by build_film
 HEADS_TALL = 2.8
 HEAD_ASPECT = 0.95
 
 # --------------------------------------------------------------------------- lexicons
 PLACE_WORDS = [
+    (("telegraph office", "telegraph", "post office", "wired", "telegram"), "telegraph", "warm"),
+    (("railway carriage", "train took", "compartment", "carriage"), "carriage", "warm"),
+    (("anchored off", "anchorage", "lay at anchor", "the fleet lay"), "anchorage", "cool"),
+    (("engine room", "stokehold", "boiler room"), "engine", "earth"),
+    (("quarterdeck", "deck", "aboard", "battleship", "guard of honour"), "deck", "cool"),
+    (("harbour", "harbor", "jetty", "quay", "launch", "weymouth", "the bay"), "harbour", "cool"),
+    (("admiral's cabin", "cabin", "wardroom"), "cabin", "warm"),
+    (("costumier", "costume shop", "dressing room", "wardrobe"), "costumier", "royal"),
+    (("wireless", "radio room", "torpedo", "below deck"), "wireless", "cool"),
+    (("printing press", "press hall", "newspaper", "printing"), "press", "earth"),
     (("battlefield", "battle field", "battery", "front line"), "battlefield", "earth"),
     (("snowfield", "snow field", "winter march", "the snow", "retreat"), "snowfield", "cool"),
     (("army camp", "camp", "bivouac"), "camp", "earth"),
@@ -78,6 +89,11 @@ CAST_WORDS = [
 
 # When a script writes `00:04 [রাফি]: ...`, the label is a stronger casting clue than the words.
 SPEAKER_RULES = [
+    (("prankster", "cole"), "form:standard", 1.80),        # 1910 Dreadnought hoax: tall Cole in a frock coat and top hat
+    (("interpreter", "adrian"), "form:noodle", 1.92),       # Adrian Stephen, a head taller than everyone
+    (("virginia",), "form:lady", 1.64),
+    (("admiral",), "form:elder", 1.72),
+    (("prince", "buxton"), "form:dad", 1.74),
     (("napoleon",), "form:standard", 1.52),          # Rick plays the emperor short
     (("চাচা", "কাকা", "মামা", "uncle", "boss", "মালিক", "owner", "সাহেব"), "form:dad", 1.70),
     (("মা", "মায়ের", "mother", "mom", "আম্মা"), "form:lady", 1.60),
@@ -516,11 +532,11 @@ def build_cast(rows, size=3):
 
 
 # --------------------------------------------------------------------------- sets (data)
-SIZES = {"battlefield": [28, 26], "camp": [26, 24], "snowfield": [28, 26], "tent": [9, 7], "sky": [40, 40], "gunner": [4, 12], "airfield": [28, 26], "warroom": [11, 8], "palace": [14, 11], "prison": [7, 6], "village": [24, 22], "street": [22, 22], "field": [24, 22], "station": [16, 20], "market": [14, 10], "hospital": [22, 24], "graveyard": [26, 24],
+SIZES = {"deck": [22, 30], "harbour": [24, 30], "telegraph": [11, 9], "carriage": [3.2, 9], "anchorage": [24, 30], "engine": [7, 14], "cabin": [9, 7], "costumier": [10, 7], "wireless": [9, 7], "press": [12, 7], "battlefield": [28, 26], "camp": [26, 24], "snowfield": [28, 26], "tent": [9, 7], "sky": [40, 40], "gunner": [4, 12], "airfield": [28, 26], "warroom": [11, 8], "palace": [14, 11], "prison": [7, 6], "village": [24, 22], "street": [22, 22], "field": [24, 22], "station": [16, 20], "market": [14, 10], "hospital": [22, 24], "graveyard": [26, 24],
          "ward": [13, 9], "hall": [12, 10]}
-OUTDOOR = ("street", "field", "station", "market", "hospital", "graveyard", "village", "airfield", "battlefield", "camp", "snowfield")
+OUTDOOR = ("street", "field", "station", "market", "hospital", "graveyard", "village", "airfield", "battlefield", "camp", "snowfield", "deck", "harbour", "anchorage")
 SET_KINDS = ("room", "shop", "office", "kitchen", "class", "lab", "street", "market", "field", "station",
-             "ward", "morgue", "hall", "hospital", "graveyard", "palace", "prison", "village", "airfield", "warroom", "sky", "gunner", "battlefield", "camp", "snowfield", "tent")
+             "ward", "morgue", "hall", "hospital", "graveyard", "palace", "prison", "village", "airfield", "warroom", "sky", "gunner", "battlefield", "camp", "snowfield", "tent", "deck", "harbour", "cabin", "costumier", "wireless", "press", "telegraph", "carriage", "anchorage", "engine")
 
 
 def clear_stage(furniture, kind):
@@ -608,13 +624,19 @@ def layout_for(kind, palette, seed, variant=0):
         door = "none"
     elif kind == "graveyard":
         F = []
+    elif kind in ("deck", "harbour", "costumier", "wireless", "press", "telegraph", "carriage", "anchorage", "engine"):   # 1910 naval/Edwardian sets: built by the set itself
+        F = []
+        door = "none"
+    elif kind == "cabin":      # the admiral's desk with a chair behind it; the panelling and portholes are built by the set
+        F = [dict(kind="desk", at=[0.6, 2.85], rot=0), dict(kind="chair", at=[0.6, 3.3], rot=0), dict(kind="cupboard", at=[-3.2, 2.75], rot=0)]
+        door = "left"
     if variant:                                    # a second view of the same place: fewer, differently placed props
         F = F[1:] if len(F) > 2 else F
         for i, f in enumerate(F):
             f["at"] = [f["at"][0] * 0.8, f["at"][1] + 0.1 * (i % 2)]
     if kind in ("room", "office", "kitchen", "class", "shop", "lab", "hall"):
         F.append(dict(kind="rug", at=[0.0, -0.30]))          # something under the camera's feet in a wide shot
-    if kind not in ("ward", "hall", "palace", "warroom", "airfield", "sky", "gunner", "battlefield", "camp", "snowfield", "tent"):
+    if kind not in ("ward", "hall", "palace", "warroom", "airfield", "sky", "gunner", "battlefield", "camp", "snowfield", "tent", "deck", "harbour", "costumier", "wireless", "press", "telegraph", "carriage", "anchorage", "engine"):
         F = clear_stage(F, kind)
     layout = {"kind": kind, "palette": palette, "size": [W, D], "door": door,
               "furniture": F, "seed": seed, "goods": "fruit" if kind == "market" else "jars"}
@@ -622,6 +644,8 @@ def layout_for(kind, palette, seed, variant=0):
 
 
 FEATURES = {
+    "telegraph": ("morse_key", "morse key"), "carriage": ("window", "window"), "anchorage": ("dreadnought", "dreadnought"), "engine": ("wheel", "wheel"),
+    "deck": ("turret", "turret"), "harbour": ("launch", "launch"), "cabin": ("portholes", "portholes"), "costumier": ("mirror", "mirror"), "wireless": ("transmitter", "transmitter"), "press": ("press", "press"),
     "room": ("window", "back"), "shop": ("counter", "counter"), "market": ("stall", "stall"),
     "office": ("desk", "desk"), "kitchen": ("stove", "stove"), "lab": ("machine", "machine"), "class": ("board", "board"),
     "street": ("street", "street"), "field": ("field", "field"), "station": ("clock", "clock"),
@@ -686,6 +710,26 @@ def feature_point(kind, layout):
         return [-0.8, 2.6, 1.40, "cell"]
     if kind == "village":
         return [3.2, 3.4, 0.60, "village"]
+    if kind == "deck":
+        return [-2.0, 6.0, 2.0, "turret"]      # between the wing turrets (era1910 deck): P turret on the left of frame, guns, fore funnel and tripod ahead     # aimed at head height: the guns loom above, the guard of honour stays out of the caption band
+    if kind == "harbour":
+        return [5.6, 3.2, 0.60, "launch"]
+    if kind == "telegraph":
+        return [0.8, 2.2, 1.1, "morse_key"]
+    if kind == "carriage":
+        return [1.2, 1.5, 1.3, "window"]
+    if kind == "anchorage":
+        return [-1.0, 9.0, 2.6, "dreadnought"]   # a point on the line to the ship (72 m out): the camera stays by the boat, the ship fills the back
+    if kind == "engine":
+        return [-0.8, 2.6, 1.25, "wheel"]
+    if kind == "cabin":
+        return [2.5, 3.0, 1.75, "portholes"]
+    if kind == "costumier":
+        return [2.6, 2.5, 1.30, "mirror"]
+    if kind == "wireless":
+        return [-0.8, 2.6, 1.25, "transmitter"]
+    if kind == "press":
+        return [0.0, 0.3, 1.30, "press"]
     return [0.0, 2.6, 1.20, "table"]
 
 
@@ -744,7 +788,7 @@ def build_story_places(rows, cast=None):
 
 
 PALETTE_CYCLE = ["warm", "cool", "earth", "royal", "night"]
-LIGHT_CYCLE = {"lab": ["lab", "night", "lab"], "room": ["interior", "evening", "night"], "office": ["evening", "interior", "golden"],
+LIGHT_CYCLE = {"telegraph": ["interior", "interior", "evening"], "carriage": ["day", "golden", "day"], "anchorage": ["golden", "day", "golden"], "engine": ["interior", "interior", "night"], "deck": ["day", "day", "golden"], "harbour": ["day", "golden", "day"], "cabin": ["interior", "interior", "evening"], "costumier": ["interior", "evening", "interior"], "wireless": ["interior", "interior", "night"], "press": ["night", "interior", "night"], "lab": ["lab", "night", "lab"], "room": ["interior", "evening", "night"], "office": ["evening", "interior", "golden"],
                "class": ["interior", "golden", "evening"], "kitchen": ["interior", "evening", "morning"], "shop": ["interior", "golden", "evening"],
                "street": ["morning", "golden", "night", "day"], "field": ["day", "golden", "night", "morning"],
                "station": ["golden", "day", "night"], "market": ["day", "golden", "morning"],
@@ -806,7 +850,7 @@ def build_beat_places(rows, seq, cast=None, per=2, cap=16):
 
 
 HOSPITAL_WORDS = ("ward", "hospital", "mothers", "patient", "nurse", "clinic", "হাসপাতাল")
-INDOOR = ("tent", "room", "shop", "office", "kitchen", "class", "lab", "ward", "morgue", "hall", "palace", "prison", "warroom", "gunner")
+INDOOR = ("tent", "room", "shop", "office", "kitchen", "class", "lab", "ward", "morgue", "hall", "palace", "prison", "warroom", "gunner", "cabin", "costumier", "wireless", "press", "telegraph", "carriage", "engine")
 DRESS = {   # what makes a room read at first sight (Rick's sets are dense): extra makers per kind, beyond layout_for's furniture
     "lab": [("tiles", [0, 1.6], {"a": "#d9e2e6", "b": "#3a4a5a"}), ("pipes", [0, 3.2], {}), ("wall_shelf", [2.6, 3.17], {"z": 1.55}),
             ("pendant_lamp", [0.6, 1.6], {"color": "#d6ecff", "shade": "#2f3a46"}), ("pendant_lamp", [-2.4, 2.4], {"color": "#d6ecff"}), ("poster", [-0.9, 3.29], {"color": "#3e7fd2"})],
@@ -965,7 +1009,7 @@ def cam_for(framing, subject, height, feature=None, deep=False, side=None, ang=0
 
 
 NO_CAST_KINDS = ("sky",)   # 2026-12: places where nobody stands on stage
-STAGE_Y = {"battlefield": 1.10, "camp": 1.10, "snowfield": 1.10, "sky": 2.4, "gunner": 0.9, "airfield": 1.10, "village": 1.10, "street": 1.30, "field": 1.10, "market": 1.15, "station": 1.10, "hospital": 1.30, "graveyard": 1.10}
+STAGE_Y = {"deck": 1.20, "harbour": 1.20, "anchorage": 0.9, "telegraph": 1.20, "carriage": 0.9, "engine": 1.20, "battlefield": 1.10, "camp": 1.10, "snowfield": 1.10, "sky": 2.4, "gunner": 0.9, "airfield": 1.10, "village": 1.10, "street": 1.30, "field": 1.10, "market": 1.15, "station": 1.10, "hospital": 1.30, "graveyard": 1.10}
 SLOTS = {"hero": [0.00, 0.65], "partner": [-1.55, 1.30], "other": [1.55, 1.30], "fourth": [-1.9, 1.0], "fifth": [1.9, 1.0]}
 
 
@@ -981,6 +1025,8 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
         a, b = wi, min(n_words - 1, wi + k - 1)
         spans.append((a, b)); wi = b + 1
     end_f = int(math.ceil((words[-1]["e"] + 0.7) * FPS))
+    if os.environ.get("FILM_LENGTH_S"):                 # a brief that fixes the running time (e.g. exactly 60 s): hold the last shot to it
+        end_f = max(end_f, int(round(float(os.environ["FILM_LENGTH_S"]) * FPS)))
     mouthy = {}
 
     # ---- takes: one per run of the same place (i keeps the sentence's index)
@@ -1137,6 +1183,7 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
             stations[:] = keep
             q = {"at": {"s": tq}, "pos": qpos, "aim": qaim, "lens": 30, "subject": who, "framing": "M",
                  "shows": [who], "hold": 0.5, "travel": 0.9, "_quote": True, "_qend": q_end}
+            QUOTE_ENDS.append(q_end)            # 2026-12: no pass-through transition may eat a character's punchline
             meta[id(q)] = (stage[who], H, p, who)
             stations.append(q); stations.sort(key=_station_time)
 
@@ -1431,6 +1478,8 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
         st0 = t["stations"][0]
         prev = takes_out[k - 1]["stations"][-1]
         tc = _station_time(st0)
+        if any(qe is not None and -0.2 <= tc - qe <= 0.8 for qe in QUOTE_ENDS):
+            last = "cut"; continue                     # a hard cut right after a quote: the punchline lands, then the picture changes (no smear, no black)
         if st0["framing"] in ("O", "P") and last != "push":
             kind = "push"
         elif prev["framing"] in ("M", "C") and prev.get("subject") in cast and last != "pupil":
@@ -1520,11 +1569,19 @@ def align_transitions(ep, film):
     cam = json.load(open(cb, encoding="utf-8"))["frames"]
     cuts = [c["f"] for a_, c in zip(cam, cam[1:]) if c["take"] != a_["take"]]
     fps = float(film.get("fps", FPS))
-    for tr, f in zip(film["transitions"], cuts):
-        tr["at"] = int(f)
+    # 2026-12: each transition goes to the cut nearest its planned time (a cut may carry no transition, e.g. after a quote)
+    near = lambda t_s: min(cuts, key=lambda f: abs(f / fps - t_s)) if cuts else None
+    for tr in film["transitions"]:
+        t_s = tr["at"]["s"] if isinstance(tr["at"], dict) else tr["at"] / fps
+        f = near(t_s)
+        if f is not None:
+            tr["at"] = int(f)
     whoosh = [e for e in film.get("sound", []) if e.get("name") == "whoosh"]
-    for e, f in zip(whoosh, cuts):
-        e["at"] = {"s": round(max(0.0, f / fps - 0.3), 2)}
+    for e in whoosh:
+        t_s = (e["at"]["s"] if isinstance(e["at"], dict) else e["at"] / fps) + 0.3
+        f = near(t_s)
+        if f is not None:
+            e["at"] = {"s": round(max(0.0, f / fps - 0.3), 2)}
     film["sound"].sort(key=lambda e: e["at"]["s"] if isinstance(e["at"], dict) else e["at"] / fps)
     save(ep, film)
 
@@ -1641,6 +1698,10 @@ def repair(ep, film, meta, rounds=4):
                     new = round(min(0.55, max(tv, gap * 0.42)), 2)
                     s["travel"] = new
                     s["hold"] = round(max(0.30, gap - new - 0.02), 2)
+            for s in stations:                     # and the long crane/dolly moves (establishing -> cast) go a quarter faster
+                if s.get("travel", 0) > 1.2:
+                    s["hold"] = round(s.get("hold", 0.5) + s["travel"] * 0.25, 2)
+                    s["travel"] = round(s["travel"] * 0.75, 2)
         elif p90 is not None and p90 < 15:
             for s in stations:
                 if s.get("travel", 0) > 0.6:
@@ -1781,6 +1842,9 @@ def main():
         prod["bible"] = ED.direct(rows, places, all_places, cast, " ".join(sents))
     film, meta = build_film(rows, places, cast, words, title, all_places, audio_report)
     if not a.classic:
+        for r_, p_ in zip(rows, places):              # the cinematographer keeps low angles off places with a crowd standing behind the cast
+            if r_.get("crowd") and p_ is not None:
+                p_["_crowd"] = True
         prod["camera"] = CG.direct(film, all_places, film.get("fps", 30)) + CG.keep_alive(film, film.get("fps", 30))
     if not a.reuse_cast:
         film["puppet_pkg"] = ["cast", "../../templates/vector2d_characters/code"]

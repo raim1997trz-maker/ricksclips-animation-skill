@@ -1,0 +1,659 @@
+// ERA1910 (2026-12, The Dreadnought Hoax): nine full 3D locations built from the user's reference sheet (episodes/dreadnought/env/ref),
+// corrected where the sheet disagrees with the record (see ENVIRONMENT_REFERENCE_ANALYSIS.md):
+//   street (London, Feb 1910: horse omnibus + hansom + open motor car, gas lamps, wet setts, the Westminster clock tower down the vista)
+//   costumier (theatrical costumier's dressing room)   telegraph (GPO instrument room)   station (Paddington train shed, GWR loco + coaches)
+//   carriage (GWR saloon interior, landscape running past)   harbour (Weymouth quay: cranes, warehouses, pinnace, the fleet at anchor)
+//   anchorage (HMS Dreadnought at anchor seen from the pinnace)   deck (handled by place_kit, which calls dreadnoughtParts for extras)
+//   engine (turbine room below decks: casings, pipe runs, hand wheels, gauges, gangway, steam)
+// Every set is real geometry on all sides: interiors have four walls and a ceiling whose faces point INTO the room (single-sided),
+// so a camera outside the room sees straight through the near wall and a camera inside can turn round and see a finished wall.
+// Small repeated parts (windows, rivets, sleepers, spokes, pipe flanges) are merged per material into one mesh (few draw calls).
+// One HMS Dreadnought model (dreadnought()) is used in harbour and anchorage at true size (160 m), so the ship never changes shape.
+// Plan coordinates: metres, x right, y away from the default camera, z up. B2T converts to three.js.
+
+export const KINDS1910 = ['street', 'costumier', 'telegraph', 'station', 'carriage', 'harbour', 'anchorage', 'deck', 'engine'];
+export const use1910 = (kind, layout = {}) => KINDS1910.includes(kind) && (layout.era == null || (layout.era >= 1890 && layout.era <= 1925))
+  && !(kind === 'street' && layout.era == null) && !(kind === 'station' && layout.era == null);
+
+export function build1910(THREE, scene, K) {
+  const { B2T, toon, add, anchor, anims, W, D, layout, kind } = K;
+  const RL = K.RL, PB = K.PB, seed = layout.seed || 1;
+  const hash = (i) => { const x = Math.sin(seed * 91.7 + i * 12.9898) * 43758.5453; return x - Math.floor(x); };
+  const cache = new Map(), once = (k, f) => cache.has(k) ? cache.get(k) : (cache.set(k, f()), cache.get(k));
+  // ---------------- materials (kit3d relief / PBR when on, toon otherwise)
+  const mat = {
+    wood: (c, s) => once('w' + c + s, () => RL ? RL('wood', c, { normal: .8, ...(s ? { scale: s } : {}) }) : toon(c)),
+    stone: (c, s) => once('s' + c + s, () => RL ? RL('stone', c, { normal: .7, ...(s ? { scale: s } : {}) }) : toon(c)),
+    brick: (c) => once('b' + c, () => RL ? RL('brick', c) : toon(c)),
+    cobble: (c) => once('c' + c, () => RL ? RL('cobble', c, { normal: 1 }) : toon(c)),
+    plaster: (c) => once('p' + c, () => RL ? RL('plaster', c, { normal: .5 }) : toon(c)),
+    brass: (c = '#c9a24a') => once('br' + c, () => PB ? PB.metal('brass', { color: c, rough: .32 }) : toon(c)),
+    copper: (c = '#b87333') => once('cu' + c, () => PB ? PB.metal('bronze', { color: c, rough: .35, patina: .15 }) : toon(c)),
+    gold: (c = '#c9a24a') => once('au' + c, () => PB ? PB.metal('gold', { color: c }) : toon(c)),
+    iron: (c = '#24272c') => once('fe' + c, () => PB ? PB.metal('iron', { color: c, rough: .6, rust: .15 }) : toon(c)),
+    steel: (c = '#8a9098', r = .45) => once('st' + c + r, () => PB ? PB.metal('steel', { color: c, rough: r }) : toon(c)),
+    wet: (c = '#2a2c30') => once('wet' + c, () => PB ? PB.metal('wet', { color: c }) : new THREE.MeshStandardMaterial({ color: c, roughness: .08, metalness: .2 })),
+    paint: (c) => once('t' + c, () => toon(c)),
+    cloth: (c) => once('cl' + c, () => new THREE.MeshLambertMaterial({ color: c })),
+    glass: (c = '#9fb4c4', o = .35) => once('g' + c + o, () => new THREE.MeshStandardMaterial({ color: c, roughness: .05, metalness: .3, transparent: true, opacity: o, depthWrite: false })),
+    glow: (c) => once('l' + c, () => new THREE.MeshBasicMaterial({ color: c })),
+    tex: (key, w, h, draw, o = {}) => once('x' + key, () => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; draw(cv.getContext('2d'), w, h); const t = new THREE.CanvasTexture(cv);
+      t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; if (o.repeat) t.repeat.set(o.repeat[0], o.repeat[1]);
+      if (o.toonMap) { const m = toon('#ffffff').clone(); m.map = t; m.color.set('#ffffff'); return m; }
+      return o.basic ? new THREE.MeshBasicMaterial({ map: t, transparent: !!o.alpha, side: o.side || THREE.FrontSide }) : o.lambert ? new THREE.MeshLambertMaterial({ map: t, transparent: !!o.alpha, side: o.side || THREE.FrontSide })
+        : new THREE.MeshStandardMaterial({ map: t, roughness: o.rough ?? .8, metalness: o.metal ?? 0, transparent: !!o.alpha, side: o.side || THREE.FrontSide }); }),
+  };
+  // riveted warship plating (grey paint, plate seams, rivet rows, rust streaks); UVs of ExtrudeGeometry/Box are metres, so repeat = 1/size
+  const plate = (col = '#868b91', key = 'hull') => mat.tex('plate' + col + key, 512, 512, (g, w, h) => {
+    g.fillStyle = col; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 900; i++) { const x = hash(i) * w, y = hash(i + 7) * h; g.fillStyle = `rgba(${hash(i + 3) > .5 ? '255,255,255' : '0,0,0'},${.025 + hash(i + 5) * .03})`; g.fillRect(x, y, 6 + hash(i + 9) * 30, 3 + hash(i + 11) * 12); }
+    g.strokeStyle = 'rgba(30,32,36,.55)'; g.lineWidth = 2; for (let y = 0; y <= h; y += h / 4) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+    for (let r = 0; r < 4; r++) for (let x = (r % 2) * w / 4; x <= w; x += w / 2) { g.beginPath(); g.moveTo(x, r * h / 4); g.lineTo(x, (r + 1) * h / 4); g.stroke(); }
+    g.fillStyle = 'rgba(40,42,46,.6)'; for (let y = 6; y <= h; y += h / 4) for (let x = 4; x < w; x += 12) { g.beginPath(); g.arc(x, y, 1.6, 0, 7); g.fill(); g.beginPath(); g.arc(x, y - 12, 1.6, 0, 7); g.fill(); }
+    for (let i = 0; i < 14; i++) { const x = hash(i * 3) * w, y0 = hash(i * 5) * h, gr = g.createLinearGradient(0, y0, 0, y0 + 90); gr.addColorStop(0, 'rgba(110,70,40,.35)'); gr.addColorStop(1, 'rgba(110,70,40,0)'); g.fillStyle = gr; g.fillRect(x, y0, 3 + hash(i) * 3, 90); }
+  }, { repeat: [1 / 6, 1 / 6], toonMap: true });
+
+  // ---------------- primitives
+  const rot = (m, o) => { if (o.rx) m.rotation.x = o.rx; if (o.ry) m.rotation.y = o.ry; if (o.rz) m.rotation.z = o.rz; if (o.order) m.rotation.order = o.order; };
+  const M = (geo, mt, name, role, at, o = {}) => { const m = new THREE.Mesh(geo, mt); if (at) m.position.copy(B2T(at)); rot(m, o); if (o.scale) m.scale.set(...o.scale); const r = add(m, name, role, { cast: o.cast ?? true, mat: o.mat, parent: o.parent }); if (o.noRecv || /ceiling|clerestory/.test(name)) r.receiveShadow = false; return r; };
+  const BOX = (name, role, mt, w, d, h, at, o = {}) => M(new THREE.BoxGeometry(w, h, d), mt, name, role, [at[0], at[1], (at[2] || 0) + h / 2], o);       // at = centre of the base
+  const CYL = (name, role, mt, r, h, at, o = {}) => M(new THREE.CylinderGeometry(o.r2 ?? r, r, h, o.seg ?? 18, 1, !!o.open), mt, name, role, [at[0], at[1], (at[2] || 0) + h / 2], o);
+  const light = (col, i, dist, at, o = {}) => { const l = new THREE.PointLight(col, i, dist, o.decay ?? 1.6); l.position.copy(B2T(at)); if (o.shadow) { l.castShadow = true; l.shadow.mapSize.set(512, 512); l.shadow.bias = -.002; } scene.add(l); l.userData.noExport = true; return l; };
+  const spot = (col, i, at, to, o = {}) => { const l = new THREE.SpotLight(col, i, o.dist ?? 30, o.angle ?? .6, o.pen ?? .6, 1.4); l.position.copy(B2T(at)); l.target.position.copy(B2T(to)); scene.add(l); scene.add(l.target); if (o.shadow) { l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.bias = -.0015; } return l; };
+  // merge batches: many small parts of one material become ONE mesh
+  const batches = new Map();
+  const put = (key, geo, at, o = {}) => { const m = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(o.rx || 0, o.ry || 0, o.rz || 0, o.order || 'XYZ'));
+    const s = o.scale ? new THREE.Vector3(...o.scale) : new THREE.Vector3(1, 1, 1); m.compose(B2T(at), q, s); const g = geo.index ? geo.toNonIndexed() : geo.clone(); g.applyMatrix4(m);
+    if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2)); (batches.get(key) || batches.set(key, []).get(key)).push(g); };
+  const pbox = (key, w, d, h, at, o) => put(key, new THREE.BoxGeometry(w, h, d), [at[0], at[1], (at[2] || 0) + h / 2], o);
+  const pcyl = (key, r, h, at, o = {}) => put(key, new THREE.CylinderGeometry(o.r2 ?? r, r, h, o.seg ?? 12, 1, !!o.open), [at[0], at[1], (at[2] || 0) + h / 2], o);
+  const flush = (key, mt, name, role, o = {}) => { const gs = batches.get(key); if (!gs || !gs.length) return null; batches.delete(key); let n = 0; for (const g of gs) n += g.attributes.position.count;
+    const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), uv = new Float32Array(n * 2); let k = 0;
+    for (const g of gs) { pos.set(g.attributes.position.array, k * 3); nor.set(g.attributes.normal.array, k * 3); uv.set(g.attributes.uv.array, k * 2); k += g.attributes.position.count; g.dispose(); }
+    for (let i = 0; i < n; i++) { const ax = Math.abs(nor[i * 3]), ay = Math.abs(nor[i * 3 + 1]), az = Math.abs(nor[i * 3 + 2]), X = pos[i * 3], Y = pos[i * 3 + 1], Z = pos[i * 3 + 2];
+      if (ay >= ax && ay >= az) { uv[i * 2] = X; uv[i * 2 + 1] = Z; } else if (ax >= az) { uv[i * 2] = Z; uv[i * 2 + 1] = Y; } else { uv[i * 2] = X; uv[i * 2 + 1] = Y; } }   // metres: tiled textures keep their real size
+    const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(pos, 3)); G.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); G.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); G.computeBoundingSphere();
+    const m = new THREE.Mesh(G, mt); return add(m, name, role, { cast: o.cast ?? true, mat: o.mat, parent: o.parent }); };
+  // a tube along plan points (pipes, rails, cables)
+  const tube = (name, role, mt, pts, r, o = {}) => { const c = new THREE.CatmullRomCurve3(pts.map(p => B2T(p)), false, 'catmullrom', o.tension ?? .05); return M(new THREE.TubeGeometry(c, o.seg ?? Math.max(8, pts.length * 6), r, o.rseg ?? 8, false), mt, name, role, null, o); };
+  const strut = (key, a, b, r) => { const A = B2T(a), Bv = B2T(b), len = A.distanceTo(Bv), g = new THREE.CylinderGeometry(r, r, len, 6); g.translate(0, len / 2, 0);
+    const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), Bv.clone().sub(A).normalize()), m = new THREE.Matrix4().compose(A, q, new THREE.Vector3(1, 1, 1)); const gg = g.toNonIndexed(); gg.applyMatrix4(m); (batches.get(key) || batches.set(key, []).get(key)).push(gg); };
+  // a room: floor + four single-sided walls facing in + ceiling facing down (a camera outside sees through the near wall)
+  const room = (x0, x1, y0, y1, h, mats, o = {}) => {
+    BOX('floor', 'wood', mats.floor, x1 - x0, y1 - y0, .2, [(x0 + x1) / 2, (y0 + y1) / 2, -.2], { cast: false });
+    const wall = (name, w, at, ry, mt) => { const m = M(new THREE.PlaneGeometry(w, h), mt, name, 'plaster', at, { ry, cast: false }); m.material.side = THREE.FrontSide; return m; };
+    wall('wall_back', x1 - x0, [(x0 + x1) / 2, y1, h / 2], Math.PI, mats.back || mats.wall);
+    wall('wall_front', x1 - x0, [(x0 + x1) / 2, y0, h / 2], 0, mats.wall);
+    wall('wall_left', y1 - y0, [x0, (y0 + y1) / 2, h / 2], Math.PI / 2, mats.wall);
+    wall('wall_right', y1 - y0, [x1, (y0 + y1) / 2, h / 2], -Math.PI / 2, mats.right || mats.wall);
+    if (!o.noCeil) M(new THREE.PlaneGeometry(x1 - x0, y1 - y0), mats.ceil || mat.plaster('#d8cdb8'), 'ceiling', 'plaster', [(x0 + x1) / 2, (y0 + y1) / 2, h], { rx: Math.PI / 2, cast: false });
+  };
+  const sign = (text, w, h, at, o = {}) => { const mt = mat.tex('sign' + text + (o.bg || ''), 512, Math.round(512 * h / w), (g, cw, ch) => { g.fillStyle = o.bg || '#1f3a5a'; g.fillRect(0, 0, cw, ch); g.strokeStyle = o.fg || '#f2ead2'; g.lineWidth = ch * .06; g.strokeRect(ch * .08, ch * .08, cw - ch * .16, ch - ch * .16);
+      g.fillStyle = o.fg || '#f2ead2'; g.font = `bold ${Math.round(ch * (o.size || .48))}px Georgia, serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; const L = String(text).split('|'); L.forEach((s, i) => g.fillText(s, cw / 2, ch * (i + .5) / L.length + ch * .02)); }, { rough: .4 });
+    return M(new THREE.PlaneGeometry(w, h), mt, o.name || 'sign_board', 'set', at, { ry: o.ry || 0, cast: false }); };
+
+  // ================= reusable period assets =================
+  const gasLamp = (x, y, o = {}) => {             // iron column, cross-bar, square glazed lantern with a flame; light on the nearest few
+    const h = o.h ?? 3.4;
+    pcyl('lamp_iron', .16, .5, [x, y, 0], { r2: .1, seg: 10 }); pcyl('lamp_iron', .07, h - .5, [x, y, .5], { r2: .05, seg: 8 }); pbox('lamp_iron', .9, .06, .06, [x, y, h - .45]);
+    pcyl('lamp_iron', .2, .06, [x, y, h - .02], { r2: .16, seg: 4, ry: Math.PI / 4 }); pcyl('lamp_iron', .03, .25, [x, y, h + .6], { r2: .2, seg: 4, ry: Math.PI / 4 });
+    put('lamp_glass', new THREE.CylinderGeometry(.21, .15, .58, 4, 1, true), [x, y, h + .32], { ry: Math.PI / 4 }); pcyl('lamp_flame', .05, .14, [x, y, h + .2], { seg: 6 });
+    if (o.light) { const l = light('#ffc06a', o.i ?? 2.4, o.dist ?? 9, [x, y - .3, h + .25]); const base = l.intensity; anims.push(lt => { l.intensity = base * (.93 + .07 * Math.sin(lt * 9 + x * 3) * Math.sin(lt * 5.3 + y)); }); }
+  };
+  const flushLamps = () => { flush('lamp_iron', mat.iron('#1c1e22'), 'gas_lamp_iron', 'metal'); flush('lamp_glass', mat.glow('#ffd58a'), 'gas_lamp_glass_lamp', 'lamp', { cast: false }); flush('lamp_flame', mat.glow('#fff2c8'), 'gas_lamp_flame_lamp', 'lamp', { cast: false }); };
+  const wheel = (key, x, y, z, r, o = {}) => {     // spoked carriage wheel in the plan x-z plane (axle along y) unless o.axisX
+    const ry = o.axisX ? 0 : Math.PI / 2; put(key, new THREE.TorusGeometry(r, r * .06, 6, 24), [x, y, z], { ry });
+    for (let k = 0; k < (o.spokes ?? 12); k++) { const a = k / (o.spokes ?? 12) * Math.PI; put(key, new THREE.BoxGeometry(.035, r * 2, .035), [x, y, z], o.axisX ? { rz: a } : { ry: Math.PI / 2, rz: a, order: 'YXZ' }); }
+    put(key, new THREE.CylinderGeometry(r * .14, r * .14, .16, 10), [x, y, z], o.axisX ? { rx: Math.PI / 2 } : { rz: Math.PI / 2 });
+  };
+  const horse = (x, y, ry = 0, col = '#3a2418', name = 'horse') => {   // a draught horse, facing -y at ry 0 (toward the camera); head bobs
+    const g = new THREE.Group(); g.name = name; const hm = mat.cloth(col), dk = mat.cloth('#1e140e');
+    const P = (geo, m, at, o = {}) => { const ms = new THREE.Mesh(geo, m); ms.position.copy(B2T(at)); rot(ms, o); if (o.scale) ms.scale.set(...o.scale); ms.castShadow = true; ms.name = name + '_part'; ms.userData.role = 'cloth'; g.add(ms); return ms; };
+    P(new THREE.SphereGeometry(.5, 16, 12), hm, [0, 0, 1.35], { scale: [.85, 1, 1.9] }); P(new THREE.SphereGeometry(.42, 14, 10), hm, [0, .55, 1.4], { scale: [.95, 1, 1.3] }); P(new THREE.SphereGeometry(.4, 14, 10), hm, [0, -.55, 1.42], { scale: [.95, 1, 1.25] });
+    for (const [lx, ly] of [[-.22, -.62], [.22, -.62], [-.22, .62], [.22, .62]]) { P(new THREE.CylinderGeometry(.08, .1, .95, 8), hm, [lx, ly, .62]); P(new THREE.CylinderGeometry(.06, .05, .45, 8), dk, [lx, ly, .2]); P(new THREE.CylinderGeometry(.08, .09, .1, 8), dk, [lx, ly, .03]); }
+    const neck = new THREE.Group(); neck.position.copy(B2T([0, -.75, 1.65])); g.add(neck);
+    const nk = new THREE.Mesh(new THREE.CylinderGeometry(.2, .3, .9, 10), hm); nk.position.set(0, .35, -.18); nk.rotation.x = -.55; neck.add(nk);
+    const hd = new THREE.Mesh(new THREE.BoxGeometry(.24, .7, .26), hm); hd.position.set(0, .62, -.6); hd.rotation.x = -1.15; neck.add(hd);
+    const mane = new THREE.Mesh(new THREE.BoxGeometry(.06, .85, .12), dk); mane.position.set(0, .45, 0); mane.rotation.x = -.55; neck.add(mane);
+    for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.ConeGeometry(.05, .14, 6), hm); e.position.set(s * .08, .82, -.42); neck.add(e); }
+    const tail = P(new THREE.CylinderGeometry(.03, .1, .8, 6), dk, [0, .98, 1.15], { rx: .35 });
+    for (const c of [nk, hd, mane]) { c.castShadow = true; c.name = name + '_part'; c.userData.role = 'cloth'; }
+    P(new THREE.TorusGeometry(.32, .07, 6, 14), mat.cloth('#2a1a10'), [0, -.72, 1.6], { rx: Math.PI / 2 - .5 });   // collar
+    g.position.copy(B2T([x, y, 0])); g.rotation.y = ry; scene.add(g);
+    anims.push(lt => { neck.rotation.x = .12 * Math.sin(lt * 2.2 + x); tail.rotation.z = .15 * Math.sin(lt * 1.3 + y); });
+    return g;
+  };
+  const group = (i0, name) => { const g = new THREE.Group(); g.name = name; for (const m of scene.children.slice(i0)) g.add(m); scene.add(g); return g; };
+  const hansom = (x, y, ry = 0) => {                // two-wheeled hansom cab, horse in front (toward -y), driver's perch behind
+    const i0 = scene.children.length, body = mat.paint('#151719'), trim = mat.paint('#6a1e1e');
+    BOX('hansom_body', 'wood', body, 1.3, 1.2, 1.35, [0, .3, .95]); BOX('hansom_roof', 'wood', body, 1.4, 1.35, .08, [0, .3, 2.3]);
+    BOX('hansom_apron', 'wood', trim, 1.2, .05, .55, [0, -.32, .95]); BOX('hansom_perch', 'wood', body, .5, .4, .5, [0, 1.05, 2.15]);
+    M(new THREE.PlaneGeometry(.9, .55), mat.glass('#8aa0b0', .45), 'hansom_window_glass', 'glass', [0, -.31, 1.85], { cast: false });
+    wheel('hansom_wheel', -.78, .45, .85, .85); wheel('hansom_wheel', .78, .45, .85, .85); flush('hansom_wheel', mat.paint('#1a1a1c'), 'hansom_wheel', 'wood');
+    for (const s of [-1, 1]) { const sh = M(new THREE.CylinderGeometry(.03, .04, 3.2, 6), mat.wood('#2a1a10'), 'hansom_shaft', 'wood', [s * .42, -1.45, 1.05], { rx: Math.PI / 2 - .12 }); }
+    for (const s of [-1, 1]) { CYL('hansom_lamp_lamp', 'lamp', mat.glow('#ffd58a'), .07, .18, [s * .7, -.35, 1.65]); }
+    const g = group(i0, 'hansom_cab'); const hs = horse(0, -3.1, 0, '#4a2c1a', 'hansom_horse'); scene.remove(hs); g.add(hs); hs.position.copy(B2T([0, -3.1, 0]));
+    g.position.copy(B2T([x, y, 0])); g.rotation.y = ry; return g;
+  };
+  const omnibus = (x, y, ry = 0) => {               // a horse omnibus of 1900-1910: open top with garden seats, curved stair at the back, two horses
+    const i0 = scene.children.length, red = mat.paint('#7a2420'), cream = mat.paint('#e6dcc0'), dk = mat.paint('#1c1c1e');
+    BOX('omnibus_body', 'wood', red, 2.0, 4.6, 1.55, [0, 0, .75]); BOX('omnibus_waist', 'wood', cream, 2.04, 4.64, .4, [0, 0, 2.3]);
+    for (let k = 0; k < 5; k++) for (const s of [-1, 1]) M(new THREE.PlaneGeometry(.7, .6), mat.glass('#c9b48a', .7), 'omnibus_window', 'glass', [s * 1.01, -1.8 + k * .9, 1.75], { ry: s * Math.PI / 2, cast: false });
+    sign('GENERAL', 1.7, .32, [1.03, 0, 2.5], { bg: '#e6dcc0', fg: '#7a2420', ry: Math.PI / 2, name: 'omnibus_sign_board' }); sign('PICCADILLY|VICTORIA', 1.7, .4, [-1.03, 0, 2.5], { bg: '#e6dcc0', fg: '#1c1c1e', ry: -Math.PI / 2, name: 'omnibus_sign_board' });
+    BOX('omnibus_roof_deck', 'wood', mat.wood('#6a4a2e'), 2.0, 4.6, .08, [0, 0, 2.7]);
+    for (let k = 0; k < 6; k++) { pbox('bus_seat', 1.5, .3, .08, [0, -2 + k * .78, 3.1]); pbox('bus_seat', 1.5, .05, .4, [0, -1.85 + k * .78, 3.1]); }
+    for (const s of [-1, 1]) { pbox('bus_rail', .04, 4.6, .04, [s * 1.0, 0, 3.4]); for (let k = 0; k < 9; k++) pbox('bus_rail', .03, .03, .7, [s * 1.0, -2.25 + k * .56, 2.75]); }
+    for (let k = 0; k < 8; k++) pbox('bus_rail', .6, .25, .05, [.6 - k * .02, 2.4 + k * .04, .4 + k * .34], { rz: k * .18 });
+    flush('bus_seat', mat.wood('#4a3020'), 'omnibus_garden_seat', 'wood'); flush('bus_rail', mat.iron('#1c1e22'), 'omnibus_rail', 'metal');
+    for (const [wx, wy, r] of [[-1.05, -1.6, .55], [1.05, -1.6, .55], [-1.05, 1.5, .75], [1.05, 1.5, .75]]) wheel('bus_wheel', wx, wy, r, r);
+    flush('bus_wheel', dk, 'omnibus_wheel', 'wood');
+    const g = group(i0, 'horse_omnibus');
+    for (const s of [-1, 1]) { const hs = horse(s * .55, -4.4, 0, s > 0 ? '#5a3a22' : '#3a2418', 'omnibus_horse'); scene.remove(hs); g.add(hs); hs.position.copy(B2T([s * .55, -4.4, 0])); }
+    g.position.copy(B2T([x, y, 0])); g.rotation.y = ry; return g;
+  };
+  const motorCar = (x, y, ry = 0) => {              // an open 1908-10 tourer: brass radiator and lamps, wooden-spoked wheels, buttoned seats
+    const i0 = scene.children.length, bodyM = mat.paint('#1f2a24'), blk = mat.paint('#111214');
+    BOX('car_chassis', 'metal', blk, 1.5, 3.6, .2, [0, 0, .5]); BOX('car_body', 'metal', bodyM, 1.45, 2.0, .7, [0, .6, .7]); BOX('car_bonnet', 'metal', bodyM, 1.0, 1.1, .55, [0, -.95, .7]);
+    BOX('car_radiator_brass', 'metal', mat.brass(), 1.02, .1, .7, [0, -1.52, .6]); BOX('car_seat', 'cloth', mat.cloth('#3a1e18'), 1.3, .5, .55, [0, .2, 1.35]); BOX('car_seat', 'cloth', mat.cloth('#3a1e18'), 1.3, .5, .55, [0, 1.25, 1.35]);
+    M(new THREE.PlaneGeometry(1.1, .5), mat.glass('#c8d6dc', .3), 'car_windscreen_glass', 'glass', [0, -.35, 1.65], { rx: -.15, cast: false });
+    for (const s of [-1, 1]) { CYL('car_lamp_brass', 'metal', mat.brass(), .13, .22, [s * .62, -1.5, 1.0], { rx: Math.PI / 2 }); M(new THREE.CircleGeometry(.1, 16), mat.glow('#fff0c0'), 'car_headlamp_lens', 'lamp', [s * .62, -1.62, 1.11], { ry: Math.PI, cast: false });
+      for (const [yy, z] of [[-1.2, .45], [1.3, .45]]) { const mg = M(new THREE.CylinderGeometry(.46, .46, .22, 16, 1, true, 0, Math.PI), blk, 'car_mudguard', 'metal', [s * .7, yy, z + .1], { rz: Math.PI / 2 }); mg.material.side = THREE.DoubleSide; }
+      BOX('car_running_board', 'wood', mat.wood('#3a2a1a'), .2, 1.3, .04, [s * .78, .05, .32]); }
+    for (const [wx, wy] of [[-.7, -1.2], [.7, -1.2], [-.7, 1.3], [.7, 1.3]]) { wheel('car_wheel', wx, wy, .45, .42, { spokes: 12 }); put('car_tyre', new THREE.TorusGeometry(.43, .06, 8, 24), [wx, wy, .45], { ry: Math.PI / 2 }); }
+    flush('car_wheel', mat.wood('#8a6a3a'), 'car_wheel', 'wood'); flush('car_tyre', mat.paint('#e8e4da'), 'car_tyre', 'cloth');
+    CYL('car_steering', 'metal', blk, .02, .6, [-.35, -.15, 1.2], { rx: .5 }); M(new THREE.TorusGeometry(.2, .02, 6, 18), blk, 'car_steering_wheel', 'metal', [-.35, -.3, 1.68], { rx: Math.PI / 2 - .5 });
+    const g = group(i0, 'motor_car'); g.position.copy(B2T([x, y, 0])); g.rotation.y = ry; return g;
+  };
+  const facade = (side, y0, len, floors, o = {}) => {   // a London front of `floors` storeys along y (side -1 = left of the street, faces +x)
+    const x = o.x ?? side * 6.6, fh = o.fh ?? 3.6, H = floors * fh + 1.2, depth = 9, fx = x - side * .0, col = o.col || '#b9ab92';
+    BOX('building_body', 'stone', o.brick ? mat.brick(o.brick) : mat.stone(col, 1.6), depth, len, H, [x + side * depth / 2, y0 + len / 2, 0], { cast: true });
+    const face = x;                                   // the street face
+    const nWin = Math.max(2, Math.floor(len / 2.6));
+    for (let f = 0; f < floors; f++) {
+      const z = f * fh, top = f === floors - 1;
+      pbox('cornice', .5, len, .22, [face - side * .2, y0 + len / 2, z + fh - .1]);
+      for (let i = 0; i < nWin; i++) {
+        const yy = y0 + (i + .5) * len / nWin, lit = hash(f * 31 + i * 7 + y0) > (f === 0 ? .25 : .62);
+        if (f === 0 && o.shop && i % 3 !== 2) { put(lit ? 'win_lit' : 'win_dark', new THREE.PlaneGeometry(len / nWin * .8, 2.2), [face - side * .02, yy, 1.5], { ry: -side * Math.PI / 2 }); pbox('surround', .14, len / nWin * .85, .16, [face - side * .07, yy, 2.62]); continue; }
+        if (f === 0 && i % 3 === 2) { put('door_dark', new THREE.PlaneGeometry(1.1, 2.4), [face - side * .02, yy, 1.2], { ry: -side * Math.PI / 2 }); pbox('surround', .2, 1.5, .25, [face - side * .1, yy, 2.4]); continue; }
+        const ww = 1.05, wh = top ? 1.5 : 1.9, wz = z + .9 + wh / 2;
+        put(lit ? 'win_lit' : 'win_dark', new THREE.PlaneGeometry(ww, wh), [face - side * .02, yy, wz], { ry: -side * Math.PI / 2 });
+        pbox('surround', .16, ww + .3, .14, [face - side * .08, yy, wz + wh / 2]); pbox('surround', .2, ww + .4, .1, [face - side * .1, yy, wz - wh / 2 - .1]);
+        if (!top && f > 0) put('surround', new THREE.CylinderGeometry(ww / 2 + .15, ww / 2 + .15, .16, 12, 1, false, 0, Math.PI), [face - side * .08, yy, wz + wh / 2 + .02], { rz: side * Math.PI / 2, rx: Math.PI / 2, order: 'ZXY' });
+        put('win_bar', new THREE.BoxGeometry(.04, wh, .04), [face - side * .04, yy, wz]); put('win_bar', new THREE.BoxGeometry(.04, .04, ww), [face - side * .04, yy, wz + .1]);
+      }
+    }
+    pbox('cornice', .9, len, .45, [face - side * .35, y0 + len / 2, H - .45]);
+    for (let k = 0; k < Math.max(1, Math.floor(len / 7)); k++) { pbox('chimney', 1.0, .7, 2.2, [x + side * (2 + hash(k + y0) * 4), y0 + 2 + k * 7, H]); for (let p = 0; p < 3; p++) pcyl('chimney', .12, .5, [x + side * (2 + hash(k + y0) * 4), y0 + 1.75 + k * 7 + p * .25, H + 2.2], { seg: 8 }); }
+    if (o.dormers) for (let k = 0; k < nWin; k += 2) { const yy = y0 + (k + .5) * len / nWin; put('dormer', new THREE.ConeGeometry(1.0, 1.6, 4), [x + side * 1.2, yy, H + .8], { ry: Math.PI / 4 }); }
+    if (o.railings) for (let yy = y0 + .2; yy < y0 + len; yy += .18) pcyl('railing', .015, 1.0, [face - side * 1.1, yy, 0], { seg: 4 });
+  };
+  const flushFacades = () => {
+    flush('cornice', mat.stone('#c8bca4', 1.2), 'building_cornice', 'stone'); flush('surround', mat.stone('#cfc4ae', 1.2), 'window_surround', 'stone');
+    flush('win_lit', mat.glow('#f2b860'), 'building_window_lamp', 'lamp', { cast: false }); flush('win_dark', mat.wet('#20262e'), 'building_window_glass', 'glass', { cast: false });
+    flush('win_bar', mat.paint('#e8e0cc'), 'window_bar', 'wood'); flush('door_dark', mat.wood('#2a1c12'), 'building_door', 'wood', { cast: false });
+    flush('chimney', mat.brick('#7a4a36'), 'chimney_stack', 'stone'); flush('dormer', mat.paint('#3a3e46'), 'roof_dormer', 'metal'); flush('railing', mat.iron('#16181c'), 'area_railing', 'metal');
+  };
+  const clockTower = (x, y, s = 1) => {             // a Westminster-style clock tower closing the vista (silhouette scale, far away)
+    const st = mat.stone('#b8a888', 4), i0 = scene.children.length;
+    BOX('tower_shaft', 'stone', st, 12, 12, 62, [0, 0, 0]); for (let k = 0; k < 6; k++) for (const sx of [-1, 1]) pbox('tower_rib', .8, .8, 62, [sx * 6, -6 + k * 2.4, 0]);
+    BOX('tower_clock_stage', 'stone', st, 14, 14, 12, [0, 0, 62]); for (const [dx, dy, r] of [[0, -7.05, 0], [7.05, 0, -Math.PI / 2], [-7.05, 0, Math.PI / 2]]) M(new THREE.CircleGeometry(3.4, 32), mat.glow('#fff2d0'), 'tower_clock_face_lamp', 'lamp', [dx, dy, 68], { ry: r, cast: false });
+    BOX('tower_belfry', 'stone', st, 12, 12, 8, [0, 0, 74]); put('tower_rib', new THREE.ConeGeometry(9.5, 18, 4), [0, 0, 91], { ry: Math.PI / 4 });
+    for (const [dx, dy] of [[-6, -6], [6, -6], [-6, 6], [6, 6]]) put('tower_rib', new THREE.ConeGeometry(.9, 7, 4), [dx, dy, 85.5]);
+    pcyl('tower_rib', .3, 12, [0, 0, 98], { seg: 6 });
+    flush('tower_rib', mat.paint('#5a5a52'), 'tower_pinnacles', 'stone');
+    const g = group(i0, 'clock_tower'); g.position.copy(B2T([x, y, 0])); g.scale.setScalar(s); return g;
+  };
+  // the sea: a heaving plane (pure function of time)
+  const sea = (z, size = 1200, col = '#4a5e70', cy = 0) => {
+    const geo = new THREE.PlaneGeometry(size, size, 100, 100); geo.rotateX(-Math.PI / 2);
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: col, roughness: .3, metalness: 0, flatShading: true }));
+    m.position.copy(B2T([0, size / 2 - 80 + cy, z])); add(m, 'sea_water', 'water', { cast: false });
+    const p = geo.attributes.position, base = Float32Array.from(p.array);
+    anims.push((lt) => { for (let i = 0; i < p.count; i++) { const x = base[i * 3], zz = base[i * 3 + 2]; const d = Math.hypot(x, zz + size / 2 - 80 + cy);
+      const a = Math.min(1, d / 50) * .38 + .06; p.array[i * 3 + 1] = a * (Math.sin(x * .09 + lt * 1.3) + .6 * Math.sin(zz * .13 - lt * 1.7) + .3 * Math.sin((x + zz) * .31 + lt * 2.4)); }
+      p.needsUpdate = true; geo.computeVertexNormals(); });
+    return m;
+  };
+  const flagTex = (k) => mat.tex('flag' + k, 256, 128, (g, w, h) => {
+    if (k === 'ensign') { g.fillStyle = '#f4f2ec'; g.fillRect(0, 0, w, h); g.fillStyle = '#c8262c'; g.fillRect(0, h * .42, w, h * .16); g.fillRect(w * .44, 0, w * .12, h); }
+    if (k === 'ensign' || k === 'jack') { const cw = k === 'jack' ? w : w * .44, ch = k === 'jack' ? h : h * .42; g.fillStyle = '#1f2d6a'; g.fillRect(0, 0, cw, ch); g.strokeStyle = '#f4f2ec'; g.lineWidth = 10; g.beginPath(); g.moveTo(0, 0); g.lineTo(cw, ch); g.moveTo(cw, 0); g.lineTo(0, ch); g.stroke();
+      g.strokeStyle = '#c8262c'; g.lineWidth = 4; g.stroke(); g.fillStyle = '#f4f2ec'; g.fillRect(cw * .42, 0, cw * .16, ch); g.fillRect(0, ch * .38, cw, ch * .24); g.fillStyle = '#c8262c'; g.fillRect(cw * .46, 0, cw * .08, ch); g.fillRect(0, ch * .44, cw, ch * .12); }
+    if (k.startsWith('sig')) { const c = ['#c8262c', '#e8c832', '#1f3a8a', '#f4f2ec', '#111'], i = +k.slice(3); g.fillStyle = c[i % 5]; g.fillRect(0, 0, w, h); g.fillStyle = c[(i + 2) % 5]; if (i % 3 === 0) g.fillRect(w / 3, 0, w / 3, h); else if (i % 3 === 1) g.fillRect(0, h / 3, w, h / 3); else { g.beginPath(); g.moveTo(0, 0); g.lineTo(w, h); g.lineTo(0, h); g.fill(); } }
+  }, { lambert: true, side: THREE.DoubleSide });
+  const flag = (k, x, y, z, w, h, o = {}) => { const m = M(new THREE.PlaneGeometry(w, h, 8, 4), flagTex(k), 'flag_cloth', 'cloth', [x + (o.alongY ? 0 : w / 2), y + (o.alongY ? w / 2 : 0), z], { ry: o.alongY ? Math.PI / 2 : 0, cast: false, parent: o.parent });
+    const p = m.geometry.attributes.position, base = Float32Array.from(p.array); anims.push(lt => { for (let i = 0; i < p.count; i++) { const u = (base[i * 3] + w / 2) / w; p.array[i * 3 + 2] = base[i * 3 + 2] + u * .18 * w * Math.sin(lt * 5 + u * 6 + x); } p.needsUpdate = true; }); return m; };
+
+  // ---------------- HMS DREADNOUGHT (1906), one model for every shot. Length along +x (bow at +x), centreline y = 0, waterline z = 0.
+  // From the bow: A turret, conning tower + bridge, fore funnel, tripod foremast right behind it, wing turrets P (port) / Q (starboard)
+  // amidships, after funnel, mainmast with boat derrick, X and Y turrets on the centreline aft. Boats amidships, net booms along the sides.
+  const dreadnought = (x, y, ry = 0, o = {}) => {
+    const i0 = scene.children.length, L = 160, Bm = 25, GREY = '#878c92', LIGHT = '#9aa0a6', DARK = '#26292e', hullM = plate('#83888e', 'hull'), supM = plate('#959aa0', 'sup');
+    const sh = new THREE.Shape(); sh.moveTo(-L / 2, -Bm * .32); sh.quadraticCurveTo(-L / 2 - 2.5, 0, -L / 2, Bm * .32); sh.quadraticCurveTo(-L / 2 + 14, Bm / 2, -L / 2 + 34, Bm / 2); sh.lineTo(L / 2 - 42, Bm / 2);
+    sh.quadraticCurveTo(L / 2 - 8, Bm * .38, L / 2, 0); sh.quadraticCurveTo(L / 2 - 8, -Bm * .38, L / 2 - 42, -Bm / 2); sh.lineTo(-L / 2 + 34, -Bm / 2); sh.quadraticCurveTo(-L / 2 + 14, -Bm / 2, -L / 2, -Bm * .32);
+    const ext = (h, z0, m, name, s = 1) => { const g = new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: false, curveSegments: 18 }); g.rotateX(-Math.PI / 2); g.scale(s, 1, s); return M(g, m, name, 'metal', [0, 0, z0]); };
+    ext(3.2, -3.2, mat.paint('#6a2a22'), 'dn_bottom'); ext(.6, -.3, mat.paint('#1c1d20'), 'dn_boot_topping', 1.002); ext(7.2, .3, hullM, 'dn_hull');
+    const fc = ext(2.6, 7.5, hullM, 'dn_forecastle'); fc.scale.set(.6, 1, .995); fc.position.x += 160 * .2;   // the long forecastle deck from the bow to abaft the after funnel
+    ext(.2, 7.5, mat.wood('#a8835a', 3), 'dn_quarterdeck_planks', .985); const fcd = ext(.2, 10.1, mat.wood('#a8835a', 3), 'dn_forecastle_planks', .985); fcd.scale.set(.6 * .985, 1, .98); fcd.position.x += 160 * .2;
+    // portholes, two rows; net-shelf and booms; hawse pipes and anchors
+    for (let k = 0; k < 44; k++) { const px = -70 + k * 3.2; if (px > 70) break; for (const s of [-1, 1]) { put('dn_port', new THREE.CylinderGeometry(.22, .22, .1, 10), [px, s * (Bm / 2 + .01), 4.0], { rx: Math.PI / 2 }); if (px > -40) put('dn_port', new THREE.CylinderGeometry(.22, .22, .1, 10), [px + 1.4, s * (Bm / 2 + .01), 8.6], { rx: Math.PI / 2 }); } }
+    for (const s of [-1, 1]) { put('dn_dark', new THREE.CylinderGeometry(.5, .5, 112, 10), [0, s * (Bm / 2 + .45), 7.1], { rz: Math.PI / 2 }); for (let k = 0; k < 14; k++) put('dn_dark', new THREE.CylinderGeometry(.12, .12, 9, 6), [-55 + k * 8, s * (Bm / 2 + .5), 6.6], { rz: Math.PI / 2 - .04 }); }
+    for (const s of [-1, 1]) { put('dn_dark', new THREE.CylinderGeometry(.7, .7, .3, 14), [L / 2 - 9, s * (Bm * .36 + .1), 7.0], { rx: Math.PI / 2 }); put('dn_dark', new THREE.BoxGeometry(.5, .35, 3.0), [L / 2 - 9, s * (Bm * .36 + .25), 5.6]); put('dn_dark', new THREE.BoxGeometry(2.2, .35, .4), [L / 2 - 9, s * (Bm * .36 + .25), 4.2]); }
+    flush('dn_port', mat.paint('#15171a'), 'dn_portholes', 'metal', { cast: false });
+    // rails along both deck edges (stanchions merged)
+    for (let k = 0; k < 105; k++) { const px = -78 + k * 1.5; const z = px > -L * .1 ? 10.3 : 7.7, half = px > L / 2 - 42 ? (Bm / 2) * (1 - (px - (L / 2 - 42)) / 42) * .95 : px < -L / 2 + 30 ? Bm / 2 * .85 : Bm / 2 - .3;
+      if (px > L / 2 - 2) break; for (const s of [-1, 1]) put('dn_rail', new THREE.CylinderGeometry(.03, .03, 1.1, 4), [px, s * half, z + .55]); }
+    // turrets: barbette, armoured house (sloped front), two 12-inch guns; trained fore-and-aft (ty, dir +1 = forward)
+    const turret = (tx, ty, z, dir) => { pcyl('dn_sup', 4.6, 2.2, [tx, ty, z], { seg: 24 }); pbox('dn_sup', 9.5, 8.6, 3.0, [tx - dir * .6, ty, z + 2.2]); put('dn_sup', new THREE.BoxGeometry(2.6, 2.4, 8.6), [tx + dir * 4.6, ty, z + 3.4], { rz: 0 });
+      pbox('dn_sup', 1.6, 1.4, .8, [tx - dir * 2.2, ty + 2.5, z + 5.2]); pbox('dn_sup', 1.6, 1.4, .8, [tx - dir * 2.2, ty - 2.5, z + 5.2]);
+      for (const sy of [-1.7, 1.7]) { put('dn_gun', new THREE.CylinderGeometry(.33, .52, 14, 14), [tx + dir * 11.5, ty + sy, z + 3.5], { rz: -dir * Math.PI / 2 }); put('dn_gun', new THREE.CylinderGeometry(.6, .6, 1.2, 14), [tx + dir * 5.3, ty + sy, z + 3.5], { rz: Math.PI / 2 }); }
+      anchor('turret_' + Math.round(tx), [x + tx, y + ty, z + 3.5]); };
+    turret(58, 0, 10.3, 1); turret(4, -Bm / 2 + 4.6, 10.3, 1); turret(4, Bm / 2 - 4.6, 10.3, 1); turret(-34, 0, 7.7, -1); turret(-58, 0, 7.7, -1);
+    // forward superstructure: conning tower, bridge decks, chart house, searchlights
+    pbox('dn_sup', 12, 13, 3.0, [38, 0, 10.3]); pcyl('dn_sup', 2.6, 4.6, [44, 0, 10.3], { seg: 18 }); pbox('dn_sup', 9, 16, 2.6, [37, 0, 13.3]);
+    pbox('dn_dark', 9.2, 16.2, .2, [37, 0, 15.9]); pbox('dn_sup', 5, 7, 2.4, [36, 0, 16.1]); for (let k = 0; k < 7; k++) put('dn_glass', new THREE.PlaneGeometry(1.0, .7), [41.52, -3 + k, 14.8], { ry: Math.PI / 2 });
+    for (const s of [-1, 1]) { pcyl('dn_dark', .7, 1.0, [33, s * 6.5, 16.1], { seg: 14 }); pbox('dn_rail2', 6, .05, 1.0, [37, s * 8, 15.9]); }
+    // funnels: fore (just abaft the bridge) and after; the tripod sits right behind the fore funnel
+    const funnel = (fx, h) => { put('dn_funnel', new THREE.CylinderGeometry(3.0, 3.2, h, 24), [fx, 0, 13 + h / 2], { scale: [1.35, 1, .85] }); put('dn_dark', new THREE.CylinderGeometry(3.05, 3.05, 1.4, 24), [fx, 0, 13 + h - .7], { scale: [1.36, 1, .86] });
+      for (let k = 0; k < 4; k++) put('dn_dark', new THREE.TorusGeometry(3.12, .08, 4, 28), [fx, 0, 15 + k * 4], { rx: Math.PI / 2, scale: [1.35, .85, 1] }); anchor('funnel_' + Math.round(fx), [x + fx, y, 13 + h + 1]); };
+    funnel(26, 20); funnel(-8, 20);
+    const tx0 = 18, ttop = 42;
+    for (const [lx, ly] of [[tx0 + 1, 0], [tx0 - 6, 4.5], [tx0 - 6, -4.5]]) strut('dn_tripod', [lx, ly, 10.3], [tx0, 0, ttop], .55);
+    pbox('dn_sup', 5.5, 5.5, 2.8, [tx0, 0, ttop - 1]); pbox('dn_dark', 6, 6, .2, [tx0, 0, ttop + 1.8]); pcyl('dn_tripod', .32, 16, [tx0, 0, ttop + 2], { r2: .18, seg: 8 });
+    for (const [yz, w] of [[ttop + 9, 14], [ttop + 5, 10]]) put('dn_tripod', new THREE.CylinderGeometry(.12, .12, w, 6), [tx0, 0, yz], { rx: Math.PI / 2 });
+    // after superstructure, mainmast with the boat derrick, boats on crutches
+    pbox('dn_sup', 22, 10, 2.6, [-19, 0, 10.3]); pbox('dn_sup', 6, 6, 2.4, [-17, 0, 12.9]);
+    pcyl('dn_tripod', .5, 34, [-17, 0, 10.3], { r2: .3, seg: 10 }); strut('dn_tripod', [-17, 0, 14], [-4, 0, 26], .22);
+    for (const [bx, by] of [[-12, -3.6], [-12, 3.6], [-25, -3.0], [-25, 3.0]]) { put('dn_boat', new THREE.CapsuleGeometry(1.1, 6.5, 4, 10), [bx, by, 14.4], { rz: Math.PI / 2, scale: [1, 1, .7] }); pbox('dn_dark', .4, 2.2, .8, [bx - 2.5, by, 12.9]); pbox('dn_dark', .4, 2.2, .8, [bx + 2.5, by, 12.9]); }
+    // jackstaff (Union Jack at anchor), ensign staff (White Ensign), signal halyards with a hoist of flags at the tripod yard
+    pcyl('dn_dark', .1, 6, [L / 2 - 1.5, 0, 10.3], { seg: 6 }); pcyl('dn_dark', .12, 8, [-L / 2 + 1, 0, 7.7], { seg: 6 });
+    flush('dn_sup', supM, 'dn_superstructure', 'metal'); flush('dn_funnel', supM, 'dn_funnel', 'metal'); flush('dn_tripod', mat.paint(LIGHT), 'dn_tripod_mast', 'metal');
+    flush('dn_gun', mat.paint('#3a3e44'), 'dn_gun_12in', 'metal'); flush('dn_dark', mat.paint(DARK), 'dn_fittings', 'metal'); flush('dn_rail', mat.paint('#c9ccd0'), 'dn_rail', 'metal', { cast: false });
+    flush('dn_rail2', mat.paint('#c9ccd0'), 'dn_bridge_screen', 'metal'); flush('dn_glass', mat.glass('#c8dce6', .6), 'dn_bridge_glass', 'glass', { cast: false }); flush('dn_boat', mat.paint('#ece6d6'), 'dn_boat', 'wood');
+    const g = group(i0, o.name || 'hms_dreadnought');
+    flag('jack', L / 2 - 1.5, 0, 15.5, 3.2, 1.6, { parent: g }); flag('ensign', -L / 2 + 1 - 5.4, 0, 14.8, 5.4, 2.7, { parent: g });
+    for (let k = 0; k < 6; k++) flag('sig' + k, tx0 + .5, 0, ttop + 8.5 - k * 1.5, 1.6, 1.0, { parent: g });
+    g.position.copy(B2T([x, y, o.z ?? 0])); g.rotation.y = ry; if (o.scale) g.scale.setScalar(o.scale); return g;
+  };
+  // a steam pinnace (naval launch): the cast stands on its deck at z 0, the hull goes down into the sea; funnel, canopy, brass
+  const pinnace = (x, y, ry = 0, o = {}) => {
+    const i0 = scene.children.length, L = o.L ?? 12, B = 3.1, sh = new THREE.Shape();
+    sh.moveTo(-L / 2, -B / 2 * .7); sh.quadraticCurveTo(-L / 2 - .4, 0, -L / 2, B / 2 * .7); sh.lineTo(L / 2 - 3.5, B / 2); sh.quadraticCurveTo(L / 2 - .6, B / 2 * .6, L / 2, 0); sh.quadraticCurveTo(L / 2 - .6, -B / 2 * .6, L / 2 - 3.5, -B / 2); sh.closePath();
+    const ex = (h, z0, m, name) => { const g = new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: false, curveSegments: 12 }); g.rotateX(-Math.PI / 2); return M(g, m, name, 'wood', [0, 0, z0]); };
+    ex(1.4, -1.5, mat.paint('#22262c'), 'pinnace_hull'); ex(.06, -.08, mat.wood('#b08a5a', 2), 'pinnace_deck'); ex(.12, -.12, mat.paint('#e8e2d2'), 'pinnace_gunwale');
+    pbox('pin_brass', .06, .06, .06, [0, 0, 0]);
+    CYL('pinnace_funnel', 'metal', mat.paint('#2a2c30'), .32, 2.2, [L * .12, 0, 0]); CYL('pinnace_funnel_brass', 'metal', mat.brass(), .36, .3, [L * .12, 0, 2.2]);
+    BOX('pinnace_engine_house', 'wood', mat.wood('#6a4a2e', 2), 2.2, 2.0, 1.0, [L * .12 + 1.4, 0, 0]);
+    if (o.canopy !== false) for (const [cx, cy] of [[-L * .32, -1.2], [-L * .32, 1.2], [-L * .05, -1.2], [-L * .05, 1.2]]) pcyl('pin_brass', .04, 2.05, [cx, cy, 0], { seg: 6 });
+    if (o.canopy !== false) BOX('pinnace_canopy', 'cloth', mat.cloth('#efe8d6'), L * .3, 2.8, .06, [-L * .185, 0, 2.05]);
+    flush('pin_brass', mat.brass(), 'pinnace_brass_stanchion', 'metal'); flag('ensign', -L / 2 - 1.2, 0, 1.8, 1.2, .6);
+    CYL('pinnace_ensign_staff', 'metal', mat.brass(), .03, 2.2, [-L / 2 + .1, 0, 0]);
+    const g = group(i0, o.name || 'steam_pinnace'); g.position.copy(B2T([x, y, 0])); g.rotation.y = ry;
+    const z0 = g.position.y; anims.push(lt => { g.position.y = z0 + .06 * Math.sin(lt * 1.3 + x); g.rotation.z = .012 * Math.sin(lt * 1.1); g.rotation.x = .008 * Math.sin(lt * .9 + 1); });
+    return g;
+  };
+  const steamPuffs = (name, at, o = {}) => {        // rising, growing, fading puffs (a pure function of time)
+    const N = o.n ?? 10, ms = [], col = o.color || '#e8e8ec';
+    for (let i = 0; i < N; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshLambertMaterial({ color: col, transparent: true, opacity: .5, depthWrite: false })); m.name = name; m.userData.role = 'fx'; m.userData.noExport = true; scene.add(m); ms.push(m); }
+    const per = o.period ?? 3.2, rise = o.rise ?? 5, r0 = o.r ?? .4, drift = o.drift ?? [.6, 0];
+    anims.push(lt => ms.forEach((m, i) => { const u = ((lt / per) + i / N) % 1; m.position.copy(B2T([at[0] + drift[0] * u * rise + Math.sin(i * 3.7) * .2, at[1] + drift[1] * u * rise, at[2] + u * rise])); m.scale.setScalar(r0 * (1 + u * (o.grow ?? 3))); m.material.opacity = (o.op ?? .55) * Math.sin(Math.PI * Math.min(1, u * 1.2)) * (1 - u * .4); }));
+  };
+  const gulls = (cx, cy, cz, n = 5) => { const bs = []; for (let i = 0; i < n; i++) { const g = new THREE.Group(); for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(.55, .1), mat.paint('#f0f0f0')); w.position.x = s * .27; w.userData.s = s; w.material.side = THREE.DoubleSide; g.add(w); } g.name = 'ambient_gull'; g.userData.noExport = true; scene.add(g); bs.push(g); }
+    anims.push(lt => bs.forEach((g, i) => { const a = lt * (.25 + i * .03) + i * 1.7, r = 8 + i * 3; g.position.copy(B2T([cx + Math.cos(a) * r, cy + Math.sin(a) * r * .6, cz + i * 1.2 + Math.sin(lt + i) * .6])); g.rotation.y = -a; g.children.forEach(w => { w.rotation.z = w.userData.s * .5 * Math.sin(lt * 7 + i); }); })); };
+  const crane = (x, y, ry = 0) => {                 // a quayside steam crane: wheeled base on rails, cab with chimney, lattice jib, hook on a wire
+    const i0 = scene.children.length, rust = '#5a3a2a';
+    pbox('cr_iron', 4, 4, 1.2, [0, 0, 0]); for (const [wx, wy] of [[-1.6, -1.6], [1.6, -1.6], [-1.6, 1.6], [1.6, 1.6]]) put('cr_iron', new THREE.CylinderGeometry(.45, .45, .3, 14), [wx, wy, .45], { rz: Math.PI / 2 });
+    BOX('crane_cab', 'wood', mat.paint('#4a3e34'), 3.4, 3.2, 3.0, [0, .4, 1.2]); put('cr_iron', new THREE.CylinderGeometry(.25, .3, 2.6, 10), [0, 1.6, 5.5]);
+    const p0 = [0, -1.2, 2.2], p1 = [0, -12, 16]; for (const s of [-.6, .6]) for (const t of [0, .5]) strut('cr_iron', [p0[0] + s, p0[1], p0[2] + t], [p1[0] + s * .3, p1[1], p1[2] + t * .5], .08);
+    for (let k = 1; k < 10; k++) { const u = k / 10, a = [p0[0] + (p1[0] - p0[0]) * u, p0[1] + (p1[1] - p0[1]) * u, p0[2] + (p1[2] - p0[2]) * u]; strut('cr_iron', [a[0] - .55, a[1], a[2]], [a[0] + .55, a[1], a[2] + .4], .05); strut('cr_iron', [a[0] - .55, a[1], a[2] + .4], [a[0] + .55, a[1] - .9, a[2] + .6], .04); }
+    strut('cr_iron', [0, 1.4, 4.2], [0, -12, 16.6], .03); strut('cr_iron', [0, -12, 16], [0, -12, 6], .025); put('cr_iron', new THREE.TorusGeometry(.3, .07, 6, 12, Math.PI * 1.5), [0, -12, 5.8], { ry: 0 });
+    flush('cr_iron', mat.iron(rust), 'crane_iron', 'metal');
+    const g = group(i0, 'steam_crane'); g.position.copy(B2T([x, y, 0])); g.rotation.y = ry; anims.push(lt => { g.rotation.y = ry + .02 * Math.sin(lt * .3 + x); }); return g;
+  };
+  const warehouse = (x, y, len, o = {}) => {        // brick warehouse with a slate roof and loading doors, gable to the water
+    const w = o.w ?? 12, h = o.h ?? 9;
+    BOX('warehouse_body', 'stone', mat.brick(o.col || '#7a4a38'), w, len, h, [x, y + len / 2, 0]);
+    const roof = new THREE.Shape(); roof.moveTo(-w / 2 - .4, 0); roof.lineTo(0, 4.2); roof.lineTo(w / 2 + .4, 0); roof.closePath(); const g = new THREE.ExtrudeGeometry(roof, { depth: len + .6, bevelEnabled: false });
+    M(g, mat.paint('#3c4048'), 'warehouse_roof_slate', 'metal', [x, y + len + .3, h]);
+    for (let k = 0; k < Math.floor(len / 5); k++) for (let f = 0; f < 2; f++) { const yy = y + 2.5 + k * 5; put(f === 0 && k % 2 ? 'wh_door' : 'wh_win', new THREE.PlaneGeometry(f === 0 && k % 2 ? 2.4 : 1.2, f === 0 && k % 2 ? 3.2 : 1.6), [x + w / 2 + .02, yy, f === 0 && k % 2 ? 1.6 : 2.4 + f * 3.5], { ry: Math.PI / 2 }); }
+  };
+  const ladderRail = (key, x, y0, y1, z, h = 1.0, step = 1.2) => { for (let yy = y0; yy <= y1; yy += step) pcyl(key, .03, h, [x, yy, z], { seg: 5 }); put(key, new THREE.CylinderGeometry(.03, .03, y1 - y0, 5), [x, (y0 + y1) / 2, z + h], { rx: Math.PI / 2 }); put(key, new THREE.CylinderGeometry(.025, .025, y1 - y0, 5), [x, (y0 + y1) / 2, z + h * .5], { rx: Math.PI / 2 }); };
+  const handWheel = (key, x, y, z, r, o = {}) => { put(key, new THREE.TorusGeometry(r, r * .1, 8, 22), [x, y, z], o.axisY ? { rx: 0 } : { ry: Math.PI / 2 }); for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI; put(key, new THREE.BoxGeometry(.03, r * 2, .03), [x, y, z], o.axisY ? { rz: a } : { ry: Math.PI / 2, rz: a, order: 'YXZ' }); } };
+  const gauge = (x, y, z, ry = 0, o = {}) => {      // a brass-bezel pressure gauge with a trembling needle
+    CYL('gauge_bezel_brass', 'metal', mat.brass(), o.r ?? .16, .06, [x, y, z], { rx: Math.PI / 2, ry });
+    const face = M(new THREE.CircleGeometry((o.r ?? .16) * .86, 24), mat.tex('gaugeface', 128, 128, (g, w, h) => { g.fillStyle = '#f2ead6'; g.fillRect(0, 0, w, h); g.strokeStyle = '#222'; g.lineWidth = 2; for (let k = 0; k <= 10; k++) { const a = Math.PI * (.75 + k * .15); g.beginPath(); g.moveTo(64 + Math.cos(a) * 48, 64 + Math.sin(a) * 48); g.lineTo(64 + Math.cos(a) * 58, 64 + Math.sin(a) * 58); g.stroke(); } g.fillStyle = '#a81e1e'; g.fillRect(96, 90, 14, 4); }, { rough: .5 }), 'gauge_face', 'set', [x + Math.sin(ry) * -.035, y - Math.cos(ry) * .035, z], { ry: ry + Math.PI, cast: false });
+    const nd = M(new THREE.BoxGeometry(.012, (o.r ?? .16) * .75, .006), mat.paint('#111'), 'gauge_needle', 'set', [x + Math.sin(ry) * -.045, y - Math.cos(ry) * .045, z], { ry: ry + Math.PI, cast: false }); nd.geometry.translate(0, (o.r ?? .16) * .35, 0);
+    const b = o.base ?? .4; anims.push(lt => { nd.rotation.z = -1 + b * 2 + .04 * Math.sin(lt * 7 + x * 5) + .02 * Math.sin(lt * 17 + y); });
+  };
+
+  // ======================================================================================== LOCATIONS
+  const clockFace = () => mat.tex('clockface', 256, 256, (g, w, h) => { g.fillStyle = '#f4eedc'; g.fillRect(0, 0, w, h); g.fillStyle = '#1a1a1a'; g.font = 'bold 26px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; ['XII', 'III', 'VI', 'IX'].forEach((s, i) => { const a = i * Math.PI / 2 - Math.PI / 2; g.fillText(s, 128 + Math.cos(a) * 96, 128 + Math.sin(a) * 96); }); g.lineWidth = 7; g.strokeStyle = '#1a1a1a'; g.beginPath(); g.moveTo(128, 128); g.lineTo(128, 52); g.moveTo(128, 128); g.lineTo(176, 150); g.stroke(); });
+  const L = {};
+
+  // L1 LONDON STREET, Feb 1910, dusk after rain: the street runs away from the camera to the clock tower
+  L.street = () => {
+    BOX('road', 'ground', mat.cobble('#5a5652'), 9, 190, .12, [0, 80, -.12], { cast: false });
+    for (const s of [-1, 1]) { BOX('pavement', 'stone', mat.stone('#8a847a', 1.4), 2.2, 190, .16, [s * 5.6, 80, -.12], { cast: false }); BOX('kerb', 'stone', mat.stone('#9a948a', .8), .3, 190, .18, [s * 4.5, 80, -.12], { cast: false }); }
+    for (let k = 0; k < 9; k++) { const px = (hash(k) - .5) * 6.5, py = -2 + k * 6 + hash(k + 3) * 4; M(new THREE.CircleGeometry(1, 24), once('puddle', () => new THREE.MeshStandardMaterial({ color: '#2a2a2e', roughness: .06, metalness: .5 })), 'puddle_wet', 'water', [px, py, .005], { rx: -Math.PI / 2, scale: [.8 + hash(k + 5) * 1.6, .5 + hash(k + 7), 1], cast: false }); }
+    // two terraces of stone fronts, with a cross street on the right at y 46
+    let yy = -14; for (let k = 0; k < 9; k++) { const len = 12 + hash(k) * 6, fl = 4 + (k % 2); facade(-1, yy, len, fl, { shop: k % 2 === 0, dormers: k % 3 === 1, col: ['#b9ab92', '#a89880', '#c2b49a'][k % 3], brick: k % 4 === 3 ? '#8a5a44' : null, railings: k % 2 === 1 }); yy += len; }
+    yy = -14; for (let k = 0; k < 9; k++) { const len = 11 + hash(k + 20) * 6, fl = 4 + ((k + 1) % 2); if (yy > 40 && yy < 52) { yy = 52; } facade(1, yy, len, fl, { shop: k % 2 === 1, dormers: k % 3 === 0, col: ['#c2b49a', '#b0a088', '#bdb096'][k % 3], brick: k % 4 === 2 ? '#7e5040' : null, railings: k % 2 === 0 }); yy += len; }
+    flushFacades();
+    for (const s of [-1, 1]) for (let k = 0; k < 8; k++) gasLamp(s * 4.75, -3 + k * 12 + (s > 0 ? 6 : 0), { light: k < 2 || (k === 2 && s < 0), i: k === 0 ? 2.8 : 2.0 });
+    flushLamps();
+    // a news kiosk on the left pavement (FG), posters of the day (no real headlines invented)
+    BOX('kiosk_body', 'wood', mat.wood('#3a4a3a'), 1.6, 1.2, 2.2, [-5.6, 3.6, 0]); BOX('kiosk_roof', 'wood', mat.paint('#22302a'), 1.9, 1.5, .12, [-5.6, 3.6, 2.2]);
+    for (let k = 0; k < 3; k++) sign(['LATEST|EDITION', 'EVENING|NEWS', 'SPECIAL'][k], .55, .8, [-4.79, 3.15 + k * .42 - .4, 1.2], { bg: '#efe8d4', fg: '#1a1a1a', ry: Math.PI / 2, size: .2, name: 'kiosk_poster_board' });
+    BOX('kiosk_papers', 'set', mat.cloth('#e8e2d0'), .5, 1.0, .12, [-4.9, 3.6, 1.0]);
+    // traffic of February 1910: a hansom (left lane, coming), a horse omnibus (right lane, going), an open motor car
+    const cab = hansom(-2.3, 16, Math.PI * 0); const cabY0 = 16; anims.push(lt => { cab.position.z = -(cabY0 - Math.min(lt * 1.6, 7)); });
+    const bus = omnibus(2.4, 26, Math.PI); anims.push(lt => { bus.position.z = -(26 + lt * 1.2); });
+    motorCar(3.0, 9.5, Math.PI * .02);
+    clockTower(16, 300, 1);
+    for (let k = 0; k < 4; k++) { const t = scene.children.length; BOX('far_block', 'stone', mat.stone('#7a7466', 4), 30, 24, 16 + k * 4, [(k % 2 ? 1 : -1) * 26, 190 + k * 30, 0]); }
+    anchor('street', [0, 1.5, 0]); anchor('door', [-6.6, 10, 0]); anchor('kiosk', [-5.6, 3.6, 1.2]); anchor('tower', [16, 300, 68]);
+    light('#ffd9a0', 1.0, 30, [0, 6, 9]);
+  };
+
+  // L2 THEATRICAL COSTUMIER, dressing room: mahogany panelling, robe rails, gilt cheval mirror, fitting table, trunks, jewellery, lamps
+  L.costumier = () => {
+    const x0 = -W / 2, x1 = W / 2, y0 = -5, y1 = D - 1.4, H = 3.6, mah = mat.wood('#4a2a1a', 1.4);
+    const paper = mat.tex('damask', 256, 256, (g, w, h) => { g.fillStyle = '#5a2228'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(200,150,80,.22)'; for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const cx = i * 64 + (j % 2) * 32 + 32, cy = j * 64 + 32; g.beginPath(); g.ellipse(cx, cy, 12, 22, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(cx, cy, 22, 8, 0, 0, 7); g.fill(); } }, { repeat: [3, 2], rough: .9 });
+    room(x0, x1, y0, y1, H, { floor: mat.wood('#5a3a22'), wall: paper, ceil: mat.cloth('#3a2418') });
+    for (let k = 0; k < 5; k++) pbox('trim', W, .22, .2, [0, y0 + 1 + k * (y1 - y0 - 2) / 4, H - .2]);
+    for (const [a, b, yy, xx, ry] of [[x0, x1, y1 - .06, null, 0], [y0, y1, null, x0 + .06, 1], [y0, y1, null, x1 - .06, 1], [x0, x1, y0 + .06, null, 0]]) {   // wainscot + dado rail + cornice on all four walls
+      const len = b - a, c = (a + b) / 2; if (ry) { pbox('wains', .1, len, 1.2, [xx, c, 0]); pbox('trim', .16, len, .08, [xx, c, 1.2]); pbox('trim', .25, len, .22, [xx, c, H - .22]); for (let k = 0; k < len / 1.1; k++) pbox('panel', .04, .8, .8, [xx + (xx < 0 ? .06 : -.06), a + .6 + k * 1.1, .2]); }
+      else { pbox('wains', len, .1, 1.2, [c, yy, 0]); pbox('trim', len, .16, .08, [c, yy, 1.2]); pbox('trim', len, .25, .22, [c, yy, H - .22]); for (let k = 0; k < len / 1.1; k++) pbox('panel', .8, .04, .8, [a + .6 + k * 1.1, yy + (yy > 0 ? -.06 : .06), .2]); } }
+    flush('wains', mah, 'wainscot_mahogany', 'wood'); flush('trim', mat.wood('#3a2012'), 'dado_cornice', 'wood'); flush('panel', mat.wood('#5a3420', 1.2), 'wainscot_panel', 'wood');
+    // door at the back right, window with drapes on the right wall (cool light), prints and a clock
+    BOX('door_dark', 'wood', mat.wood('#3a2012'), 1.1, .08, 2.3, [W / 2 - 1.6, y1 - .1, 0]); BOX('door_handle_brass', 'metal', mat.brass(), .06, .08, .06, [W / 2 - 1.2, y1 - .16, 1.05]);
+    M(new THREE.PlaneGeometry(1.4, 2.0), mat.glow('#cfe0ee'), 'window_light_lamp', 'lamp', [x1 - .03, 2.2, 1.95], { ry: -Math.PI / 2, cast: false });
+    for (const s of [-1, 1]) { const c = M(new THREE.PlaneGeometry(.7, 2.8, 6, 1), mat.cloth('#3a1a2a'), 'curtain_cloth', 'cloth', [x1 - .12, 2.2 + s * 1.0, 1.75], { ry: -Math.PI / 2 }); c.material.side = THREE.DoubleSide; }
+    spot('#d8e6f2', 9, [x1 + 1.5, 2.2, 3.0], [0, 2.2, 0], { angle: .55, shadow: true, dist: 14 });
+    for (let k = 0; k < 3; k++) { BOX('print_frame_gilt', 'metal', mat.gold(), .7, .06, .9, [-2.6 + k * 1.3, y1 - .08, 1.65]); M(new THREE.PlaneGeometry(.56, .76), mat.tex('print' + k, 128, 160, (g, w, h) => { g.fillStyle = ['#e8dcc0', '#d8c8a8', '#efe2c8'][k]; g.fillRect(0, 0, w, h); g.fillStyle = ['#7a2a2a', '#2a3a6a', '#2a5a3a'][k]; g.fillRect(14, 20, w - 28, h - 60); g.fillStyle = '#222'; g.font = 'bold 16px serif'; g.textAlign = 'center'; g.fillText(['OTHELLO', 'ALADDIN', 'KISMET'][k], w / 2, h - 18); }), 'print_poster', 'set', [-2.6 + k * 1.3, y1 - .12, 2.1], { ry: Math.PI, cast: false }); }
+    CYL('clock_case', 'wood', mat.wood('#3a2012'), .26, .1, [1.4, y1 - .1, 2.5], { rx: Math.PI / 2 }); M(new THREE.CircleGeometry(.21, 24), mat.paint('#f2ead6'), 'clock_face', 'set', [1.4, y1 - .17, 2.56], { ry: Math.PI, cast: false });
+    // robe rails along the left wall: long robes in jewel colours with gold borders (the costumes, never faces)
+    const robeCols = ['#5a2a4a', '#2a5a3a', '#8a2a2a', '#e8dcc0', '#2a3a6a', '#6a3a1a', '#4a1a3a', '#1e4a4a'];
+    for (const ry of [.4, 3.2]) { pbox('rail_brass', .05, 2.6, .05, [x0 + .7, ry + 1.3, 2.0]); for (const e of [0, 2.6]) pcyl('rail_brass', .03, 2.0, [x0 + .7, ry + e, 0], { seg: 6 });
+      for (let k = 0; k < 7; k++) { const c = robeCols[(k + (ry > 1 ? 3 : 0)) % 8], prof = [[0, 0], [.32, .02], [.3, .5], [.22, 1.2], [.16, 1.45], [.05, 1.55]].map(([r, h]) => new THREE.Vector2(r, h)); const rb = M(new THREE.LatheGeometry(prof, 14), mat.cloth(c), 'robe_cloth', 'cloth', [x0 + .7, ry + .2 + k * .36, .38], { scale: [.35, 1, 1] }); rb.material.side = THREE.DoubleSide; pcyl('gold_trim', .315, .07, [x0 + .7, ry + .2 + k * .36, .44], { seg: 14, scale: [.36, 1, 1.02] }); } }
+    flush('rail_brass', mat.brass(), 'robe_rail_brass', 'metal'); flush('gold_trim', mat.gold(), 'robe_trim_gold', 'metal');
+    // gilt cheval mirror, back left
+    const mx = -2.6, my = y1 - .9; BOX('mirror_frame_gilt', 'metal', mat.gold(), .9, .1, 1.9, [mx, my, .25]); M(new THREE.PlaneGeometry(.76, 1.74), mat.steel('#b8c4cc', .06), 'mirror_glass', 'glass', [mx, my - .06, 1.2], { ry: Math.PI + .25, cast: false });
+    for (const s of [-1, 1]) BOX('mirror_stand', 'wood', mat.wood('#3a2012'), .06, .5, .3, [mx + s * .48, my, 0]);
+    // fitting table (MG, story feature): turbans on stands, beards on a tray, spirit gum, a jewel tray with pearls
+    const tx = 2.6, ty = 2.5; BOX('fitting_table', 'wood', mat.wood('#5a3420', 1.2), 2.0, 1.0, .08, [tx, ty, .82]); for (const [lx, ly] of [[-.9, -.4], [.9, -.4], [-.9, .4], [.9, .4]]) BOX('table_leg', 'wood', mat.wood('#3a2012'), .07, .07, .82, [tx + lx, ty + ly, 0]);
+    for (let k = 0; k < 3; k++) { const sx = tx - .7 + k * .7; CYL('turban_stand', 'wood', mat.wood('#3a2012'), .05, .3, [sx, ty + .25, .9]); const tb = M(new THREE.TorusGeometry(.13, .07, 8, 18), mat.cloth(['#f2ede2', '#e8c86a', '#f2ede2'][k]), 'turban_cloth', 'cloth', [sx, ty + .25, 1.27], { rx: Math.PI / 2 }); M(new THREE.SphereGeometry(.13, 12, 8, 0, 7, 0, 1.6), mat.cloth(['#f2ede2', '#e8c86a', '#f2ede2'][k]), 'turban_cloth', 'cloth', [sx, ty + .25, 1.27]); M(new THREE.SphereGeometry(.03, 8, 6), mat.glow('#c8262c'), 'turban_jewel_lamp', 'lamp', [sx, ty + .14, 1.32], { cast: false }); }
+    BOX('beard_tray', 'metal', mat.brass(), .6, .35, .03, [tx - .4, ty - .25, .9]); for (let k = 0; k < 4; k++) M(new THREE.SphereGeometry(.07, 8, 6), mat.cloth('#2a1a12'), 'false_beard', 'cloth', [tx - .6 + k * .13, ty - .25, .95], { scale: [1, .5, 1.4] });
+    CYL('spirit_gum_bottle', 'glass', mat.glass('#8a6a2a', .8), .04, .14, [tx + .3, ty - .3, .9]); BOX('jewel_tray', 'wood', mat.cloth('#3a1a2a'), .5, .32, .04, [tx + .7, ty - .2, .9]);
+    for (let k = 0; k < 40; k++) { const a = k / 40 * Math.PI * 2; put('pearl', new THREE.SphereGeometry(.014, 6, 4), [tx + .7 + Math.cos(a) * .17, ty - .2 + Math.sin(a) * .1, .955]); } flush('pearl', mat.paint('#f4efe4'), 'pearl_string', 'set');
+    // table lamps (warm key), dress form, hat stand with a top hat and bowler, a trunk stack with an open trunk (FG right)
+    for (const [lx, ly, lz] of [[tx + .85, ty + .3, .9], [-3.6, .6, .95]]) { CYL('lamp_base_brass', 'metal', mat.brass(), .08, .45, [lx, ly, lz]); M(new THREE.CylinderGeometry(.14, .26, .26, 16, 1, true), mat.glow('#f6d49a'), 'lamp_shade_lamp', 'lamp', [lx, ly, lz + .58], { cast: false }); light('#ffc47a', 2.4, 7, [lx, ly, lz + .5], { shadow: lx > 0 }); }
+    BOX('side_table', 'wood', mat.wood('#3a2012'), .6, .6, .95, [-3.6, .6, 0]);
+    M(new THREE.LatheGeometry([[0, 0], [.2, .05], [.17, .3], [.21, .55], [.12, .7], [.05, .75]].map(([r, h]) => new THREE.Vector2(r, h)), 14), mat.cloth('#d8c8a8'), 'dress_form', 'cloth', [-1.2, y1 - 1.3, .85]); CYL('dress_form_pole', 'wood', mat.wood('#2a1a10'), .03, .85, [-1.2, y1 - 1.3, 0]);
+    CYL('hat_stand', 'wood', mat.wood('#2a1a10'), .03, 1.8, [x0 + .6, -.6, 0]); CYL('top_hat', 'cloth', mat.paint('#121214'), .14, .2, [x0 + .6, -.6, 1.8]); CYL('top_hat_brim', 'cloth', mat.paint('#121214'), .22, .015, [x0 + .6, -.6, 1.8]);
+    for (const [bx, by, bz, bw] of [[3.6, .2, 0, 1.0], [3.6, .2, .55, .9], [3.0, -.6, 0, .9]]) { BOX('trunk_leather', 'wood', mat.wood('#6a3a1e', .8), bw, .6, .55, [bx, by, bz]); for (const sx of [-1, 1]) BOX('trunk_corner_brass', 'metal', mat.brass(), .08, .62, .08, [bx + sx * (bw / 2 - .04), by, bz + .47]); }
+    const silk = M(new THREE.PlaneGeometry(.5, 1.0, 4, 8), mat.cloth('#5a2a7a'), 'silk_cloth', 'cloth', [3.0, -.95, .35], { rx: -.2 }); silk.material.side = THREE.DoubleSide;
+    const rug = mat.tex('rug', 256, 160, (g, w, h) => { g.fillStyle = '#6a1e1e'; g.fillRect(0, 0, w, h); g.strokeStyle = '#c9a25a'; g.lineWidth = 8; g.strokeRect(10, 10, w - 20, h - 20); g.strokeStyle = '#1e2a4a'; g.lineWidth = 5; g.strokeRect(24, 24, w - 48, h - 48); g.fillStyle = '#1e2a4a'; g.beginPath(); g.ellipse(w / 2, h / 2, 50, 30, 0, 0, 7); g.fill(); g.fillStyle = '#c9a25a'; g.beginPath(); g.ellipse(w / 2, h / 2, 26, 14, 0, 0, 7); g.fill(); }, { rough: 1 });
+    M(new THREE.PlaneGeometry(3.6, 2.4), rug, 'rug', 'cloth', [.6, 1.6, .01], { rx: -Math.PI / 2, cast: false });
+    BOX('bolt_shelf', 'wood', mat.wood('#3a2012'), 2.2, .45, 2.2, [.3, y1 - .3, 0]); for (let j = 0; j < 4; j++) for (let k = 0; k < 6; k++) put('bolt' + (k + j) % 4, new THREE.CylinderGeometry(.09, .09, .4, 10), [-.6 + k * .34, y1 - .3, .35 + j * .5], { rx: Math.PI / 2 });
+    ['#6a1e2e', '#1e3a5a', '#c9a25a', '#2e5a3a'].forEach((c, i) => flush('bolt' + i, mat.cloth(c), 'fabric_bolt', 'cloth'));
+    for (const [hx, hy, hz, r] of [[3.9, 3.6, 0, .3], [3.9, 3.6, .42, .26], [3.3, 4.4, 0, .28]]) { CYL('hat_box', 'cloth', mat.cloth(['#d8c8a8', '#7a2a3a', '#2a3a5a'][Math.round(hz * 2) % 3]), r, .42, [hx, hy, hz]); CYL('hat_box_lid', 'cloth', mat.cloth('#3a2418'), r + .02, .06, [hx, hy, hz + .38]); }
+    CYL('standard_lamp_brass', 'metal', mat.brass(), .03, 1.6, [-3.9, 3.8, 0]); M(new THREE.CylinderGeometry(.2, .32, .32, 16, 1, true), mat.glow('#f6d49a'), 'standard_lamp_shade_lamp', 'lamp', [-3.9, 3.8, 1.75], { cast: false });
+    BOX('jewel_casket', 'wood', mat.wood('#3a1a10'), .4, .28, .2, [tx - .9, ty + .3, .9]); BOX('jewel_casket_lid_gold', 'metal', mat.gold(), .42, .3, .04, [tx - .9, ty + .3, 1.1]);
+    for (let k = 0; k < 24; k++) put('pearl2', new THREE.SphereGeometry(.016, 6, 4), [tx - .9 + Math.cos(k * .5) * .2, ty + .05 + k * .012, .93 + Math.abs(Math.sin(k * .4)) * .02]); flush('pearl2', mat.paint('#f4efe4'), 'pearl_string', 'set');
+    for (const [bx, by, bz, bw] of [[-3.0, 4.6, 0, 1.0], [-3.0, 4.6, .55, .8]]) { BOX('trunk_leather', 'wood', mat.wood('#5a2e16', .8), bw, .6, .55, [bx, by, bz]); BOX('trunk_strap_brass', 'metal', mat.brass(), bw + .02, .05, .57, [bx, by - .15, bz]); }
+    anchor('table', [tx, ty, .9]); anchor('mirror', [mx, my, 1.2]); anchor('robes', [x0 + .7, 2.0, 1.2]); anchor('door', [W / 2 - 1.6, y1 - .3, 0]); anchor('window', [x1 - .4, 2.2, 1.6]);
+  };
+
+  // L3 TELEGRAPH OFFICE (GPO instrument room): counter with a brass Morse key and tape inker (FG), operators' desks, green-shaded lamps
+  L.telegraph = () => {
+    const x0 = -W / 2, x1 = W / 2, y0 = -5, y1 = D - 1.4, H = 4.4;
+    room(x0, x1, y0, y1, H, { floor: mat.wood('#4a3424'), wall: mat.plaster('#b8a888'), back: mat.plaster('#a89878'), ceil: mat.cloth('#5a4a3a') });
+    for (let k = 0; k < 6; k++) pbox('beam', W, .25, .3, [0, y0 + .8 + k * 2.4, H - .3]); flush('beam', mat.iron('#2e3034'), 'roof_girder', 'metal');
+    pbox('wains', W, .1, 1.3, [0, y1 - .06, 0]); pbox('wains', .1, y1 - y0, 1.3, [x0 + .06, (y0 + y1) / 2, 0]); pbox('wains', .1, y1 - y0, 1.3, [x1 - .06, (y0 + y1) / 2, 0]); flush('wains', mat.wood('#5a3a22', 1.2), 'wainscot_oak', 'wood');
+    for (const cx of [-2.6, 2.6]) for (const cy of [3.4, 6.6]) { CYL('iron_column', 'metal', mat.iron('#2e3034'), .14, H, [cx, cy, 0], { seg: 12 }); CYL('column_capital', 'metal', mat.iron('#2e3034'), .3, .2, [cx, cy, H - .2], { r2: .14 }); }
+    for (let k = 0; k < 3; k++) { const wy = .4 + k * 2.6; M(new THREE.PlaneGeometry(1.5, 2.6), mat.glow('#d6e4ee'), 'window_light_lamp', 'lamp', [x1 - .03, wy, 2.4], { ry: -Math.PI / 2, cast: false });
+      for (let i = 1; i < 4; i++) pbox('mullion', .04, .04, 2.6, [x1 - .06, wy - .75 + i * .375, 1.1]); for (let j = 1; j < 5; j++) pbox('mullion', .04, 1.5, .04, [x1 - .06, wy, 1.1 + j * .52]); }
+    flush('mullion', mat.paint('#e8e0cc'), 'window_bar', 'wood');
+    spot('#dce8f2', 7, [x1 + 2, 3.0, 4.2], [-1, 3.0, 0], { angle: .7, shadow: true, dist: 16 });
+    // FG counter across the room with the Morse key, sounder, tape inker, telegram forms, inkwell
+    const cy = 2.2; BOX('counter_top', 'wood', mat.wood('#6a4428', 1.2), 7.0, .8, .07, [-.5, cy, 1.0]); BOX('counter_body', 'wood', mat.wood('#4a2e1a', 1.2), 6.9, .7, 1.0, [-.5, cy, 0]);
+    for (let k = 0; k < 6; k++) BOX('counter_panel', 'wood', mat.wood('#5a3a22', 1), .9, .04, .6, [-3.4 + k * 1.15, cy - .37, .2]);
+    const kx = .8; BOX('morse_key_base', 'wood', mat.wood('#2a1a10'), .5, .3, .05, [kx, cy, 1.07]); BOX('morse_key_frame_brass', 'metal', mat.brass(), .42, .2, .05, [kx, cy, 1.12]); for (const s of [-1, 1]) CYL('morse_key_post_brass', 'metal', mat.brass(), .025, .1, [kx + s * .15, cy, 1.17]); const lever = BOX('morse_key_lever_brass', 'metal', mat.brass(), .46, .05, .04, [kx, cy, 1.22]); CYL('morse_key_knob', 'wood', mat.paint('#151515'), .03, .03, [kx - .14, cy, 1.17]);
+    const lz = lever.position.y; anims.push(lt => { const tap = (Math.sin(lt * 11) > .3 ? 1 : 0) * (Math.sin(lt * 1.7) > -.2 ? 1 : 0); lever.rotation.z = -.05 * tap; });
+    BOX('sounder_base', 'wood', mat.wood('#2a1a10'), .3, .18, .04, [kx + .55, cy, 1.07]); for (const s of [-1, 1]) CYL('sounder_coil_brass', 'metal', mat.brass(), .04, .12, [kx + .55 + s * .06, cy, 1.11]);
+    BOX('tape_inker', 'metal', mat.iron('#202226'), .3, .22, .22, [kx + 1.25, cy, 1.07]); CYL('tape_reel', 'set', mat.paint('#efe8d8'), .1, .04, [kx + 1.25, cy + .08, 1.3], { rx: Math.PI / 2 });
+    const tape = M(new THREE.PlaneGeometry(.03, 1), mat.paint('#f2ecdc'), 'paper_tape', 'cloth', [kx + 1.25, cy - .35, 1.075], { rx: -Math.PI / 2, cast: false }); tape.geometry.translate(0, -.5, 0);
+    anims.push(lt => { tape.scale.y = .2 + ((lt * .12) % .8); });
+    for (let k = 0; k < 5; k++) M(new THREE.PlaneGeometry(.21, .3), mat.tex('form', 128, 180, (g, w, h) => { g.fillStyle = '#f0e6c8'; g.fillRect(0, 0, w, h); g.fillStyle = '#6a2a1a'; g.font = 'bold 13px serif'; g.textAlign = 'center'; g.fillText('POST OFFICE TELEGRAPHS', w / 2, 18); g.strokeStyle = '#8a6a5a'; for (let y = 40; y < h; y += 14) { g.beginPath(); g.moveTo(8, y); g.lineTo(w - 8, y); g.stroke(); } }), 'telegram_form', 'set', [-1.6 + k * .26 + hash(k) * .1, cy - .05 + hash(k + 3) * .2, 1.075 + k * .002], { rx: -Math.PI / 2, rz: (hash(k) - .5) * .4, cast: false });
+    CYL('inkwell_glass', 'glass', mat.glass('#202a3a', .85), .05, .06, [-.6, cy + .2, 1.07]); CYL('pen', 'set', mat.paint('#1a1a1a'), .006, .17, [-.5, cy + .2, 1.11], { rz: 1.2 });
+    // operators' desks in two rows, each with a sounder and a lamp
+    for (const ry of [4.6, 6.8]) for (let k = 0; k < 4; k++) { const dx = -3.6 + k * 2.1; pbox('desk', 1.5, .8, .06, [dx, ry, .76]); pbox('desk', 1.4, .05, .7, [dx, ry + .38, .06]); for (const s of [-1, 1]) pbox('desk', .06, .75, .76, [dx + s * .7, ry, 0]);
+      pbox('desk_brass', .14, .1, .1, [dx + .3, ry - .1, .82]); pbox('chair', .45, .45, .05, [dx, ry - .75, .45]); pbox('chair', .45, .05, .5, [dx, ry - .52, .48]); for (const [a, b] of [[-.2, -.2], [.2, -.2], [-.2, .2], [.2, .2]]) pbox('chair', .04, .04, .45, [dx + a, ry - .75 + b, 0]);
+      put('desk_paper', new THREE.PlaneGeometry(.3, .22), [dx - .3, ry, .795], { rx: -Math.PI / 2, rz: hash(k + ry) }); }
+    flush('desk', mat.wood('#5a3a22', 1.2), 'operator_desk', 'wood'); flush('desk_brass', mat.brass(), 'desk_sounder_brass', 'metal'); flush('chair', mat.wood('#3a2414'), 'operator_chair', 'wood'); flush('desk_paper', mat.paint('#efe6cc'), 'desk_paper', 'set', { cast: false });
+    // green enamel pendant lamps in rows (warm pools of light)
+    for (const ly of [2.4, 4.6, 6.8]) for (let k = 0; k < 3; k++) { const lx = -3 + k * 3; pcyl('pend_wire', .008, H - 2.6, [lx, ly, 2.6], { seg: 4 }); put('pend_shade', new THREE.ConeGeometry(.3, .22, 18, 1, true), [lx, ly, 2.5]); put('pend_bulb', new THREE.SphereGeometry(.07, 10, 8), [lx, ly, 2.38]); }
+    flush('pend_wire', mat.paint('#111'), 'lamp_wire', 'metal', { cast: false }); const sh = flush('pend_shade', mat.paint('#2f5a3a'), 'lamp_shade_green', 'metal'); sh.material.side = THREE.DoubleSide; flush('pend_bulb', mat.glow('#ffe2a0'), 'lamp_bulb_lamp', 'lamp', { cast: false });
+    for (const [lx, ly] of [[0, 2.4], [-3, 4.6], [3, 6.8]]) light('#ffcf86', 2.2, 7, [lx, ly, 2.3], { shadow: lx === 0 });
+    // regulator clock on the back wall, pigeon-hole rack on the left wall, a cable run along the wall (wires to the instruments)
+    BOX('regulator_case', 'wood', mat.wood('#3a2012'), .9, .25, 2.4, [1.6, y1 - .2, .6]); M(new THREE.CircleGeometry(.36, 32), clockFace(), 'clock_face', 'set', [1.6, y1 - .34, 2.55], { ry: Math.PI, cast: false });
+    const pend = BOX('clock_pendulum_brass', 'metal', mat.brass(), .06, .03, .9, [1.6, y1 - .34, .9]); anims.push(lt => { pend.rotation.z = .12 * Math.sin(lt * Math.PI); });
+    for (let j = 0; j < 5; j++) for (let i = 0; i < 6; i++) pbox('pigeon', .4, .02, .3, [x0 + .25, y1 - 3.2 + i * .42, .9 + j * .34], { ry: Math.PI / 2 }); BOX('pigeon_rack', 'wood', mat.wood('#4a2e1a'), .4, 2.6, 1.9, [x0 + .25, y1 - 2.15, .8]); flush('pigeon', mat.paint('#e8dcc0'), 'pigeon_hole_papers', 'set');
+    tube('telegraph_wire', 'metal', mat.paint('#2a2a2a'), [[x0 + .1, y0 + 1, 3.6], [x0 + .1, y1 - .2, 3.6], [x1 - .1, y1 - .2, 3.6]], .02, { cast: false });
+    for (let k = 0; k < 3; k++) { BOX('notice_board', 'wood', mat.wood('#4a2e1a'), 1.2, .05, .9, [x0 + .1 + 0, y0 + 2 + k * 2.2, 1.6], { ry: Math.PI / 2 }); M(new THREE.PlaneGeometry(1.0, .75), mat.tex('notice' + k, 160, 120, (g, w, h) => { g.fillStyle = '#e8dcc0'; g.fillRect(0, 0, w, h); g.fillStyle = '#2a2a2a'; g.font = 'bold 12px serif'; g.textAlign = 'center'; g.fillText(['REGULATIONS', 'TARIFF OF CHARGES', 'CODE OF SIGNALS'][k], w / 2, 18); g.fillStyle = 'rgba(40,40,40,.6)'; for (let y = 30; y < h - 8; y += 8) g.fillRect(12, y, w - 24 - (y % 3) * 6, 2); }), 'notice_paper', 'set', [x0 + .14, y0 + 2 + k * 2.2, 2.05], { ry: Math.PI / 2, cast: false }); }
+    for (let k = 0; k < 4; k++) CYL('stool', 'wood', mat.wood('#3a2414'), .18, .6, [-3.2 + k * 1.8, cy - .75, 0]);
+    anchor('counter', [kx, cy, 1.1]); anchor('morse_key', [kx, cy, 1.12]); anchor('clock', [1.6, y1 - .3, 2.5]); anchor('door', [-2.6, y1 - .3, 0]); anchor('window', [x1 - .4, 3, 2]);
+    BOX('door_dark', 'wood', mat.wood('#3a2012'), 1.1, .08, 2.4, [-2.6, y1 - .1, 0]);
+  };
+
+  // L4 PADDINGTON: a wrought-iron arched train shed with a glazed roof, platform, GWR locomotive and chocolate-and-cream coaches, steam
+  L.station = () => {
+    const px0 = -6.5, px1 = 3.4, Y0 = -12, Y1 = 110, cx = 7, R = 16, zs = 8;   // platform from x -6.5 to 3.4; the arch spans x -9..23 centred at 7
+    BOX('platform', 'stone', mat.stone('#6e675e', 1.3), px1 - px0, Y1 - Y0, .2, [(px0 + px1) / 2, (Y0 + Y1) / 2, -.2], { cast: false });
+    BOX('platform_edge', 'stone', mat.stone('#c8c0ae', .8), .5, Y1 - Y0, .22, [px1 - .25, (Y0 + Y1) / 2, -.2], { cast: false });
+    BOX('platform_face', 'stone', mat.brick('#6a4a3a'), .3, Y1 - Y0, 1.0, [px1, (Y0 + Y1) / 2, -1.2], { cast: false });
+    BOX('trackbed', 'ground', mat.stone('#4a4440', 2.5), 22, Y1 - Y0, .1, [px1 + 11, (Y0 + Y1) / 2, -1.25], { cast: false });
+    for (const tx of [5.8, 12.5, 19]) { for (const s of [-.72, .72]) pbox('rail', .07, Y1 - Y0, .14, [tx + s, (Y0 + Y1) / 2, -1.15]); for (let yy = Y0; yy < Y1; yy += .75) pbox('sleeper', 2.6, .25, .1, [tx, yy, -1.18]); }
+    flush('rail', mat.steel('#7a7c80', .3), 'rail_steel', 'metal'); flush('sleeper', mat.wood('#3a2c20', 2), 'sleeper', 'wood', { cast: false });
+    BOX('far_platform', 'stone', mat.stone('#8a8478', 1.3), 4, Y1 - Y0, 1.2, [24, (Y0 + Y1) / 2, -1.2], { cast: false });
+    // columns at the platform's back edge and on the far side; arched ribs every 6 m; glazing between
+    for (let yy = Y0 + 2; yy < Y1; yy += 6) { for (const xx of [px0 + .2, 23]) { pcyl('col', .18, zs, [xx, yy, xx > 0 ? -1.2 : 0], { seg: 12 }); pcyl('col', .32, .5, [xx, yy, xx > 0 ? -1.2 : 0], { seg: 12 }); pcyl('col', .3, .4, [xx, yy, zs - .4], { r2: .18, seg: 12 }); }
+      put('rib', new THREE.TorusGeometry(R, .16, 6, 40, Math.PI), [cx, yy, zs]); put('rib', new THREE.TorusGeometry(R - .7, .08, 4, 40, Math.PI), [cx, yy, zs]);
+      for (let k = 1; k < 12; k++) { const a = k / 12 * Math.PI; strut('rib', [cx + Math.cos(a) * R, yy, zs + Math.sin(a) * R], [cx + Math.cos(a + .13) * (R - .7), yy, zs + Math.sin(a + .13) * (R - .7)], .04); } }
+    for (const k of [2, 5, 8]) { const a = k / 12 * Math.PI; put('rib', new THREE.CylinderGeometry(.1, .1, Y1 - Y0, 6), [cx + Math.cos(a) * R, (Y0 + Y1) / 2, zs + Math.sin(a) * R], { rx: Math.PI / 2 }); }
+    flush('col', mat.iron('#2c3036'), 'iron_column', 'metal'); flush('rib', mat.iron('#2c3036'), 'roof_rib_iron', 'metal', { cast: false });
+    const glz = mat.tex('glazing', 256, 256, (g, w, h) => { g.fillStyle = 'rgba(150,160,170,.9)'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(90,96,100,.6)'; for (let i = 0; i < 30; i++) g.fillRect(hash(i + 40) * w, hash(i + 41) * h, 40, 30); g.fillStyle = 'rgba(40,44,50,.9)'; for (let x = 0; x < w; x += 32) g.fillRect(x, 0, 3, h); for (let y = 0; y < h; y += 64) g.fillRect(0, y, w, 3); g.fillStyle = 'rgba(80,80,70,.25)'; for (let i = 0; i < 40; i++) g.fillRect(hash(i) * w, hash(i + 1) * h, 20, 6); }, { alpha: true, basic: true, side: THREE.DoubleSide, repeat: [14, 40] });
+    const gl = new THREE.CylinderGeometry(R, R, Y1 - Y0, 40, 1, true, -Math.PI / 2, Math.PI); glz.color.set('#5e666e'); gl.rotateX(-Math.PI / 2);   // axis along the platform (three -Z), the half-circle on top, like the ribs
+    const gm = M(gl, glz, 'roof_glazing_glass', 'glass', [cx, (Y0 + Y1) / 2, zs], { cast: false }); gm.material.depthWrite = false;
+    M(new THREE.PlaneGeometry(36, 26), mat.glow('#7e8890'), 'shed_end_daylight_lamp', 'lamp', [cx, Y1, zs + 2], { ry: Math.PI, cast: false });
+    for (let k = 0; k < 5; k++) { const sx = cx - 13 + k * 6.5; spot('#dfe6ee', k === 2 ? 6 : 0, [sx, 30, 30], [sx, 30, 0], { angle: .9, dist: 1 }); }
+    spot('#e4ecf4', 8, [cx - 4, -2, 26], [-1, 8, 0], { angle: .7, shadow: true, dist: 50 });
+    // GWR locomotive (4-4-0, Brunswick green, red buffer beam, copper-capped chimney, brass dome), smokebox toward the camera, at the near track
+    const lx = 5.8, ly = 7, i0 = scene.children.length, grn = mat.paint('#1f3d2a'), blk = mat.paint('#141518');
+    BOX('loco_buffer_beam', 'metal', mat.paint('#a8302a'), 2.7, .35, .55, [lx, ly - .2, -.25]); for (const s of [-1, 1]) CYL('loco_buffer', 'metal', blk, .17, .45, [lx + s * .9, ly - .55, .02], { rx: Math.PI / 2 });
+    BOX('loco_frame', 'metal', blk, 2.0, 9.0, .9, [lx, ly + 4.4, -.55]);
+    CYL('loco_smokebox', 'metal', blk, .78, 1.4, [lx, ly + .7, 1.35], { rx: Math.PI / 2, seg: 24 }); CYL('loco_boiler', 'metal', grn, .74, 4.6, [lx, ly + 3.7, 1.35], { rx: Math.PI / 2, seg: 24 });
+    for (let k = 0; k < 4; k++) put('loco_band', new THREE.TorusGeometry(.75, .025, 4, 28), [lx, ly + 2.0 + k * 1.1, 1.35 + .78 - .78], { rx: 0, ry: 0 });
+    M(new THREE.CircleGeometry(.66, 28), blk, 'loco_smokebox_door', 'metal', [lx, ly - .01, 1.35], { ry: Math.PI });
+    CYL('loco_chimney', 'metal', blk, .22, .9, [lx, ly + .7, 2.05]); CYL('loco_chimney_cap_copper', 'metal', mat.copper(), .3, .14, [lx, ly + .7, 2.92], { r2: .24 });
+    CYL('loco_dome_brass', 'metal', mat.brass(), .34, .5, [lx, ly + 3.4, 1.95], { r2: .22 }); CYL('loco_safety_valve_brass', 'metal', mat.brass(), .2, .4, [lx, ly + 5.2, 1.95], { r2: .12 });
+    BOX('loco_cab', 'metal', grn, 2.3, 1.8, 1.9, [lx, ly + 6.9, .55]); BOX('loco_cab_roof', 'metal', blk, 2.5, 2.1, .1, [lx, ly + 6.9, 2.45]); for (const s of [-1, 1]) M(new THREE.CircleGeometry(.2, 16), mat.glass('#e8d8a8', .8), 'loco_cab_spectacle_glass', 'glass', [lx + s * .6, ly + 5.99, 2.0], { ry: Math.PI, cast: false });
+    for (const s of [-1, 1]) { BOX('loco_splasher', 'metal', grn, .35, 3.4, .55, [lx + s * .95, ly + 4.6, .5]); for (const wy of [3.2, 5.4]) wheel('loco_wheel', lx + s * .82, ly + wy, 0, .98, { axisX: false, spokes: 18 }); for (const wy of [.6, 1.6]) wheel('loco_wheel', lx + s * .82, ly + wy, -.4, .5, { spokes: 10 }); BOX('loco_running_plate', 'metal', blk, .5, 8.6, .05, [lx + s * 1.1, ly + 4.2, .45]); }
+    flush('loco_wheel', grn, 'loco_wheel', 'metal'); flush('loco_band', mat.brass(), 'loco_boiler_band_brass', 'metal');
+    for (const s of [-1, 1]) { CYL('loco_lamp', 'metal', mat.paint('#e8e2d2'), .13, .3, [lx + s * .5, ly - .25, .32]); M(new THREE.CircleGeometry(.09, 12), mat.glow('#fff2c8'), 'loco_lamp_lens', 'lamp', [lx + s * .5, ly - .39, .47], { ry: Math.PI, cast: false }); }
+    BOX('tender', 'metal', grn, 2.4, 5.6, 1.9, [lx, ly + 10.8, -.2]); BOX('tender_coal', 'set', mat.paint('#111'), 2.1, 4.6, .3, [lx, ly + 10.8, 1.7]);
+    sign('GREAT WESTERN', 2.2, .3, [lx - 1.21, ly + 10.8, .9], { bg: '#1f3d2a', fg: '#d8b860', ry: -Math.PI / 2, name: 'tender_lettering' });
+    // three coaches (chocolate lower panels, cream upper), windows lit
+    for (let c = 0; c < 4; c++) { const yc = ly + 17 + c * 16; BOX('coach_lower', 'wood', mat.paint('#4a2a1e'), 2.6, 15.4, 1.3, [lx, yc, -.6]); BOX('coach_upper', 'wood', mat.paint('#e6d9bc'), 2.6, 15.4, 1.1, [lx, yc, .7]); BOX('coach_roof', 'metal', mat.paint('#3a3a3c'), 2.7, 15.6, .25, [lx, yc, 1.8]);
+      for (let k = 0; k < 10; k++) put('coach_win', new THREE.PlaneGeometry(.9, .62), [lx - 1.31, yc - 6.8 + k * 1.5, 1.2], { ry: -Math.PI / 2 }); for (let k = 0; k < 4; k++) wheel('coach_wheel', lx - .8, yc - 6 + k * (k < 2 ? 1.8 : 1.8) + (k > 1 ? 8.4 : 0), -.75, .48, { spokes: 10 }); }
+    flush('coach_win', mat.glow('#f0c878'), 'coach_window_lamp', 'lamp', { cast: false }); flush('coach_wheel', mat.paint('#1a1a1c'), 'coach_wheel', 'metal');
+    steamPuffs('steam_chimney', [lx, ly + .7, 3.1], { n: 10, period: 3, rise: 6, r: .45, drift: [.15, .4] }); steamPuffs('steam_drain', [lx + 1.2, ly + 1.0, -.4], { n: 6, period: 2.2, rise: 1.6, r: .3, drift: [1.4, 0], grow: 4, op: .35 });
+    // platform furniture: luggage barrow with trunks (FG), hanging clock, lamps, bench, enamel signs
+    const bx = -3.4, by = .2; BOX('barrow_bed', 'wood', mat.wood('#6a4a2a'), 1.0, 1.6, .08, [bx, by, .45]); for (const s of [-1, 1]) { wheel('barrow_wheel', bx + s * .45, by + .5, .25, .25, { spokes: 8 }); pcyl('barrow_wheel', .03, .5, [bx + s * .45, by - .7, 0]); } pbox('barrow_wheel', .05, .05, 1.1, [bx - .45, by - .95, .4], { rx: .5 }); pbox('barrow_wheel', .05, .05, 1.1, [bx + .45, by - .95, .4], { rx: .5 });
+    flush('barrow_wheel', mat.iron('#2a2a2e'), 'barrow_iron', 'metal');
+    for (const [dx, dy, dz, w, d, h, c] of [[0, -.3, .53, .8, .55, .5, '#5a2e1a'], [0, .4, .53, .85, .6, .55, '#2a3a2a'], [0, .05, 1.06, .6, .45, .35, '#6a3a1e']]) { BOX('trunk_leather', 'wood', mat.wood(c, .8), w, d, h, [bx + dx, by + dy, dz]); BOX('trunk_strap_brass', 'metal', mat.brass(), w + .02, .05, h + .02, [bx + dx, by + dy, dz - .01]); }
+    CYL('clock_rod', 'metal', mat.iron(), .04, 2.2, [-.5, 12, 4.2]); CYL('station_clock', 'metal', mat.iron('#22252a'), .65, .22, [-.5, 12, 3.6], { rx: Math.PI / 2, seg: 28 });
+    for (const s of [-1, 1]) M(new THREE.CircleGeometry(.56, 28), clockFace(), 'station_clock_face', 'set', [-.5, 12 + s * .12, 3.6], { ry: s < 0 ? 0 : Math.PI, cast: false });
+    for (let k = 0; k < 6; k++) gasLamp(px0 + .35, -6 + k * 12, { light: k < 3, h: 3.2, i: 2.6 }); flushLamps();
+    const glob = mat.glow('#ffd68a');
+    for (let k = 0; k < 8; k++) { const yy = 2 + k * 9; pcyl('hang', .012, 3.5, [1.2, yy, 5.0], { seg: 4 }); M(new THREE.SphereGeometry(.22, 12, 8), glob, 'hanging_lamp_globe', 'lamp', [1.2, yy, 4.9], { cast: false }); } flush('hang', mat.paint('#111'), 'hanging_lamp_rod', 'metal', { cast: false });   // one mesh per globe: each gets its own small halo
+    for (let k = 0; k < 3; k++) { const yy = 18 + k * 16; BOX('bench_seat', 'wood', mat.wood('#6a4a2a'), .5, 1.8, .06, [px0 + 1.0, yy, .45]); BOX('bench_back', 'wood', mat.wood('#6a4a2a'), .06, 1.8, .45, [px0 + .78, yy, .5]); for (const s of [-.8, .8]) BOX('bench_leg_iron', 'metal', mat.iron(), .5, .06, .45, [px0 + 1.0, yy + s, 0]); }
+    for (let k = 0; k < 3; k++) sign(['WAY OUT', 'REFRESHMENTS', 'BOOKING OFFICE'][k], 1.6, .3, [px0 + .4, 6 + k * 18, 2.7], { bg: '#1e3058', fg: '#f2ead2', ry: Math.PI / 2, name: 'enamel_sign_board' });
+    anchor('train', [lx, ly - .2, 1.4]); anchor('clock', [-.5, 12, 3.6]); anchor('bench', [px0 + 1, 18, .5]); anchor('barrow', [bx, by, .9]); anchor('door', [px0 + .3, 20, 0]);
+  };
+
+  // L5 GWR SALOON CARRIAGE: teak panels, green velvet armchairs either side of the aisle, brass racks and lamps, the country running past
+  L.carriage = () => {
+    const x0 = -1.35, x1 = 1.35, y0 = -5, y1 = D - 1.4, H = 2.4, teak = mat.wood('#8a5a2a', 1.2);
+    room(x0, x1, y0, y1, H, { floor: mat.tex('carpet', 128, 128, (g, w, h) => { g.fillStyle = '#4a1e1e'; g.fillRect(0, 0, w, h); g.fillStyle = '#6a2a24'; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if ((i + j) % 2) g.fillRect(i * 32 + 8, j * 32 + 8, 16, 16); }, { repeat: [2, 12], rough: 1 }), wall: teak, ceil: mat.plaster('#e8dcc0'), noCeil: true });
+    const cream = mat.cloth('#e6d8b8'); M(new THREE.PlaneGeometry(.9, y1 - y0), cream, 'ceiling_side', 'plaster', [-.9, (y0 + y1) / 2, H], { rx: Math.PI / 2, cast: false }); M(new THREE.PlaneGeometry(.9, y1 - y0), cream, 'ceiling_side', 'plaster', [.9, (y0 + y1) / 2, H], { rx: Math.PI / 2, cast: false });
+    M(new THREE.PlaneGeometry(.9, y1 - y0), cream, 'clerestory_top', 'plaster', [0, (y0 + y1) / 2, H + .45], { rx: Math.PI / 2, cast: false });
+    for (const s of [-1, 1]) { M(new THREE.PlaneGeometry(y1 - y0, .45), mat.wood('#7a4a22', 1), 'clerestory_side', 'wood', [s * .45, (y0 + y1) / 2, H + .22], { ry: s > 0 ? -Math.PI / 2 : Math.PI / 2, cast: false }); for (let k = 0; k < (y1 - y0) / 1.1; k++) put('cl_win', new THREE.PlaneGeometry(.6, .26), [s * .44, y0 + .6 + k * 1.1, H + .22], { ry: s > 0 ? -Math.PI / 2 : Math.PI / 2 }); }
+    flush('cl_win', mat.glow('#f6eed8'), 'clerestory_window_lamp', 'lamp', { cast: false });
+    for (let k = 0; k < (y1 - y0) / 1.1; k++) pbox('rib', 2.7, .05, .05, [0, y0 + .6 + k * 1.1, H - .05]); flush('rib', mat.gold(), 'ceiling_rib_gilt', 'metal', { cast: false });
+    // windows down both sides with frames; outside: hedges (fast) and downs (slow) scroll past
+    const nW = Math.floor((y1 - y0) / 1.6);
+    for (let k = 0; k < nW; k++) { const yy = y0 + .8 + k * 1.6; for (const s of [-1, 1]) { pbox('wframe', .08, 1.2, .08, [s * 1.3, yy, 1.7]); pbox('wframe', .08, 1.2, .1, [s * 1.3, yy, .82]); pbox('wframe', .08, .1, .9, [s * 1.3, yy - .6, .82]); put('wglass', new THREE.PlaneGeometry(1.1, .82), [s * 1.31, yy, 1.28], { ry: s * -Math.PI / 2 }); } }
+    flush('wframe', mat.wood('#6a3a1a', .8), 'window_frame_teak', 'wood'); flush('wglass', mat.glass('#d8e6ee', .12), 'window_glass', 'glass', { cast: false });
+    // the walls are planes; cut "openings" by drawing the landscape OUTSIDE (the walls between windows are drawn as strips)
+    const scene0 = (key, far) => mat.tex(key, 512, 128, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, far ? '#b8cde0' : '#a8c4d8'); gr.addColorStop(1, '#dfe8ee'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      if (far) { g.fillStyle = '#7a9a6a'; g.beginPath(); g.moveTo(0, h * .7); for (let x = 0; x <= w; x += 16) g.lineTo(x, h * (.55 + .12 * Math.sin(x * .02) + .05 * Math.sin(x * .07))); g.lineTo(w, h); g.lineTo(0, h); g.fill(); g.fillStyle = '#5a7a4a'; for (let i = 0; i < 12; i++) { g.beginPath(); g.arc(hash(i) * w, h * .66, 6 + hash(i + 2) * 8, 0, 7); g.fill(); } }
+      else { g.fillStyle = '#4a6a3a'; for (let x = 0; x < w; x += 6) { const t = h * (.45 + .18 * Math.abs(Math.sin(x * .05)) + .1 * hash(x)); g.fillRect(x, t, 7, h - t); } g.fillStyle = '#3a5230'; for (let i = 0; i < 6; i++) { const x = hash(i + 9) * w; g.beginPath(); g.arc(x, h * .35, 18, 0, 7); g.fill(); g.fillRect(x - 3, h * .35, 6, h * .5); } }
+    }, { basic: true });
+    once('landfog', () => 0); const lands = []; for (const s of [-1, 1]) for (const [d, far, sp] of [[3.2, false, .5], [40, true, .04]]) { const mt = scene0('land' + far + s, far).clone(); mt.map = mt.map.clone(); mt.map.needsUpdate = true; mt.map.repeat.set(far ? 1 : 3, 1);
+      const p = M(new THREE.PlaneGeometry(far ? 300 : 40, far ? 40 : 2.6), mt, 'landscape_view', 'set', [s * d, (y0 + y1) / 2, far ? 4 : 1.0], { ry: s > 0 ? -Math.PI / 2 : Math.PI / 2, cast: false }); p.userData.noExport = true; lands.push([mt.map, sp * s]); }
+    anims.push(lt => lands.forEach(([t, sp]) => { t.offset.x = (lt * sp) % 1; }));
+    // the side walls as wall strips between the windows (the wall planes from room() are replaced by these, so the view shows through)
+    scene.children.filter(o => o.name === 'wall_left' || o.name === 'wall_right').forEach(o => scene.remove(o));
+    for (const s of [-1, 1]) { pbox('wall', .06, y1 - y0, .82, [s * 1.34, (y0 + y1) / 2, 0]); pbox('wall', .06, y1 - y0, .7, [s * 1.34, (y0 + y1) / 2, 1.7]); for (let k = 0; k <= nW; k++) pbox('wall', .06, .4, .9, [s * 1.34, y0 + k * 1.6, .82]); }
+    flush('wall', teak, 'wall_panel_teak', 'wood');
+    // green velvet armchairs facing each other in bays, small tables, brass luggage racks with cases, lamps
+    for (let k = 0; k < nW; k += 2) { const yy = y0 + 1.2 + k * 1.6; for (const s of [-1, 1]) for (const f of [-1, 1]) { const cy = yy + f * .7; pbox('seat', .8, .7, .45, [s * .85, cy, 0]); pbox('seat', .8, .18, .75, [s * .85, cy + f * .32, .45]); pbox('seat', .12, .7, .2, [s * .85 - .42, cy, .45]); pbox('antimac', .5, .03, .25, [s * .85, cy + f * .23, .95], {}); }
+      for (const s of [-1, 1]) { pbox('table', .45, .6, .04, [s * .95, yy, .7]); pcyl('rack', .015, .3, [s * .95, yy, .4]); } }
+    flush('seat', mat.tex('velvet', 64, 64, (g, w, h) => { g.fillStyle = '#2e4a32'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(0,0,0,.25)'; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { g.beginPath(); g.arc(i * 16 + 8, j * 16 + 8, 2, 0, 7); g.fill(); } }, { repeat: [4, 4], rough: .95 }), 'seat_velvet', 'cloth');
+    flush('antimac', mat.cloth('#f2ede0'), 'antimacassar', 'cloth'); flush('table', mat.wood('#6a3a1a'), 'saloon_table', 'wood');
+    for (const s of [-1, 1]) { put('rack', new THREE.CylinderGeometry(.015, .015, y1 - y0 - 1, 6), [s * 1.1, (y0 + y1) / 2, 2.05], { rx: Math.PI / 2 }); put('rack', new THREE.CylinderGeometry(.015, .015, y1 - y0 - 1, 6), [s * .9, (y0 + y1) / 2, 2.1], { rx: Math.PI / 2 }); for (let k = 0; k < 10; k++) pbox('rack', .3, .02, .02, [s * 1.0, y0 + 1 + k * (y1 - y0 - 2) / 9, 2.06]); }
+    flush('rack', mat.brass(), 'luggage_rack_brass', 'metal');
+    for (let k = 0; k < 3; k++) BOX('case_leather', 'wood', mat.wood(['#5a2e1a', '#3a2a1a', '#6a4a2a'][k], .6), .3, .7, .35, [(k % 2 ? 1 : -1) * 1.0, y0 + 2 + k * 2.6, 2.08]);
+    for (let k = 0; k < 4; k++) { const yy = y0 + 1.5 + k * 2.4; for (const s of [-1, 1]) { BOX('lamp_bracket_brass', 'metal', mat.brass(), .2, .04, .04, [s * 1.22, yy, 2.0]); const sh = M(new THREE.SphereGeometry(.1, 12, 8), mat.glow('#ffe2a8'), 'lamp_globe_lamp', 'lamp', [s * 1.12, yy, 1.9], { cast: false }); anims.push(lt => { sh.position.x = B2T([s * 1.12, yy, 1.9]).x + .01 * Math.sin(lt * 2.3 + k); }); } }
+    light('#ffd29a', 1.6, 6, [0, 1.0, 2.0]); light('#ffd29a', 1.2, 6, [0, 5.5, 2.0]);
+    const sun = spot('#fff0d0', 6, [3.5, 1, 3.2], [-.6, 1.5, .6], { angle: .5, shadow: true, dist: 10 }); anims.push(lt => { sun.intensity = 6 * (.65 + .35 * (Math.sin(lt * 3.1) > -.2 ? 1 : .2)); });
+    BOX('end_door', 'wood', teak, 1.0, .06, 2.0, [0, y1 - .06, 0]); M(new THREE.PlaneGeometry(.5, .6), mat.glass('#c8d8e0', .5), 'end_door_glass', 'glass', [0, y1 - .1, 1.5], { ry: Math.PI, cast: false }); BOX('end_door_handle_brass', 'metal', mat.brass(), .1, .05, .04, [.35, y1 - .12, 1.0]);
+    anchor('window', [1.2, 1.5, 1.3]); anchor('seat', [.85, 1.2, .6]); anchor('door', [0, y1 - .3, 0]);
+  };
+
+  // L6 WEYMOUTH QUAY: stone quay under the cast, the steam pinnace at the steps, cranes and warehouses, the fleet at anchor in the bay
+  L.harbour = () => {
+    const qx = 3.6;                                    // the quay edge (water for x > qx)
+    BOX('quay', 'stone', mat.cobble('#7a7268'), 60, 140, 2.4, [qx - 30, 50, -2.4], { cast: false });
+    BOX('quay_coping', 'stone', mat.stone('#a8a090', .8), .8, 140, .25, [qx - .4, 50, -.12], { cast: false });
+    BOX('quay_wall', 'stone', mat.stone('#6a6458', 1.6), .4, 140, 3.2, [qx, 50, -3.4], { cast: false });
+    for (let yy = -16; yy < 120; yy += 2.2) pcyl('pile', .16, 3.4, [qx + .25, yy, -3.3], { seg: 8 }); flush('pile', mat.wood('#3a2c22', 1.5), 'timber_fender', 'wood');
+    for (let k = 0; k < 6; k++) BOX('quay_steps', 'stone', mat.stone('#8a8478', 1), 1.6, 2.2, .3, [qx + .8 + k * .45 * 0, 3.2, -.3 - k * .3]);
+    for (const by of [-4, 1, 6.5, 12, 20, 28]) { pcyl('bollard', .2, .55, [qx - .7, by, 0], { r2: .16, seg: 14 }); pcyl('bollard', .26, .1, [qx - .7, by, .55], { seg: 14 }); } flush('bollard', mat.iron('#1a1c20'), 'bollard_iron', 'metal');
+    tube('mooring_rope', 'cloth', mat.cloth('#b8a47a'), [[qx - .7, 1, .45], [qx + .5, 1.6, -.2], [5.0, 2.0, .3]], .04, { cast: false }); tube('mooring_rope', 'cloth', mat.cloth('#b8a47a'), [[qx - .7, 6.5, .45], [qx + .6, 5.8, -.25], [5.2, 5.3, .3]], .04, { cast: false });
+    for (const [cx, cy] of [[-2.2, 3.2], [-2.6, 4.0], [-2.0, 7.6], [-6.5, 2.0]]) BOX('crate', 'wood', mat.wood('#7a5a3a', .8), .8, .7, .6, [cx, cy, 0]);
+    for (const [cx, cy] of [[-1.4, 9.5], [-1.0, 10.2], [-1.8, 10.4]]) CYL('barrel', 'wood', mat.wood('#6a4a2a', .8), .32, .85, [cx, cy, 0], { r2: .34 });
+    CYL('capstan_iron', 'metal', mat.iron('#2a2c30'), .4, .7, [qx - 1.6, -1.5, 0], { r2: .3 }); for (let k = 0; k < 2; k++) { const t = M(new THREE.TorusGeometry(.42 - k * .12, .07, 8, 18), mat.cloth('#b8a47a'), 'rope_coil', 'cloth', [-.4, -2.4, .08 + k * .12], { rx: -Math.PI / 2 }); }
+    for (let k = 0; k < 4; k++) gasLamp(qx - 1.2, -6 + k * 14, { light: k === 0, h: 3.4, i: 1.4 }); flushLamps();
+    crane(qx - 1.4, 18, Math.PI * .5 + .3); crane(qx - 1.4, 40, Math.PI * .5 - .2);
+    for (const s of [-1, 1]) for (let k = 0; k < 1; k++) pbox('crane_rail', .1, 140, .05, [qx - 1.4 + s * 1.6, 50, 0]); flush('crane_rail', mat.steel('#6a6c70', .4), 'crane_rail', 'metal', { cast: false });
+    warehouse(-12, 6, 30); warehouse(-12, 40, 26, { col: '#6a4232', h: 11 }); warehouse(-26, 12, 40, { col: '#7e5040', h: 13, w: 14 });
+    flush('wh_win', mat.wet('#20262e'), 'warehouse_window_glass', 'glass', { cast: false }); flush('wh_door', mat.wood('#3a2a1e', 1), 'warehouse_door', 'wood', { cast: false });
+    sea(-1.6, 1200, '#5f7890', 0);
+    pinnace(5.6, 3.6, Math.PI / 2, { L: 11, name: 'steam_pinnace' }); steamPuffs('pinnace_smoke', [5.6, 3.6 + 11 * .12 * 0, 2.6], { n: 7, period: 4, rise: 4, r: .35, color: '#8a8a90', drift: [.6, .3], op: .4 });
+    // a tug and rowing boats moored along the quay
+    const tug = scene.children.length; BOX('tug_hull', 'metal', mat.paint('#2a1e1a'), 3.8, 14, 1.6, [qx + 3.6, 26, -1.5]); BOX('tug_house', 'wood', mat.paint('#e8e2d2'), 2.2, 4, 1.6, [qx + 3.6, 25, .1]); CYL('tug_funnel', 'metal', mat.paint('#1a1a1a'), .45, 2.6, [qx + 3.6, 27.5, .1]);
+    for (let k = 0; k < 3; k++) { const rb = M(new THREE.CapsuleGeometry(.6, 3, 4, 10), mat.paint(['#e8e2d2', '#3a4a5a', '#8a3a2a'][k]), 'rowing_boat', 'wood', [qx + 1.8, 12 + k * 2.4, -1.2], { rx: Math.PI / 2, scale: [1, 1, .5] }); }
+    // the fleet at anchor: HMS Dreadnought (the same model as the anchorage shot) and two more ships, Portland headland beyond
+    dreadnought(70, 230, -.35, { z: -1.45 }); battleshipFar(-90, 330, .2); battleshipFar(190, 380, -.1);
+    for (let k = 0; k < 4; k++) { const c = M(new THREE.ConeGeometry(140 + k * 40, 60 + k * 10, 6), mat.paint('#6a786a'), 'portland_headland', 'stone', [-500 + k * 300, 760, -8], { cast: false }); c.scale.z = .35; }
+    gulls(8, 20, 12, 6);
+    anchor('launch', [5.6, 3.2, .6]); anchor('quay', [0, 3, 0]); anchor('ship', [70, 230, 20]); anchor('crane', [qx - 1.4, 18, 8]);
+  };
+  // a far battleship silhouette (fleet), simpler than the hero model so it never steals the eye
+  const battleshipFar = (x, y, ry) => { const i0 = scene.children.length; BOX('fleet_hull', 'metal', mat.paint('#7d8288'), 130, 21, 8, [0, 0, -1]); BOX('fleet_sup', 'metal', mat.paint('#8c9196'), 40, 10, 6, [10, 0, 7]); for (const fx of [16, -2]) CYL('fleet_funnel', 'metal', mat.paint('#7d8288'), 2.6, 14, [fx, 0, 12]); CYL('fleet_mast', 'metal', mat.paint('#6a6e74'), .4, 30, [24, 0, 12]); for (const tx of [48, -40]) BOX('fleet_turret', 'metal', mat.paint('#6e7378'), 8, 8, 3, [tx, 0, 7]); const g = group(i0, 'fleet_ship'); g.position.copy(B2T([x, y, 0])); g.rotation.y = ry; return g; };
+
+  // L7 THE ANCHORAGE: HMS Dreadnought at anchor, huge, seen from the pinnace the cast stands in
+  L.anchorage = () => {
+    sea(-1.4, 1400, '#6a8296', 0);
+    // the pinnace lies broadside to the lens, awning struck, so the guests stand in the open with the battleship behind them
+    pinnace(0, 1.6, 0, { L: 12, name: 'steam_pinnace', canopy: false }); steamPuffs('pinnace_smoke', [1.44, 1.6, 2.6], { n: 7, period: 4, rise: 4, r: .35, color: '#8a8a90', drift: [-.4, .5], op: .4 });
+    const wake = M(new THREE.PlaneGeometry(30, 3.4), new THREE.MeshBasicMaterial({ color: '#dfe8ee', transparent: true, opacity: .25, depthWrite: false }), 'pinnace_wake', 'water', [-21, 1.6, -1.35], { rx: -Math.PI / 2, cast: false }); wake.userData.noExport = true;
+    dreadnought(-8, 72, -2.3, { z: -1.25 });                       // bow toward camera-left, three-quarter view like the reference, true size
+    // accommodation ladder down her side, a second pinnace at its foot
+    const sx = -12 + Math.cos(-.62) * 10, sy = 95 + Math.sin(-.62) * -10;
+    battleshipFar(-260, 420, .1); battleshipFar(220, 470, -.2);
+    for (let k = 0; k < 4; k++) { const c = M(new THREE.ConeGeometry(160 + k * 40, 70 + k * 10, 6), mat.paint('#6a786a'), 'portland_headland', 'stone', [-600 + k * 360, 900, -8], { cast: false }); c.scale.z = .35; }
+    gulls(-6, 40, 16, 6);
+    anchor('dreadnought', [-8, 72, 20]); anchor('boat', [0, 1.6, .5]);
+  };
+
+
+  // L8 THE DECK of the same HMS Dreadnought model at 1:1: the forecastle deck is z 0; the camera stands beside the port wing turret
+  // looking forward to the tripod, fore funnel and bridge (as reference 08). Close-range gear is added around the cast.
+  L.deck = () => {
+    const gx = 0, gy = -3.0, ZD = 10.3;                   // ship centreline at plan x 0 (turret houses x -3.6/+3.6 outward); wing turrets (local x 4) at plan y 1, abreast the stage; after funnel at y -11, clear of the cameras behind the cast
+    sea(-ZD, 1400, '#4a5e72', 0);
+    const ship = dreadnought(gx, gy, Math.PI / 2, { name: 'hms_dreadnought' }); ship.position.y = -ZD;
+    const ex = [gx - 12.2, gx + 12.2];
+    for (const x of ex) { for (const z of [.55, 1.05]) tube('rail_wire', 'metal', mat.paint('#d8dbe0'), [[x, -12, z], [x, 14, z], [x, 40, z]], .018, { cast: false }); }
+    for (const [vx, vy] of [[3.4, -7.6], [8.2, 10.5], [-3.6, 15.5], [5.0, 16.5]]) { CYL('ventilator', 'metal', mat.paint('#e6e2d6'), .32, 1.7, [vx, vy, 0], { seg: 16 }); M(new THREE.SphereGeometry(.52, 16, 10, 0, Math.PI * 2, 0, Math.PI / 1.6), mat.paint('#e6e2d6'), 'ventilator_cowl', 'metal', [vx, vy - .12, 1.75], { rx: -1.25 }); M(new THREE.CircleGeometry(.4, 16), mat.paint('#1a1a1a'), 'ventilator_mouth', 'metal', [vx, vy - .5, 1.85], { ry: Math.PI, cast: false }); }
+    CYL('capstan_brass', 'metal', mat.brass(), .45, .75, [5.6, -6.6, 0], { r2: .38 }); CYL('capstan_cap_brass', 'metal', mat.brass(), .5, .08, [5.6, -6.6, .75]);
+    for (const [bx, by] of [[10.4, -6.0], [10.4, -7.0], [10.4, 12.0], [10.4, 13.0]]) { pcyl('bollard', .2, .55, [bx, by, 0], { seg: 12 }); pcyl('bollard', .26, .08, [bx, by, .55], { seg: 12 }); } flush('bollard', mat.paint('#2a2c30'), 'deck_bollard', 'metal');
+    for (const [rx, ry] of [[-3.0, -2.2], [1.8, 7.8]]) for (let k = 0; k < 3; k++) M(new THREE.TorusGeometry(.38 - k * .1, .07, 8, 18), mat.cloth('#c9b48a'), 'rope_coil', 'cloth', [rx, ry, .07 + k * .11], { rx: -Math.PI / 2 });
+    for (const [lx, ly] of [[ex[0] + .1, -6.5], [ex[1] - .1, 9.5]]) M(new THREE.TorusGeometry(.33, .08, 8, 18), mat.cloth('#f0eee8'), 'life_ring', 'cloth', [lx, ly, .8], { ry: Math.PI / 2 });
+    BOX('hatch_coaming', 'metal', mat.paint('#8a8f95'), 2.2, 1.6, .45, [6.4, 6.6, 0]); BOX('hatch_cover', 'wood', mat.wood('#6a5032'), 2.0, 1.4, .06, [6.4, 6.6, .45]);
+    BOX('skylight', 'metal', mat.brass(), 1.4, 1.0, .5, [1.8, 12.2, 0]); for (let k = 0; k < 4; k++) M(new THREE.PlaneGeometry(.3, .9), mat.glass('#9ab0c0', .7), 'skylight_glass', 'glass', [1.3 + k * .33, 12.2, .52], { rx: -Math.PI / 2, cast: false });
+    for (let k = 0; k < 3; k++) battleshipFar(-260 + k * 260, 360 + k * 90, .1 * k - .1);
+    for (let k = 0; k < 4; k++) { const c = M(new THREE.ConeGeometry(160 + k * 40, 70 + k * 10, 6), mat.paint('#6a786a'), 'portland_headland', 'stone', [-600 + k * 360, 900, -12], { cast: false }); c.scale.z = .35; }
+    gulls(4, 30, 22, 5);
+    anchor('turret', [-7.9, 1.0, 1.6]); anchor('deck', [0, 3.0, 1.0]); anchor('funnels', [gx, 23, 14]); anchor('tripod', [gx, 15, 30]); anchor('bridge', [gx, 34, 6]);
+  };
+
+  // L9 ENGINE ROOM (turbines): a steel gangway down the middle, turbine casings either side, pipe runs, hand wheels, gauges, telegraph, steam
+  L.engine = () => {
+    const x0 = -W / 2, x1 = W / 2, y0 = -5, y1 = D - 1.4, H = 6.2, steelW = mat.steel('#5a5e64', .55);
+    const chq = mat.tex('chequer', 128, 128, (g, w, h) => { g.fillStyle = '#4a4c50'; g.fillRect(0, 0, w, h); g.fillStyle = '#6a6c70'; for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) { g.save(); g.translate(i * 16 + 8, j * 16 + 8); g.rotate((i + j) % 2 ? .6 : -.6); g.fillRect(-5, -1.5, 10, 3); g.restore(); } }, { repeat: [6, 14], rough: .45, metal: .6 });
+    room(x0, x1, y0, y1, H, { floor: chq, wall: plate('#4e5258', 'eng'), ceil: plate('#3a3e44', 'engc') });
+    for (let k = 0; k < (y1 - y0) / 2.4; k++) { const yy = y0 + 1 + k * 2.4; for (const s of [-1, 1]) pbox('frame', .3, .3, H, [s * (W / 2 - .15), yy, 0]); pbox('frame', W, .3, .4, [0, yy, H - .4]); }
+    flush('frame', mat.paint('#3e4248'), 'hull_frame', 'metal');
+    // gangway: grating with handrails on both sides
+    BOX('gangway_grating', 'metal', mat.tex('grating', 64, 64, (g, w, h) => { g.fillStyle = '#1a1b1e'; g.fillRect(0, 0, w, h); g.fillStyle = '#7a7c80'; for (let i = 0; i < w; i += 8) g.fillRect(i, 0, 3, h); g.fillRect(0, 0, w, 3); }, { repeat: [3, 20], rough: .5, metal: .7 }), 2.2, y1 - y0, .08, [0, (y0 + y1) / 2, .3], { cast: false });
+    for (const s of [-1, 1]) ladderRail('hrail', s * 1.1, y0 + .5, y1 - .5, .38, 1.0, 1.4); flush('hrail', mat.steel('#9a9ea4', .35), 'gangway_handrail', 'metal');
+    // turbine casings (long, ribbed, flanged), condensers below, pipe runs along both walls at three heights
+    for (const s of [-1, 1]) { const tx = s * 2.6;
+      CYL('turbine_casing', 'metal', mat.paint('#5a6a62'), 1.1, 7.5, [tx, 6.6, 1.5], { rx: Math.PI / 2, seg: 28 }); for (let k = 0; k < 9; k++) put('flange', new THREE.TorusGeometry(1.14, .06, 6, 30), [tx, 3.0 + k * .9, 1.5], { rx: 0 });
+      for (let k = 0; k < 18; k++) put('bolt', new THREE.SphereGeometry(.04, 6, 4), [tx + Math.cos(k / 18 * 6.28) * 1.15, 2.85, 1.5 + Math.sin(k / 18 * 6.28) * 1.15]);
+      BOX('turbine_bearing', 'metal', mat.paint('#3e4248'), 1.2, .8, 1.0, [tx, 2.4, 0]); BOX('condenser', 'metal', mat.paint('#4a5450'), 1.8, 6, .4, [tx, 6.6, 0]);
+      for (const [z, r, c] of [[3.4, .14, 'cu'], [4.1, .1, 'br'], [4.7, .18, 'st'], [5.3, .08, 'cu']]) { tube('pipe_' + c, 'metal', c === 'cu' ? mat.copper() : c === 'br' ? mat.brass() : mat.paint('#6a6e74'), [[s * (W / 2 - .45), y0 + .2, z], [s * (W / 2 - .45), y1 - 2, z], [s * (W / 2 - .45), y1 - 1.2, z - .6], [s * (W / 2 - .45), y1 - .3, z - .6]], r, { cast: false });
+        for (let yy = y0 + 1; yy < y1 - 2; yy += 1.8) put('flange', new THREE.CylinderGeometry(r * 1.6, r * 1.6, .08, 14), [s * (W / 2 - .45), yy, z], { rx: Math.PI / 2 }); }
+      for (let k = 0; k < 2; k++) tube('pipe_riser', 'metal', mat.copper(), [[s * (W / 2 - .9), 1.5 + k * 3, 0], [s * (W / 2 - .9), 1.5 + k * 3, 2.4], [s * (W / 2 - .45), 1.5 + k * 3, 3.4]], .09, { cast: false });
+      tube('steam_main', 'metal', mat.paint('#8a8478'), [[tx, 2.6, 2.6], [tx, 2.6, 3.9], [tx * 1.15, 3.4, 5.6], [tx * 1.15, y1 - .4, 5.6]], .18, { cast: false });
+    }
+    flush('flange', mat.brass(), 'pipe_flange_brass', 'metal'); flush('bolt', mat.steel('#8a8e94', .4), 'casing_bolt', 'metal', { cast: false });
+    // manoeuvring platform (story feature): hand wheels, gauge board, engine-order telegraph
+    const fx = -.8, fy = 2.6;
+    BOX('gauge_board', 'metal', mat.paint('#2a2c30'), 2.2, .12, 1.4, [fx - .1, fy + .9, 1.0]);
+    for (let k = 0; k < 6; k++) gauge(fx - .9 + (k % 3) * .7, fy + .82, 1.35 + Math.floor(k / 3) * .6, 0, { r: .17, base: .3 + hash(k) * .4 });
+    for (const [wx, r] of [[-1.7, .45], [.3, .35]]) { handWheel('hwheel', wx, fy + .3, 1.15, r, { axisY: true }); pcyl('hwheel_stem', .05, .5, [wx, fy + .5, 1.15], { rx: Math.PI / 2 }); }
+    flush('hwheel', mat.paint('#8a2a22'), 'valve_hand_wheel', 'metal'); flush('hwheel_stem', mat.steel(), 'valve_stem', 'metal');
+    CYL('telegraph_pedestal_brass', 'metal', mat.brass(), .12, 1.0, [1.3, fy + .2, .38], { r2: .16 }); CYL('telegraph_head_brass', 'metal', mat.brass(), .3, .14, [1.3, fy + .2, 1.6], { rx: Math.PI / 2, seg: 24 });
+    M(new THREE.CircleGeometry(.25, 24), mat.tex('eot', 128, 128, (g, w, h) => { g.fillStyle = '#f2ead6'; g.fillRect(0, 0, w, h); g.fillStyle = '#1a1a1a'; g.font = 'bold 11px sans-serif'; g.textAlign = 'center'; ['STOP', 'SLOW', 'HALF', 'FULL'].forEach((s, i) => { g.fillText(s, 64, 26 + i * 26); }); g.fillStyle = '#a81e1e'; g.fillRect(20, 60, 88, 3); }), 'telegraph_dial', 'set', [1.3, fy + .12, 1.6], { ry: Math.PI, cast: false });
+    // upper catwalk with a ladder, caged bulkhead lamps
+    BOX('catwalk', 'metal', mat.paint('#2a2c30'), 1.2, y1 - y0 - 3, .08, [x0 + .9, (y0 + y1) / 2 + 1, 3.2]); ladderRail('hrail2', x0 + 1.45, y0 + 2.5, y1 - .5, 3.28, 1.0, 1.4); flush('hrail2', mat.steel('#9a9ea4', .35), 'catwalk_handrail', 'metal');
+    for (let k = 0; k < 12; k++) pbox('ladder', .6, .05, .05, [x0 + 1.8, 9.5 - k * .05, .3 + k * .26]); for (const s of [-.3, .3]) strut('ladder', [x0 + 1.8 + s, 9.6, 0], [x0 + 1.8 + s, 8.9, 3.2], .03); flush('ladder', mat.steel('#8a8e94', .4), 'steel_ladder', 'metal');
+    for (let k = 0; k < 5; k++) { const ly = y0 + 2 + k * 3; for (const s of [-1, 1]) { put('cage', new THREE.SphereGeometry(.16, 8, 6, 0, 7, 0, 1.8), [s * 1.6, ly, 5.4]); put('bulb', new THREE.SphereGeometry(.09, 8, 6), [s * 1.6, ly, 5.35]); } }
+    flush('cage', new THREE.MeshBasicMaterial({ color: '#2a2a2a', wireframe: true }), 'lamp_cage', 'metal', { cast: false }); flush('bulb', mat.glow('#ffc070'), 'bulkhead_lamp', 'lamp', { cast: false });
+    for (const ly of [0.5, 6.0, 11.5]) light('#ffb860', 3.2, 9, [0, ly, 5.0], { shadow: ly === .5 });
+    light('#6a8aa8', .8, 14, [0, y1 - 1, 2.5]);
+    for (const [sx, sy] of [[-2.4, 3.0], [2.2, 8.0], [-1.0, 11.0]]) steamPuffs('steam_leak', [sx, sy, 2.2], { n: 6, period: 3.5, rise: 2.6, r: .25, color: '#d8d8dc', drift: [.3, .4], op: .3 });
+    anchor('wheel', [fx, fy, 1.25]); anchor('gauges', [fx, fy + .8, 1.6]); anchor('gangway', [0, 6, .4]); anchor('door', [0, y1 - .3, .3]);
+  };
+
+  if (!L[kind]) return false;
+  L[kind]();
+  for (const k of [...batches.keys()]) flush(k, mat.paint('#7a7a7a'), 'part_' + k, 'set');   // nothing left unmerged
+  return true;
+}
