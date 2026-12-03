@@ -2,6 +2,23 @@
 
 ## Unreleased (2026-12)
 
+### New: GPU ocean, SSAO and a detail pass (`sets/era1910.js`, `film.js`)
+- `sea()` is now a GPU ocean:
+  - Gerstner swell with a radial grid; 16 anti-aliased capillary ripples; Fresnel reflection of the place's own sky dome; sun glitter;
+  - light through the crests; crest foam from the wave Jacobian; gust patches;
+  - `userData.hull()` contact foam and wake for boats and quay faces;
+  - `o.amp` and `o.calm` set the sea state per place.
+- `film.js` look pass: depth-based SSAO (16 samples, range-checked, normal from depth), under the DoF, off on cards; `post.ao` sets the strength.
+- HMS Dreadnought:
+  - materials: PBR ship paint instead of toon; scrubbed teak deck texture;
+  - rigging: guard-rail wires, W/T aerial, stays;
+  - fittings: 12-pdrs on the turret roofs, searchlight platforms, waste-steam pipes, cowl vents, bollards, skylights, accommodation ladder;
+  - anchor cables, more boats with covers, rust streaks.
+- Street:
+  - shop fronts: fascias, awnings, stocked shop windows; lit windows with curtains;
+  - street furniture: pillar box, cabmen's shelter, horse trough, bollards;
+  - soft env-mapped puddles; kiosk posters no longer overlap.
+
 ### New: 1910 location library (`sets/era1910.js`) built from a reference sheet
 - Nine full 3D locations for stories set 1890-1925, each a walk-round set (floor, four inward walls and a ceiling indoors), FG/MG/BG dressed, animated:
   `street` (London at dusk), `costumier`, `telegraph` (new kind), `station` (GWR train shed with a 4-4-0), `carriage` (new kind: GWR saloon),

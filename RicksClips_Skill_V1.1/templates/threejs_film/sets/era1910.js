@@ -34,6 +34,7 @@ export function build1910(THREE, scene, K) {
     steel: (c = '#8a9098', r = .45) => once('st' + c + r, () => PB ? PB.metal('steel', { color: c, rough: r }) : toon(c)),
     wet: (c = '#2a2c30') => once('wet' + c, () => PB ? PB.metal('wet', { color: c }) : new THREE.MeshStandardMaterial({ color: c, roughness: .08, metalness: .2 })),
     paint: (c) => once('t' + c, () => toon(c)),
+    spaint: (c, r = .6) => once('sp' + c + r, () => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: .1 })),   // ship paint: PBR, so the grey reads as painted steel in the sun, not flat toon
     cloth: (c) => once('cl' + c, () => new THREE.MeshLambertMaterial({ color: c })),
     glass: (c = '#9fb4c4', o = .35) => once('g' + c + o, () => new THREE.MeshStandardMaterial({ color: c, roughness: .05, metalness: .3, transparent: true, opacity: o, depthWrite: false })),
     glow: (c) => once('l' + c, () => new THREE.MeshBasicMaterial({ color: c })),
@@ -51,8 +52,24 @@ export function build1910(THREE, scene, K) {
     for (let r = 0; r < 4; r++) for (let x = (r % 2) * w / 4; x <= w; x += w / 2) { g.beginPath(); g.moveTo(x, r * h / 4); g.lineTo(x, (r + 1) * h / 4); g.stroke(); }
     g.fillStyle = 'rgba(40,42,46,.6)'; for (let y = 6; y <= h; y += h / 4) for (let x = 4; x < w; x += 12) { g.beginPath(); g.arc(x, y, 1.6, 0, 7); g.fill(); g.beginPath(); g.arc(x, y - 12, 1.6, 0, 7); g.fill(); }
     for (let i = 0; i < 14; i++) { const x = hash(i * 3) * w, y0 = hash(i * 5) * h, gr = g.createLinearGradient(0, y0, 0, y0 + 90); gr.addColorStop(0, 'rgba(110,70,40,.35)'); gr.addColorStop(1, 'rgba(110,70,40,0)'); g.fillStyle = gr; g.fillRect(x, y0, 3 + hash(i) * 3, 90); }
-  }, { repeat: [1 / 6, 1 / 6], toonMap: true });
+  }, { repeat: [1 / 6, 1 / 6], rough: .62, metal: .15 });
 
+  // scrubbed teak decking: 15 cm planks running fore and aft, black pitch seams, staggered butts, every plank its own tone, fine grain (6 m tile)
+  const teak = () => mat.tex('teakdeck', 1024, 1024, (g, w, h) => {
+    const pw = h / 40; g.fillStyle = '#b3a58c'; g.fillRect(0, 0, w, h);
+    for (let r = 0; r < 40; r++) { const y = r * pw; let x = -hash(r * 7) * w * .7;
+      while (x < w) { const len = w * (.55 + hash(r * 13 + x) * .4), t = hash(r * 31 + Math.floor(x)), c = 160 + t * 34 | 0;
+        g.fillStyle = `rgb(${c},${c - 12 | 0},${c - 34 | 0})`; g.fillRect(x, y, len, pw);
+        for (let k = 0; k < 10; k++) { g.fillStyle = `rgba(${hash(k + r) > .5 ? '90,70,50' : '235,225,205'},${.05 + hash(k * 3 + r) * .07})`; g.fillRect(x, y + hash(k * 5 + r + x) * pw, len, .8 + hash(k + x) * 1.4); }
+        g.fillStyle = 'rgba(20,16,12,.85)'; g.fillRect(x + len - 1, y, 2, pw); x += len; }
+      g.fillStyle = 'rgba(18,14,10,.9)'; g.fillRect(0, y, w, 2.2); }
+    for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(${hash(i) > .6 ? '70,60,50' : '255,250,235'},${.03 + hash(i + 2) * .05})`; g.beginPath(); g.ellipse(hash(i + 3) * w, hash(i + 4) * h, 20 + hash(i + 5) * 90, 6 + hash(i + 6) * 30, 0, 0, 7); g.fill(); }
+  }, { repeat: [1 / 6, 1 / 6], rough: .78 });
+  // a rain puddle: the env-mapped wet coat, clipped to an irregular soft-edged blob so it reads as standing water on the stones, not a disc
+  const puddleMat = () => once('puddle2', () => { const m = mat.wet('#2c2e34').clone(); const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d');
+    g.fillStyle = '#000'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 14; i++) { const a = hash(i + 70) * 6.28, r = 30 + hash(i + 71) * 60, gr = g.createRadialGradient(128 + Math.cos(a) * r * .6, 128 + Math.sin(a) * r * .6, 0, 128 + Math.cos(a) * r * .6, 128 + Math.sin(a) * r * .6, r);
+      gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(.7, 'rgba(255,255,255,.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); }
+    const t = new THREE.CanvasTexture(cv); m.alphaMap = t; m.transparent = true; m.opacity = .85; m.depthWrite = false; m.polygonOffset = true; m.polygonOffsetFactor = -2; m.userData.maskSolid = false; return m; });
   // ---------------- primitives
   const rot = (m, o) => { if (o.rx) m.rotation.x = o.rx; if (o.ry) m.rotation.y = o.ry; if (o.rz) m.rotation.z = o.rz; if (o.order) m.rotation.order = o.order; };
   const M = (geo, mt, name, role, at, o = {}) => { const m = new THREE.Mesh(geo, mt); if (at) m.position.copy(B2T(at)); rot(m, o); if (o.scale) m.scale.set(...o.scale); const r = add(m, name, role, { cast: o.cast ?? true, mat: o.mat, parent: o.parent }); if (o.noRecv || /ceiling|clerestory/.test(name)) r.receiveShadow = false; return r; };
@@ -174,7 +191,7 @@ export function build1910(THREE, scene, K) {
       pbox('cornice', .5, len, .22, [face - side * .2, y0 + len / 2, z + fh - .1]);
       for (let i = 0; i < nWin; i++) {
         const yy = y0 + (i + .5) * len / nWin, lit = hash(f * 31 + i * 7 + y0) > (f === 0 ? .25 : .62);
-        if (f === 0 && o.shop && i % 3 !== 2) { put(lit ? 'win_lit' : 'win_dark', new THREE.PlaneGeometry(len / nWin * .8, 2.2), [face - side * .02, yy, 1.5], { ry: -side * Math.PI / 2 }); pbox('surround', .14, len / nWin * .85, .16, [face - side * .07, yy, 2.62]); continue; }
+        if (f === 0 && o.shop && i % 3 !== 2) { put('shop_lit', new THREE.PlaneGeometry(len / nWin * .8, 2.2), [face - side * .02, yy, 1.5], { ry: -side * Math.PI / 2 }); pbox('surround', .14, len / nWin * .85, .16, [face - side * .07, yy, 2.62]); continue; }
         if (f === 0 && i % 3 === 2) { put('door_dark', new THREE.PlaneGeometry(1.1, 2.4), [face - side * .02, yy, 1.2], { ry: -side * Math.PI / 2 }); pbox('surround', .2, 1.5, .25, [face - side * .1, yy, 2.4]); continue; }
         const ww = 1.05, wh = top ? 1.5 : 1.9, wz = z + .9 + wh / 2;
         put(lit ? 'win_lit' : 'win_dark', new THREE.PlaneGeometry(ww, wh), [face - side * .02, yy, wz], { ry: -side * Math.PI / 2 });
@@ -183,6 +200,14 @@ export function build1910(THREE, scene, K) {
         put('win_bar', new THREE.BoxGeometry(.04, wh, .04), [face - side * .04, yy, wz]); put('win_bar', new THREE.BoxGeometry(.04, .04, ww), [face - side * .04, yy, wz + .1]);
       }
     }
+    if (o.shop) {   // shop front: a painted fascia with gilt letters over the windows and a striped canvas awning let down over the pavement
+      const names = ['TOBACCONIST', 'CHEMIST', 'TAILOR & OUTFITTER', 'TEA ROOMS', 'BOOTMAKER', 'STATIONER', 'HOSIER', 'CONFECTIONER'], nm = names[Math.floor(hash(y0 * 3.1) * names.length)];
+      sign(nm, len * .9, .55, [face - side * .12, y0 + len / 2, 2.95], { bg: ['#1e3a2a', '#3a1a1e', '#1a2440', '#2a2a2a'][Math.floor(hash(y0) * 4)], fg: '#d8b45a', ry: -side * Math.PI / 2, size: .3, name: 'shop_fascia' });
+      const aw = M(new THREE.PlaneGeometry(len * .86, 1.5), mat.tex('awning' + (Math.floor(hash(y0 + 1) * 3)), 256, 64, (g, w, h) => { const cs = [['#7a2a24', '#e8dcc4'], ['#2a4a32', '#e8dcc4'], ['#2a3a5a', '#e4d8c0']][Math.floor(hash(y0 + 1) * 3)];
+        for (let i = 0; i < 16; i++) { g.fillStyle = cs[i % 2]; g.fillRect(i * w / 16, 0, w / 16, h); } g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, h * .82, w, h * .18);
+        for (let i = 0; i < 16; i++) { g.fillStyle = cs[i % 2]; g.beginPath(); g.moveTo(i * w / 16, h * .82); g.lineTo((i + 1) * w / 16, h * .82); g.lineTo((i + .5) * w / 16, h); g.fill(); } }, { side: THREE.DoubleSide, rough: .9 }),
+        'shop_awning_canvas', 'cloth', [face - side * .68, y0 + len / 2, 2.55], { ry: -side * Math.PI / 2, rx: -.55, order: 'YXZ' });
+      for (const e of [-1, 1]) strut('awning_arm', [face - side * .05, y0 + len / 2 + e * len * .42, 2.75], [face - side * 1.3, y0 + len / 2 + e * len * .42, 2.2], .025); }
     pbox('cornice', .9, len, .45, [face - side * .35, y0 + len / 2, H - .45]);
     for (let k = 0; k < Math.max(1, Math.floor(len / 7)); k++) { pbox('chimney', 1.0, .7, 2.2, [x + side * (2 + hash(k + y0) * 4), y0 + 2 + k * 7, H]); for (let p = 0; p < 3; p++) pcyl('chimney', .12, .5, [x + side * (2 + hash(k + y0) * 4), y0 + 1.75 + k * 7 + p * .25, H + 2.2], { seg: 8 }); }
     if (o.dormers) for (let k = 0; k < nWin; k += 2) { const yy = y0 + (k + .5) * len / nWin; put('dormer', new THREE.ConeGeometry(1.0, 1.6, 4), [x + side * 1.2, yy, H + .8], { ry: Math.PI / 4 }); }
@@ -190,7 +215,18 @@ export function build1910(THREE, scene, K) {
   };
   const flushFacades = () => {
     flush('cornice', mat.stone('#c8bca4', 1.2), 'building_cornice', 'stone'); flush('surround', mat.stone('#cfc4ae', 1.2), 'window_surround', 'stone');
-    flush('win_lit', mat.glow('#f2b860'), 'building_window_lamp', 'lamp', { cast: false }); flush('win_dark', mat.wet('#20262e'), 'building_window_glass', 'glass', { cast: false });
+    flush('win_lit', mat.tex('win_lit', 128, 192, (g, w, h) => {   // a lit sash window: warm room, lace and drapes, a lamp glow, the blind half down
+      const gr = g.createRadialGradient(w * .55, h * .6, 4, w * .5, h * .6, h * .7); gr.addColorStop(0, '#ffd890'); gr.addColorStop(.5, '#e8a050'); gr.addColorStop(1, '#7a4420'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      g.fillStyle = 'rgba(255,240,215,.28)'; for (let i = 0; i < 9; i++) g.fillRect(w * .18 + i * w * .07, h * .3, 2, h * .7);
+      g.fillStyle = '#5a1e1a'; g.fillRect(0, 0, w * .2, h); g.fillRect(w * .8, 0, w * .2, h); g.fillStyle = 'rgba(0,0,0,.25)'; for (let i = 0; i < 6; i++) { g.fillRect(i * w * .033, 0, 1.5, h); g.fillRect(w * .8 + i * w * .033, 0, 1.5, h); }
+      g.fillStyle = '#d8c090'; g.fillRect(0, 0, w, h * .26); g.fillStyle = 'rgba(80,50,20,.35)'; g.fillRect(0, h * .24, w, 3);
+      g.fillStyle = '#2a1a10'; g.fillRect(w * .4, h * .62, w * .2, h * .2); g.fillStyle = 'rgba(30,20,12,.8)'; g.fillRect(w * .48, h * .45, w * .04, h * .2); }, { basic: true }), 'building_window_lamp', 'lamp', { cast: false });
+    flush('shop_lit', mat.tex('shop_lit', 256, 192, (g, w, h) => {   // a lit shop window: shelves of jars, boxes and bottles, a gas mantle glow, gilt lettering on the glass
+      g.fillStyle = '#e8b868'; g.fillRect(0, 0, w, h); const gr = g.createRadialGradient(w * .5, h * .2, 4, w * .5, h * .3, w * .7); gr.addColorStop(0, 'rgba(255,245,210,.9)'); gr.addColorStop(1, 'rgba(120,60,20,.6)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      for (let r = 0; r < 3; r++) { const y = h * (.32 + r * .22); g.fillStyle = '#4a2a14'; g.fillRect(0, y, w, 4); for (let i = 0; i < 14; i++) { const x = 6 + i * 18 + hash(i + r * 9) * 6, bh = 10 + hash(i * 3 + r) * 22, c = ['#7a2a1a', '#2a4a5a', '#e8dcc0', '#3a5a2a', '#8a6a2a', '#5a2a4a'][Math.floor(hash(i * 7 + r) * 6)];
+        g.fillStyle = c; if (hash(i + r * 3) > .5) { g.fillRect(x, y - bh, 11, bh); } else { g.beginPath(); g.ellipse(x + 6, y - bh / 2, 6, bh / 2, 0, 0, 7); g.fill(); } g.fillStyle = 'rgba(255,255,240,.35)'; g.fillRect(x + 2, y - bh + 2, 2, bh - 4); } }
+      g.fillStyle = 'rgba(70,40,18,.9)'; g.fillRect(0, h * .9, w, h * .1); g.fillStyle = 'rgba(255,235,190,.18)'; g.fillRect(w * .1, 0, w * .08, h); }, { basic: true }), 'shop_window_lamp', 'lamp', { cast: false });
+    flush('awning_arm', mat.iron('#1a1c20'), 'awning_iron_arm', 'metal', { cast: false }); flush('win_dark', mat.wet('#20262e'), 'building_window_glass', 'glass', { cast: false });
     flush('win_bar', mat.paint('#e8e0cc'), 'window_bar', 'wood'); flush('door_dark', mat.wood('#2a1c12'), 'building_door', 'wood', { cast: false });
     flush('chimney', mat.brick('#7a4a36'), 'chimney_stack', 'stone'); flush('dormer', mat.paint('#3a3e46'), 'roof_dormer', 'metal'); flush('railing', mat.iron('#16181c'), 'area_railing', 'metal');
   };
@@ -204,15 +240,125 @@ export function build1910(THREE, scene, K) {
     flush('tower_rib', mat.paint('#5a5a52'), 'tower_pinnacles', 'stone');
     const g = group(i0, 'clock_tower'); g.position.copy(B2T([x, y, 0])); g.scale.setScalar(s); return g;
   };
-  // the sea: a heaving plane (pure function of time)
-  const sea = (z, size = 1200, col = '#4a5e70', cy = 0) => {
-    const geo = new THREE.PlaneGeometry(size, size, 100, 100); geo.rotateX(-Math.PI / 2);
-    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: col, roughness: .3, metalness: 0, flatShading: true }));
-    m.position.copy(B2T([0, size / 2 - 80 + cy, z])); add(m, 'sea_water', 'water', { cast: false });
-    const p = geo.attributes.position, base = Float32Array.from(p.array);
-    anims.push((lt) => { for (let i = 0; i < p.count; i++) { const x = base[i * 3], zz = base[i * 3 + 2]; const d = Math.hypot(x, zz + size / 2 - 80 + cy);
-      const a = Math.min(1, d / 50) * .38 + .06; p.array[i * 3 + 1] = a * (Math.sin(x * .09 + lt * 1.3) + .6 * Math.sin(zz * .13 - lt * 1.7) + .3 * Math.sin((x + zz) * .31 + lt * 2.4)); }
-      p.needsUpdate = true; geo.computeVertexNormals(); });
+  // THE SEA (2026-12 ocean pass): a GPU ocean. Gerstner swell + chop in the vertex shader (true crests and troughs that move along),
+  // sixteen anti-aliased capillary ripples in the fragment shader, Fresnel reflection of this place's own sky dome, a sun glitter path,
+  // turquoise light through the crests, crest foam from the wave Jacobian broken up by noise, wind patches (cat's paws) and a radial
+  // grid that is centimetre-dense at the stage and coarse at the horizon. o.amp scales the sea state; o.calm = [r0, r1, min] stills it near the stage.
+  const OCEAN_GLSL = `
+    uniform float uT, uAmp; uniform vec3 uCalm; uniform vec2 uC0;
+    const int NW = 9;
+    const vec4 WV[NW] = vec4[NW](            // dir.x, dir.y, wavelength (m), steepness
+      vec4( .80, .60, 64., .16), vec4( .55, .83, 37., .15), vec4( .97,-.24, 23., .14), vec4( .30, .95, 14., .12), vec4( .88, .47, 9.1, .10),
+      vec4(-.20, .98, 5.8, .09), vec4( .99, .10, 3.7, .08), vec4( .62,-.78, 2.4, .07), vec4( .40, .92, 1.6, .06));
+  `;
+  const oceanMat = (col, o) => {
+    const m = new THREE.MeshStandardMaterial({ color: col, roughness: .42, metalness: 0 });
+    const U = { uT: { value: 0 }, uAmp: { value: o.amp ?? .6 }, uCalm: { value: new THREE.Vector3(...(o.calm || [8, 45, .25])) }, uC0: { value: new THREE.Vector2(0, 0) },
+      uTop: { value: new THREE.Color('#5f86b8') }, uHor: { value: new THREE.Color('#c8d4dc') }, uSunD: { value: new THREE.Vector3(.4, .5, .3).normalize() }, uSunC: { value: new THREE.Color('#fff2dc') },
+      uDeep: { value: new THREE.Color(o.deep || '#0d2a36') }, uScat: { value: new THREE.Color(o.scatter || '#1f7a7a') }, uFoam: { value: o.foam ?? 1 }, uHA: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 0, 0)) }, uHB: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 0, 0)) } };
+    m.userData.oceanU = U;
+    m.onBeforeCompile = (sh) => {
+      Object.assign(sh.uniforms, U);
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>
+        ${OCEAN_GLSL}
+        varying vec3 vWP; varying float vJ, vH, vCalm;`)
+      .replace('#include <beginnormal_vertex>', `
+        vec3 wp0 = (modelMatrix * vec4(position, 1.)).xyz; vec2 p = wp0.xz;
+        float rr = length(p - uC0), calm = mix(uCalm.z, 1., smoothstep(uCalm.x, uCalm.y, rr)); vCalm = calm;
+        float camD = length(cameraPosition.xz - p), spacing = .26 + .025 * rr;
+        vec3 disp = vec3(0.), T = vec3(1., 0., 0.), B = vec3(0., 0., 1.); float jxx = 1., jzz = 1., jxz = 0.;
+        for (int i = 0; i < NW; i++) {
+          vec2 d = normalize(WV[i].xy); float L = WV[i].z, k = 6.28318 / L, c = sqrt(9.8 / k);
+          float fade = smoothstep(4. * spacing, 7. * spacing, L) * (1. - smoothstep(L * 40., L * 120., camD));
+          float Q = WV[i].w * uAmp * calm * fade, a = Q / k, f = k * (dot(d, p) - c * uT) + float(i) * 1.7;
+          float sf = sin(f), cf = cos(f);
+          disp += vec3(d.x * a * cf, a * sf, d.y * a * cf);
+          T += vec3(-d.x * d.x * Q * sf, d.x * Q * cf, -d.x * d.y * Q * sf);
+          B += vec3(-d.x * d.y * Q * sf, d.y * Q * cf, -d.y * d.y * Q * sf);
+          jxx -= d.x * d.x * Q * sf; jzz -= d.y * d.y * Q * sf; jxz -= d.x * d.y * Q * sf;
+        }
+        vJ = jxx * jzz - jxz * jxz; vH = disp.y;
+        vec3 nW = normalize(cross(B, T));
+        vec3 objectNormal = normalize((inverse(mat3(modelMatrix)) * nW));
+        #ifdef USE_TANGENT
+          vec3 objectTangent = vec3(tangent.xyz);
+        #endif`)
+      .replace('#include <begin_vertex>', `vec3 transformed = position + inverse(mat3(modelMatrix)) * disp; vWP = wp0 + disp;`);
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+        uniform float uT, uFoam; uniform vec4 uHA[4], uHB[4]; uniform vec3 uTop, uHor, uSunD, uSunC, uDeep, uScat; varying vec3 vWP; varying float vJ, vH, vCalm;
+        float hsh(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+          return mix(mix(hsh(i), hsh(i + vec2(1., 0.)), f.x), mix(hsh(i + vec2(0., 1.)), hsh(i + vec2(1., 1.)), f.x), f.y); }
+        float fbm(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 4; i++) { s += a * vnoise(p); p = p * 2.03 + vec2(1.7, 9.2); a *= .5; } return s; }
+        vec3 skyAt(vec3 r){ float e = clamp(r.y, 0., 1.); return mix(uHor, uTop, pow(clamp(e * 2.2, 0., 1.), .7)); }`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        // capillary ripples: analytic slopes, each one faded out before it aliases (fwidth of its own phase)
+        vec2 pp = vWP.xz; float gust = fbm(pp * .018 + vec2(uT * .02, -uT * .015)); float rip = mix(.35, 1.25, smoothstep(.3, .75, gust)) * mix(.45, 1., vCalm);
+        vec2 slope = vec2(0.);
+        for (int i = 0; i < 16; i++) {
+          float fi = float(i), an = fi * 2.399 + .3, L = .12 * pow(1.32, fi); vec2 d = vec2(cos(an), sin(an)); float k = 6.28318 / L, c = sqrt(9.8 / k + .074 * k);
+          float ph = k * dot(d, pp) - c * k * uT + fi * 3.1, w = fwidth(ph), aa = 1. - smoothstep(.6, 1.8, w);
+          slope += d * cos(ph) * (.055 * aa * rip);
+        }
+        vec3 nW0 = normalize(inverseTransformDirection(normal, viewMatrix));
+        vec3 nW = normalize(nW0 + vec3(-slope.x, 0., -slope.y));
+        normal = normalize((viewMatrix * vec4(nW, 0.)).xyz);
+        vec3 Vw = normalize(cameraPosition - vWP);
+        float NdV = max(dot(nW, Vw), 0.), Fr = .02 + .98 * pow(1. - NdV, 5.);
+        vec3 Rw = reflect(-Vw, nW); Rw.y = abs(Rw.y);
+        // crest foam: where the Gerstner surface folds (Jacobian low), torn into streaks by noise; whitecaps strongest in gusts
+        float fn = fbm(pp * vec2(.35, .9) + vec2(uT * .25, uT * .1)) * .65 + .35 * vnoise(pp * 2.7 - uT * .3);
+        float foam = uFoam * (1. - smoothstep(.22, .62, vJ)) * smoothstep(.35, .7, fn) * (.6 + .6 * gust);
+        foam = clamp(foam + uFoam * .25 * smoothstep(.83, .95, fn) * (1. - smoothstep(.45, .75, vJ)), 0., 1.);
+        // contact foam where the sea meets a hull or the quay wall, and the wake streaming astern (capsules: centre, angle, half length | radius, strength, wake length)
+        for (int i = 0; i < 4; i++) { if (uHB[i].y <= 0.) continue;
+          vec2 dq = pp - uHA[i].xy; float ca = cos(uHA[i].z), sa = sin(uHA[i].z); vec2 q = vec2(ca * dq.x + sa * dq.y, -sa * dq.x + ca * dq.y);
+          float sd = length(vec2(max(abs(q.x) - uHA[i].w, 0.), q.y)) - uHB[i].x;
+          float brk = fbm(pp * 1.6 + vec2(uT * .5, -uT * .35)), lace = fbm(pp * 4.2 - vec2(uT * .8, uT * .2));
+          float contact = (1. - smoothstep(0., .5 + .9 * brk, sd)) * smoothstep(-.6, -.05, sd) * smoothstep(.25, .6, lace + .25);
+          float ast = -q.x - uHA[i].w, wk = 0.;
+          if (uHB[i].z > 0. && ast > 0.) { float spread = uHB[i].x * .8 + ast * .16, edge = abs(abs(q.y) - spread * .85);
+            wk = exp(-ast / uHB[i].z) * ((1. - smoothstep(0., spread, abs(q.y))) * .55 + (1. - smoothstep(0., .5 + ast * .03, edge)) * .6) * smoothstep(.3, .65, lace * .6 + brk * .6); }
+          foam = max(foam, clamp((contact + wk) * uHB[i].y, 0., 1.)); }
+        roughnessFactor = mix(.06, .9, foam);`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        diffuseColor.rgb = uDeep;`)
+      .replace('#include <opaque_fragment>', `
+        vec3 sky = skyAt(Rw);
+        float sd = max(dot(Rw, normalize(uSunD)), 0.), sunUp = smoothstep(-.02, .12, uSunD.y);
+        vec3 glint = uSunC * sunUp * (pow(sd, 900.) * 14. + pow(sd, 120.) * 1.1 + pow(sd, 18.) * .12);
+        vec3 refl = (sky + glint) * Fr;
+        // light through the crests: thin water at the top of a wave facing away from the sun glows green-blue
+        float sss = clamp(vH * .9 + .25, 0., 1.6) * pow(max(dot(Vw, -vec3(uSunD.x, 0., uSunD.z)) * .5 + .5, 0.), 2.) * (1. - Fr);
+        vec3 body = uDeep * (.35 + .65 * dot(uHor, vec3(.3, .5, .2))) * (1. - Fr) + uScat * sss * .55 * (.4 + .6 * dot(uSunC, vec3(.3, .5, .2))) * sunUp;
+        vec3 water = body + refl + outgoingLight * .25;
+        vec3 foamC = vec3(.86, .9, .92) * (.55 + .45 * max(nW.y, 0.)) * (.55 + .6 * dot(uHor, vec3(.3, .5, .2)));
+        outgoingLight = mix(water, foamC, foam * .9);
+        #include <opaque_fragment>`);
+    };
+    m.customProgramCacheKey = () => 'ocean1910';
+    return m;
+  };
+  const skyCols = (U) => {   // read this place's own sky: dome vertex colours (baseLight) or a kit3d dome shader, the fog horizon, the sun light
+    let top = null, hor = scene.fog ? scene.fog.color.clone() : null;
+    scene.traverse(ob => { if (top || !ob.isMesh || !ob.geometry || !ob.geometry.parameters || ob.geometry.parameters.radius !== 400) return;
+      const mu = ob.material && ob.material.uniforms; if (mu && mu.top) { top = mu.top.value.clone(); if (mu.hor) hor = mu.hor.value.clone(); return; }
+      const c = ob.geometry.attributes.color, p = ob.geometry.attributes.position; if (!c) return; let bi = 0; for (let i = 0; i < p.count; i++) if (p.getY(i) > p.getY(bi)) bi = i; top = new THREE.Color(c.getX(bi), c.getY(bi), c.getZ(bi)); });
+    if (top) U.uTop.value.copy(top); if (hor) U.uHor.value.copy(hor);
+    const sun = scene.children.find(l => l.isDirectionalLight && l.castShadow) || scene.children.find(l => l.isDirectionalLight);
+    if (sun) { U.uSunD.value.copy(sun.position).sub(sun.target.position).normalize(); U.uSunC.value.copy(sun.color).multiplyScalar(Math.min(1.6, .45 + sun.intensity * .35)); }
+  };
+  const sea = (z, size = 1400, col = '#0d2a36', cy = 0, o = {}) => {
+    const N = 320, geo = new THREE.PlaneGeometry(2, 2, N, N); geo.rotateX(-Math.PI / 2);
+    const p = geo.attributes.position, h = size / 2, a = .06;          // radial grid: spacing ~0.26 m at the stage, ~12 m at the edge
+    for (let i = 0; i < p.count; i++) { const f = (u) => Math.sign(u) * (a * Math.abs(u) + (1 - a) * Math.abs(u) ** 3) * h; p.setX(i, f(p.getX(i))); p.setZ(i, f(p.getZ(i))); }
+    geo.computeBoundingSphere(); geo.boundingSphere.radius = size;
+    const m = new THREE.Mesh(geo, oceanMat(col, o)); m.frustumCulled = false;
+    m.position.copy(B2T([0, cy, z])); add(m, 'sea_water', 'water', { cast: false });
+    const U = m.material.userData.oceanU; let read = false;
+    anims.push((lt) => { if (!read) { skyCols(U); read = true; } U.uT.value = lt; });
+    let nh = 0;   // m.userData.hull([x, y] plan, ry, length, beam, strength, wake length): contact foam + wake for a boat, a ship or a quay face
+    m.userData.hull = (at, ry, Lh, Bh, k = 1, wake = 0) => { if (nh > 3) return; const w = B2T([at[0], at[1], 0]); U.uHA.value[nh].set(w.x, w.z, -ry, Math.max(0, Lh / 2 - Bh / 2)); U.uHB.value[nh].set(Bh / 2, k, wake, 0); nh++; };
     return m;
   };
   const flagTex = (k) => mat.tex('flag' + k, 256, 128, (g, w, h) => {
@@ -232,14 +378,14 @@ export function build1910(THREE, scene, K) {
     const sh = new THREE.Shape(); sh.moveTo(-L / 2, -Bm * .32); sh.quadraticCurveTo(-L / 2 - 2.5, 0, -L / 2, Bm * .32); sh.quadraticCurveTo(-L / 2 + 14, Bm / 2, -L / 2 + 34, Bm / 2); sh.lineTo(L / 2 - 42, Bm / 2);
     sh.quadraticCurveTo(L / 2 - 8, Bm * .38, L / 2, 0); sh.quadraticCurveTo(L / 2 - 8, -Bm * .38, L / 2 - 42, -Bm / 2); sh.lineTo(-L / 2 + 34, -Bm / 2); sh.quadraticCurveTo(-L / 2 + 14, -Bm / 2, -L / 2, -Bm * .32);
     const ext = (h, z0, m, name, s = 1) => { const g = new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: false, curveSegments: 18 }); g.rotateX(-Math.PI / 2); g.scale(s, 1, s); return M(g, m, name, 'metal', [0, 0, z0]); };
-    ext(3.2, -3.2, mat.paint('#6a2a22'), 'dn_bottom'); ext(.6, -.3, mat.paint('#1c1d20'), 'dn_boot_topping', 1.002); ext(7.2, .3, hullM, 'dn_hull');
+    ext(3.2, -3.2, mat.spaint('#6a2a22'), 'dn_bottom'); ext(.6, -.3, mat.spaint('#1c1d20'), 'dn_boot_topping', 1.002); ext(7.2, .3, hullM, 'dn_hull');
     const fc = ext(2.6, 7.5, hullM, 'dn_forecastle'); fc.scale.set(.6, 1, .995); fc.position.x += 160 * .2;   // the long forecastle deck from the bow to abaft the after funnel
-    ext(.2, 7.5, mat.wood('#a8835a', 3), 'dn_quarterdeck_planks', .985); const fcd = ext(.2, 10.1, mat.wood('#a8835a', 3), 'dn_forecastle_planks', .985); fcd.scale.set(.6 * .985, 1, .98); fcd.position.x += 160 * .2;
+    ext(.2, 7.5, teak(), 'dn_quarterdeck_planks', .985); const fcd = ext(.2, 10.1, teak(), 'dn_forecastle_planks', .985); fcd.scale.set(.6 * .985, 1, .98); fcd.position.x += 160 * .2;
     // portholes, two rows; net-shelf and booms; hawse pipes and anchors
     for (let k = 0; k < 44; k++) { const px = -70 + k * 3.2; if (px > 70) break; for (const s of [-1, 1]) { put('dn_port', new THREE.CylinderGeometry(.22, .22, .1, 10), [px, s * (Bm / 2 + .01), 4.0], { rx: Math.PI / 2 }); if (px > -40) put('dn_port', new THREE.CylinderGeometry(.22, .22, .1, 10), [px + 1.4, s * (Bm / 2 + .01), 8.6], { rx: Math.PI / 2 }); } }
     for (const s of [-1, 1]) { put('dn_dark', new THREE.CylinderGeometry(.5, .5, 112, 10), [0, s * (Bm / 2 + .45), 7.1], { rz: Math.PI / 2 }); for (let k = 0; k < 14; k++) put('dn_dark', new THREE.CylinderGeometry(.12, .12, 9, 6), [-55 + k * 8, s * (Bm / 2 + .5), 6.6], { rz: Math.PI / 2 - .04 }); }
     for (const s of [-1, 1]) { put('dn_dark', new THREE.CylinderGeometry(.7, .7, .3, 14), [L / 2 - 9, s * (Bm * .36 + .1), 7.0], { rx: Math.PI / 2 }); put('dn_dark', new THREE.BoxGeometry(.5, .35, 3.0), [L / 2 - 9, s * (Bm * .36 + .25), 5.6]); put('dn_dark', new THREE.BoxGeometry(2.2, .35, .4), [L / 2 - 9, s * (Bm * .36 + .25), 4.2]); }
-    flush('dn_port', mat.paint('#15171a'), 'dn_portholes', 'metal', { cast: false });
+    flush('dn_port', mat.spaint('#15171a'), 'dn_portholes', 'metal', { cast: false });
     // rails along both deck edges (stanchions merged)
     for (let k = 0; k < 105; k++) { const px = -78 + k * 1.5; const z = px > -L * .1 ? 10.3 : 7.7, half = px > L / 2 - 42 ? (Bm / 2) * (1 - (px - (L / 2 - 42)) / 42) * .95 : px < -L / 2 + 30 ? Bm / 2 * .85 : Bm / 2 - .3;
       if (px > L / 2 - 2) break; for (const s of [-1, 1]) put('dn_rail', new THREE.CylinderGeometry(.03, .03, 1.1, 4), [px, s * half, z + .55]); }
@@ -267,9 +413,56 @@ export function build1910(THREE, scene, K) {
     for (const [bx, by] of [[-12, -3.6], [-12, 3.6], [-25, -3.0], [-25, 3.0]]) { put('dn_boat', new THREE.CapsuleGeometry(1.1, 6.5, 4, 10), [bx, by, 14.4], { rz: Math.PI / 2, scale: [1, 1, .7] }); pbox('dn_dark', .4, 2.2, .8, [bx - 2.5, by, 12.9]); pbox('dn_dark', .4, 2.2, .8, [bx + 2.5, by, 12.9]); }
     // jackstaff (Union Jack at anchor), ensign staff (White Ensign), signal halyards with a hoist of flags at the tripod yard
     pcyl('dn_dark', .1, 6, [L / 2 - 1.5, 0, 10.3], { seg: 6 }); pcyl('dn_dark', .12, 8, [-L / 2 + 1, 0, 7.7], { seg: 6 });
-    flush('dn_sup', supM, 'dn_superstructure', 'metal'); flush('dn_funnel', supM, 'dn_funnel', 'metal'); flush('dn_tripod', mat.paint(LIGHT), 'dn_tripod_mast', 'metal');
-    flush('dn_gun', mat.paint('#3a3e44'), 'dn_gun_12in', 'metal'); flush('dn_dark', mat.paint(DARK), 'dn_fittings', 'metal'); flush('dn_rail', mat.paint('#c9ccd0'), 'dn_rail', 'metal', { cast: false });
-    flush('dn_rail2', mat.paint('#c9ccd0'), 'dn_bridge_screen', 'metal'); flush('dn_glass', mat.glass('#c8dce6', .6), 'dn_bridge_glass', 'glass', { cast: false }); flush('dn_boat', mat.paint('#ece6d6'), 'dn_boat', 'wood');
+    // ---- 2026-12 detail pass: what the eye expects on a 1906-10 battleship at anchor (everything merged into a few batches)
+    const halfAt = (px) => px > L / 2 - 42 ? (Bm / 2) * (1 - (px - (L / 2 - 42)) / 42) * .95 : px < -L / 2 + 30 ? Bm / 2 * .85 : Bm / 2 - .3;
+    const deckZ = (px) => px > -16 ? 10.3 : 7.7;
+    // guard rails: three wires on the stanchions, stepped where the forecastle ends
+    for (const s of [-1, 1]) for (const dz of [.35, .7, 1.05]) { let prev = null; for (let px = -78; px <= L / 2 - 3; px += 3) { const p = [px, s * halfAt(px), deckZ(px) + dz]; if (prev && deckZ(prev[0]) === deckZ(px)) strut('dn_wire', prev, p, .018); prev = p; } }
+    // anchor cables: hawse pipe to cable holder to the navel pipe, links as a chain of flattened tori
+    for (const s of [-1, 1]) { const a = [L / 2 - 9, s * (Bm * .36 - .4), 10.35], b = [L / 2 - 24, s * 2.6, 10.35], n = 60;
+      for (let k = 0; k < n; k++) { const u = k / n; put('dn_chain', new THREE.TorusGeometry(.16, .05, 4, 8), [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, 10.4], { rx: k % 2 ? 0 : Math.PI / 2, rz: Math.atan2(b[1] - a[1], b[0] - a[0]) }); }
+      pcyl('dn_dark', 1.0, .6, [b[0] - 1.6, b[1], 10.3], { seg: 18 }); pcyl('dn_dark', .5, .3, [b[0] - 3.4, b[1] * .8, 10.3], { seg: 12 }); }
+    pcyl('dn_brass', .9, .7, [L / 2 - 30, 0, 10.3], { seg: 20 });                                       // capstan
+    // cowl ventilators (white inside, grey outside) along both decks
+    for (const [vx, vy] of [[48, -5.5], [48, 5.5], [30, -7.5], [30, 7.5], [12, -9], [12, 9], [-3, -6], [-3, 6], [-28, -7], [-28, 7], [-44, -6], [-44, 6], [-66, -4], [-66, 4]]) {
+      const z = deckZ(vx), r = .45; pcyl('dn_sup', r, 2.0, [vx, vy, z], { seg: 12 }); put('dn_sup', new THREE.TorusGeometry(r * 1.1, r * .55, 8, 14, Math.PI * 1.2), [vx, vy, z + 2.2], { ry: Math.PI / 2, rz: vy > 0 ? 0 : Math.PI });
+      put('dn_cowl', new THREE.CircleGeometry(r * 1.05, 14), [vx, vy - Math.sign(vy) * r * 1.2, z + 2.4], { rx: Math.sign(vy) * Math.PI / 2 }); }
+    // 12-pdr anti-torpedo-boat guns on the turret roofs (two per turret) and in the superstructure
+    for (const [tx, ty, z, dir] of [[58, 0, 10.3, 1], [4, -Bm / 2 + 4.6, 10.3, 1], [4, Bm / 2 - 4.6, 10.3, 1], [-34, 0, 7.7, -1], [-58, 0, 7.7, -1]]) for (const sy of [-2.2, 2.2]) {
+      pcyl('dn_dark', .35, .6, [tx - dir * 2.5, ty + sy, z + 5.2], { seg: 10 }); put('dn_gun', new THREE.CylinderGeometry(.07, .1, 3.2, 8), [tx - dir * 2.5 + 1.5, ty + sy, z + 5.95], { rz: Math.PI / 2 }); pbox('dn_sup', .9, .1, .7, [tx - dir * 2.5 + .3, ty + sy, z + 5.6]); }
+    for (const s of [-1, 1]) for (const gx of [-22, -14, 28]) { put('dn_gun', new THREE.CylinderGeometry(.08, .11, 3.4, 8), [gx, s * 5.6, 14.1], { rx: Math.PI / 2, rz: s * .12 }); pbox('dn_dark', .8, .8, .7, [gx, s * 5.0, 12.9]); }
+    // searchlight platforms on the funnels and the tripod, with their lamps
+    for (const [sx, sz] of [[26, 26], [-8, 26]]) for (const s of [-1, 1]) { pbox('dn_dark', 2.2, 2.2, .15, [sx - 3.4, s * 2.6, sz]); pcyl('dn_sup', .55, .8, [sx - 3.4, s * 2.6, sz + .15], { seg: 14 }); put('dn_lens', new THREE.CircleGeometry(.45, 14), [sx - 3.4, s * 2.6 + s * .56, sz + .55], { rx: -s * Math.PI / 2 }); strut('dn_wire', [sx - 2.4, s * 2.6, sz], [sx - 1.6, s * 1.6, sz - 3], .06); }
+    // funnel waste-steam pipes up the after side, and the steam siren on the fore funnel
+    for (const fx of [26, -8]) for (const s of [-1, 1]) pcyl('dn_sup', .22, 21.5, [fx - 4.3, s * .9, 13], { seg: 8 });
+    // boats amidships: cutters, whalers and a steam pinnace on crutches, canvas covered, plus the boat booms
+    for (const [bx, by, l, r] of [[-2, -7.6, 8.5, 1.2], [-2, 7.6, 8.5, 1.2], [-12, -8.2, 6.5, .9], [-12, 8.2, 6.5, .9], [-32, -9.6, 5.5, .8], [-32, 9.6, 5.5, .8]]) {
+      put('dn_boat', new THREE.CapsuleGeometry(r, l, 4, 12), [bx, by, 12.0], { rz: Math.PI / 2, scale: [1, 1, .62] }); put('dn_canvas', new THREE.CapsuleGeometry(r * .92, l * .96, 3, 10), [bx, by, 12.25], { rz: Math.PI / 2, scale: [1, .45, .62] });
+      for (const dx of [-l / 3, l / 3]) pbox('dn_dark', .3, r * 1.8, 1.0, [bx + dx, by, 10.5]); }
+    for (const s of [-1, 1]) { strut('dn_tripod', [-17, s * 1, 14], [-4, s * 9.5, 18], .14); strut('dn_wire', [-4, s * 9.5, 18], [-17, 0, 40], .025); }
+    // wireless aerial: four wires between the tripod topmast and the mainmast head, with spreaders; signal halyards
+    for (const dy of [-1.5, -.5, .5, 1.5]) strut('dn_wire', [tx0, dy, ttop + 16], [-17, dy, 43], .02);
+    put('dn_tripod', new THREE.CylinderGeometry(.06, .06, 3.4, 6), [tx0, 0, ttop + 16], { rx: Math.PI / 2 }); put('dn_tripod', new THREE.CylinderGeometry(.06, .06, 3.4, 6), [-17, 0, 43], { rx: Math.PI / 2 });
+    for (const s of [-1, 1]) { strut('dn_wire', [tx0, s * 7, ttop + 9], [tx0 - 20, s * Bm / 2, 10.4], .02); strut('dn_wire', [tx0, s * 5, ttop + 5], [tx0 + 16, s * 8, 10.4], .02); strut('dn_wire', [-17, 0, 43], [-17 - 20, s * Bm / 2, 7.8], .025); }
+    strut('dn_wire', [tx0, 0, ttop + 16], [L / 2 - 1.5, 0, 16.3], .02); strut('dn_wire', [-17, 0, 43], [-L / 2 + 1, 0, 15.7], .02);
+    // deck furniture: bollards in pairs, fairleads, skylights, hatches, the accommodation ladder down the starboard side with its platform
+    for (const bxp of [68, 52, 20, -24, -50, -70]) for (const s of [-1, 1]) for (const d of [0, 1.1]) pcyl('dn_dark', .28, .7, [bxp + d, s * (halfAt(bxp) - 1.0), deckZ(bxp)], { seg: 10 });
+    for (const [hx, hy, w, d] of [[52, -3.5, 2.4, 1.8], [52, 3.5, 2.4, 1.8], [-48, 0, 3.2, 2.4], [-68, 0, 2.4, 1.8], [-26, 0, 2.2, 1.6]]) { const z = deckZ(hx); pbox('dn_sup', w, d, .5, [hx, hy, z]); pbox('dn_skylight', w * .85, d * .8, .08, [hx, hy, z + .5]); }
+    { const lx = -40, s = 1, top = [lx, s * (Bm / 2 + .2), 7.7], bot = [lx - 9, s * (Bm / 2 + 1.6), .9];
+      for (let k = 0; k <= 22; k++) { const u = k / 22; pbox('dn_ladder', .9, 1.2, .06, [top[0] + (bot[0] - top[0]) * u, top[1] + (bot[1] - top[1]) * u, top[2] + (bot[2] - top[2]) * u]); }
+      for (const dy of [-.6, .6]) { strut('dn_wire', [top[0], top[1] + dy, top[2] + 1], [bot[0], bot[1] + dy, bot[2] + 1], .025); strut('dn_ladder', [top[0], top[1] + dy, top[2]], [bot[0], bot[1] + dy, bot[2]], .05); }
+      pbox('dn_ladder', 2.4, 1.6, .15, [bot[0] - 1.2, bot[1], bot[2] - .2]); }
+    // red lead streaks below the hawse pipes and the scuppers: weathering on the hull
+    for (const s of [-1, 1]) { for (let k = 0; k < 18; k++) { const px = -60 + k * 7 + (k % 3); put('dn_rust', new THREE.PlaneGeometry(.35 + (k % 4) * .15, 2.2 + (k % 5) * .7), [px, s * (Bm / 2 + .03), 5.6 - (k % 5) * .2], { rx: s * Math.PI / 2 }); }
+      put('dn_rust', new THREE.PlaneGeometry(1.4, 5.5), [L / 2 - 9, s * (Bm * .36 + .32), 3.9], { rx: s * Math.PI / 2, rz: s * .25 }); }
+    flush('dn_sup', supM, 'dn_superstructure', 'metal'); flush('dn_funnel', supM, 'dn_funnel', 'metal'); flush('dn_tripod', mat.spaint(LIGHT), 'dn_tripod_mast', 'metal');
+    flush('dn_gun', mat.spaint('#3a3e44'), 'dn_gun_12in', 'metal'); flush('dn_dark', mat.spaint(DARK), 'dn_fittings', 'metal'); flush('dn_rail', mat.spaint('#c9ccd0'), 'dn_rail', 'metal', { cast: false });
+    flush('dn_rail2', mat.spaint('#c9ccd0'), 'dn_bridge_screen', 'metal'); flush('dn_glass', mat.glass('#c8dce6', .6), 'dn_bridge_glass', 'glass', { cast: false }); flush('dn_boat', mat.spaint('#ece6d6'), 'dn_boat', 'wood');
+    flush('dn_wire', mat.spaint('#2a2c30', .5), 'dn_rigging_wire', 'metal', { cast: false }); flush('dn_chain', mat.iron('#2a2624'), 'dn_anchor_cable', 'metal', { cast: false });
+    flush('dn_brass', mat.brass(), 'dn_capstan_brass', 'metal'); flush('dn_cowl', mat.spaint('#e8e4da'), 'dn_vent_cowl_inside', 'metal', { cast: false });
+    flush('dn_lens', mat.spaint('#3e4650', .12), 'dn_searchlight_lens', 'glass', { cast: false }); flush('dn_canvas', mat.cloth('#d8d0bc'), 'dn_boat_cover', 'cloth');
+    flush('dn_skylight', mat.glass('#9ab0c0', .8), 'dn_skylight_glass', 'glass', { cast: false }); flush('dn_ladder', mat.wood('#8a6a44', 2), 'dn_accommodation_ladder', 'wood');
+    flush('dn_rust', new THREE.MeshStandardMaterial({ color: '#6a3a22', roughness: .9, transparent: true, opacity: .35, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }), 'dn_rust_streaks', 'metal', { cast: false });
     const g = group(i0, o.name || 'hms_dreadnought');
     flag('jack', L / 2 - 1.5, 0, 15.5, 3.2, 1.6, { parent: g }); flag('ensign', -L / 2 + 1 - 5.4, 0, 14.8, 5.4, 2.7, { parent: g });
     for (let k = 0; k < 6; k++) flag('sig' + k, tx0 + .5, 0, ttop + 8.5 - k * 1.5, 1.6, 1.0, { parent: g });
@@ -334,7 +527,7 @@ export function build1910(THREE, scene, K) {
   L.street = () => {
     BOX('road', 'ground', mat.cobble('#5a5652'), 9, 190, .12, [0, 80, -.12], { cast: false });
     for (const s of [-1, 1]) { BOX('pavement', 'stone', mat.stone('#8a847a', 1.4), 2.2, 190, .16, [s * 5.6, 80, -.12], { cast: false }); BOX('kerb', 'stone', mat.stone('#9a948a', .8), .3, 190, .18, [s * 4.5, 80, -.12], { cast: false }); }
-    for (let k = 0; k < 9; k++) { const px = (hash(k) - .5) * 6.5, py = -2 + k * 6 + hash(k + 3) * 4; M(new THREE.CircleGeometry(1, 24), once('puddle', () => new THREE.MeshStandardMaterial({ color: '#2a2a2e', roughness: .06, metalness: .5 })), 'puddle_wet', 'water', [px, py, .005], { rx: -Math.PI / 2, scale: [.8 + hash(k + 5) * 1.6, .5 + hash(k + 7), 1], cast: false }); }
+    for (let k = 0; k < 9; k++) { const px = (hash(k) - .5) * 6.5, py = -2 + k * 6 + hash(k + 3) * 4; M(new THREE.PlaneGeometry(2, 2), puddleMat(), 'puddle_wet', 'water', [px, py, .005], { rx: -Math.PI / 2, scale: [.8 + hash(k + 5) * 1.6, .5 + hash(k + 7), 1], cast: false }); }
     // two terraces of stone fronts, with a cross street on the right at y 46
     let yy = -14; for (let k = 0; k < 9; k++) { const len = 12 + hash(k) * 6, fl = 4 + (k % 2); facade(-1, yy, len, fl, { shop: k % 2 === 0, dormers: k % 3 === 1, col: ['#b9ab92', '#a89880', '#c2b49a'][k % 3], brick: k % 4 === 3 ? '#8a5a44' : null, railings: k % 2 === 1 }); yy += len; }
     yy = -14; for (let k = 0; k < 9; k++) { const len = 11 + hash(k + 20) * 6, fl = 4 + ((k + 1) % 2); if (yy > 40 && yy < 52) { yy = 52; } facade(1, yy, len, fl, { shop: k % 2 === 1, dormers: k % 3 === 0, col: ['#c2b49a', '#b0a088', '#bdb096'][k % 3], brick: k % 4 === 2 ? '#7e5040' : null, railings: k % 2 === 0 }); yy += len; }
@@ -343,12 +536,21 @@ export function build1910(THREE, scene, K) {
     flushLamps();
     // a news kiosk on the left pavement (FG), posters of the day (no real headlines invented)
     BOX('kiosk_body', 'wood', mat.wood('#3a4a3a'), 1.6, 1.2, 2.2, [-5.6, 3.6, 0]); BOX('kiosk_roof', 'wood', mat.paint('#22302a'), 1.9, 1.5, .12, [-5.6, 3.6, 2.2]);
-    for (let k = 0; k < 3; k++) sign(['LATEST|EDITION', 'EVENING|NEWS', 'SPECIAL'][k], .55, .8, [-4.79, 3.15 + k * .42 - .4, 1.2], { bg: '#efe8d4', fg: '#1a1a1a', ry: Math.PI / 2, size: .2, name: 'kiosk_poster_board' });
+    for (let k = 0; k < 3; k++) sign(['LATEST|EDITION', 'EVENING|NEWS', 'SPECIAL'][k], 1.0, .42, [-4.79, 3.6, 1.95 - k * .5], { bg: '#efe8d4', fg: '#1a1a1a', ry: Math.PI / 2, size: .2, name: 'kiosk_poster_board' });
     BOX('kiosk_papers', 'set', mat.cloth('#e8e2d0'), .5, 1.0, .12, [-4.9, 3.6, 1.0]);
     // traffic of February 1910: a hansom (left lane, coming), a horse omnibus (right lane, going), an open motor car
     const cab = hansom(-2.3, 16, Math.PI * 0); const cabY0 = 16; anims.push(lt => { cab.position.z = -(cabY0 - Math.min(lt * 1.6, 7)); });
     const bus = omnibus(2.4, 26, Math.PI); anims.push(lt => { bus.position.z = -(26 + lt * 1.2); });
     motorCar(3.0, 9.5, Math.PI * .02);
+    // street furniture of 1910: a cylindrical pillar box, a cabmen's shelter (green, the cab rank in front), a granite horse trough, cast-iron bollards
+    CYL('pillar_box_red', 'metal', mat.spaint('#a4161a', .45), .3, 1.45, [5.0, 14.5, 0], { seg: 20 }); M(new THREE.SphereGeometry(.31, 20, 8, 0, Math.PI * 2, 0, Math.PI / 2), mat.spaint('#a4161a', .45), 'pillar_box_cap', 'metal', [5.0, 14.5, 1.45]);
+    BOX('pillar_box_slot', 'metal', mat.paint('#1a1a1a'), .04, .22, .04, [4.7, 14.5, 1.2]); CYL('pillar_box_base', 'metal', mat.paint('#1a1a1a'), .33, .12, [5.0, 14.5, 0], { seg: 20 });
+    { const cx = 0, cy = 58; BOX('cab_shelter_body', 'wood', mat.wood('#24402c', 1.2), 2.2, 4.2, 2.3, [cx, cy, 0]); M(new THREE.ConeGeometry(2.0, .9, 4), mat.spaint('#1e3426', .7), 'cab_shelter_roof', 'wood', [cx, cy, 2.75], { ry: Math.PI / 4, scale: [1, 1, 1.5] });
+      for (let k = 0; k < 3; k++) for (const sx of [-1, 1]) M(new THREE.PlaneGeometry(.6, .5), mat.glow('#f0b860'), 'cab_shelter_window_lamp', 'lamp', [cx + sx * 1.11, cy - 1.2 + k * 1.2, 1.6], { ry: sx * Math.PI / 2, cast: false });
+      CYL('cab_shelter_stovepipe', 'metal', mat.iron('#1a1a1c'), .08, .9, [cx + .5, cy + 1.2, 3.0]); steamPuffs('cab_shelter_smoke', [cx + .5, cy + 1.2, 3.9], { n: 5, period: 5, rise: 3, r: .2, color: '#9a9aa0', drift: [.3, .2], op: .25 }); }
+    BOX('horse_trough_granite', 'stone', mat.stone('#7a7670', .8), .9, 2.6, .75, [-4.9, 22, 0]); M(new THREE.PlaneGeometry(2.3, .65), mat.wet('#2a3036'), 'horse_trough_water', 'water', [-4.9, 22, .7], { rx: -Math.PI / 2, ry: Math.PI / 2, cast: false });
+    for (const [bx, by] of [[-4.6, 8], [-4.6, 12], [4.6, 20], [4.6, 24]]) { CYL('street_bollard_iron', 'metal', mat.iron('#1c1e22'), .14, .85, [bx, by, 0], { r2: .1, seg: 12 }); }
+    for (let k = 0; k < 14; k++) { const px = (k % 2 ? 1 : -1) * (3.6 + hash(k + 40) * .7), py = -4 + k * 5 + hash(k + 41) * 3; M(new THREE.PlaneGeometry(2, 2), puddleMat(), 'puddle_wet', 'water', [px, py, .006], { rx: -Math.PI / 2, scale: [.4 + hash(k + 42) * .5, 1.2 + hash(k + 43) * 1.5, 1], cast: false }); }
     clockTower(16, 300, 1);
     for (let k = 0; k < 4; k++) { const t = scene.children.length; BOX('far_block', 'stone', mat.stone('#7a7466', 4), 30, 24, 16 + k * 4, [(k % 2 ? 1 : -1) * 26, 190 + k * 30, 0]); }
     anchor('street', [0, 1.5, 0]); anchor('door', [-6.6, 10, 0]); anchor('kiosk', [-5.6, 3.6, 1.2]); anchor('tower', [16, 300, 68]);
@@ -561,7 +763,8 @@ export function build1910(THREE, scene, K) {
     for (const s of [-1, 1]) for (let k = 0; k < 1; k++) pbox('crane_rail', .1, 140, .05, [qx - 1.4 + s * 1.6, 50, 0]); flush('crane_rail', mat.steel('#6a6c70', .4), 'crane_rail', 'metal', { cast: false });
     warehouse(-12, 6, 30); warehouse(-12, 40, 26, { col: '#6a4232', h: 11 }); warehouse(-26, 12, 40, { col: '#7e5040', h: 13, w: 14 });
     flush('wh_win', mat.wet('#20262e'), 'warehouse_window_glass', 'glass', { cast: false }); flush('wh_door', mat.wood('#3a2a1e', 1), 'warehouse_door', 'wood', { cast: false });
-    sea(-1.6, 1200, '#5f7890', 0);
+    const hsea = sea(-1.6, 1400, '#0f2c34', 0, { amp: .28, calm: [6, 30, .3], deep: '#0f2c34', scatter: '#2a7068', foam: .5 });
+    hsea.userData.hull([5.6, 3.6], Math.PI / 2, 11, 3.1, .9, 0); hsea.userData.hull([qx + .2, 50], Math.PI / 2, 140, .4, .55, 0); hsea.userData.hull([qx + 3.6, 26], Math.PI / 2, 14, 3.8, .7, 0);
     pinnace(5.6, 3.6, Math.PI / 2, { L: 11, name: 'steam_pinnace' }); steamPuffs('pinnace_smoke', [5.6, 3.6 + 11 * .12 * 0, 2.6], { n: 7, period: 4, rise: 4, r: .35, color: '#8a8a90', drift: [.6, .3], op: .4 });
     // a tug and rowing boats moored along the quay
     const tug = scene.children.length; BOX('tug_hull', 'metal', mat.paint('#2a1e1a'), 3.8, 14, 1.6, [qx + 3.6, 26, -1.5]); BOX('tug_house', 'wood', mat.paint('#e8e2d2'), 2.2, 4, 1.6, [qx + 3.6, 25, .1]); CYL('tug_funnel', 'metal', mat.paint('#1a1a1a'), .45, 2.6, [qx + 3.6, 27.5, .1]);
@@ -577,10 +780,11 @@ export function build1910(THREE, scene, K) {
 
   // L7 THE ANCHORAGE: HMS Dreadnought at anchor, huge, seen from the pinnace the cast stands in
   L.anchorage = () => {
-    sea(-1.4, 1400, '#6a8296', 0);
+    const asea = sea(-1.4, 1400, '#0d2a36', 0, { amp: .55, calm: [7, 40, .3], deep: '#0c2733', scatter: '#1f7a7a' });
+    asea.userData.hull([0, 1.6], 0, 12, 3.1, 1, 9);
     // the pinnace lies broadside to the lens, awning struck, so the guests stand in the open with the battleship behind them
     pinnace(0, 1.6, 0, { L: 12, name: 'steam_pinnace', canopy: false }); steamPuffs('pinnace_smoke', [1.44, 1.6, 2.6], { n: 7, period: 4, rise: 4, r: .35, color: '#8a8a90', drift: [-.4, .5], op: .4 });
-    const wake = M(new THREE.PlaneGeometry(30, 3.4), new THREE.MeshBasicMaterial({ color: '#dfe8ee', transparent: true, opacity: .25, depthWrite: false }), 'pinnace_wake', 'water', [-21, 1.6, -1.35], { rx: -Math.PI / 2, cast: false }); wake.userData.noExport = true;
+    // (the wake is foam drawn by the sea shader itself, see asea.userData.hull)
     dreadnought(-8, 72, -2.3, { z: -1.25 });                       // bow toward camera-left, three-quarter view like the reference, true size
     // accommodation ladder down her side, a second pinnace at its foot
     const sx = -12 + Math.cos(-.62) * 10, sy = 95 + Math.sin(-.62) * -10;
@@ -595,7 +799,7 @@ export function build1910(THREE, scene, K) {
   // looking forward to the tripod, fore funnel and bridge (as reference 08). Close-range gear is added around the cast.
   L.deck = () => {
     const gx = 0, gy = -3.0, ZD = 10.3;                   // ship centreline at plan x 0 (turret houses x -3.6/+3.6 outward); wing turrets (local x 4) at plan y 1, abreast the stage; after funnel at y -11, clear of the cameras behind the cast
-    sea(-ZD, 1400, '#4a5e72', 0);
+    sea(-ZD, 1400, '#0c2733', 0, { amp: .7, calm: [0, 1, 1], deep: '#0c2531', scatter: '#1f7a7a' });
     const ship = dreadnought(gx, gy, Math.PI / 2, { name: 'hms_dreadnought' }); ship.position.y = -ZD;
     const ex = [gx - 12.2, gx + 12.2];
     for (const x of ex) { for (const z of [.55, 1.05]) tube('rail_wire', 'metal', mat.paint('#d8dbe0'), [[x, -12, z], [x, 14, z], [x, 40, z]], .018, { cast: false }); }

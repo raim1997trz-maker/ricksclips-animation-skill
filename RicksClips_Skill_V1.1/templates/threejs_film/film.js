@@ -898,7 +898,7 @@ if (q.get('film')) (async () => {
 // film.json "post": false switches it off; "post": { dof, bloom, dust, vignette } (numbers, 0 = off) sets the film's strength;
 // places.<name>.post (same keys, plus dust_color) overrides per place. Camera focus = the camera's aim point (c.focus in m overrides).
 // ============================================================================================================
-const LOOK = { dof: 1, bloom: 1, dust: 1, vignette: 1, sat: 1, lift: 1 };   // 2026-12: sat = saturation (1 = as rendered), lift = midtone lift (1 = none, 1.3 = brighter mids, highlights kept)
+const LOOK = { dof: 1, bloom: 1, dust: 1, vignette: 1, sat: 1, lift: 1, ao: 1 };   // 2026-12: sat = saturation (1 = as rendered), lift = midtone lift (1 = none, 1.3 = brighter mids, highlights kept)
 function lookCfg(pl) { const fp = R.film.post; if (fp === false) return null; const P = { ...LOOK, ...(typeof fp === 'object' ? fp : {}) }; const name = Object.keys(R.places).find(k => R.places[k] === pl); const pp = name && R.film.places[name] && R.film.places[name].post; if (pp === false) return null; return { ...P, ...(pp || {}) }; }
 function initLook() {
   const W = R.W, H = R.H, mk = (w, h, o = {}) => new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, ...o });
@@ -910,23 +910,37 @@ function initLook() {
     fragmentShader: `uniform sampler2D tC; varying vec2 vUv; void main(){ vec3 c = texture2D(tC, vUv).rgb; float l = dot(c, vec3(.2126,.7152,.0722)); gl_FragColor = vec4(c * smoothstep(.95, 2.2, l), 1.); }` });
   L.blurMat = new THREE.ShaderMaterial({ uniforms: { tC: { value: null }, dir: { value: new THREE.Vector2() } }, vertexShader: vs, depthTest: false, depthWrite: false,
     fragmentShader: `uniform sampler2D tC; uniform vec2 dir; varying vec2 vUv; void main(){ vec3 s = vec3(0.); float ws = 0.; for (int i = -12; i <= 12; i++) { float x = float(i), w = exp(-x * x / 50.); s += texture2D(tC, vUv + dir * x).rgb * w; ws += w; } gl_FragColor = vec4(s / ws, 1.); }` });
-  L.finalMat = new THREE.ShaderMaterial({ uniforms: { tC: { value: null }, tD: { value: null }, tM: { value: null }, tB: { value: null }, near: { value: .05 }, far: { value: 600 }, focus: { value: 5 }, res: { value: new THREE.Vector2(W, H) }, sat: { value: 1 }, lift: { value: 1 }, dof: { value: 1 }, bloom: { value: 1 }, vig: { value: 1 } },
+  L.finalMat = new THREE.ShaderMaterial({ uniforms: { tC: { value: null }, tD: { value: null }, tM: { value: null }, tB: { value: null }, near: { value: .05 }, far: { value: 600 }, focus: { value: 5 }, res: { value: new THREE.Vector2(W, H) }, sat: { value: 1 }, lift: { value: 1 }, ao: { value: 1 }, ivp: { value: new THREE.Vector2(1, 1) }, dof: { value: 1 }, bloom: { value: 1 }, vig: { value: 1 } },
     vertexShader: vs, depthTest: false, depthWrite: false, toneMapped: false,
-    fragmentShader: `uniform sampler2D tC, tD, tM, tB; uniform float near, far, focus, dof, bloom, vig, sat, lift; uniform vec2 res; varying vec2 vUv;
+    fragmentShader: `uniform sampler2D tC, tD, tM, tB; uniform float near, far, focus, dof, bloom, vig, sat, lift, ao; uniform vec2 res, ivp; varying vec2 vUv;
       float dist(vec2 uv){ float z = texture2D(tD, uv).x; return (near * far) / ((far - near) * z - far) * -1.; }
       float fc = 1e9;
       float coc(float d){ return smoothstep(.1, 1., abs(1. - fc / d)) * res.y * .0068 * dof; }       // pixels; the far set and anything close to the lens go soft
       vec3 neutral(vec3 c){ float s = .76, x = min(c.r, min(c.g, c.b)), off = x < .08 ? x - 6.25 * x * x : .04; c -= off; float p = max(c.r, max(c.g, c.b)); if (p < s) return c; float d = 1. - s, np = 1. - d * d / (p + d - s); c *= np / p; float g = 1. - 1. / (.15 * (p - np) + 1.); return mix(c, vec3(np), g); }
+      // 2026-12 AO: screen-space ambient occlusion from the depth buffer (view positions rebuilt from depth, normal from neighbours, 16 spiral
+      // samples within 0.7 m, range-checked so a near object never darkens the far set behind it). Contact shadow under feet, props and in corners.
+      vec3 vpos(vec2 uv){ float d = dist(uv); return vec3((uv * 2. - 1.) * ivp * d, -d); }
+      float ssao(vec2 uv){
+        float d0 = dist(uv); if (d0 > far * .5 || d0 > 120.) return 1.;
+        vec2 px = 1. / res; vec3 P = vpos(uv), Px = vpos(uv + vec2(px.x, 0.)) - P, Py = vpos(uv + vec2(0., px.y)) - P;
+        vec3 Px2 = P - vpos(uv - vec2(px.x, 0.)), Py2 = P - vpos(uv - vec2(0., px.y));
+        vec3 N = normalize(cross(abs(Px.z) < abs(Px2.z) ? Px : Px2, abs(Py.z) < abs(Py2.z) ? Py : Py2));
+        float Rw = min(.7, .12 * d0 + .15), rpx = Rw / (d0 * ivp.y) * res.y * .5, occ = 0.;
+        float jit = fract(sin(dot(uv * res, vec2(12.9898, 78.233))) * 43758.5453) * 6.283;
+        for (int i = 0; i < 16; i++) { float fi = float(i) + .5, a = fi * 2.39996 + jit, rr = sqrt(fi / 16.) * rpx;
+          vec3 S = vpos(uv + vec2(cos(a), sin(a)) * rr / res) - P; float l = length(S);
+          occ += max(0., dot(N, S) / max(l, 1e-4) - .12) * (1. - smoothstep(Rw * .8, Rw * 1.6, l)); }
+        return clamp(1. - occ / 16. * 2.1 * ao, .25, 1.); }
       vec3 srgb(vec3 c){ c = clamp(c, 0., 1.); return mix(c * 12.92, 1.055 * pow(c, vec3(1. / 2.4)) - .055, step(.0031308, c)); }
       void main(){
         fc = focus; for (int i = 0; i < 5; i++) { vec2 p = vec2(.5, .47) + .06 * vec2(i == 1 ? -1. : i == 2 ? 1. : 0., i == 3 ? -1. : i == 4 ? 1. : 0.); fc = min(fc, dist(p)); }   // focus: the aim point, or the subject in the middle of the frame when it is nearer
-        vec3 sharp = texture2D(tC, vUv).rgb; float m = texture2D(tM, vUv).r, d0 = dist(vUv);
+        float m = texture2D(tM, vUv).r, d0 = dist(vUv); float aoK = ao > 0. ? mix(ssao(vUv), 1., step(.5, m)) : 1.; vec3 sharp = texture2D(tC, vUv).rgb * aoK;
         float r0 = coc(d0);
         vec3 acc = sharp; float wsum = 1.;
         if (r0 > .6) { for (int i = 1; i < 48; i++) { float fi = float(i), a = fi * 2.39996, rr = sqrt(fi / 48.) * r0; vec2 o = vec2(cos(a), sin(a)) * rr / res, uv = vUv + o;
             if (texture2D(tM, uv).r > .4) continue;                                   // never smear a character into the background
             float ds = dist(uv), rs = coc(ds); float w = ds < d0 - .05 ? smoothstep(rr - 1., rr + 1., rs) : 1.;   // a nearer sample only counts if it is itself blurred that wide
-            acc += texture2D(tC, uv).rgb * w; wsum += w; } }
+            acc += texture2D(tC, uv).rgb * aoK * w; wsum += w; } }
         vec3 bg = acc / wsum, col = mix(bg, sharp, smoothstep(.15, .85, m));          // characters: always the sharp picture
         col += texture2D(tB, vUv).rgb * .65 * bloom * (1. - .6 * m);
         vec3 tm = mix(neutral(col), col, step(.5, m));                                // cards are drawn colour (toneMapped false): keep them, tone-map the set
@@ -981,6 +995,6 @@ function renderLook(pl, f, t) {
   const bw = L.bright.width, bh = L.bright.height; L.q.material = L.blurMat;
   for (const [src, dst, dx, dy] of [[L.bright, L.bright2, 1.5 / bw, 0], [L.bright2, L.bright, 0, 1.5 / bh], [L.bright, L.bright2, 3.5 / bw, 0], [L.bright2, L.bright, 0, 3.5 / bh]]) { L.blurMat.uniforms.tC.value = src.texture; L.blurMat.uniforms.dir.value.set(dx, dy); rd.setRenderTarget(dst); rd.render(L.quad, L.cam); }
   const u = L.finalMat.uniforms; Object.assign(u.tC, { value: L.scene.texture }); u.tD.value = L.scene.depthTexture; u.tM.value = L.mask.texture; u.tB.value = L.bright.texture;
-  u.near.value = cam.near; u.far.value = cam.far; u.focus.value = focus; u.dof.value = c.dof ?? cfg.dof; u.bloom.value = cfg.bloom; u.vig.value = cfg.vignette; u.sat.value = cfg.sat ?? 1; u.lift.value = cfg.lift ?? 1;
+  u.near.value = cam.near; u.far.value = cam.far; u.focus.value = focus; u.dof.value = c.dof ?? cfg.dof; u.bloom.value = cfg.bloom; u.vig.value = cfg.vignette; u.sat.value = cfg.sat ?? 1; u.lift.value = cfg.lift ?? 1; u.ao.value = cfg.ao ?? 1; u.ivp.value.set(1 / cam.projectionMatrix.elements[0], 1 / cam.projectionMatrix.elements[5]);
   L.q.material = L.finalMat; rd.setRenderTarget(null); rd.render(L.quad, L.cam);
 }
