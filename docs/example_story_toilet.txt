@@ -1,0 +1,14 @@
+[hero inventor @palace #ROYAL_PALACE ~proud !build]: A poet once built his queen a seat that roared like a waterfall when she pulled a handle.
+[hero inventor @street ~curious !walk]: You see, back then, everyone used a pot, and emptied it out of the window.
+[kid boy @street ~fear !run]: People below learned to run the moment they heard the warning. "Look out!"
+[hero inventor @palace ~happy !press]: His seat had a tank of water and a valve. One pull, and everything was gone.
+[hero inventor @office ~proud !write]: He was so proud that he wrote a whole book about it, full of toilet jokes.
+[mother queen @hall ~anger]: The queen is not amused, and sends him away from court. "Out!"
+[hero inventor @field ~sad !walk]: His machine is forgotten for almost two hundred years.
+[friend inventor @shop #WATCHMAKER ~curious !inspect]: Then a watchmaker finds the real problem. The smell climbs back up the pipe.
+[friend inventor @shop ~happy !idea]: So he bends the pipe under the bowl into an S. Water stays in the bend and blocks the smell.
+[kid boy @field ~fear !backaway]: But cities still pour everything into the river, and one hot summer the capital stinks so badly that it finally builds sewers.
+[owner merchant @market #T.CRAPPER_&_CO ~proud !celebrate]: Now every house wants a toilet, and a clever plumber puts them right in his shop window.
+[kid boy @market ~laugh]: People stop and stare. "In the window?"
+[owner merchant @station ~smug]: His name is printed on every tank he sells, and foreign soldiers see it everywhere. "Crapper!"
+[hero inventor @room ~proud]: So the toilet was not invented by Mister Crapper. It was a poet's gift to a queen.

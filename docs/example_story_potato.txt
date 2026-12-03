@@ -1,0 +1,14 @@
+[hero apothecary @field ^golden &guard8 ~smug !idea]: A man once ordered armed soldiers to guard a field of a vegetable that nobody in the country would eat.
+[kid peasant @village ^day &peasant7 ~fear]: You see, people here believed this lumpy root gave you leprosy. They fed it only to pigs. "Pig food!"
+[hero apothecary @prison ^night ~sad !sit]: But he had eaten almost nothing else for three years as a prisoner of war, and he never got sick.
+[hero apothecary @palace ^golden &courtier6 ~happy !walk]: So he brings the king a strange gift: a bunch of little purple potato flowers.
+[mother queen @palace ^golden &lady5 ~happy]: The queen pins one in her hair, and the next day every lady at court wants one.
+[owner king @palace ~laugh]: The king laughs and gives him a field of bad sandy land outside the city. "Grow your pig food."
+[hero apothecary @field ^day &guard8 ~proud !idea]: He plants potatoes in every row, then asks for something strange: soldiers with muskets, all day long.
+[friend guard @field ^day &guard7 ~confused]: The soldiers can't believe it. "We're guarding potatoes?"
+[kid peasant @field ^golden &peasant9 ~curious !inspect]: Peasants gather at the fence. If the king guards it, it must be worth stealing.
+[hero apothecary @field ^night &guard6 ~smug !wait]: Then comes the trick. Every evening at sunset, the guards march home.
+[kid peasant @field ^night &thief6 ~fear !run]: And every night, the villagers sneak in and dig up the royal vegetable by the sackful.
+[kid peasant @kitchen ^evening &peasant4 ~happy !eat]: They plant it in their own gardens, boil it, fry it, and sell it at the market.
+[kid peasant @market ^day &peasant10 ~happy !celebrate]: A few years later, when the wheat fails, this root feeds the whole country.
+[hero apothecary @field ^golden ~smug]: The thieves thought they were robbing the king. They were doing exactly what he wanted.

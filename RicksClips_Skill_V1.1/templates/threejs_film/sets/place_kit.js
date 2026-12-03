@@ -38,7 +38,7 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
   const { B2T, toon } = ctx;
   const P = PALETTES[layout.palette] || PALETTES.warm;
   const kind = layout.kind || 'room';
-  const [W, D] = layout.size || ({ street: [20, 26], field: [26, 24], station: [16, 22], hospital: [22, 24], graveyard: [26, 24], ward: [13, 9], hall: [12, 10] }[kind] || [9, 7]);
+  const [W, D] = layout.size || ({ street: [20, 26], field: [26, 24], station: [16, 22], hospital: [22, 24], graveyard: [26, 24], ward: [13, 9], hall: [12, 10], palace: [14, 11], prison: [7, 6], village: [24, 22] }[kind] || [9, 7]);
   const anchors = {}; const n = {};
   const rnd = (i, lo, hi) => { const x = Math.sin((layout.seed || 1) * 12.9898 + i * 78.233) * 43758.5453; return lo + (hi - lo) * (x - Math.floor(x)); };
 
@@ -54,7 +54,7 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
   // Blender mat tag (relief: stone, tile, wood, plaster, brick, cobble, grass, mud; pbr: steel, iron, gold, brass),
   // so all generated sets look 3D without touching each maker. Off = the old toon colour.
   const RL = ctx.relief && ctx.relief.on ? ctx.relief : null, PB = ctx.pbr && ctx.pbr.on ? ctx.pbr : null;
-  const FLOOR = { lab: 'tile', kitchen: 'tile', class: 'wood', office: 'wood', room: 'wood', shop: 'wood', station: 'stone', ward: 'wood', morgue: 'tile', hall: 'wood' };
+  const FLOOR = { lab: 'tile', kitchen: 'tile', class: 'wood', office: 'wood', room: 'wood', shop: 'wood', station: 'stone', ward: 'wood', morgue: 'tile', hall: 'wood', palace: 'tile', prison: 'stone' };
   const surface = (name, role, col, o) => {
     if (o.toon || o.opacity != null) return null;
     const n = name, m = o.mat || '';
@@ -63,9 +63,10 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
     if (PB && (role === 'metal' || m === 'metal')) return PB.metal(/lamp_post|pendant|sign_frame/.test(n) ? 'iron' : 'steel', { color: col, rough: .45 });
     if (!RL) return null;
     if (n === 'floor') return RL(FLOOR[kind] || 'wood', col, { normal: .8 });
-    if (n === 'ground') return RL(kind === 'field' || kind === 'graveyard' ? 'grass' : kind === 'street' || kind === 'hospital' ? 'cobble' : 'mud', col);
+    if (n === 'ground') return RL(kind === 'field' || kind === 'graveyard' || kind === 'village' ? 'grass' : kind === 'street' || kind === 'hospital' ? 'cobble' : 'mud', col);
     if (n === 'road') return RL('stone', col, { normal: .5 });
     if (/building_body/.test(n)) return RL('brick', col);
+    if (/^wall/.test(n) && kind === 'prison') return RL('stone', col, { normal: .9 });
     if (/^wall|skirting/.test(n) || role === 'plaster') return RL('plaster', col, { normal: .6 });
     if (role === 'wood' || /wood|plywood/.test(m)) return RL('wood', col, { normal: .7 });
     if (role === 'stone' && n !== 'step') return RL('stone', col, { normal: .6 });
@@ -91,15 +92,15 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
   const anchor = (name, p) => { anchors[name] = [round3(p[0]), round3(p[1]), round3(p[2])]; };
 
   // ---------------------------------------------------------------- ground
-  if (OUT.includes(kind) && kind !== 'market') {
-    box('ground', 'ground', W, D, .2, [0, D / 2 - 2, -.2], kind === 'field' || kind === 'graveyard' ? '#7f9a5a' : '#9a948a', { cast: false, mat: 'gravel' });
+  if (OUT.includes(kind) && kind !== 'market') {   // village and field: grass
+    box('ground', 'ground', W, D, .2, [0, D / 2 - 2, -.2], kind === 'field' || kind === 'graveyard' || kind === 'village' ? '#7f9a5a' : '#9a948a', { cast: false, mat: 'gravel' });
   } else {
     box('floor', 'stone', W, D, .2, [0, D / 2 - 1.4, -.2], P.floor, { cast: false, mat: 'plaster' });
   }
 
   // ---------------------------------------------------------------- shells
-  const wallH = kind === 'ward' || kind === 'hall' ? 4.2 : 3.2;
-  const indoor = ['room', 'shop', 'office', 'kitchen', 'class', 'lab', 'ward', 'morgue', 'hall'].includes(kind);
+  const wallH = kind === 'palace' ? 5.2 : kind === 'ward' || kind === 'hall' ? 4.2 : 3.2;
+  const indoor = ['room', 'shop', 'office', 'kitchen', 'class', 'lab', 'ward', 'morgue', 'hall', 'palace', 'prison'].includes(kind);
   if (indoor) {
     const backY = D / 2;
     box('wall_back', 'plaster', W, .35, wallH, [0, backY, 0], P.wall, { cast: false });
@@ -116,7 +117,7 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
       box('door_lintel', 'wood', 1.3, .45, .14, [dx, backY - .3, 2.38], P.trim);
       anchor('door', [dx, backY - .3, 0]);
     }
-    if (kind !== 'shop') {
+    if (kind !== 'shop' && kind !== 'prison' && kind !== 'palace') {
       const wx = -W * .28;
       box('window_dark', 'wood', 1.6, .1, 1.15, [wx, backY - .17, 1.2], '#241d16', { cast: false });
       box('window_sill', 'wood', 1.85, .5, .1, [wx, backY - .35, 1.1], P.trim);
@@ -370,6 +371,37 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
       cyl('letter_seal', 'cloth', .025, .012, [x + .08, y + .06, z + .01], '#c23d33', { seg: 12 });
       anchor(nm, [x, y, z + .02]);
     },
+    toilet: (x, y, rot, spec = {}) => {         // a flushing toilet: oval china bowl, wooden seat, lid up, tank behind with a flush lever
+      const nm = spec.name || 'toilet', white = '#ffffff', wood = '#7a4a26';
+      const oval = (name, role, r, r2, h, z, col, sy = 1.35) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r2, r, h, 28), toon(col)); m.scale.set(1, 1, sy); m.position.copy(B2T([x, y - .05, z + h / 2])); return add(m, name, role); };
+      oval('wc_foot', 'set', .15, .11, .26, 0, white, 1.25);
+      oval('wc_bowl', 'set', .13, .2, .2, .24, white);
+      const seat = new THREE.Mesh(new THREE.TorusGeometry(.17, .03, 8, 28), toon(wood)); seat.rotation.x = Math.PI / 2; seat.scale.set(1, 1.35, 1); seat.position.copy(B2T([x, y - .05, .455])); add(seat, 'wc_seat', 'wood');
+      const water = new THREE.Mesh(new THREE.CircleGeometry(.13, 24), new THREE.MeshBasicMaterial({ color: '#7cc7e8' })); water.rotation.x = -Math.PI / 2; water.scale.set(1, 1.35, 1); water.position.copy(B2T([x, y - .05, .43])); add(water, 'wc_water', 'glass');
+      const lid = new THREE.Mesh(new THREE.CylinderGeometry(.19, .19, .03, 28), toon(wood)); lid.scale.set(1, 1, 1.3); lid.rotation.x = -.18; lid.position.copy(B2T([x, y + .22, .68])); add(lid, 'wc_lid', 'wood');   // standing up against the tank
+      box('wc_tank', 'set', .48, .2, .42, [x, y + .32, .44], white);
+      box('wc_tank_top', 'set', .52, .24, .05, [x, y + .32, .86], '#eeeeea');
+      box('wc_lever', 'metal', .1, .03, .025, [x - .2, y + .21, .78], '#c9a24a');
+      cyl('wc_pipe', 'metal', .025, .2, [x, y + .32, .25], '#c9a24a', { seg: 10 });
+      anchor(nm, [x, y, .5]);
+    },
+    chamber_pot: (x, y, rot, spec = {}) => {    // the pot everyone used before: a china pot with a handle and a lid
+      const z = spec.z ?? .86, nm = spec.name || 'chamber_pot';
+      cyl('pot_body', 'set', .1, .16, [x, y, z], '#f2efe6', { seg: 20, r2: .13 });
+      const lip = new THREE.Mesh(new THREE.TorusGeometry(.13, .015, 6, 20), toon('#2f5f9a')); lip.rotation.x = Math.PI / 2; lip.position.copy(B2T([x, y, z + .16])); add(lip, 'pot_rim', 'set');
+      const h = new THREE.Mesh(new THREE.TorusGeometry(.05, .014, 6, 12, Math.PI), toon('#f2efe6')); h.position.copy(B2T([x + .14, y, z + .09])); h.rotation.z = -Math.PI / 2; add(h, 'pot_handle', 'set');
+      anchor(nm, [x, y, z + .1]);
+    },
+    s_trap: (x, y, rot, spec = {}) => {         // the bent pipe under the bowl: water sits in the bend and blocks the smell
+      const z = spec.z ?? .86, nm = spec.name || 's_trap', col = '#b9a06a', r = .07, t = .025;
+      const up = new THREE.Mesh(new THREE.TorusGeometry(r, t, 8, 16, Math.PI), toon(col)); up.position.copy(B2T([x - r, y, z + .2])); add(up, 's_trap_bend', 'metal');
+      const dn = new THREE.Mesh(new THREE.TorusGeometry(r, t, 8, 16, Math.PI), toon(col)); dn.rotation.z = Math.PI; dn.position.copy(B2T([x + r, y, z + .2])); add(dn, 's_trap_bend2', 'metal');
+      const wat = new THREE.Mesh(new THREE.TorusGeometry(r, t * .8, 8, 10, Math.PI * .8), toon('#4fb3e6', { emissive: new THREE.Color('#0a3a5a') })); wat.rotation.z = Math.PI * 1.1; wat.position.copy(B2T([x + r, y - .01, z + .2])); add(wat, 's_trap_water', 'glass');
+      cyl('s_trap_in', 'metal', t, .2, [x - 2 * r, y, z + .2], col, { seg: 8 });
+      cyl('s_trap_out', 'metal', t, .2, [x + 2 * r, y, z], col, { seg: 8 });
+      box('s_trap_stand', 'wood', .4, .16, .03, [x, y, z], '#3a2a20');
+      anchor(nm, [x, y, z + .2]);
+    },
     basin: (x, y, rot, spec = {}) => {          // a wash basin with water, soap and a towel
       const z = spec.z ?? .86, nm = spec.name || 'basin';
       cyl('basin_bowl', 'metal', .2, .1, [x, y, z], '#e8ecef', { seg: 24, r2: .14 });
@@ -540,6 +572,100 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
       box('fence_rail', 'wood', 5.2, .08, .12, [x, y, .55], P.trim, { cast: false });
       anchor('fence', [x, y - .5, .5]);
     },
+
+    // ---- palace (2026-12): a throne room
+    column: (x, y, rot, spec = {}) => {
+      const h = spec.h ?? 4.8;
+      box('column_base', 'stone', .8, .8, .3, [x, y, 0], '#d9cfb8');
+      cyl('column_shaft', 'stone', .26, h - .6, [x, y, .3], spec.color || '#efe6d2', { seg: 18 });
+      box('column_cap', 'stone', .8, .8, .3, [x, y, h - .3], '#d9cfb8');
+      cyl('column_gold_ring', 'metal', .3, .08, [x, y, h - .45], '#d8a93a', { seg: 18, mat: 'metal' });
+    },
+    throne: (x, y, rot, spec = {}) => {
+      box('dais', 'stone', 3.2, 1.8, .3, [x, y, 0], '#8a2a2a');
+      box('dais_step', 'stone', 3.4, .5, .15, [x, y - 1.1, 0], '#9a3a32');
+      box('throne_seat', 'wood', .9, .8, .5, [x, y + .2, .3], '#8a1f2a');
+      box('throne_back', 'wood', 1.0, .18, 1.9, [x, y + .55, .3], '#8a1f2a');
+      box('throne_gold_frame', 'metal', 1.12, .14, .16, [x, y + .58, 2.2], '#d8a93a', { mat: 'metal' });
+      for (const sx of [-.5, .5]) { box('throne_gold_arm', 'metal', .1, .8, .45, [x + sx, y + .2, .8], '#d8a93a', { mat: 'metal' }); cyl('throne_gold_knob', 'metal', .08, .14, [x + sx, y + .58, 2.2], '#f2c94c', { seg: 10 }); }
+      anchor('throne', [x, y, 1.2]);
+    },
+    carpet_runner: (x, y, rot, spec = {}) => {
+      box('carpet_runner', 'cloth', spec.w ?? 1.7, spec.d ?? 6, .02, [x, y, 0], '#9a1f2a', { cast: false });
+      for (const sx of [-1, 1]) box('carpet_gold_edge', 'cloth', .08, spec.d ?? 6, .025, [x + sx * ((spec.w ?? 1.7) / 2 - .1), y, 0], '#d8a93a', { cast: false });
+    },
+    banner: (x, y, rot, spec = {}) => {
+      const z = spec.z ?? 2.2, c = spec.color || '#2a3f8a';
+      box('banner_rod', 'metal', 1.2, .06, .06, [x, y, z + 1.6], '#d8a93a', { mat: 'metal' });
+      flat('banner_cloth', 'cloth', new THREE.PlaneGeometry(1.0, 1.9), c, [x, y - .05, z + .65], { rot: [0, 0, 0] });
+      flat('banner_emblem', 'cloth', new THREE.CircleGeometry(.24, 18), '#f2c94c', [x, y - .07, z + .85], { rot: [0, 0, 0] });
+      for (const k of [-1, 0, 1]) flat('banner_lily', 'cloth', new THREE.CircleGeometry(.06, 8), '#f2c94c', [x + k * .25, y - .07, z + .1], { rot: [0, 0, 0] });
+    },
+    chandelier: (x, y, rot, spec = {}) => {
+      const z = spec.z ?? 3.8;
+      cyl('chand_chain', 'metal', .01, 5.2 - z, [x, y, z + .3], '#3a2a1a', { seg: 6 });
+      const r = new THREE.Mesh(new THREE.TorusGeometry(.5, .04, 8, 24), toon('#d8a93a')); r.rotation.x = Math.PI / 2; r.position.copy(B2T([x, y, z])); add(r, 'chand_ring', 'metal');
+      for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2; cyl('chand_candle', 'set', .03, .18, [x + Math.cos(a) * .5, y + Math.sin(a) * .5, z], '#fff6e0', { seg: 8 });
+        flat('chand_flame_globe', 'lamp', new THREE.SphereGeometry(.035, 8, 6), '#ffd27a', [x + Math.cos(a) * .5, y + Math.sin(a) * .5, z + .23]); }
+      const L = new THREE.PointLight('#ffd9a0', spec.power ?? 4, 9, 1.4); L.position.copy(B2T([x, y, z - .2])); scene.add(L);
+    },
+    // ---- prison
+    bars: (x, y, rot, spec = {}) => {
+      const w = spec.w ?? 3, h = spec.h ?? 2.8;
+      for (let k = 0; k <= Math.round(w / .22); k++) cyl('bar', 'metal', .025, h, [x - w / 2 + k * .22, y, 0], '#3a3a40', { seg: 6, mat: 'metal' });
+      for (const z of [.1, h * .55, h - .1]) box('bar_rail', 'metal', w + .1, .06, .07, [x, y, z], '#2e2e34', { mat: 'metal' });
+    },
+    cell_window: (x, y, rot, spec = {}) => {
+      const z = spec.z ?? 2.1;
+      box('cellwin_dark', 'stone', .8, .1, .6, [x, y, z], '#1a1a24', { cast: false });
+      flat('cellwin_moon_light', 'lamp', new THREE.PlaneGeometry(.7, .5), spec.color || '#b9d0ff', [x, y - .07, z + .3], { opacity: .7 });
+      for (let k = 0; k < 4; k++) cyl('cellwin_bar', 'metal', .02, .6, [x - .27 + k * .18, y - .1, z], '#2e2e34', { seg: 6 });
+      const L = new THREE.SpotLight(spec.color || '#b9d0ff', 6, 8, .5, .6, 1.2); L.position.copy(B2T([x, y - .2, z + .3])); L.target.position.copy(B2T([x + .4, y - 2.6, 0])); scene.add(L); scene.add(L.target);
+    },
+    straw: (x, y) => { for (let k = 0; k < 14; k++) { const m = new THREE.Mesh(new THREE.ConeGeometry(.35 + rnd(k, 0, .2), .16, 6), toon(k % 2 ? '#c9a84a' : '#b8933a')); m.position.copy(B2T([x + rnd(k + 9, -.7, .7), y + rnd(k + 3, -.5, .5), .07])); add(m, 'straw', 'cloth'); } },
+    bucket: (x, y) => { cyl('bucket', 'wood', .18, .32, [x, y, 0], '#6a4a2a', { seg: 14, r2: .22 }); cyl('bucket_band', 'metal', .2, .04, [x, y, .2], '#3a3a40', { seg: 14 }); },
+    chains: (x, y, rot, spec = {}) => { for (let k = 0; k < 7; k++) { const r = new THREE.Mesh(new THREE.TorusGeometry(.05, .014, 6, 10), toon('#4a4a52')); r.rotation.y = k % 2 ? Math.PI / 2 : 0; r.position.copy(B2T([x, y, (spec.z ?? 1.9) - k * .085])); add(r, 'chain_link', 'metal'); } },
+    // ---- village and potato field
+    cottage: (x, y, rot, spec = {}) => {
+      const w = spec.w ?? 4, d = 3, h = 2.4, c = spec.color || '#e6dcc4';
+      box('cottage_wall', 'plaster', w, d, h, [x, y, 0], c, { cast: true });
+      for (const sx of [-1, 1]) box('cottage_beam', 'wood', .14, .1, h, [x + sx * (w / 2 - .1), y - d / 2 - .02, 0], '#4a3424', { cast: false });
+      box('cottage_beam_h', 'wood', w, .1, .14, [x, y - d / 2 - .02, h * .55], '#4a3424', { cast: false });
+      const roof = new THREE.Mesh(new THREE.CylinderGeometry(.01, d * .85, w + .5, 3), toon(spec.roof || '#b8933a')); roof.rotation.z = Math.PI / 2; roof.rotation.y = 0; roof.position.copy(B2T([x, y, h + .62])); add(roof, 'cottage_roof_thatch', 'cloth');
+      box('cottage_door', 'wood', .8, .1, 1.7, [x + w * .2, y - d / 2 - .05, 0], '#4a3424', { cast: false });
+      flat('cottage_window_light', 'lamp', new THREE.PlaneGeometry(.6, .5), spec.light || '#ffe0a0', [x - w * .22, y - d / 2 - .07, 1.45], { opacity: .85 });
+      cyl('cottage_chimney', 'stone', .2, 1.0, [x - w * .3, y + .3, h + .5], '#8a7a6a', { seg: 8 });
+    },
+    well: (x, y) => { cyl('well_ring', 'stone', .75, .8, [x, y, 0], '#9a8e7e', { seg: 16 }); for (const sx of [-.65, .65]) box('well_post', 'wood', .1, .1, 1.6, [x + sx, y, .8], '#5a3e28');
+      box('well_beam', 'wood', 1.5, .1, .1, [x, y, 2.35], '#5a3e28'); const rf = new THREE.Mesh(new THREE.ConeGeometry(1.0, .7, 4), toon('#7a4a2a')); rf.rotation.y = Math.PI / 4; rf.position.copy(B2T([x, y, 2.75])); add(rf, 'well_roof', 'wood'); anchor('well', [x, y, .9]); },
+    haystack: (x, y) => { const m = new THREE.Mesh(new THREE.SphereGeometry(1.1, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), toon('#d6b45a')); m.scale.set(1, 1.3, 1); m.position.copy(B2T([x, y, 0])); add(m, 'haystack', 'cloth'); },
+    pig: (x, y, rot, spec = {}) => {   // a small pink pig: body, head, snout, ears, legs
+      const c = '#f2a8b0', d = spec.dir ?? 1;
+      const b = new THREE.Mesh(new THREE.SphereGeometry(.32, 14, 10), toon(c)); b.scale.set(1.5, .95, 1); b.position.copy(B2T([x, y, .38])); add(b, 'pig_body', 'set');
+      const h = new THREE.Mesh(new THREE.SphereGeometry(.2, 12, 10), toon(c)); h.position.copy(B2T([x + d * .48, y - .02, .5])); add(h, 'pig_head', 'set');
+      cyl('pig_snout', 'set', .08, .08, [x + d * .66, y - .02, .44], '#e88a96', { seg: 10 });
+      for (const sy of [-.1, .1]) { const e = new THREE.Mesh(new THREE.ConeGeometry(.07, .14, 4), toon('#e88a96')); e.position.copy(B2T([x + d * .46, y + sy, .72])); add(e, 'pig_ear', 'set'); }
+      for (const [lx, ly] of [[-.28, -.14], [-.28, .14], [.24, -.14], [.24, .14]]) cyl('pig_leg', 'set', .045, .22, [x + lx, y + ly, 0], c, { seg: 6 });
+    },
+    trough: (x, y) => { box('trough', 'wood', 1.4, .5, .35, [x, y, 0], '#6a4a2a'); box('trough_slop', 'cloth', 1.25, .36, .02, [x, y, .3], '#8a7a4a'); },
+    potato_rows: (x, y, rot, spec = {}) => {   // rows of potato plants: dark soil ridges, leafy bushes, little purple flowers
+      const rows = spec.rows ?? 6, len = spec.len ?? 14, gap = spec.gap ?? 1.1;
+      for (let r = 0; r < rows; r++) { const yy = y + r * gap;
+        box('soil_ridge', 'ground', len, .55, .18, [x, yy, 0], '#5a4030', { cast: false, mat: 'gravel' });
+        for (let k = 0; k < Math.round(len / .9); k++) { const px = x - len / 2 + .45 + k * .9 + rnd(r * 31 + k, -.15, .15);
+          const m = new THREE.Mesh(new THREE.SphereGeometry(.32, 8, 6), toon(k % 3 ? '#4f8a3a' : '#5f9a42')); m.scale.set(1, .7, 1); m.position.copy(B2T([px, yy, .32])); add(m, 'potato_bush', 'foliage');
+          if ((k + r) % 2 === 0) flat('potato_flower', 'foliage', new THREE.CircleGeometry(.06, 6), '#b07ad8', [px + .1, yy - .2, .52], { rot: [-.6, 0, 0] }); } }
+      anchor('field', [x, y + 1.2, .4]);
+    },
+    potato_pile: (x, y) => { for (let k = 0; k < 16; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(.09 + rnd(k, 0, .04), 8, 6), toon(k % 2 ? '#b8894a' : '#a6783e')); m.scale.set(1.3, 1, .9); m.position.copy(B2T([x + rnd(k + 1, -.4, .4), y + rnd(k + 2, -.3, .3), .08 + (k > 9 ? .12 : 0)])); add(m, 'potato', 'set'); } },
+    sack: (x, y) => { const m = new THREE.Mesh(new THREE.SphereGeometry(.32, 10, 8), toon('#b89a6a')); m.scale.set(1, 1, 1.4); m.position.copy(B2T([x, y, .42])); add(m, 'potato_sack', 'cloth'); cyl('sack_tie', 'cloth', .08, .1, [x, y, .82], '#8a6a3a', { seg: 8 }); },
+    spade: (x, y) => { const h = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, 1.3, 6), toon('#6a4a2a')); h.rotation.z = .25; h.position.copy(B2T([x, y, .75])); add(h, 'spade_handle', 'wood'); box('spade_blade', 'metal', .22, .04, .3, [x + .17, y, 0], '#7a7a80', { mat: 'metal' }); },
+    sentry_tent: (x, y, rot, spec = {}) => { const c = spec.color || '#e8e2d0'; const t = new THREE.Mesh(new THREE.ConeGeometry(1.2, 2.0, 6), toon(c)); t.position.copy(B2T([x, y, 1.0])); add(t, 'tent', 'cloth');
+      flat('tent_flag', 'cloth', new THREE.PlaneGeometry(.4, .25), '#2a3f8a', [x + .2, y, 2.2]); cyl('tent_pole', 'wood', .02, .5, [x, y, 1.95], '#5a3e28', { seg: 5 }); },
+    campfire: (x, y) => { for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2; box('fire_log', 'wood', .5, .1, .1, [x + Math.cos(a) * .15, y + Math.sin(a) * .15, .05], '#4a2e1a'); }
+      flat('fire_flame_globe', 'lamp', new THREE.ConeGeometry(.22, .55, 8), '#ffb347', [x, y, .35]); const L = new THREE.PointLight('#ff9a3a', 5, 8, 1.5); L.position.copy(B2T([x, y, .8])); scene.add(L); anchor('fire', [x, y, .5]); },
+    torch_post: (x, y) => { cyl('torch_pole', 'wood', .04, 1.9, [x, y, 0], '#5a3e28', { seg: 6 }); flat('torch_flame_globe', 'lamp', new THREE.SphereGeometry(.1, 8, 6), '#ffb347', [x, y, 2.0]);
+      const L = new THREE.PointLight('#ff9a3a', 3.5, 6, 1.6); L.position.copy(B2T([x, y, 2.0])); scene.add(L); },
   };
 
   const slots = [
@@ -619,6 +745,32 @@ export function buildPlace(THREE, scene, film, ctx, layout = {}) {
   }
 
 
+  if (kind === 'palace') {                         // a throne room: dais and throne, columns, banners, a red carpet, chandeliers
+    for (const sx of [-1, 1]) { for (const yy of [.6, 2.6, 4.4]) makers.column(sx * (W / 2 - 1.1), yy, 0); }
+    makers.banner(-2.8, D / 2 - .2, 0, {}); makers.banner(2.8, D / 2 - .2, 0, { color: '#8a1f2a' });
+    for (const sx of [-1, 1]) makers.tall_window(sx * 4.6, D / 2 - .2, 0, { color: '#fff1d6' });
+    anchor('palace', [0, 3.6, 1.2]);
+  }
+  if (kind === 'prison') {
+    makers.bars(1.6, 1.0, 0, { w: 3.0 }); makers.cell_window(-.8, D / 2 - .2, 0, {}); makers.chains(-W / 2 + .3, 2.2, 0, {});
+    anchor('cell', [0, 2.2, .8]);
+  }
+  if (kind === 'village') {                        // cottages with thatched roofs, a well, a haystack, a pig pen
+    makers.cottage(-6.2, 6.4, 0, {}); makers.cottage(0.4, 8.6, 0, { w: 5, color: '#d8ccb0', roof: '#a8833a' }); makers.cottage(6.8, 6.8, 0, { color: '#ead9c0' });
+    makers.well(-3.0, 3.4); makers.haystack(5.6, 3.6);
+    for (let k = 0; k < 5; k++) box('pen_post', 'wood', .1, .1, .8, [1.6 + k * .9, 2.6, 0], '#6a4a2a', { cast: false });
+    box('pen_rail', 'wood', 3.8, .08, .1, [3.4, 2.6, .55], '#6a4a2a', { cast: false });
+    makers.pig(2.4, 3.3, 0, { dir: 1 }); makers.pig(4.0, 3.6, 0, { dir: -1 }); makers.trough(3.2, 4.1);
+    for (const x of [-10, 10.5]) makers.tree(x, 8.5);
+    anchor('village', [0, 3.4, 1.0]);
+  }
+  if (kind === 'field' && layout.crop) {           // a potato field: ridges of plants, sacks, a spade, guards' tents
+    makers.potato_rows(0, 2.6, 0, { rows: 6, len: 16 });
+    makers.potato_pile(-3.3, 1.6); makers.sack(-4.1, 1.9); makers.sack(-4.6, 2.3); makers.spade(3.6, 1.7);
+    makers.sentry_tent(-6.2, 9.8, 0, {}); makers.sentry_tent(6.5, 10.2, 0, { color: '#ddd4ba' });
+    if (layout.night) { makers.torch_post(-4.8, 2.0); makers.torch_post(4.8, 2.4); }
+  }
+
   if (kind === 'hospital') {                       // the front of a big city hospital, a square of cobbles before it
     makers.facade(0, D / 2 - 3, 0, { color: layout.facadeColor });
     for (const x of [-7.5, 7.5]) makers.tree(x, D / 2 - 5.5);
@@ -667,5 +819,5 @@ function defaultFurniture(kind) {
 
 function round3(v) { return Math.round(v * 1000) / 1000; }
 
-export const KINDS = ['room', 'shop', 'office', 'kitchen', 'class', 'lab', 'street', 'market', 'field', 'station', 'ward', 'morgue', 'hall', 'hospital', 'graveyard'];
-const OUT = ['street', 'field', 'station', 'market', 'hospital', 'graveyard'];
+export const KINDS = ['room', 'shop', 'office', 'kitchen', 'class', 'lab', 'street', 'market', 'field', 'station', 'ward', 'morgue', 'hall', 'hospital', 'graveyard', 'palace', 'prison', 'village'];
+const OUT = ['street', 'field', 'station', 'market', 'hospital', 'graveyard', 'village'];

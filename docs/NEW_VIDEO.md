@@ -23,6 +23,9 @@ The label in brackets picks the character:
 | `friend`, `buddy`, `elder` | an older man (a second man who is not the `owner`) |
 | `narrator` | voice only, nobody extra on stage |
 
+Up to 5 characters (`--cast-size 5`): the 4th and 5th speakers get their own bodies too. Each place shows only the
+characters whose lines are there, so give a minor character its own place.
+
 Add a role word to the label to set the costume: `scientist`, `merchant`, `fisherman`, `doctor`,
 `soldier`, `teacher`, `elder`, `robot` (`[hero scientist]`, `[hero merchant]`, `[kid boy]`). See `ROLES` in
 `tools/gen_cast.py` for the full list; a word that is not there (for example `baker`) is just a name.
@@ -46,6 +49,16 @@ Put them inside the brackets, after the character. Each is optional; without it 
   `hospital` = the front of a big hospital (columns, gate, two storeys of windows, its name from `#SIGN` over the gate);
   `graveyard` = stones, crosses, an iron fence and a chapel. Give every line or two its own place from the real story:
   each change is a cut, so keep it to about 12 places in 70 s (the cuts gate fails above 1.66 per 10 s).
+  Period places (2026-12): `palace` = a throne on a dais, red carpet, columns, banners, chandeliers; `prison` = a stone
+  cell with bars, a barred window, chains, straw; `village` = cottages, a well, a haystack, a pig pen. In a story about a
+  crop (potato, vegetable, harvest), every `field` is planted in rows with sacks and tents (torches at night).
+- `^light` - the light of this line's place: `^day`, `^golden`, `^evening`, `^night`, `^morning`. A change of light in
+  the same kind of place is a new set (day field -> night field).
+- `&roleN` - a crowd of N extras in this line's place: `&guard8` (musketeers in tricorns, in a line behind the actors),
+  `&peasant7` (men, women, kids, old folk), `&courtier6` (powdered wigs), `&lady5` (court dresses), `&thief6` (they run
+  across). One pool per role is drawn (`cast/sheets/crowd_cast.mjs`) and re-placed in every place that needs it. A crowd
+  is there only on its own lines: tagged from a later line it walks in, missing from the place's last line it marches off
+  (`[... &guard6]: the guards march home.` then `[... &thief6]: the villagers sneak in`).
 - `~emotion` - the face for the whole line, the feeling of the move and the light:
   `happy`, `laugh`, `proud`, `surprise`, `shock`, `fear`, `anger`, `sad`, `cry`, `worried`, `curious`,
   `confused`, `smug`, `neutral`. Without it, emotion words in the line decide (and a line ending in `!`
@@ -63,13 +76,17 @@ Put them inside the brackets, after the character. Each is optional; without it 
 Characters appear only in the places where their lines are; the others leave the stage.
 The body comes from the first label word (`hero`, `owner`, `mother`, `kid`), the costume from a role word
 (`[owner soldier]` = a big man in uniform, `[mother nurse]` = a woman in a doctor's coat).
+Period roles: `apothecary` (1780s coat, powdered wig, monocle), `king` (robe, crown), `queen` (court dress, wig, crown),
+`peasant` (smock, straw hat), `guard` (musketeer, tricorn). Every labelled speaker gets a body first (up to 5);
+characters only mentioned in the text come after them. Full example: `docs/example_story_potato.txt`.
 
 ### What the film gets automatically
 
 - **Story objects in 3D**: when a line names one of these, it stands on a side table beside the character and
   gets its own close insert on that word (first mention, at most one every 4 s): petri dish / mould / bacteria,
   microscope, flask, book, money / coins / gold, bread, prize / trophy / medal / Nobel, medicine / bottle,
-  chocolate, popcorn, clock, radio, letter. New ones: a maker in `place_kit.js` + a row in `OBJECT_WORDS`.
+  chocolate, popcorn, clock, radio, letter, toilet / seat / tank / flush (stands on the floor, no side table),
+  pot (a chamber pot), pipe / bend (an S-bend with water in it). New ones: a maker in `place_kit.js` + a row in `OBJECT_WORDS`.
 - **Dressed rooms**: checker floors, pipes, shelves, posters and hanging lamps that really light the room,
   with darker "lab" and "evening" light so lamps and signs glow.
 - **A closer camera**: whole body with a big head, like Rick (`CAM_K` in the environment changes the distance).

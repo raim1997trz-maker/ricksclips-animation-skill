@@ -30,6 +30,9 @@ HEAD_ASPECT = 0.95
 
 # --------------------------------------------------------------------------- lexicons
 PLACE_WORDS = [
+    (("palace", "throne", "royal court", "versailles"), "palace", "royal"),
+    (("prison", "jail", "dungeon", "cell", "captive"), "prison", "night"),
+    (("village", "farmyard", "hamlet", "pigsty"), "village", "earth"),
     (("বন", "জঙ্গল", "মাঠ", "গ্রাম", "বাগান", "খেত", "সমুদ্র", "পাহাড়", "নদী", "ঘাট", "forest", "jungle", "field", "village", "garden", "sea", "mountain", "river", "shore", "battlefield", "farm", "park", "outside"), "field", "earth"),
     (("দোকান", "বাজার", "হাট", "shop", "market", "store", "bazaar"), "market", "warm"),
     (("ঘর", "বাসা", "বাড়ি", "কামরা", "গুহা", "ঘরে", "home", "house", "room", "cave", "den", "hut", "bedroom", "apartment", "flat"), "room", "warm"),
@@ -72,6 +75,7 @@ SPEAKER_RULES = [
     (("রাফি", "নায়ক", "hero", "protagonist"), "form:standard", 1.70),
     (("বর্ণনাকারী", "narrator", "voiceover", "voice over", "কথক"), "form:elder", 1.68),
     (("ভাগ্নে", "নephew", "nephew", "ছেলে", "kid", "child"), "form:kid", 1.20),
+    (("guard", "soldier", "musketeer"), "form:chad", 1.74),
     (("বন্ধু", "friend", "buddy", "elder", "grandpa"), "form:elder", 1.68),     # a second grown man who is not the "owner"
 ]
 
@@ -119,6 +123,9 @@ OBJECT_WORDS = [
     (("ওষুধ", "বোতল", "medicine", "bottle", "pill", "drug", "cure"), "bottle"),
     (("ডিনামাইট", "বিস্ফোরক", "dynamite", "explosive", "sticks"), "dynamite"),
     (("সুইচবোর্ড", "switchboard"), "switchboard"),
+    (("toilet", "seat", "tank", "flush", "valve", "bowl"), "toilet"),
+    (("chamber pot", "chamberpot", "pot$", "pots$"), "chamber_pot"),     # "$": whole word, so "pot" does not fire inside "potato"
+    (("s-bend", "bend", "bends the pipe", "pipe"), "s_trap"),
     (("বেসিন", "basin", "wash", "chlorine"), "basin"),
     (("টেলিফোন", "telephone", "phone call", "phone exchange"), "telephone"),
     (("চকলেট", "chocolate", "candy"), "chocolate"),
@@ -130,13 +137,14 @@ OBJECT_WORDS = [
 
 
 # a story object the character can lift: the drawn hand prop (poses.mjs PROPS) that stands for it
+FLOOR_OBJ = {"toilet"}   # story objects that stand on the floor
 VOICE_OVER = True      # Rick: a narrator off screen; set False for a film where the cast speaks every line
 HOLDABLE = {"flask_set": "flask", "bottle": "bottle", "letter": "letter", "book_stack": "notebook", "coins": "coin",
             "bread": "bread", "chocolate": "chocolate", "popcorn": "popcorn"}
-OBJ_SIZE = {"basin": 0.22, "switchboard": 0.9, "telephone": 0.3, "trophy": 0.45, "microscope": 0.5, "flask_set": 0.32, "bottle": 0.26, "popcorn": 0.34, "clock": 0.34,
+OBJ_SIZE = {"toilet": 0.9, "chamber_pot": 0.26, "s_trap": 0.36, "basin": 0.22, "switchboard": 0.9, "telephone": 0.3, "trophy": 0.45, "microscope": 0.5, "flask_set": 0.32, "bottle": 0.26, "popcorn": 0.34, "clock": 0.34,
             "radio": 0.3, "book_stack": 0.3, "coins": 0.22, "bread": 0.3, "petri_dish": 0.2, "chocolate": 0.2, "letter": 0.25}
 # the anchor sits at the object's middle; objects are measured from the side-table top (0.86 m)
-OBJ_MID = {"switchboard": 0.45, "telephone": 0.14, "trophy": 0.22, "microscope": 0.28, "flask_set": 0.14, "bottle": 0.1, "popcorn": 0.18, "clock": 0.17, "radio": 0.11, "book_stack": 0.12}
+OBJ_MID = {"toilet": 0.0, "chamber_pot": 0.1, "s_trap": 0.2, "switchboard": 0.45, "telephone": 0.14, "trophy": 0.22, "microscope": 0.28, "flask_set": 0.14, "bottle": 0.1, "popcorn": 0.18, "clock": 0.17, "radio": 0.11, "book_stack": 0.12}
 
 
 def object_of(text):
@@ -153,7 +161,7 @@ def object_of(text):
     return best[1], len(words_of(text[:best[0]]))
 
 
-OBJ_PRIORITY = {"trophy": -1, "dynamite": 0, "petri_dish": 1, "microscope": 1}   # the story's hero object wins over money or paper in the same line
+OBJ_PRIORITY = {"s_trap": 0, "trophy": -1, "dynamite": 0, "petri_dish": 1, "microscope": 1}   # the story's hero object wins over money or paper in the same line
 
 
 # A line's emotion. Each row: (mood, the face every cast character has (char2d FACES), the motion-library
@@ -301,6 +309,12 @@ def parse_label(label, out=None):
             mood = tok[1:]
         elif tok.startswith("!") and len(tok) > 1:
             act = tok[1:]
+        elif tok.startswith("^") and len(tok) > 1 and out is not None:     # ^night ^golden ^day ...: the light of this line's place
+            out["light"] = tok[1:]
+        elif tok.startswith("&") and len(tok) > 1 and out is not None:     # &guard8: a crowd of 8 guards in this line's place
+            m = re.match(r"&([a-z_]+?)(\d*)$", tok)
+            if m:
+                out.setdefault("crowd", []).append((m.group(1), int(m.group(2) or 6)))
         else:
             words.append(tok)
     return " ".join(words), place, mood, act
@@ -387,6 +401,9 @@ def key_at(low, key):
     endings are free so plurals and verb forms still match. Bangla keys stay substrings, because
     Bangla glues case endings and particles onto the word."""
     k = key.lower()
+    if k.endswith("$") and len(k) > 1:       # "pot$": the whole word only
+        m = re.search(r"(?<![a-z0-9])" + re.escape(k[:-1]) + r"(?![a-z0-9])", low)
+        return m.start() if m else -1
     if k.isascii():
         m = re.search(r"(?<![a-z0-9])" + re.escape(k), low)
         return m.start() if m else -1
@@ -441,7 +458,9 @@ def build_cast(rows, size=3):
         if sp:
             counts[sp] = counts.get(sp, 0) + 3
     chosen = []
-    for (puppet, height), _n in sorted(counts.items(), key=lambda kv: -kv[1]):
+    speaking = {speaker_puppet(r.get("speaker")) for r in rows} - {None}
+    # 2026-12: a labelled speaker always gets a body; bodies only mentioned in the text come after them
+    for (puppet, height), _n in sorted(counts.items(), key=lambda kv: (kv[0] not in speaking, -kv[1])):
         if all(p != puppet for p, _ in chosen):
             chosen.append((puppet, height))
     defaults = [("form:standard", 1.70), ("form:lady", 1.60), ("form:kid", 1.20), ("form:dad", 1.70)]
@@ -450,7 +469,7 @@ def build_cast(rows, size=3):
             break
         if all(p != d[0] for p, _ in chosen):
             chosen.append(d)
-    names = ["hero", "partner", "other"]
+    names = ["hero", "partner", "other", "fourth", "fifth"]   # up to 5 bodies; each place shows only the ones whose lines are there
     cast = {}
     for (puppet, height), nm in zip(chosen[:size], names):
         cast[nm] = {"puppet": puppet, "height": height,
@@ -475,11 +494,11 @@ def build_cast(rows, size=3):
 
 
 # --------------------------------------------------------------------------- sets (data)
-SIZES = {"street": [22, 22], "field": [24, 22], "station": [16, 20], "market": [14, 10], "hospital": [22, 24], "graveyard": [26, 24],
+SIZES = {"palace": [14, 11], "prison": [7, 6], "village": [24, 22], "street": [22, 22], "field": [24, 22], "station": [16, 20], "market": [14, 10], "hospital": [22, 24], "graveyard": [26, 24],
          "ward": [13, 9], "hall": [12, 10]}
-OUTDOOR = ("street", "field", "station", "market", "hospital", "graveyard")
+OUTDOOR = ("street", "field", "station", "market", "hospital", "graveyard", "village")
 SET_KINDS = ("room", "shop", "office", "kitchen", "class", "lab", "street", "market", "field", "station",
-             "ward", "morgue", "hall", "hospital", "graveyard")
+             "ward", "morgue", "hall", "hospital", "graveyard", "palace", "prison", "village")
 
 
 def clear_stage(furniture, kind):
@@ -545,6 +564,15 @@ def layout_for(kind, palette, seed, variant=0):
         door = "none"
     elif kind == "hospital":
         F = [dict(kind="bench", at=[4.2, 2.4], rot=0)]
+    elif kind == "palace":     # 2026-12: throne on a dais at the end of a red carpet, chandeliers
+        F = [dict(kind="throne", at=[0.0, 3.9], rot=0), dict(kind="carpet_runner", at=[0.0, 1.0], rot=0, d=5.6),
+             dict(kind="chandelier", at=[-2.2, 1.8], rot=0), dict(kind="chandelier", at=[2.2, 1.8], rot=0)]
+        door = "none"
+    elif kind == "prison":     # a stone cell: straw, a bucket, a plank bed, bars
+        F = [dict(kind="straw", at=[-1.6, 2.4], rot=0), dict(kind="bucket", at=[2.4, 2.6], rot=0), dict(kind="bench", at=[-1.4, 3.3], rot=0)]
+        door = "none"
+    elif kind == "village":
+        F = []
     elif kind == "graveyard":
         F = []
     if variant:                                    # a second view of the same place: fewer, differently placed props
@@ -553,7 +581,7 @@ def layout_for(kind, palette, seed, variant=0):
             f["at"] = [f["at"][0] * 0.8, f["at"][1] + 0.1 * (i % 2)]
     if kind in ("room", "office", "kitchen", "class", "shop", "lab", "hall"):
         F.append(dict(kind="rug", at=[0.0, -0.30]))          # something under the camera's feet in a wide shot
-    if kind not in ("ward", "hall"):
+    if kind not in ("ward", "hall", "palace"):
         F = clear_stage(F, kind)
     layout = {"kind": kind, "palette": palette, "size": [W, D], "door": door,
               "furniture": F, "seed": seed, "goods": "fruit" if kind == "market" else "jars"}
@@ -566,6 +594,7 @@ FEATURES = {
     "street": ("street", "street"), "field": ("field", "field"), "station": ("clock", "clock"),
     "ward": ("bed", "bed"), "morgue": ("autopsy_table", "autopsy_table"), "hall": ("tiers", "tiers"),
     "hospital": ("facade", "facade"), "graveyard": ("graves", "graves"),
+    "palace": ("throne", "throne"), "prison": ("cell", "cell"), "village": ("village", "village"),
 }
 
 
@@ -602,6 +631,12 @@ def feature_point(kind, layout):
         return [0.0, layout["size"][1] / 2 - 4.0, 2.40, "facade"]
     if kind == "graveyard":
         return [-2.8, 3.2, 0.70, "graves"]
+    if kind == "palace":
+        return [0.0, 3.9, 1.20, "throne"]
+    if kind == "prison":
+        return [-0.8, 2.6, 1.40, "cell"]
+    if kind == "village":
+        return [3.2, 3.4, 0.60, "village"]
     return [0.0, 2.6, 1.20, "table"]
 
 
@@ -665,7 +700,9 @@ LIGHT_CYCLE = {"lab": ["lab", "night", "lab"], "room": ["interior", "evening", "
                "street": ["morning", "golden", "night", "day"], "field": ["day", "golden", "night", "morning"],
                "station": ["golden", "day", "night"], "market": ["day", "golden", "morning"],
                "ward": ["morning", "interior", "evening"], "morgue": ["lab", "night", "lab"], "hall": ["golden", "interior", "evening"],
-               "hospital": ["morning", "golden", "night", "day"], "graveyard": ["golden", "evening", "night"]}
+               "hospital": ["morning", "golden", "night", "day"], "graveyard": ["golden", "evening", "night"],
+               "palace": ["golden", "interior", "evening"], "prison": ["night", "evening", "night"], "village": ["day", "morning", "golden"]}
+CROP_WORDS = ("potato", "potatoes", "vegetable", "harvest", "crop")
 ARMY_WORDS = ("army", "armies", "soldier", "war", "battle", "front", "সৈন্য", "যুদ্ধ")
 
 
@@ -674,9 +711,10 @@ def build_beat_places(rows, seq, cast=None, per=2, cap=16):
     `per` lines, and each set is its own variant of that place (layout, light, palette, clutter). A new KIND of
     place is marked so only it gets the wide establishing move."""
     places, cur, n_kind, last_kind = [], None, {}, None
+    crop = any(has(r["text"], CROP_WORDS) for r in rows)      # a story about a crop: every field is that crop
     for r, k in zip(rows, seq):
         k = k or (last_kind or "room")
-        if cur is None or k != last_kind or cur["_n"] >= per or len(places) >= cap and False:
+        if cur is None or k != last_kind or cur["_n"] >= per or (r.get("light") and r["light"] != cur["light"]):
             if len(places) >= cap:                       # out of sets: stay in the last one of this kind
                 same = [p for p in places if p["kind"] == k]
                 cur = same[-1] if same else places[-1]
@@ -685,13 +723,18 @@ def build_beat_places(rows, seq, cast=None, per=2, cap=16):
                 pal = (r.get("palette") if i == 0 and r.get("palette") else PALETTE_CYCLE[(len(places) + i) % len(PALETTE_CYCLE)])
                 light = LIGHT_CYCLE.get(k, ["interior", "evening", "night"])[i % len(LIGHT_CYCLE.get(k, [1, 2, 3]))]
                 lay = layout_for(k, pal, seed=3 + len(places) * 5, variant=i % 2)
+                light = r.get("light") or light
+                if light == "night":
+                    lay["night"] = True
                 cur = dict(name="p%d" % (len(places) + 1), kind=k, light=light, palette=pal, layout=lay,
                            feature=feature_point(k, lay), variant=i % 2, new_kind=(k != last_kind), _n=0)
                 places.append(cur)
         cur["_n"] += 1
         r["_place"] = cur
-        if k == "field" and has(r["text"], ARMY_WORDS):
+        if k == "field" and has(r["text"], ARMY_WORDS) and not crop:
             cur["layout"]["camp"] = True
+        if k == "field" and crop:
+            cur["layout"]["crop"] = True
         last_kind = k
     for p in places:
         p.pop("_n", None)
@@ -708,7 +751,7 @@ def build_beat_places(rows, seq, cast=None, per=2, cap=16):
 
 
 HOSPITAL_WORDS = ("ward", "hospital", "mothers", "patient", "nurse", "clinic", "হাসপাতাল")
-INDOOR = ("room", "shop", "office", "kitchen", "class", "lab", "ward", "morgue", "hall")
+INDOOR = ("room", "shop", "office", "kitchen", "class", "lab", "ward", "morgue", "hall", "palace", "prison")
 DRESS = {   # what makes a room read at first sight (Rick's sets are dense): extra makers per kind, beyond layout_for's furniture
     "lab": [("tiles", [0, 1.6], {"a": "#d9e2e6", "b": "#3a4a5a"}), ("pipes", [0, 3.2], {}), ("wall_shelf", [2.6, 3.17], {"z": 1.55}),
             ("pendant_lamp", [0.6, 1.6], {"color": "#d6ecff", "shade": "#2f3a46"}), ("pendant_lamp", [-2.4, 2.4], {"color": "#d6ecff"}), ("poster", [-0.9, 3.29], {"color": "#3e7fd2"})],
@@ -762,6 +805,8 @@ def dress_places(rows, row_places, all_places, cast):
         p["objects"] = {}
         for k, ob in enumerate(objs[:4]):
             x, y = slots[k]
+            if ob in FLOOR_OBJ:       # big objects stand on the floor, not on a side table
+                lay["furniture"].append(dict(kind=ob, at=[x, y + 0.2], rot=0, name=ob)); p["objects"][ob] = [x, y + 0.2, 0.5]; continue
             lay["furniture"].append(dict(kind="side_table", at=[x, y], rot=0, z=0.86))
             lay["furniture"].append(dict(kind=ob, at=[x, y], rot=0, z=0.86, name=ob))
             p["objects"][ob] = [x, y, 0.86 + OBJ_MID.get(ob, 0.05)]
@@ -851,8 +896,8 @@ def cam_for(framing, subject, height, feature=None, deep=False, side=None, ang=0
     return pos, aim
 
 
-STAGE_Y = {"street": 1.30, "field": 1.10, "market": 1.15, "station": 1.10, "hospital": 1.30, "graveyard": 1.10}
-SLOTS = {"hero": [0.00, 0.65], "partner": [-1.55, 1.30], "other": [1.55, 1.30]}
+STAGE_Y = {"village": 1.10, "street": 1.30, "field": 1.10, "market": 1.15, "station": 1.10, "hospital": 1.30, "graveyard": 1.10}
+SLOTS = {"hero": [0.00, 0.65], "partner": [-1.55, 1.30], "other": [1.55, 1.30], "fourth": [-1.9, 1.0], "fifth": [1.9, 1.0]}
 
 
 # --------------------------------------------------------------------------- film
@@ -1529,7 +1574,7 @@ def main():
     ap.add_argument("--reuse-cast", action="store_true", help="use the existing character library instead of drawing new cast from the script")
     ap.add_argument("--title", default=None)
     ap.add_argument("--lang", default="bn")
-    ap.add_argument("--cast-size", type=int, default=3, help="2 or 3 bodies on stage; 2 stops a filler character the script never names")
+    ap.add_argument("--cast-size", type=int, default=3, help="2 to 5 characters (each place shows only the ones whose lines are there); 2 stops a filler character the script never names")
     ap.add_argument("--force", action="store_true", help="overwrite an existing film.json")
     a = ap.parse_args()
 
@@ -1615,7 +1660,7 @@ def main():
                 r["_explicit_action"] = True
                 if r["action"] is None:
                     print("WARNING: unknown action !%s (known: %s)" % (act, ", ".join(a[0] for a in ACTIONS)))
-    cast = build_cast(rows, size=max(2, min(3, a.cast_size)))
+    cast = build_cast(rows, size=max(2, min(5, a.cast_size)))
     title = a.title or (sents[0][:58] + ("..." if len(sents[0]) > 58 else ""))
     if not a.reuse_cast:
         import gen_cast
@@ -1634,6 +1679,12 @@ def main():
     out, result, gates = repair(ep, film, meta)
     film = json.load(open(os.path.join(ep, "film.json"), encoding="utf-8"))
     align_transitions(ep, film)
+    if any(r.get("crowd") for r in rows):          # 2026-12: crowds (guards, peasants, courtiers...) from &role tags
+        import crowd
+        n = crowd.add_crowds(ep, film, rows, places, json.load(open(os.path.join(ep, "voice", "words.json"), encoding="utf-8")), sents)
+        save(ep, film)
+        out, result = run_check(ep)
+        print("crowd: %d extras added; %s" % (n, result))
 
     # ---- SCRIPT.md
     final_words = json.load(open(os.path.join(ep, "voice", "words.json"), encoding="utf-8"))
