@@ -48,6 +48,9 @@ ROLES = [
     (("napoleon", "emperor"), "standard", "standard", "napoleonic", "#27365e", None, "proud"),
     (("grenadier",), "chad", "standard", "napoleonic", "#27365e", None, "strain"),
     (("cook", "chef", "confectioner", "appert"), "standard", "fat", "chef", "#f4f2ec", None, "delight"),
+    (("woodward",), "standard", "standard", "threePiece", "#2e3038", None, "proud"),
+    (("oakley",), "elder", "standard", "threePiece", "#5a5446", None, "confused"),
+    (("weiner",), "noodle", "thin", "threePiece", "#3a3e48", None, "confused"),
     (("prankster", "cole"), "standard", "thin", "victorianGent", "#1c1c22", None, "cool"),
     (("interpreter", "adrian"), "noodle", "thin", "threePiece", "#2e2e34", None, "confused"),
     (("admiral",), "elder", "standard", "navyOfficer", "#1d2440", None, "proud"),
@@ -59,6 +62,9 @@ ROLES = [
 GEAR = [
     (("virginia",), {"hat": "turban", "hatCol": "#f2ede2", "beard": "full"}),            # disguised as a 'prince': turban and a false beard (no skin make-up)
     (("prince", "buxton"), {"hat": "turban", "hatCol": "#f2ede2", "beard": "full"}),
+    (("woodward",), {"stache": "walrus", "acc": ["roundGlasses"]}),
+    (("oakley",), {"acc": ["roundGlasses"]}),
+    (("weiner",), {"acc": ["roundGlasses"]}),
     (("prankster", "cole"), {"hat": "stovepipe", "hatCol": "#1c1c22", "stache": "walrus"}),
     (("interpreter", "adrian"), {"hat": "bowler", "hatCol": "#1e1e22", "acc": ["roundGlasses"], "beard": "short"}),
     (("admiral",), {"hat": "bicorne", "hatCol": "#1a1a22", "stache": "walrus"}),

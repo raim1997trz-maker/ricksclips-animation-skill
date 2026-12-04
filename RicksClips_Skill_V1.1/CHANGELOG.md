@@ -2,6 +2,21 @@
 
 ## Unreleased (2026-12)
 
+### New: a unique location for every video topic (Piltdown Man, 1912)
+- Rule: every film gets places built for its own story, not the generic hall, lab, street or press sets.
+- `tools/new_kind.py`: registers a new place kind in every pipeline module (autofilm, crowd, environment director, cinematographer, scene QC, place kit, era1910), idempotently. Then write `L.<kind>` in the set module.
+- Five Piltdown sets in `sets/era1910.js`, with a shared `skull()` asset (the 1913 plaster reconstruction with stained fragments and the dark ape jaw):
+  - `workroom`: museum workroom with north light, bench, microscope, calipers and specimen cases;
+  - `gravelpit`: the Sussex gravel pit, open to the sky, with layered faces, sieve on trestles, spoil heap, barrow, hedges and oaks;
+  - `geosoc`: Geological Society meeting room, December 1912. Tiered benches, lectern, lantern-slide screen, chalkboard, gas chandeliers;
+  - `gallery`: museum gallery with terracotta Romanesque arcades, display case with the skull and label, rope barrier;
+  - `lab1953`: post-war chemistry lab with fume cupboard, glassware, bunsen flames, fluorescent tubes, and the filed jaw under a lens.
+- New cast rows: woodward, oakley, weiner.
+- `autofilm.py`: `SET_BUILT` kinds dress themselves, so the generic clutter (sacks) is no longer added to them.
+- Example story: `examples/piltdown/story.txt`.
+
+### Earlier in 2026-12
+
 ### New: GPU ocean, SSAO and a detail pass (`sets/era1910.js`, `film.js`)
 - `sea()` is now a GPU ocean:
   - Gerstner swell with a radial grid; 16 anti-aliased capillary ripples; Fresnel reflection of the place's own sky dome; sun glitter;

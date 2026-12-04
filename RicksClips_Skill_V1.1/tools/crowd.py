@@ -17,8 +17,8 @@ film.json gets cast entries `x_<role>_<k>` and acts that show/hide/re-place them
 import json, os, random, zlib
 
 FPS = 30
-STAGE_Y = {"deck": 1.20, "harbour": 1.20, "anchorage": 0.9, "telegraph": 1.20, "carriage": 0.9, "engine": 1.20, "battlefield": 1.10, "camp": 1.10, "snowfield": 1.10, "airfield": 1.10, "village": 1.10, "street": 1.30, "field": 1.10, "market": 1.15, "station": 1.10, "hospital": 1.30, "graveyard": 1.10}
-SIZES = {"deck": [22, 30], "harbour": [24, 30], "telegraph": [11, 9], "carriage": [3.2, 9], "anchorage": [24, 30], "engine": [7, 14], "cabin": [9, 7], "costumier": [10, 7], "wireless": [9, 7], "press": [12, 7], "battlefield": [28, 26], "camp": [26, 24], "snowfield": [28, 26], "tent": [9, 7], "airfield": [28, 26], "warroom": [11, 8], "palace": [14, 11], "prison": [7, 6], "village": [24, 22], "street": [20, 26], "field": [26, 24],
+STAGE_Y = {"lab1953": 1.20, "gallery": 1.20, "geosoc": 1.20, "workroom": 1.20, "gravelpit": 1.10, "deck": 1.20, "harbour": 1.20, "anchorage": 0.9, "telegraph": 1.20, "carriage": 0.9, "engine": 1.20, "battlefield": 1.10, "camp": 1.10, "snowfield": 1.10, "airfield": 1.10, "village": 1.10, "street": 1.30, "field": 1.10, "market": 1.15, "station": 1.10, "hospital": 1.30, "graveyard": 1.10}
+SIZES = {"lab1953": [9, 7], "gallery": [12, 12], "geosoc": [12, 9], "workroom": [10, 8], "gravelpit": [22, 22], "deck": [22, 30], "harbour": [24, 30], "telegraph": [11, 9], "carriage": [3.2, 9], "anchorage": [24, 30], "engine": [7, 14], "cabin": [9, 7], "costumier": [10, 7], "wireless": [9, 7], "press": [12, 7], "battlefield": [28, 26], "camp": [26, 24], "snowfield": [28, 26], "tent": [9, 7], "airfield": [28, 26], "warroom": [11, 8], "palace": [14, 11], "prison": [7, 6], "village": [24, 22], "street": [20, 26], "field": [26, 24],
          "market": [20, 20], "hall": [12, 10], "ward": [13, 9], "kitchen": [9, 7]}
 HEIGHT = {"kid": 1.20, "lady": 1.60, "elder": 1.66, "standard": 1.70, "chad": 1.78, "dad": 1.72, "noodle": 1.74}
 

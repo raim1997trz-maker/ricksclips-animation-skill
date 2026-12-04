@@ -27,7 +27,7 @@ MIN_HOLD = 1.7
 ROOM_BOX = {"carriage": {"x": (-0.95, 0.95), "z": 2.15, "y0": -4.6, "push": 0.6}, "engine": {"x": (-3.0, 3.0), "z": 5.6, "y0": -4.6},
             "telegraph": {"x": (-5.0, 5.0), "z": 3.6, "y0": None},
             "deck": {"x": (-3.0, 3.0), "z": 6.0, "y0": None, "push": 0.35}}   # between the wing-turret houses (x -3.6 / +3.6)
-OUTDOOR = ("street", "field", "station", "market", "hospital", "graveyard", "village", "airfield", "battlefield", "camp", "snowfield", "deck", "harbour", "anchorage")
+OUTDOOR = ("street", "field", "station", "market", "hospital", "graveyard", "village", "airfield", "battlefield", "camp", "snowfield", "deck", "harbour", "anchorage", "gravelpit")
 POWER = ("king", "boss", "dad", "chad", "general", "emperor", "queen", "captain", "guard")
 
 

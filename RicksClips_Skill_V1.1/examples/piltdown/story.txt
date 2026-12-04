@@ -1,0 +1,12 @@
+[boss woodward @geosoc ^evening &gent6 ~proud #sign "GEOLOGICAL|SOCIETY"]: In nineteen twelve, British scientists unveiled the greatest fossil ever found: the missing link between apes and humans.
+[hero prankster dawson @gravelpit ^day ~smug !inspect]: A solicitor and amateur collector, Charles Dawson, said he dug it out of a gravel pit at Piltdown, in Sussex.
+[boss woodward @workroom ~happy !build]: Arthur Smith Woodward of the Natural History Museum rebuilt the skull: a human-sized brain with an ape's jaw.
+[hero prankster dawson @geosoc &gent7 ~proud]: It was exactly what the experts expected, and Britain finally had its very own earliest Englishman.
+[narrator @gravelpit ^day ~curious]: More pieces kept turning up: a canine tooth, then a bone tool shaped like a cricket bat.
+[boss woodward @gallery ~proud #sign "MISSING|LINK"]: For forty years, it sat in textbooks and museums.
+[elder oakley @lab1953 ~curious !inspect]: Then Kenneth Oakley tested the fluorine in the bones. They were far too young.
+[interpreter weiner @lab1953 ~curious !inspect]: Joseph Weiner and his colleagues took a closer look.
+[interpreter weiner @lab1953 ~fear]: The jaw belonged to an orangutan. The teeth had been filed down. Everything was stained to look ancient.
+[elder oakley @gallery &gent6 ~smug #sign "PILTDOWN|A FAKE"]: Forty years after the find, the museum told the world: Piltdown Man was a fake.
+[hero prankster dawson @gravelpit ^golden ~smug]: The prime suspect is Dawson, who died in nineteen sixteen and never confessed.
+[boss woodward @geosoc ~confused]: Science was fooled by the fake it wanted to believe.

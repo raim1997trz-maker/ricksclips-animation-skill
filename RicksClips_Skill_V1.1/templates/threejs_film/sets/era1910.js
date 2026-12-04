@@ -11,7 +11,7 @@
 // One HMS Dreadnought model (dreadnought()) is used in harbour and anchorage at true size (160 m), so the ship never changes shape.
 // Plan coordinates: metres, x right, y away from the default camera, z up. B2T converts to three.js.
 
-export const KINDS1910 = ['street', 'costumier', 'telegraph', 'station', 'carriage', 'harbour', 'anchorage', 'deck', 'engine'];
+export const KINDS1910 = ['street', 'costumier', 'telegraph', 'station', 'carriage', 'harbour', 'anchorage', 'deck', 'engine', 'workroom', 'gravelpit', 'geosoc', 'gallery', 'lab1953'];
 export const use1910 = (kind, layout = {}) => KINDS1910.includes(kind) && (layout.era == null || (layout.era >= 1890 && layout.era <= 1925))
   && !(kind === 'street' && layout.era == null) && !(kind === 'station' && layout.era == null);
 
@@ -854,6 +854,226 @@ export function build1910(THREE, scene, K) {
     light('#6a8aa8', .8, 14, [0, y1 - 1, 2.5]);
     for (const [sx, sy] of [[-2.4, 3.0], [2.2, 8.0], [-1.0, 11.0]]) steamPuffs('steam_leak', [sx, sy, 2.2], { n: 6, period: 3.5, rise: 2.6, r: .25, color: '#d8d8dc', drift: [.3, .4], op: .3 });
     anchor('wheel', [fx, fy, 1.25]); anchor('gauges', [fx, fy + .8, 1.6]); anchor('gangway', [0, 6, .4]); anchor('door', [0, y1 - .3, .3]);
+  };
+
+
+  // ---- 2026-12 PILTDOWN (1912): the reconstructed skull, a museum workroom and the gravel pit at Piltdown, Sussex
+  // The 1913 reconstruction: a pale plaster cranium with the dark, stained bone fragments set into it, and the dark brown ape jaw (as photographed).
+  const skull = (x, y, z, s = 1, o = {}) => {
+    const i0 = scene.children.length, plaster = mat.spaint('#e8dcc4', .8), bone = mat.spaint('#5a3a22', .55), dark = mat.paint('#1a120c');
+    M(new THREE.SphereGeometry(.1, 28, 20), plaster, 'skull_cranium_plaster', 'set', [0, 0, .11], { scale: [.92, 1.18, .86] });
+    for (const [a, b, r] of [[.6, .5, .055], [2.2, .7, .05], [-.6, 1.2, .045], [3.4, .3, .05], [-2.4, .9, .04]]) { const v = new THREE.Vector3(Math.cos(a) * Math.sin(b + .4), Math.sin(a) * Math.sin(b + .4), Math.cos(b + .4));
+      M(new THREE.SphereGeometry(r, 16, 10), bone, 'skull_fragment_stained', 'set', [v.x * .088, v.y * .112, .11 + v.z * .082], { scale: [1, 1, .35] }).lookAt(B2T([v.x * 2, v.y * 2, .11 + v.z * 2])); }
+    M(new THREE.BoxGeometry(.15, .03, .025), plaster, 'skull_brow', 'set', [0, .1, .13]);
+    for (const sx of [-.035, .035]) M(new THREE.SphereGeometry(.024, 12, 8), dark, 'skull_orbit', 'set', [sx, .108, .1], { scale: [1, .5, 1] });
+    M(new THREE.ConeGeometry(.012, .03, 3), dark, 'skull_nasal', 'set', [0, .12, .075], { rx: Math.PI });
+    const jaw = M(new THREE.TorusGeometry(.055, .014, 8, 20, Math.PI), bone, 'jaw_mandible_ape', 'set', [0, .06, .03], { rx: -Math.PI / 2, rz: Math.PI, scale: [1, 1.35, 1] });
+    for (let k = 0; k < 8; k++) { const a = Math.PI * (k + .5) / 8; M(new THREE.BoxGeometry(.011, .011, .014), mat.spaint('#8a6a42', .5), 'jaw_tooth', 'set', [Math.cos(a) * .055, .06 + Math.sin(a) * .074, .048]); }
+    const g = group(i0, o.name || 'piltdown_skull'); g.position.copy(B2T([x, y, z])); g.scale.setScalar(s); g.rotation.y = o.ry ?? 0; return g;
+  };
+  const shelfSkulls = (x, y, z, n, dx) => { for (let k = 0; k < n; k++) { const v = hash(k + x * 7); if (v < .5) skull(x + k * dx, y, z, .8 + v * .4, { name: 'cabinet_skull', ry: (v - .5) * 1.5 });
+    else if (v < .75) { M(new THREE.CylinderGeometry(.06, .07, .22, 14), mat.glass('#c8d8c0', .55), 'specimen_jar', 'glass', [x + k * dx, y, z + .11], { cast: false }); }
+    else BOX('fossil_block', 'stone', mat.stone('#8a7a62', .6), .22, .14, .1, [x + k * dx, y, z]); } };
+
+  // L10 MUSEUM WORKROOM (British Museum, Natural History, 1912-13): north light, a long bench with the reconstruction, glazed cases of skulls
+  L.workroom = () => {
+    const x0 = -W / 2, x1 = W / 2, y0 = -5, y1 = D - 1.4, H = 4.6;
+    room(x0, x1, y0, y1, H, { floor: mat.wood('#5a4028', 1.2), wall: mat.plaster('#9aa28e'), back: mat.plaster('#8e9682'), ceil: mat.plaster('#c8c0aa') });
+    pbox('wains', W, .1, 1.2, [0, y1 - .06, 0]); pbox('wains', .1, y1 - y0, 1.2, [x0 + .06, (y0 + y1) / 2, 0]); flush('wains', mat.wood('#4a3020', 1.2), 'wainscot_oak', 'wood');
+    // tall north windows on the right wall: cool daylight across the bench
+    for (let k = 0; k < 2; k++) { const wy = .8 + k * 3.2; M(new THREE.PlaneGeometry(1.6, 3.0), mat.glow('#d4e0ea'), 'north_window_lamp', 'lamp', [x1 - .03, wy, 2.6], { ry: -Math.PI / 2, cast: false });
+      for (let i = 1; i < 3; i++) pbox('mullion', .05, .05, 3.0, [x1 - .07, wy - .8 + i * .53, 1.1]); for (let j = 1; j < 6; j++) pbox('mullion', .05, 1.6, .05, [x1 - .07, wy, 1.1 + j * .5]); }
+    flush('mullion', mat.paint('#e0d8c4'), 'window_bar', 'wood');
+    spot('#dfe8f0', 8, [x1 + 2, 2.4, 4.4], [-.5, 2.4, .9], { angle: .65, shadow: true, dist: 16 });
+    // FG the long bench with the reconstruction on its stand, trays of fragments, brass microscope, calipers, lens, notebook, labels
+    const by = 2.3; BOX('bench_top', 'wood', mat.wood('#6a4a2c', 1.4), 5.6, 1.0, .08, [-.3, by, .95]); for (const sx of [-2.9, 2.3]) for (const sy of [-.4, .4]) BOX('bench_leg', 'wood', mat.wood('#4a3020', 1), .1, .1, .95, [sx, by + sy, 0]);
+    BOX('bench_drawers', 'wood', mat.wood('#5a3a22', 1.2), 1.6, .9, .5, [-2.0, by, .42]); for (let k = 0; k < 3; k++) CYL('drawer_knob_brass', 'metal', mat.brass(), .02, .03, [-2.4 + k * .4, by - .46, .66], { rx: Math.PI / 2 });
+    CYL('skull_stand_wood', 'wood', mat.wood('#3a2416', 1), .09, .12, [.6, by, 1.03], { r2: .07 }); skull(.6, by, 1.15, 1.6, { name: 'piltdown_reconstruction', ry: -.5 });
+    for (const [tx, ty] of [[-.6, by - .2], [1.7, by + .15]]) { BOX('specimen_tray', 'wood', mat.wood('#8a6a42', 1), .5, .35, .04, [tx, ty, 1.03]); M(new THREE.PlaneGeometry(.46, .31), mat.cloth('#2a2a30'), 'tray_baize', 'cloth', [tx, ty, 1.072], { rx: -Math.PI / 2, cast: false });
+      for (let k = 0; k < 5; k++) M(new THREE.DodecahedronGeometry(.025 + hash(k + tx) * .02, 0), mat.spaint('#5a3a22', .6), 'bone_fragment', 'set', [tx - .15 + k * .07, ty + (hash(k * 3 + tx) - .5) * .2, 1.09]); }
+    // brass microscope (base, pillar, arm, tube, stage)
+    const mx = -1.4, my = by + .1; BOX('microscope_base_brass', 'metal', mat.brass(), .16, .12, .03, [mx, my, 1.03]); CYL('microscope_pillar_brass', 'metal', mat.brass(), .015, .16, [mx, my + .04, 1.06]);
+    BOX('microscope_stage_brass', 'metal', mat.brass(), .1, .1, .012, [mx, my - .02, 1.14]); CYL('microscope_tube_brass', 'metal', mat.brass(), .022, .2, [mx, my - .02, 1.18], { rx: .25 }); CYL('microscope_eyepiece', 'metal', mat.paint('#1a1a1a'), .016, .04, [mx, my - .05, 1.38], { rx: .25 });
+    CYL('magnifier_lens', 'glass', mat.glass('#d8e8f0', .5), .07, .01, [1.2, by - .3, 1.04], { seg: 24 }); CYL('magnifier_handle', 'wood', mat.wood('#2a1a10'), .012, .16, [1.34, by - .34, 1.04], { rz: Math.PI / 2 - .6 });
+    for (const s of [-1, 1]) BOX('caliper_arm_steel', 'metal', mat.steel('#b8bcc0', .3), .015, .2, .006, [.05 + s * .04, by - .32, 1.04], { rz: s * .25 });
+    BOX('notebook_open', 'set', mat.tex('notebook', 256, 160, (g, w, h) => { g.fillStyle = '#efe6cc'; g.fillRect(0, 0, w, h); g.fillStyle = '#c8bca0'; g.fillRect(w / 2 - 1, 0, 2, h); g.strokeStyle = 'rgba(40,40,80,.55)'; g.lineWidth = 1.2;
+      for (let r = 0; r < 12; r++) { g.beginPath(); g.moveTo(14, 14 + r * 11); for (let x = 14; x < w / 2 - 10; x += 6) g.lineTo(x, 14 + r * 11 + Math.sin(x * .7 + r) * 1.5); g.stroke(); } g.beginPath(); g.ellipse(w * .75, h * .45, 34, 42, 0, 0, 7); g.stroke(); g.beginPath(); g.arc(w * .75, h * .62, 22, 0, Math.PI); g.stroke(); }), .4, .26, .01, [-.4, by + .3, 1.03]);
+    // glazed specimen cases along the back wall, shelves of skulls, jars and fossil blocks; bookcases on the left wall
+    for (let c = 0; c < 3; c++) { const cx = -3.2 + c * 3.2; BOX('case_frame', 'wood', mat.wood('#3a2416', 1.2), 2.8, .6, 2.6, [cx, y1 - .4, 0]); for (let s = 0; s < 3; s++) { pbox('case_shelf', 2.6, .5, .03, [cx, y1 - .45, .9 + s * .55]); shelfSkulls(cx - 1.1, y1 - .45, .93 + s * .55, 6, .44); }
+      M(new THREE.PlaneGeometry(2.6, 1.8), mat.glass('#c8d4dc', .22), 'case_glass', 'glass', [cx, y1 - .71, 1.6], { rx: Math.PI / 2, cast: false }); }
+    flush('case_shelf', mat.wood('#5a3a22'), 'case_shelf', 'wood');
+    for (let k = 0; k < 2; k++) { const cy = -1 + k * 3; BOX('bookcase', 'wood', mat.wood('#3a2416', 1.2), .4, 2.2, 2.4, [x0 + .25, cy, 0]); for (let s = 0; s < 4; s++) for (let b = 0; b < 14; b++) pbox('book', .25, .12, .3 + hash(b + s * 9 + k) * .1, [x0 + .3, cy - .95 + b * .145, .15 + s * .56]); }
+    flush('book', mat.tex('spines', 64, 64, (g, w, h) => { const cs = ['#5a1e1a', '#1e3a2a', '#2a2a4a', '#6a4a22', '#3a2a1a']; for (let i = 0; i < 8; i++) { g.fillStyle = cs[i % 5]; g.fillRect(i * 8, 0, 8, h); g.fillStyle = '#c8a050'; g.fillRect(i * 8 + 2, 10, 4, 2); g.fillRect(i * 8 + 2, 50, 4, 2); } }), 'book_spines', 'set');
+    // gas pendants (warm) and a wall clock
+    for (const [lx, ly] of [[-1.5, 2.2], [1.5, 2.2], [0, 5.0]]) { pcyl('pend_rod', .012, H - 2.4, [lx, ly, 2.4], { seg: 4 }); put('pend_shade', new THREE.SphereGeometry(.16, 16, 10, 0, 7, 0, 1.9), [lx, ly, 2.38]); put('pend_globe', new THREE.SphereGeometry(.1, 12, 8), [lx, ly, 2.3]); }
+    flush('pend_rod', mat.brass(), 'gas_pendant_rod', 'metal', { cast: false }); const ps = flush('pend_shade', mat.glass('#f0e8d0', .7), 'gas_pendant_shade', 'glass', { cast: false }); flush('pend_globe', mat.glow('#ffe0a0'), 'gas_pendant_globe_lamp', 'lamp', { cast: false });
+    const gl = light('#ffcf8a', 1.6, 7, [0, 2.2, 2.2], { shadow: false }); anims.push(lt => { gl.intensity = 1.6 * (.94 + .06 * Math.sin(lt * 7.3) * Math.sin(lt * 3.1)); });
+    CYL('wall_clock_case', 'wood', mat.wood('#3a2416'), .24, .08, [2.6, y1 - .08, 3.3], { rx: Math.PI / 2 }); M(new THREE.CircleGeometry(.2, 24), mat.paint('#f2ead6'), 'wall_clock_face', 'set', [2.6, y1 - .13, 3.3], { ry: Math.PI, cast: false });
+    const hand = BOX('clock_hand', 'metal', mat.paint('#111'), .012, .01, .16, [2.6, y1 - .14, 3.3]); anims.push(lt => { hand.rotation.z = -lt * .1; });
+    anchor('skull', [.6, by, 1.25]); anchor('bench', [-.3, by, 1.0]); anchor('cases', [0, y1 - .5, 1.6]); anchor('window', [x1 - .1, 2.4, 2.6]);
+  };
+
+  // L11 THE GRAVEL PIT AT PILTDOWN (Sussex, 1912): a shallow working in a field, layered gravel faces, the sieve, spoil heap, barrow and tools; hedges and oaks
+  L.gravelpit = () => {
+    const strata = mat.tex('strata', 512, 256, (g, w, h) => { const bands = ['#8a6a3a', '#a8844a', '#7a5a32', '#b8945a', '#94703e', '#6a4c2a']; let y = 0; let i = 0;
+      while (y < h) { const bh = 18 + hash(i * 5) * 40; g.fillStyle = bands[i % bands.length]; g.fillRect(0, y, w, bh); y += bh; i++; }
+      for (let k = 0; k < 2200; k++) { const c = hash(k) > .5 ? '220,200,160' : '50,35,20'; g.fillStyle = `rgba(${c},${.15 + hash(k + 1) * .35})`; g.beginPath(); g.ellipse(hash(k + 2) * w, hash(k + 3) * h, 1 + hash(k + 4) * 4, 1 + hash(k + 5) * 3, 0, 0, 7); g.fill(); } }, { repeat: [1 / 6, 1 / 3], rough: .95 });
+    const gravel = mat.tex('gravel', 512, 512, (g, w, h) => { g.fillStyle = '#9a7c4e'; g.fillRect(0, 0, w, h); for (let k = 0; k < 5000; k++) { const v = hash(k + 7); g.fillStyle = v > .6 ? `rgba(210,190,150,${.3 + v * .4})` : `rgba(60,42,24,${.2 + v * .4})`;
+      g.beginPath(); g.ellipse(hash(k + 8) * w, hash(k + 9) * h, 1 + hash(k + 10) * 5, 1 + hash(k + 11) * 4, hash(k) * 3, 0, 7); g.fill(); } }, { repeat: [1 / 4, 1 / 4], rough: .95 });
+    const grass = RL ? RL('grass', '#5a7a3a', { normal: .6 }) : mat.paint('#5a7a3a');
+    BOX('pit_floor_gravel', 'ground', gravel, 16, 44, .1, [0, -12, -.1], { cast: false });
+    BOX('field_grass', 'ground', grass, 300, 150, .1, [0, 86, 1.5], { cast: false }); for (const sg of [-1, 1]) BOX('field_grass', 'ground', grass, 140, 200, .1, [sg * 79.4, -40, 1.5], { cast: false });   // the field round the cutting: the pit itself stays open to the sky   // the field around, at the pit's lip
+    // the worked faces: back and both sides, ~1.6 m of layered gravel with a grass lip (the field sits at z 1.6)
+    BOX('pit_face_back', 'stone', strata, 16, 1.2, 1.6, [0, 10.4, 0]); for (const s of [-1, 1]) BOX('pit_face_side', 'stone', strata, 1.2, 44, 1.6, [s * 8.6, -11.6, 0]);
+    for (const [w, d, at] of [[16, 1.4, [0, 10.6, 1.6]], [1.4, 45, [-8.7, -11.5, 1.6]], [1.4, 45, [8.7, -11.5, 1.6]]]) BOX('pit_lip_turf', 'ground', grass, w, d, .12, at, { cast: false });
+    for (let k = 0; k < 26; k++) { const a = hash(k) * 16 - 8; M(new THREE.DodecahedronGeometry(.18 + hash(k + 1) * .35, 0), mat.stone('#8a6a42', .6), 'fallen_gravel_lump', 'stone', [a, 9.4 + hash(k + 2) * .6, .05], { scale: [1, 1, .6] }); }
+    // spoil heap, sieve on trestles (the feature), wheelbarrow, spades and a pick, planks, a basket, a bucket
+    M(new THREE.ConeGeometry(1.8, 1.1, 18), gravel, 'spoil_heap', 'stone', [-3.6, 6.2, .55], { scale: [1, 1, .9] });
+    const sx = 1.2, sy = 3.4; for (const dx of [-.5, .5]) { strut('trestle', [sx + dx, sy - .35, 0], [sx + dx, sy, .75], .03); strut('trestle', [sx + dx, sy + .35, 0], [sx + dx, sy, .75], .03); } flush('trestle', mat.wood('#6a4a2a', 1), 'sieve_trestle', 'wood');
+    BOX('sieve_frame', 'wood', mat.wood('#8a6a3a', 1), 1.1, .7, .1, [sx, sy, .75]); M(new THREE.PlaneGeometry(1.0, .6), mat.tex('mesh', 64, 64, (g, w, h) => { g.fillStyle = 'rgba(0,0,0,0)'; g.clearRect(0, 0, w, h); g.strokeStyle = '#3a3a3a'; g.lineWidth = 1.5; for (let i = 0; i < w; i += 6) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, h); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(w, i); g.stroke(); } }, { alpha: true, repeat: [3, 2] }), 'sieve_mesh', 'metal', [sx, sy, .82], { rx: -Math.PI / 2, cast: false });
+    for (let k = 0; k < 9; k++) M(new THREE.DodecahedronGeometry(.03 + hash(k + 30) * .03, 0), mat.stone('#8a6a42', .5), 'sieved_pebble', 'stone', [sx - .4 + hash(k + 31) * .8, sy - .25 + hash(k + 32) * .5, .86]);
+    BOX('barrow_tray', 'wood', mat.wood('#5a3a22', 1), .7, 1.0, .35, [3.2, 5.4, .35], { rx: -.08 }); CYL('barrow_wheel', 'wood', mat.wood('#3a2416', 1), .22, .08, [3.2, 6.0, .22], { rz: Math.PI / 2, seg: 16 });
+    for (const s of [-1, 1]) strut('barrow_handle', [3.2 + s * .3, 5.0, .45], [3.2 + s * .35, 4.2, .6], .025); flush('barrow_handle', mat.wood('#6a4a2a'), 'barrow_handle', 'wood');
+    for (const [tx, ty, lean] of [[-1.6, 9.6, .35], [-1.1, 9.6, .3], [4.8, 9.6, .4]]) { strut('tool_haft', [tx, ty - .5, 0], [tx, ty - .5 + Math.sin(lean) * 1.1, Math.cos(lean) * 1.1], .022); }
+    flush('tool_haft', mat.wood('#8a6a42', .8), 'spade_haft', 'wood'); for (const tx of [-1.6, -1.1]) BOX('spade_blade_iron', 'metal', mat.iron('#3a3a3c'), .2, .03, .28, [tx, 9.1, 0], { rx: .1 }); BOX('pick_head_iron', 'metal', mat.iron('#3a3a3c'), .7, .05, .06, [4.8, 9.85, 1.0], { rz: .2 });
+    for (let k = 0; k < 4; k++) BOX('plank', 'wood', mat.wood('#7a5a36', 1), .25, 2.4, .04, [-5.5 + k * .3, 2.5, 0], { rz: (hash(k) - .5) * .1 });
+    CYL('basket_wicker', 'wood', mat.wood('#a8844a', 2), .25, .3, [-.6, 4.6, 0], { r2: .3, open: true }); CYL('bucket_iron', 'metal', mat.iron('#4a4a4c'), .16, .3, [2.2, 4.8, 0], { r2: .19 });
+    // hedgerows and oaks round the field, a farm gate, rooks
+    const oak = (x, y, s) => { CYL('oak_trunk', 'wood', mat.wood('#4a3a2a', 2), .35 * s, 5 * s, [x, y, 1.5], { r2: .25 * s }); for (let k = 0; k < 6; k++) M(new THREE.IcosahedronGeometry((1.8 + hash(k + x) * 1.2) * s, 1), mat.cloth(['#3e5a2a', '#4a6a30', '#36502a'][k % 3]), 'oak_crown', 'foliage', [x + (hash(k + y) - .5) * 3 * s, y + (hash(k * 2 + x) - .5) * 3 * s, 1.5 + (4.6 + hash(k * 3) * 2) * s], { cast: true }); };
+    for (const [x, y, s] of [[-14, 18, 1.2], [9, 22, 1.4], [20, 14, 1.1], [-24, 30, 1.5], [2, 40, 1.6], [-8, 46, 1.3], [26, 36, 1.4]]) oak(x, y, s);
+    for (let k = 0; k < 40; k++) { const x = -40 + k * 2; M(new THREE.IcosahedronGeometry(1.1 + hash(k) * .5, 1), mat.cloth(['#3a5428', '#46622e'][k % 2]), 'hedgerow', 'foliage', [x, 16 + hash(k + 50) * 1.5, 2.3], { scale: [1.3, 1, .9], cast: false }); }
+    for (let k = 0; k < 4; k++) BOX('gate_rail', 'wood', mat.wood('#8a7a62', 1), 3.2, .08, .1, [12, 15.6, 1.9 + k * .3]); for (const gx of [10.4, 13.6]) BOX('gate_post', 'wood', mat.wood('#5a4a3a', 1), .2, .2, 1.6, [gx, 15.6, 1.5]);
+    gulls(0, 30, 16, 5);
+    const sun = spot('#fff2d8', 3, [-14, -10, 18], [0, 4, 0], { angle: .6, shadow: true, dist: 60 });
+    anchor('sieve', [sx, sy, .8]); anchor('face', [0, 10.4, 1.0]); anchor('heap', [-3.6, 6.2, .8]); anchor('pit', [0, 3, 0]);
+  };
+
+
+  // L12 GEOLOGICAL SOCIETY MEETING ROOM (Burlington House, 18 Dec 1912): tiered benches, a lectern, the lantern screen with the skull slide, gas chandeliers
+  L.geosoc = () => {
+    const x0 = -W / 2, x1 = W / 2, y0 = -6, y1 = D - 1, H = 6.2;
+    room(x0, x1, y0, y1, H, { floor: mat.wood('#4a3220', 1.4), wall: mat.plaster('#7a3a30'), back: mat.plaster('#6e342c'), ceil: mat.plaster('#d8ccb0') });
+    // dado and pilasters with gilt capitals
+    pbox('dado', W, .1, 1.1, [0, y1 - .06, 0]); for (const s of [-1, 1]) pbox('dado', .1, y1 - y0, 1.1, [s * (W / 2 - .06), (y0 + y1) / 2, 0]); flush('dado', mat.wood('#3a2416', 1.2), 'oak_dado', 'wood');
+    for (const px of [-5.2, -2.6, 2.6, 5.2]) { BOX('pilaster', 'stone', mat.plaster('#cfc2a4'), .4, .2, H - .6, [px, y1 - .12, 0]); BOX('pilaster_capital_gilt', 'metal', mat.gold(), .55, .26, .25, [px, y1 - .14, H - .6]); }
+    BOX('cornice', 'stone', mat.plaster('#d8ccb0'), W, .4, .3, [0, y1 - .2, H - .35]);
+    // lantern screen with the 1912 slide (a sketch of the reconstructed skull), blackboard with chalk notes
+    M(new THREE.PlaneGeometry(2.6, 2.0), mat.tex('lantern_slide', 512, 400, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 20, w / 2, h / 2, w * .6); gr.addColorStop(0, '#f8f0d8'); gr.addColorStop(1, '#a89878'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      g.strokeStyle = '#2a2014'; g.lineWidth = 5; g.beginPath(); g.ellipse(w * .5, h * .42, 140, 110, 0, Math.PI * .95, Math.PI * 2.05); g.stroke(); g.beginPath(); g.moveTo(w * .23, h * .45); g.quadraticCurveTo(w * .25, h * .7, w * .38, h * .72); g.lineTo(w * .62, h * .74); g.quadraticCurveTo(w * .75, h * .7, w * .77, h * .45); g.stroke();
+      g.fillStyle = '#3a2a1a'; g.beginPath(); g.ellipse(w * .44, h * .5, 22, 14, 0, 0, 7); g.ellipse(w * .58, h * .5, 22, 14, 0, 0, 7); g.fill(); g.lineWidth = 3; for (let k = 0; k < 6; k++) { g.beginPath(); g.moveTo(w * (.4 + k * .04), h * .72); g.lineTo(w * (.4 + k * .04), h * .79); g.stroke(); }
+      g.font = 'italic 22px Georgia, serif'; g.fillStyle = '#2a2014'; g.textAlign = 'center'; g.fillText('Fig. 1', w / 2, h * .93); }, { rough: .9 }), 'lantern_screen_slide', 'set', [1.6, y1 - .3, 3.4], { ry: Math.PI, cast: false });
+    BOX('screen_frame', 'wood', mat.wood('#2a1a10'), 2.8, .06, .08, [1.6, y1 - .26, 2.36]); BOX('screen_frame', 'wood', mat.wood('#2a1a10'), 2.8, .06, .08, [1.6, y1 - .26, 4.38]);
+    BOX('blackboard', 'set', mat.tex('chalk', 512, 256, (g, w, h) => { g.fillStyle = '#1e2420'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(230,230,220,.75)'; g.lineWidth = 2.5; g.font = '26px Georgia, serif'; g.fillStyle = 'rgba(230,230,220,.8)';
+      g.fillText('Eoanthropus dawsoni', 30, 50); for (let r = 0; r < 4; r++) { g.beginPath(); g.moveTo(30, 90 + r * 36); for (let x = 30; x < 300; x += 8) g.lineTo(x, 90 + r * 36 + Math.sin(x * .3 + r) * 3); g.stroke(); }
+      g.beginPath(); g.ellipse(400, 120, 60, 48, 0, Math.PI, Math.PI * 2.1); g.stroke(); g.beginPath(); g.moveTo(345, 130); g.quadraticCurveTo(350, 190, 400, 195); g.quadraticCurveTo(450, 190, 458, 130); g.stroke(); }), 2.0, .08, 1.2, [-2.2, y1 - .12, 1.5]);
+    BOX('chalk_ledge', 'wood', mat.wood('#3a2416'), 2.0, .14, .04, [-2.2, y1 - .2, 1.46]);
+    // the lectern (feature) on a low dais, a table with specimens under a cloth, a water carafe
+    BOX('dais', 'wood', mat.wood('#3a2416', 1.2), 7, 2.2, .25, [0, y1 - 1.6, 0]);
+    BOX('lectern_body', 'wood', mat.wood('#4a2e1a', 1.2), .7, .5, 1.05, [.6, 2.4, .25]); BOX('lectern_top', 'wood', mat.wood('#5a3a22', 1.2), .8, .6, .05, [.6, 2.35, 1.3], { rx: -.25 });
+    BOX('lecture_notes', 'set', mat.paint('#efe6cc'), .32, .24, .01, [.6, 2.32, 1.35], { rx: -.25 }); BOX('lectern_lamp_brass', 'metal', mat.brass(), .04, .04, .3, [.92, 2.5, 1.3]);
+    BOX('specimen_table', 'wood', mat.wood('#4a2e1a', 1.2), 2.0, .8, .9, [-1.6, 2.6, .25]); M(new THREE.PlaneGeometry(2.1, .9), mat.cloth('#1e2a22'), 'table_baize', 'cloth', [-1.6, 2.6, 1.16], { rx: -Math.PI / 2, cast: false });
+    CYL('skull_stand_wood', 'wood', mat.wood('#3a2416', 1), .08, .1, [-1.9, 2.6, 1.16], { r2: .06 }); skull(-1.9, 2.6, 1.26, 1.4, { name: 'piltdown_reconstruction', ry: .4 });
+    for (let k = 0; k < 4; k++) M(new THREE.DodecahedronGeometry(.03 + hash(k + 70) * .02, 0), mat.spaint('#5a3a22', .6), 'bone_fragment', 'set', [-1.2 + k * .12, 2.5 + hash(k) * .2, 1.19]);
+    CYL('carafe_glass', 'glass', mat.glass('#d8e8f0', .4), .06, .24, [-.8, 2.8, 1.16], { r2: .03 }); CYL('tumbler_glass', 'glass', mat.glass('#d8e8f0', .4), .035, .09, [-.65, 2.75, 1.16]);
+    // tiered benches stepping up both side walls, facing the dais; the members' frock coats suggested by dark cloth cushions
+    for (const s of [-1, 1]) for (let t = 0; t < 3; t++) { const tx = s * (W / 2 - .7 - t * 1.1), th = .2 + (2 - t) * .4; pbox('tier', 1.1, 6, th, [tx, -1.5, 0]); pbox('bench_seat', .45, 6, .06, [tx, -1.5, th + .02]); pbox('bench_back', .06, 6, .45, [tx + s * .5, -1.5, th]); }
+    flush('tier', mat.wood('#3a2416', 1.2), 'tiered_platform', 'wood'); flush('bench_seat', mat.cloth('#5a1e1a'), 'bench_seat_leather', 'cloth'); flush('bench_back', mat.wood('#4a2e1a', 1.2), 'bench_back', 'wood');
+    // gilt-framed portraits (anonymous past presidents) and a large coloured geological map on the left wall
+    for (const [px, pz] of [[-4.2, 3.4], [4.2, 3.4], [-4.2, 5.0], [4.2, 5.0]]) { BOX('portrait_frame_gilt', 'metal', mat.gold(), .9, .06, 1.1, [px, y1 - .1, pz - .55]); M(new THREE.PlaneGeometry(.74, .94), mat.tex('portrait' + px + pz, 96, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h * .4, 5, w / 2, h * .5, h * .7); gr.addColorStop(0, '#5a4a36'); gr.addColorStop(1, '#1a140e'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#c8a888'; g.beginPath(); g.ellipse(w / 2, h * .38, 16, 20, 0, 0, 7); g.fill(); g.fillStyle = '#d8d0c0'; g.beginPath(); g.ellipse(w / 2, h * .48, 14, 8 + hash(px * pz) * 6, 0, 0, Math.PI); g.fill(); g.fillStyle = '#141010'; g.fillRect(w * .2, h * .6, w * .6, h * .4); }), 'portrait_canvas', 'set', [px, y1 - .14, pz], { ry: Math.PI, cast: false }); }
+    M(new THREE.PlaneGeometry(3.4, 2.4), mat.tex('geomap', 512, 360, (g, w, h) => { g.fillStyle = '#e8dcbc'; g.fillRect(0, 0, w, h); const cs = ['#c8a050', '#8ab060', '#d87a4a', '#7a9ac8', '#b87ab0', '#e0c878', '#9a6a4a'];
+      for (let k = 0; k < 40; k++) { g.fillStyle = cs[k % cs.length]; g.globalAlpha = .75; g.beginPath(); let x = 60 + hash(k) * 380, y = 40 + hash(k + 3) * 280; g.moveTo(x, y); for (let j = 0; j < 7; j++) g.lineTo(x + (hash(k * 7 + j) - .5) * 160, y + (hash(k * 5 + j) - .3) * 120); g.closePath(); g.fill(); }
+      g.globalAlpha = 1; g.strokeStyle = '#3a3a5a'; g.lineWidth = 3; g.strokeRect(6, 6, w - 12, h - 12); g.fillStyle = '#2a2a3a'; g.font = 'bold 20px Georgia, serif'; g.fillText('GEOLOGICAL MAP', 20, 30); }), 'geological_map', 'set', [x0 + .05, 4.0, 3.6], { ry: Math.PI / 2, cast: false });
+    // gas chandeliers: brass rings of glowing mantles; the lantern projector's beam from behind camera to the screen
+    for (const cy of [0, 4.2]) { pcyl('chand', .015, 1.2, [0, cy, H - 1.2], { seg: 4 }); put('chand_ring', new THREE.TorusGeometry(.6, .025, 6, 32), [0, cy, H - 1.25], { rx: Math.PI / 2 }); for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; put('mantle', new THREE.SphereGeometry(.07, 10, 8), [Math.cos(a) * .6, cy + Math.sin(a) * .6, H - 1.15]); } }
+    flush('chand', mat.brass(), 'chandelier_rod', 'metal', { cast: false }); flush('chand_ring', mat.brass(), 'chandelier_ring_brass', 'metal', { cast: false }); flush('mantle', mat.glow('#ffd890'), 'gas_mantle_lamp', 'lamp', { cast: false });
+    const g1 = light('#ffc680', 2.2, 10, [0, 0, H - 1.4], { shadow: true }), g2 = light('#ffc680', 1.6, 9, [0, 4.2, H - 1.4]); anims.push(lt => { const f = .95 + .05 * Math.sin(lt * 6.1) * Math.sin(lt * 2.3); g1.intensity = 2.2 * f; g2.intensity = 1.6 * f; });
+    const beam = M(new THREE.ConeGeometry(1.3, 10, 24, 1, true), new THREE.MeshBasicMaterial({ color: '#fff0c8', transparent: true, opacity: .05, depthWrite: false, side: THREE.DoubleSide }), 'projector_beam', 'lamp', [1.6, y1 - 5.3, 3.4], { rx: Math.PI / 2, cast: false });
+    spot('#fff0d0', 4, [1.6, -6, 3.6], [1.6, y1, 3.4], { angle: .2, dist: 20 });
+    anchor('lectern', [.6, 2.4, 1.3]); anchor('screen', [1.6, y1 - .3, 3.4]); anchor('table', [-1.6, 2.6, 1.2]); anchor('benches', [-(W / 2 - 2), -1, 1]);
+  };
+
+  // L13 MUSEUM GALLERY (Natural History Museum, South Kensington): Waterhouse terracotta arcades, a glazed case with the skull, a label, rope barrier
+  L.gallery = () => {
+    const x0 = -W / 2, x1 = W / 2, y0 = -6, y1 = D - 2, H = 8;
+    const terra = mat.tex('terracotta', 256, 256, (g, w, h) => { g.fillStyle = '#c8a888'; g.fillRect(0, 0, w, h); for (let r = 0; r < 8; r++) { g.fillStyle = r % 2 ? '#a8b4c0' : '#c4a282'; g.fillRect(0, r * 32, w, r % 2 ? 10 : 32); g.fillStyle = 'rgba(60,40,30,.25)'; g.fillRect(0, r * 32, w, 2); }
+      for (let k = 0; k < 900; k++) { g.fillStyle = `rgba(${hash(k) > .5 ? '255,240,220' : '80,60,40'},.12)`; g.fillRect(hash(k + 1) * w, hash(k + 2) * h, 2, 2); } }, { repeat: [2, 2], rough: .8 });
+    const floor = mat.tex('mosaic', 256, 256, (g, w, h) => { for (let i = 0; i < 16; i++) for (let j = 0; j < 16; j++) { g.fillStyle = (i + j) % 2 ? '#8a6a4a' : '#d8ccb0'; if ((i % 8 === 0) || (j % 8 === 0)) g.fillStyle = '#4a2e22'; g.fillRect(i * 16, j * 16, 16, 16); } }, { repeat: [6, 6], rough: .4 });
+    room(x0, x1, y0, y1, H, { floor, wall: terra, back: terra, ceil: mat.plaster('#d8d4c8') });
+    // Romanesque arcade on the back wall: piers with banded shafts, round arches, blue-grey bands; high windows above
+    for (let k = -2; k <= 2; k++) { const ax = k * 2.4; BOX('pier_terracotta', 'stone', terra, .5, .5, 4.2, [ax - 1.2, y1 - .3, 0]); CYL('shaft_blue_grey', 'stone', mat.stone('#8a96a2', .5), .1, 4.0, [ax - 1.2, y1 - .6, 0]);
+      M(new THREE.TorusGeometry(.95, .18, 8, 24, Math.PI), terra, 'round_arch', 'stone', [ax, y1 - .3, 4.2], { rx: Math.PI / 2 });
+      M(new THREE.PlaneGeometry(1.0, 1.9), mat.glow('#c8d8e8'), 'high_window_lamp', 'lamp', [ax, y1 - .08, 6.2], { ry: Math.PI, cast: false }); M(new THREE.CircleGeometry(.5, 16, 0, Math.PI), mat.glow('#c8d8e8'), 'window_head_lamp', 'lamp', [ax, y1 - .08, 7.15], { ry: Math.PI, cast: false });
+      M(new THREE.PlaneGeometry(1.9, 3.8), mat.paint('#3a3028'), 'arch_recess_shadow', 'set', [ax, y1 - .05, 2.1], { ry: Math.PI, cast: false }); }
+    BOX('pier_terracotta', 'stone', terra, .5, .5, 4.2, [6 - 1.2 + 2.4 - .2, y1 - .3, 0]);
+    BOX('string_course', 'stone', mat.stone('#8a96a2', .5), W, .4, .25, [0, y1 - .25, 5.1]);
+    // a carved fossil frieze tile band (animals in relief: simple silhouettes)
+    M(new THREE.PlaneGeometry(W, .6), mat.tex('frieze', 1024, 64, (g, w, h) => { g.fillStyle = '#b89878'; g.fillRect(0, 0, w, h); g.fillStyle = '#8a6a50'; for (let k = 0; k < 12; k++) { const x = 40 + k * 84; g.beginPath(); g.ellipse(x, 36, 26, 12, 0, 0, 7); g.fill(); g.beginPath(); g.moveTo(x + 22, 32); g.lineTo(x + 40, 20); g.lineTo(x + 36, 34); g.fill(); g.fillRect(x - 16, 44, 4, 14); g.fillRect(x + 10, 44, 4, 14); } }), 'fossil_frieze', 'set', [0, y1 - .52, 4.75], { ry: Math.PI, cast: false });
+    // the display case (feature): mahogany plinth, glass box, the reconstruction and fragments on a cloth, label card
+    const cx = .8, cy = 2.6; BOX('case_plinth', 'wood', mat.wood('#4a2216', 1.3), 1.3, .9, .95, [cx, cy, 0]); BOX('case_base_moulding', 'wood', mat.wood('#3a1a10', 1), 1.4, 1.0, .1, [cx, cy, 0]);
+    M(new THREE.PlaneGeometry(1.2, .8), mat.cloth('#3a2a4a'), 'case_cloth', 'cloth', [cx, cy, .955], { rx: -Math.PI / 2, cast: false });
+    skull(cx - .1, cy, .96, 1.9, { name: 'piltdown_skull_exhibit', ry: -.4 }); for (let k = 0; k < 3; k++) M(new THREE.DodecahedronGeometry(.035, 0), mat.spaint('#5a3a22', .6), 'bone_fragment', 'set', [cx + .3 + k * .1, cy + .2, .98]);
+    BOX('case_glass', 'glass', mat.glass('#d0dce4', .16), 1.24, .84, .7, [cx, cy, .96], { cast: false }); for (const [dx, dy] of [[-.62, -.42], [.62, -.42], [-.62, .42], [.62, .42]]) pbox('case_edge', .025, .025, .7, [cx + dx, cy + dy, .96]); pbox('case_edge', 1.26, .86, .03, [cx, cy, 1.66]); flush('case_edge', mat.brass(), 'case_edge_brass', 'metal');
+    sign('EOANTHROPUS DAWSONI|Piltdown, Sussex', .42, .16, [cx + .35, cy - .38, 1.0], { bg: '#efe6cc', fg: '#2a2014', size: .26, name: 'exhibit_label' }).rotation.x = -.6;
+    // rope barrier on brass posts, other cases with fossil blocks and skulls, a big slab with a fossil skeleton on the left wall, a bench
+    for (const px of [-.6, .3, 1.3, 2.2]) { CYL('barrier_post_brass', 'metal', mat.brass(), .035, .9, [px, cy - 1.0, 0]); CYL('barrier_post_foot', 'metal', mat.brass(), .14, .04, [px, cy - 1.0, 0]); }
+    tube('barrier_rope', 'cloth', mat.cloth('#7a1a1a'), [[-.6, cy - 1, .86], [-.15, cy - 1, .72], [.3, cy - 1, .86], [.8, cy - 1, .72], [1.3, cy - 1, .86], [1.75, cy - 1, .72], [2.2, cy - 1, .86]], .02);
+    for (const [kx, ky] of [[-3.4, 4.6], [4.0, 4.4], [-4.2, 1.0]]) { BOX('side_case_plinth', 'wood', mat.wood('#4a2216', 1.3), 1.6, .8, .85, [kx, ky, 0]); BOX('side_case_glass', 'glass', mat.glass('#d0dce4', .16), 1.5, .7, .9, [kx, ky, .85], { cast: false }); shelfSkulls(kx - .55, ky, .87, 4, .36); }
+    BOX('fossil_slab', 'stone', mat.tex('slab', 256, 512, (g, w, h) => { g.fillStyle = '#9a8a72'; g.fillRect(0, 0, w, h); g.strokeStyle = '#4a3a2a'; g.lineWidth = 5; g.beginPath(); for (let k = 0; k < 24; k++) { const y = 60 + k * 16; g.moveTo(w / 2 - 50 + k, y); g.lineTo(w / 2 + 50 - k, y); } g.stroke(); g.beginPath(); g.moveTo(w / 2, 40); g.bezierCurveTo(w * .7, 200, w * .3, 340, w / 2, 480); g.stroke(); g.beginPath(); g.ellipse(w / 2, 40, 30, 22, 0, 0, 7); g.stroke(); }), .2, 1.8, 3.2, [x0 + .12, 1.5, .6]);
+    BOX('museum_bench', 'wood', mat.wood('#3a2416', 1.2), 1.8, .45, .45, [3.6, .4, 0]);
+    // cool daylight from the high windows, warm pendant globes
+    spot('#dfe8f4', 7, [0, y1 + 4, 9], [cx, cy, .9], { angle: .55, shadow: true, dist: 22 }); light('#c8d8ea', 1.4, 16, [0, 2, 6.5]);
+    for (const [lx, ly] of [[-2.4, 1.5], [2.4, 1.5], [0, 5.2]]) { pcyl('pend', .012, 2.5, [lx, ly, H - 2.5], { seg: 4 }); put('globe', new THREE.SphereGeometry(.2, 14, 10), [lx, ly, H - 2.6]); } flush('pend', mat.brass(), 'pendant_rod', 'metal', { cast: false }); flush('globe', mat.glow('#fff0c8'), 'pendant_globe_lamp', 'lamp', { cast: false });
+    light('#ffe0b0', 1.2, 9, [0, 2.5, H - 2.8]);
+    anchor('display_case', [cx, cy, 1.3]); anchor('arcade', [0, y1 - .5, 3]); anchor('label', [cx + .35, cy - .38, 1.0]); anchor('slab', [x0 + .2, 1.5, 2.2]);
+  };
+
+  // L14 CHEMISTRY LAB (London, 1949-53): fluorine and nitrogen tests on the bones, fume cupboard, glassware, bunsen flames, fluorescent tubes; a file and a lens over the teeth
+  L.lab1953 = () => {
+    const x0 = -W / 2, x1 = W / 2, y0 = -5, y1 = D - 1.2, H = 3.6;
+    const tiles = mat.tex('labtile', 256, 256, (g, w, h) => { g.fillStyle = '#d8dcd0'; g.fillRect(0, 0, w, h); g.strokeStyle = '#a8ac a0'.replace(' ', ''); g.lineWidth = 2; for (let i = 0; i <= 8; i++) { g.beginPath(); g.moveTo(i * 32, 0); g.lineTo(i * 32, h); g.stroke(); g.beginPath(); g.moveTo(0, i * 32); g.lineTo(w, i * 32); g.stroke(); } }, { repeat: [3, 1.5], rough: .3 });
+    room(x0, x1, y0, y1, H, { floor: mat.tex('lino', 128, 128, (g, w, h) => { g.fillStyle = '#4a4a3e'; g.fillRect(0, 0, w, h); g.fillStyle = '#5a5a4a'; g.fillRect(0, 0, w / 2, h / 2); g.fillRect(w / 2, h / 2, w / 2, h / 2); }, { repeat: [10, 10], rough: .5 }), wall: mat.plaster('#b8c4b4'), back: tiles, ceil: mat.spaint('#e6e6de', .9) });   // smooth painted ceiling (post-war), not cracked plaster
+    // fume cupboard (feature) at the back: wooden carcass, glass sash, flasks inside, extract duct
+    const fx = .8, fy = y1 - .55; BOX('fume_cupboard_body', 'wood', mat.wood('#5a4a32', 1), 1.8, .9, 2.4, [fx, fy, 0]); BOX('fume_cupboard_worktop', 'stone', mat.stone('#1e2020', .3), 1.7, .8, .05, [fx, fy - .02, .9]);
+    M(new THREE.PlaneGeometry(1.6, 1.0), mat.glass('#d0e0e0', .2), 'fume_sash_glass', 'glass', [fx, fy - .46, 1.5], { cast: false }); BOX('sash_rail', 'wood', mat.wood('#3a2a1a'), 1.7, .05, .06, [fx, fy - .47, 1.0]);
+    M(new THREE.PlaneGeometry(1.6, 1.3), mat.paint('#2a2e2c'), 'fume_cupboard_interior', 'set', [fx, fy + .2, 1.55], { ry: Math.PI, cast: false });
+    CYL('extract_duct', 'metal', mat.steel('#8a8e8a', .5), .18, H - 2.4, [fx, fy + .1, 2.4]);
+    light('#e8f0f0', .8, 3, [fx, fy - .1, 2.0]);
+    // long bench with a black top: glassware, bunsen burners (blue flames), retort stands, test-tube rack, analytical balance, the jaw and teeth under a lens with a file
+    const by = 3.0;   // bench set back so the cast stands in front of it BOX('bench_carcass', 'wood', mat.wood('#6a5232', 1), 5.2, .9, .88, [-.4, by, 0]); BOX('bench_top_black', 'stone', mat.stone('#1a1c1c', .25), 5.4, 1.0, .06, [-.4, by, .88]);
+    for (let k = 0; k < 6; k++) BOX('drawer_front', 'wood', mat.wood('#7a6040', 1), .78, .02, .3, [-2.7 + k * .88, by - .46, .5]); 
+    const T = .94, glass = mat.glass('#e0eef0', .35);
+    for (const [gx, gy, r] of [[-2.6, by + .2, .09], [-2.3, by + .25, .07], [1.8, by + .2, .1]]) { M(new THREE.SphereGeometry(r, 16, 12), glass, 'round_flask', 'glass', [gx, gy, T + r], { cast: false }); CYL('flask_neck', 'glass', glass, .02, .14, [gx, gy, T + r * 1.8], { cast: false }); }
+    for (const [gx, gy] of [[-1.9, by + .1], [1.4, by + .3]]) { CYL('conical_flask', 'glass', glass, .09, .2, [gx, gy, T], { r2: .025, cast: false }); CYL('flask_liquid', 'glass', mat.glass('#9ac8b8', .6), .075, .06, [gx, gy, T + .005], { r2: .06, cast: false }); }
+    for (let k = 0; k < 4; k++) CYL('beaker', 'glass', glass, .05, .12, [-.9 + k * .14, by + .3, T], { open: true, cast: false });
+    BOX('test_tube_rack', 'wood', mat.wood('#8a6a42'), .42, .12, .1, [-1.2, by - .15, T]); for (let k = 0; k < 6; k++) CYL('test_tube', 'glass', mat.glass(k % 2 ? '#e0eef0' : '#c8e0c0', .45), .013, .16, [-1.38 + k * .07, by - .15, T + .02], { cast: false });
+    for (const [bx, byy] of [[-2.0, by - .2], [1.0, by - .1]]) { CYL('bunsen_base', 'metal', mat.iron('#2a2a2a'), .06, .02, [bx, byy, T]); CYL('bunsen_tube_brass', 'metal', mat.brass(), .012, .14, [bx, byy, T + .02]); const fl = M(new THREE.ConeGeometry(.018, .09, 10), mat.glow('#6a9aff'), 'bunsen_flame', 'lamp', [bx, byy, T + .2], { cast: false });
+      const fll = light('#7aa0ff', .4, 1.6, [bx, byy, T + .25]); anims.push(lt => { const f = .9 + .1 * Math.sin(lt * 23 + bx); fl.scale.set(1, f, 1); fll.intensity = .4 * f; });
+      tube('rubber_hose', 'cloth', mat.paint('#a84a2a'), [[bx, byy, T + .03], [bx - .1, byy + .15, T + .02], [bx - .2, byy + .42, T + .04]], .008); }
+    for (const rx of [-2.3, 1.8]) { CYL('retort_stand_rod', 'metal', mat.steel('#9a9e9a', .4), .008, .7, [rx + .15, by + .35, T]); BOX('retort_base', 'metal', mat.iron('#2a2a2a'), .2, .12, .02, [rx + .15, by + .35, T]); CYL('retort_ring', 'metal', mat.steel('#9a9e9a', .4), .07, .01, [rx, by + .3, T + .4], { open: true }); }
+    BOX('balance_case_frame', 'wood', mat.wood('#4a3020', 1), .5, .3, .04, [2.4, by + .25, T]); BOX('balance_case_glass', 'glass', mat.glass('#d0e0e0', .2), .5, .3, .4, [2.4, by + .25, T + .04], { cast: false }); BOX('balance_beam_brass', 'metal', mat.brass(), .3, .01, .01, [2.4, by + .25, T + .3]);
+    // the specimen: a dark stained jaw on a white enamel tray, a lens on a stand, a steel file
+    BOX('enamel_tray', 'set', mat.spaint('#f0f0ea', .3), .5, .34, .03, [.1, by - .35, T]);
+    const jaw = M(new THREE.TorusGeometry(.09, .022, 8, 20, Math.PI), mat.spaint('#5a3a22', .55), 'jaw_mandible_orangutan', 'set', [.1, by - .32, T + .055], { rx: -Math.PI / 2, rz: Math.PI, scale: [1, 1.35, 1] });
+    for (let k = 0; k < 6; k++) { const a = Math.PI * (k + .5) / 6; M(new THREE.BoxGeometry(.017, .017, .02), mat.spaint('#9a7a52', .5), 'jaw_tooth_filed', 'set', [.1 + Math.cos(a) * .09, by - .32 + Math.sin(a) * .12, T + .07]); }
+    CYL('lens_stand_rod', 'metal', mat.steel('#9a9e9a', .4), .008, .3, [.45, by - .3, T]); CYL('lens_glass', 'glass', mat.glass('#d8e8f0', .45), .07, .008, [.25, by - .32, T + .28], { seg: 24, cast: false }); BOX('lens_arm', 'metal', mat.steel('#9a9e9a', .4), .2, .01, .01, [.35, by - .31, T + .28]);
+    BOX('steel_file', 'metal', mat.steel('#7a7e82', .5), .22, .02, .008, [-.25, by - .3, T], { rz: .4 }); BOX('file_handle', 'wood', mat.wood('#6a4a2a'), .08, .025, .025, [-.38, by - .36, T], { rz: .4 });
+    BOX('lab_notebook', 'set', mat.tex('labbook', 256, 160, (g, w, h) => { g.fillStyle = '#f2eedc'; g.fillRect(0, 0, w, h); g.strokeStyle = '#9ab0c8'; for (let r = 0; r < 14; r++) { g.beginPath(); g.moveTo(0, 10 + r * 11); g.lineTo(w, 10 + r * 11); g.stroke(); } g.fillStyle = '#1a2a4a'; g.font = '10px monospace'; ['F  %', '0.01', '0.03', '0.02', '1.9 ?'].forEach((s, i) => g.fillText(s, 140, 20 + i * 22)); g.strokeStyle = '#1a2a4a'; for (let r = 0; r < 9; r++) { g.beginPath(); g.moveTo(10, 20 + r * 11); g.lineTo(10 + 60 + hash(r) * 50, 20 + r * 11); g.stroke(); } }), .36, .24, .01, [-.6, by + .05, T]);
+    // reagent shelves on the back wall (brown and clear bottles), a sink with a swan-neck tap, a wall chart, a north window
+    for (let s = 0; s < 3; s++) { pbox('reagent_shelf', 3.0, .25, .03, [-2.4, y1 - .15, 1.3 + s * .45]); for (let k = 0; k < 12; k++) { const v = hash(k + s * 13); CYL('reagent_bottle', 'glass', mat.glass(v > .5 ? '#6a3a1a' : '#d8e4e0', v > .5 ? .8 : .4), .045, .16 + v * .06, [-3.7 + k * .22, y1 - .15, 1.33 + s * .45], { cast: false }); } }
+    flush('reagent_shelf', mat.wood('#6a5232'), 'reagent_shelf', 'wood');
+    BOX('sink_ceramic', 'stone', mat.spaint('#e8e8e0', .3), .6, .45, .2, [2.9, by, .74]); tube('swan_neck_tap', 'metal', mat.steel('#c0c4c8', .25), [[2.9, by + .2, .94], [2.9, by + .2, 1.25], [2.9, by + .05, 1.3], [2.9, by - .02, 1.18]], .012);
+    M(new THREE.PlaneGeometry(1.0, 1.3), mat.tex('chart', 192, 256, (g, w, h) => { g.fillStyle = '#efe8d4'; g.fillRect(0, 0, w, h); g.fillStyle = '#1a1a1a'; g.font = 'bold 14px sans-serif'; g.fillText('PERIODIC TABLE', 30, 22); for (let i = 0; i < 18; i++) for (let j = 0; j < 7; j++) if (j > 0 || i === 0 || i === 17) { g.fillStyle = ['#c8d8a0', '#e8c8a0', '#a8c8d8'][(i + j) % 3]; g.fillRect(8 + i * 10, 40 + j * 24, 9, 22); } }), 'wall_chart', 'set', [x0 + .05, 1.2, 1.9], { ry: Math.PI / 2, cast: false });
+    for (let k = 0; k < 2; k++) { const wy = -.5 + k * 2.6; M(new THREE.PlaneGeometry(1.4, 1.6), mat.glow('#dce8f0'), 'north_window_lamp', 'lamp', [x1 - .03, wy, 1.9], { ry: -Math.PI / 2, cast: false }); for (let j = 1; j < 4; j++) pbox('glazing_bar', .04, 1.4, .04, [x1 - .06, wy, 1.1 + j * .4]); }
+    flush('glazing_bar', mat.paint('#e8e8e0'), 'window_glazing_bar', 'metal');
+    spot('#e4ecf4', 6, [x1 + 2, 1.5, 3.4], [-.3, by, .9], { angle: .6, shadow: true, dist: 14 });
+    // fluorescent tube fittings (the post-war look): white diffusers on chains, cool even light
+    for (const [lx, ly] of [[-1.6, 1.0], [1.6, 1.0], [-1.6, 4.0], [1.6, 4.0]]) { BOX('tube_fitting', 'metal', mat.spaint('#e8e8e4', .4), 1.3, .16, .06, [lx, ly, H - .45]); M(new THREE.BoxGeometry(1.2, .03, .08), mat.glow('#f0f6ff'), 'fluorescent_tube_lamp', 'lamp', [lx, ly, H - .47], { cast: false }); for (const s of [-.5, .5]) pcyl('chain', .006, .4, [lx + s, ly, H - .4], { seg: 4 }); }
+    flush('chain', mat.steel('#9a9e9a', .4), 'fitting_chain', 'metal', { cast: false });
+    for (const ly of [1.0, 4.0]) light('#eef4ff', 1.6, 9, [0, ly, H - .7], { shadow: ly === 1.0 });
+    for (const st of [[-.8, y1 - 1.2], [3.4, y1 - 1.6]]) { CYL('lab_stool_seat', 'wood', mat.wood('#6a5232'), .18, .05, [st[0], st[1], .7]); for (let k = 0; k < 3; k++) { const a = k * 2.1; strut('stool_leg', [st[0] + Math.cos(a) * .2, st[1] + Math.sin(a) * .2, 0], [st[0] + Math.cos(a) * .1, st[1] + Math.sin(a) * .1, .7], .015); } }
+    flush('stool_leg', mat.steel('#8a8e8a', .4), 'stool_leg_steel', 'metal');
+    anchor('fume_cupboard', [fx, fy - .4, 1.4]); anchor('specimen', [.1, by - .32, T + .1]); anchor('bench', [-.4, by, 1.0]); anchor('window', [x1 - .1, 1.0, 1.9]);
   };
 
   if (!L[kind]) return false;

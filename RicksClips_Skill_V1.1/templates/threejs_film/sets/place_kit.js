@@ -1510,5 +1510,5 @@ function defaultFurniture(kind) {
 
 function round3(v) { return Math.round(v * 1000) / 1000; }
 
-export const KINDS = ['battlefield', 'camp', 'snowfield', 'tent', 'sky', 'gunner', 'room', 'shop', 'office', 'kitchen', 'class', 'lab', 'street', 'market', 'field', 'station', 'ward', 'morgue', 'hall', 'hospital', 'graveyard', 'palace', 'prison', 'village', 'airfield', 'warroom', 'deck', 'harbour', 'cabin', 'costumier', 'wireless', 'press', 'telegraph', 'carriage', 'anchorage', 'engine'];
-const OUT = ['street', 'field', 'station', 'market', 'hospital', 'graveyard', 'village', 'airfield', 'battlefield', 'camp', 'snowfield', 'deck', 'harbour', 'anchorage'];
+export const KINDS = ['battlefield', 'camp', 'snowfield', 'tent', 'sky', 'gunner', 'room', 'shop', 'office', 'kitchen', 'class', 'lab', 'street', 'market', 'field', 'station', 'ward', 'morgue', 'hall', 'hospital', 'graveyard', 'palace', 'prison', 'village', 'airfield', 'warroom', 'deck', 'harbour', 'cabin', 'costumier', 'wireless', 'press', 'telegraph', 'carriage', 'anchorage', 'engine', 'workroom', 'gravelpit', 'geosoc', 'gallery', 'lab1953'];
+const OUT = ['street', 'field', 'station', 'market', 'hospital', 'graveyard', 'village', 'airfield', 'battlefield', 'camp', 'snowfield', 'deck', 'harbour', 'anchorage', 'gravelpit'];
