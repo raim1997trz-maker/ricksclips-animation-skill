@@ -534,7 +534,12 @@ def check(F, cam=None, perf=None):
     gate("camera", "dead still (reads under 0.3 px/f when measured), % of frames", round(fz, 1), fz <= 21, fz <= 29, "<= 21, aim 9 (Rick 9.3, range 1-29)", "the rests are parked: raise creep on those stations or add a drift")
     pk = max(v) if v else 0
     gate("camera", "speed peak px/f", round(pk, 1), pk <= 60, pk <= 90, "<= 60 outside planned whips", "only passes and whips may exceed 40, for <= 10 f with motion blur")
-    cuts = sum(1 for c in cam if c["cut"]); c10 = 10.0 * cuts / dur
+    cuts = sum(1 for c in cam if c["cut"]); c10_all = 10.0 * cuts / dur
+    # 2026-12: a boundary carried by a planned transition (push-through, head pass, whip) reads as a pass-through, not a hard
+    # cut - the reference shorts change picture 2.2-3.7 times per 10 s, but only 1.2-2.3 of those are hard cuts
+    passes = len([t for t in (F.get("transitions") or []) if (t.get("type") or t.get("kind")) not in (None, "cut")])
+    c10 = 10.0 * max(0, cuts - passes) / dur
+    gate("camera", "all picture boundaries per 10 s", round(c10_all, 2), c10_all <= 3.7, c10_all <= 4.2, "<= 3.7 (reference: 2.2-3.7 counting pass-through transitions)", "fewer place changes, or merge takes")
     gate("camera", "cuts per 10 s", round(c10, 2), c10 <= 2.3, c10 <= 2.8, "<= 2.3, aim 1.5 (4 reference shorts, hand-checked: hard cuts 1.2-2.3 per 10 s, all boundaries 2.2-3.7)", "merge takes: travel between framings inside one take, cut only on a place or time jump")
     rr = [abs(cam[i]["roll"] - cam[i - 1]["roll"]) for i in live if i > 0 and not cam[i]["cut"] and not cam[i]["kick"]]
     rest_roll = max([abs(cam[i]["roll"]) for i in live if cam[i]["state"] == "rest" and settled[i] and not cam[i]["kick"]] or [0])

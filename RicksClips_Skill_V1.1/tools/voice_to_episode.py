@@ -159,6 +159,8 @@ def main():
     if a.classic:
         cmd += ["--classic"]
     run(cmd, ROOT)
+    # ---- the cast works with real things on the word: tools in the fist, the working rhythm, the effect (tools/interact.py, 2026-12)
+    run([sys.executable, os.path.join(HERE, "interact.py"), ep], ROOT)
 
     # ---- environment-first production documents and QC BEFORE any render (tools/production, 2026-12)
     if not a.classic:

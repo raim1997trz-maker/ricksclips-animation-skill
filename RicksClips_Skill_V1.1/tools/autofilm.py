@@ -31,6 +31,9 @@ HEAD_ASPECT = 0.95
 
 # --------------------------------------------------------------------------- lexicons
 PLACE_WORDS = [
+    (("solicitor's office", "law office",), "solicitor", "warm"),
+    (("natural history museum", "museum building",), "nhm", "warm"),
+    (("sussex", "countryside", "piltdown common",), "sussex", "warm"),
     (("fluorine test", "chemistry lab",), "lab1953", "warm"),
     (("museum gallery", "gallery", "exhibit", "display",), "gallery", "warm"),
     (("geological society", "burlington house",), "geosoc", "warm"),
@@ -95,6 +98,7 @@ CAST_WORDS = [
 # When a script writes `00:04 [রাফি]: ...`, the label is a stronger casting clue than the words.
 SPEAKER_RULES = [
     (("woodward",), "form:standard", 1.76),
+    (("dawson",), "form:dad", 1.72),
     (("oakley",), "form:elder", 1.72),
     (("weiner",), "form:noodle", 1.86),
     (("prankster", "cole"), "form:standard", 1.80),        # 1910 Dreadnought hoax: tall Cole in a frock coat and top hat
@@ -540,11 +544,11 @@ def build_cast(rows, size=3):
 
 
 # --------------------------------------------------------------------------- sets (data)
-SIZES = {"lab1953": [9, 7], "gallery": [12, 12], "geosoc": [12, 9], "workroom": [10, 8], "gravelpit": [22, 22], "deck": [22, 30], "harbour": [24, 30], "telegraph": [11, 9], "carriage": [3.2, 9], "anchorage": [24, 30], "engine": [7, 14], "cabin": [9, 7], "costumier": [10, 7], "wireless": [9, 7], "press": [12, 7], "battlefield": [28, 26], "camp": [26, 24], "snowfield": [28, 26], "tent": [9, 7], "sky": [40, 40], "gunner": [4, 12], "airfield": [28, 26], "warroom": [11, 8], "palace": [14, 11], "prison": [7, 6], "village": [24, 22], "street": [22, 22], "field": [24, 22], "station": [16, 20], "market": [14, 10], "hospital": [22, 24], "graveyard": [26, 24],
+SIZES = {"solicitor": [9, 7], "nhm": [30, 24], "sussex": [30, 30], "lab1953": [9, 7], "gallery": [12, 12], "geosoc": [12, 9], "workroom": [10, 8], "gravelpit": [22, 22], "deck": [22, 30], "harbour": [24, 30], "telegraph": [11, 9], "carriage": [3.2, 9], "anchorage": [24, 30], "engine": [7, 14], "cabin": [9, 7], "costumier": [10, 7], "wireless": [9, 7], "press": [12, 7], "battlefield": [28, 26], "camp": [26, 24], "snowfield": [28, 26], "tent": [9, 7], "sky": [40, 40], "gunner": [4, 12], "airfield": [28, 26], "warroom": [11, 8], "palace": [14, 11], "prison": [7, 6], "village": [24, 22], "street": [22, 22], "field": [24, 22], "station": [16, 20], "market": [14, 10], "hospital": [22, 24], "graveyard": [26, 24],
          "ward": [13, 9], "hall": [12, 10]}
-OUTDOOR = ("street", "field", "station", "market", "hospital", "graveyard", "village", "airfield", "battlefield", "camp", "snowfield", "deck", "harbour", "anchorage", "gravelpit")
+OUTDOOR = ("street", "field", "station", "market", "hospital", "graveyard", "village", "airfield", "battlefield", "camp", "snowfield", "deck", "harbour", "anchorage", "gravelpit", "sussex", "nhm")
 SET_KINDS = ("room", "shop", "office", "kitchen", "class", "lab", "street", "market", "field", "station",
-             "ward", "morgue", "hall", "hospital", "graveyard", "palace", "prison", "village", "airfield", "warroom", "sky", "gunner", "battlefield", "camp", "snowfield", "tent", "deck", "harbour", "cabin", "costumier", "wireless", "press", "telegraph", "carriage", "anchorage", "engine", "workroom", "gravelpit", "geosoc", "gallery", "lab1953")
+             "ward", "morgue", "hall", "hospital", "graveyard", "palace", "prison", "village", "airfield", "warroom", "sky", "gunner", "battlefield", "camp", "snowfield", "tent", "deck", "harbour", "cabin", "costumier", "wireless", "press", "telegraph", "carriage", "anchorage", "engine", "workroom", "gravelpit", "geosoc", "gallery", "lab1953", "sussex", "nhm", "solicitor")
 
 
 def clear_stage(furniture, kind):
@@ -632,7 +636,7 @@ def layout_for(kind, palette, seed, variant=0):
         door = "none"
     elif kind == "graveyard":
         F = []
-    elif kind in ("deck", "harbour", "costumier", "wireless", "press", "telegraph", "carriage", "anchorage", "engine", "workroom", "gravelpit", "geosoc", "gallery", "lab1953"):   # 1910 naval/Edwardian sets: built by the set itself
+    elif kind in ("deck", "harbour", "costumier", "wireless", "press", "telegraph", "carriage", "anchorage", "engine", "workroom", "gravelpit", "geosoc", "gallery", "lab1953", "sussex", "nhm", "solicitor"):   # 1910 naval/Edwardian sets: built by the set itself
         F = []
         door = "none"
     elif kind == "cabin":      # the admiral's desk with a chair behind it; the panelling and portholes are built by the set
@@ -644,7 +648,7 @@ def layout_for(kind, palette, seed, variant=0):
             f["at"] = [f["at"][0] * 0.8, f["at"][1] + 0.1 * (i % 2)]
     if kind in ("room", "office", "kitchen", "class", "shop", "lab", "hall"):
         F.append(dict(kind="rug", at=[0.0, -0.30]))          # something under the camera's feet in a wide shot
-    if kind not in ("ward", "hall", "palace", "warroom", "airfield", "sky", "gunner", "battlefield", "camp", "snowfield", "tent", "deck", "harbour", "costumier", "wireless", "press", "telegraph", "carriage", "anchorage", "engine", "workroom", "gravelpit", "geosoc", "gallery", "lab1953"):
+    if kind not in ("ward", "hall", "palace", "warroom", "airfield", "sky", "gunner", "battlefield", "camp", "snowfield", "tent", "deck", "harbour", "costumier", "wireless", "press", "telegraph", "carriage", "anchorage", "engine", "workroom", "gravelpit", "geosoc", "gallery", "lab1953", "sussex", "nhm", "solicitor"):
         F = clear_stage(F, kind)
     layout = {"kind": kind, "palette": palette, "size": [W, D], "door": door,
               "furniture": F, "seed": seed, "goods": "fruit" if kind == "market" else "jars"}
@@ -652,6 +656,9 @@ def layout_for(kind, palette, seed, variant=0):
 
 
 FEATURES = {
+    "solicitor": ("desk", "desk"),
+    "nhm": ("entrance", "entrance"),
+    "sussex": ("manor", "manor"),
     "lab1953": ("specimen", "jaw specimen"),
     "gallery": ("display_case", "display case"),
     "geosoc": ("lectern", "lectern"),
@@ -736,6 +743,12 @@ def feature_point(kind, layout):
         return [0.8, 2.6, 1.3, "display_case"]
     if kind == "lab1953":
         return [0.1, 2.68, 1.0, "specimen"]     # the stained jaw under the lens on the bench
+    if kind == "sussex":
+        return [4, 14, 2.5, "manor"]
+    if kind == "nhm":
+        return [0, 11, 3, "entrance"]
+    if kind == "solicitor":
+        return [0.6, 2.6, 1.0, "desk"]
     if kind == "telegraph":
         return [0.8, 2.2, 1.1, "morse_key"]
     if kind == "carriage":
@@ -806,11 +819,11 @@ def build_story_places(rows, cast=None):
     kinds = list(dict.fromkeys(k for k in seq if k))
     if len(kinds) < 2:
         return None
-    return build_beat_places(rows, seq, cast)
+    return build_beat_places(rows, seq, cast, cap=24 if os.environ.get("FILM_LOOK") == "vivid" else 16)
 
 
 PALETTE_CYCLE = ["warm", "cool", "earth", "royal", "night"]
-LIGHT_CYCLE = {"lab1953": ["lab", "interior", "lab"], "gallery": ["interior", "golden", "interior"], "geosoc": ["evening", "interior", "evening"], "workroom": ["interior", "lab", "interior"], "gravelpit": ["day", "golden", "day"], "telegraph": ["interior", "interior", "evening"], "carriage": ["day", "golden", "day"], "anchorage": ["golden", "day", "golden"], "engine": ["interior", "interior", "night"], "deck": ["day", "day", "golden"], "harbour": ["day", "golden", "day"], "cabin": ["interior", "interior", "evening"], "costumier": ["interior", "evening", "interior"], "wireless": ["interior", "interior", "night"], "press": ["night", "interior", "night"], "lab": ["lab", "night", "lab"], "room": ["interior", "evening", "night"], "office": ["evening", "interior", "golden"],
+LIGHT_CYCLE = {"solicitor": ["interior", "golden", "interior"], "nhm": ["day", "golden", "day"], "sussex": ["day", "golden", "day"], "lab1953": ["lab", "interior", "lab"], "gallery": ["interior", "golden", "interior"], "geosoc": ["evening", "interior", "evening"], "workroom": ["interior", "lab", "interior"], "gravelpit": ["day", "golden", "day"], "telegraph": ["interior", "interior", "evening"], "carriage": ["day", "golden", "day"], "anchorage": ["golden", "day", "golden"], "engine": ["interior", "interior", "night"], "deck": ["day", "day", "golden"], "harbour": ["day", "golden", "day"], "cabin": ["interior", "interior", "evening"], "costumier": ["interior", "evening", "interior"], "wireless": ["interior", "interior", "night"], "press": ["night", "interior", "night"], "lab": ["lab", "night", "lab"], "room": ["interior", "evening", "night"], "office": ["evening", "interior", "golden"],
                "class": ["interior", "golden", "evening"], "kitchen": ["interior", "evening", "morning"], "shop": ["interior", "golden", "evening"],
                "street": ["morning", "golden", "night", "day"], "field": ["day", "golden", "night", "morning"],
                "station": ["golden", "day", "night"], "market": ["day", "golden", "morning"],
@@ -834,6 +847,7 @@ def build_beat_places(rows, seq, cast=None, per=2, cap=16):
                 same = [p for p in places if p["kind"] == k]
                 cur = same[-1] if same else places[-1]
             else:
+                first_visit = k not in n_kind
                 i = n_kind.get(k, 0); n_kind[k] = i + 1
                 pal = (r.get("palette") if i == 0 and r.get("palette") else PALETTE_CYCLE[(len(places) + i) % len(PALETTE_CYCLE)])
                 light = LIGHT_CYCLE.get(k, ["interior", "evening", "night"])[i % len(LIGHT_CYCLE.get(k, [1, 2, 3]))]
@@ -842,7 +856,7 @@ def build_beat_places(rows, seq, cast=None, per=2, cap=16):
                 if light == "night":
                     lay["night"] = True
                 cur = dict(name="p%d" % (len(places) + 1), kind=k, light=light, palette=pal, layout=lay,
-                           feature=feature_point(k, lay), variant=i % 2, new_kind=(k != last_kind), _n=0)
+                           feature=feature_point(k, lay), variant=i % 2, new_kind=(first_visit if VIVID else k != last_kind), _n=0)
                 places.append(cur)
         cur["_n"] += 1
         r["_place"] = cur
@@ -872,8 +886,8 @@ def build_beat_places(rows, seq, cast=None, per=2, cap=16):
 
 
 HOSPITAL_WORDS = ("ward", "hospital", "mothers", "patient", "nurse", "clinic", "হাসপাতাল")
-SET_BUILT = ("cabin", "costumier", "wireless", "press", "telegraph", "carriage", "engine", "workroom", "geosoc", "gallery", "lab1953")
-INDOOR = ("tent", "room", "shop", "office", "kitchen", "class", "lab", "ward", "morgue", "hall", "palace", "prison", "warroom", "gunner", "cabin", "costumier", "wireless", "press", "telegraph", "carriage", "engine", "workroom", "geosoc", "gallery", "lab1953")
+SET_BUILT = ("cabin", "costumier", "wireless", "press", "telegraph", "carriage", "engine", "workroom", "geosoc", "gallery", "lab1953", "solicitor")
+INDOOR = ("tent", "room", "shop", "office", "kitchen", "class", "lab", "ward", "morgue", "hall", "palace", "prison", "warroom", "gunner", "cabin", "costumier", "wireless", "press", "telegraph", "carriage", "engine", "workroom", "geosoc", "gallery", "lab1953", "solicitor")
 DRESS = {   # what makes a room read at first sight (Rick's sets are dense): extra makers per kind, beyond layout_for's furniture
     "lab": [("tiles", [0, 1.6], {"a": "#d9e2e6", "b": "#3a4a5a"}), ("pipes", [0, 3.2], {}), ("wall_shelf", [2.6, 3.17], {"z": 1.55}),
             ("pendant_lamp", [0.6, 1.6], {"color": "#d6ecff", "shade": "#2f3a46"}), ("pendant_lamp", [-2.4, 2.4], {"color": "#d6ecff"}), ("poster", [-0.9, 3.29], {"color": "#3e7fd2"})],
@@ -988,13 +1002,17 @@ def write_sets(ep, places):
 
 
 # --------------------------------------------------------------------------- camera (levelled to the subject)
+PLACE_DIST = {"entrance": 24.0}
+
+
 def cam_for(framing, subject, height, feature=None, deep=False, side=None, ang=0):
     """24 mm, portrait. Distances/aims solved against film_plan's own projection so the measured gates agree:
     W = whole body in the world, M = medium, C = close, P = place, O = object insert."""
     sx, sy = subject[0], subject[1]
     if framing == "P" and feature:
-        fx, fy, fz, _ = feature
-        pos = [round(fx * 0.30 + 0.25, 3), round(fy - 5.2, 3), 1.45]
+        fx, fy, fz, fname = feature
+        d = PLACE_DIST.get(fname, 5.2)                      # 2026-12: a building facade or a manor across the fields needs the lens far back
+        pos = [round(fx * 0.30 + 0.25, 3), round(fy - d, 3), round(1.45 + max(0.0, d - 5.2) * 0.12, 3)]
         aim = [round(fx, 3), round(fy, 3), round(fz, 3)]
         return pos, aim
     if framing == "O" and feature:
@@ -1016,7 +1034,7 @@ def cam_for(framing, subject, height, feature=None, deep=False, side=None, ang=0
     # CLOSE (2026-12, measured on rendered stills against Rick's frames): the plan's projection reads the
     # puppets about 1.6x bigger than they render, so the old distances gave a head of 0.14 frame width on the
     # picture (Rick: 0.25). K brings every framing closer; CAM_K in the environment overrides it for tests.
-    K = float(os.environ.get("CAM_K", "0.74"))
+    K = float(os.environ.get("CAM_K", "0.74"))   # vivid: a touch wider; the world shows in the establishing moves, heads stay ~0.22 of frame width
     if framing == "C":
         d, cz, az = 0.885 * H * K, 0.92 * H, 0.75 * H
     elif framing == "M":
@@ -1032,8 +1050,9 @@ def cam_for(framing, subject, height, feature=None, deep=False, side=None, ang=0
     return pos, aim
 
 
+VIVID = os.environ.get("FILM_LOOK", "") == "vivid"
 NO_CAST_KINDS = ("sky",)   # 2026-12: places where nobody stands on stage
-STAGE_Y = {"lab1953": 1.20, "gallery": 1.20, "geosoc": 1.20, "workroom": 1.20, "gravelpit": 1.10, "deck": 1.20, "harbour": 1.20, "anchorage": 0.9, "telegraph": 1.20, "carriage": 0.9, "engine": 1.20, "battlefield": 1.10, "camp": 1.10, "snowfield": 1.10, "sky": 2.4, "gunner": 0.9, "airfield": 1.10, "village": 1.10, "street": 1.30, "field": 1.10, "market": 1.15, "station": 1.10, "hospital": 1.30, "graveyard": 1.10}
+STAGE_Y = {"solicitor": 1.20, "nhm": 1.20, "sussex": 1.10, "lab1953": 1.20, "gallery": 1.20, "geosoc": 1.20, "workroom": 1.20, "gravelpit": 1.10, "deck": 1.20, "harbour": 1.20, "anchorage": 0.9, "telegraph": 1.20, "carriage": 0.9, "engine": 1.20, "battlefield": 1.10, "camp": 1.10, "snowfield": 1.10, "sky": 2.4, "gunner": 0.9, "airfield": 1.10, "village": 1.10, "street": 1.30, "field": 1.10, "market": 1.15, "station": 1.10, "hospital": 1.30, "graveyard": 1.10}
 SLOTS = {"hero": [0.00, 0.65], "partner": [-1.55, 1.30], "other": [1.55, 1.30], "fourth": [-1.9, 1.0], "fifth": [1.9, 1.0]}
 
 
@@ -1489,7 +1508,9 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
         "takes": takes_out, "acts": acts, "sentences": sentences,
         "fx": fx, "moods": moods, "sound": sound, "kicks": kicks,
         "kit3d": True,          # real materials, sky and trees (templates/threejs_film/PBR_FEATURES.md); false = the old toon look
-        "post": {"sat": 0.72, "lift": 1.3},   # grade into Rick's measured range (luminance 101-119, saturation 0.27-0.50; analyze_video.py)
+        # FILM_LOOK=vivid (2026-12, competitor study: clean, bright, saturated frames with distinct hues, no haze or motes, little blur)
+        "post": ({"sat": 1.22, "lift": 1.32, "dust": 0, "dof": 0.35, "vignette": 0.45} if VIVID else
+                 {"sat": 0.72, "lift": 1.3}),   # default: grade into Rick's measured range (luminance 101-119, saturation 0.27-0.50; analyze_video.py)
     }
     # a whip pan (drawn smear + whoosh) on every jump to a new place, centred on the cut
     # PASS-THROUGH TRANSITIONS (CB 2026-12, the 4 reference shorts: the camera flies into a window, a screen or the story object,
@@ -1708,7 +1729,7 @@ def repair(ep, film, meta, rounds=4):
         if "at rest (< 2 px/f), % of frames" in by:
             each(lambda t, s: s.__setitem__("hold", round(max(0.9, s.get("hold", 0.7)), 2)))
         p90 = (by.get("speed p90 px/f") or {}).get("value")
-        if p90 is not None and p90 < 10:
+        if p90 is not None and p90 < 10 and not VIVID:   # vivid: the moves are already short and fast; lengthening them only slows them
             # few moving frames: spread each existing move over more frames (~0.5 s) so 10 % of the film reads as motion
             for t in film["takes"]:
                 S = t["stations"]

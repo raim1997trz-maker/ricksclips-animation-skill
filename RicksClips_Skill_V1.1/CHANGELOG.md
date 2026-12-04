@@ -2,7 +2,31 @@
 
 ## Unreleased (2026-12)
 
-### New: a unique location for every video topic (Piltdown Man, 1912)
+### New: competitor-style "vivid" look and characters working with objects (Piltdown Man, vivid cut)
+- `FILM_LOOK=vivid`, from a study of four competitor shorts: about one new place every 2-3 s, saturated clean colour, the camera always moving.
+  - `autofilm.py`: up to 24 places per film; an establishing frame only on the first visit to a place; post `sat 1.22, lift 1.32`, no dust; `PLACE_DIST` for facades seen from far back.
+  - `production/cinematographer.py`: a take left with one parked station opens with an orbit-and-dolly move, pushing in (or one in three pulling out). Indoors the camera stays within the walls.
+  - `production/environment_director.py`: no dust or light shafts; fog pushed back; brighter fill.
+  - `film_plan.py`: the cuts gate counts only hard cuts; new gate "all picture boundaries per 10 s".
+  - In vivid mode, the autofilm repair no longer lengthens short fast moves.
+- New `tools/interact.py`, run by `voice_to_episode.py` after autofilm. On the word, a character uses a real 3D tool in hand:
+  - spade on "dug";
+  - rasp on "filed";
+  - lens on "closer look";
+  - test tube on "fluorine/tested";
+  - skull on "rebuilt";
+  - bone on "bone tool".
+  - Each beat gets alternating work poses, a hit effect and a medium shot on the worker (opening the take with a push-in when the work starts on the cut).
+  - Effects are thinned to the competitor's 1-2 per 10 s.
+  - The plan is re-baked afterwards; the tool is idempotent.
+- New `sets/tools3d.js`: procedural spade, rasp, magnifier, test tube, skull and bone with grip and tip points.
+- New sets in `sets/era1910.js`:
+  - `sussex`: lanes, hedgerows, Barkham Manor, oast house, sheep (the stage is kept clear of hedges);
+  - `nhm`: Natural History Museum facade;
+  - `solicitor`: Dawson's office in Uckfield.
+- Example: `examples/piltdown/story_vivid.txt`, 21 lines with 21 places.
+
+### Unique location for every video topic (Piltdown Man, 1912)
 - Rule: every film gets places built for its own story, not the generic hall, lab, street or press sets.
 - `tools/new_kind.py`: registers a new place kind in every pipeline module (autofilm, crowd, environment director, cinematographer, scene QC, place kit, era1910), idempotently. Then write `L.<kind>` in the set module.
 - Five Piltdown sets in `sets/era1910.js`, with a shared `skull()` asset (the 1913 plaster reconstruction with stained fragments and the dark ape jaw):

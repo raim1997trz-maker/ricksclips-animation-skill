@@ -11,7 +11,7 @@
 // One HMS Dreadnought model (dreadnought()) is used in harbour and anchorage at true size (160 m), so the ship never changes shape.
 // Plan coordinates: metres, x right, y away from the default camera, z up. B2T converts to three.js.
 
-export const KINDS1910 = ['street', 'costumier', 'telegraph', 'station', 'carriage', 'harbour', 'anchorage', 'deck', 'engine', 'workroom', 'gravelpit', 'geosoc', 'gallery', 'lab1953'];
+export const KINDS1910 = ['street', 'costumier', 'telegraph', 'station', 'carriage', 'harbour', 'anchorage', 'deck', 'engine', 'workroom', 'gravelpit', 'geosoc', 'gallery', 'lab1953', 'sussex', 'nhm', 'solicitor'];
 export const use1910 = (kind, layout = {}) => KINDS1910.includes(kind) && (layout.era == null || (layout.era >= 1890 && layout.era <= 1925))
   && !(kind === 'street' && layout.era == null) && !(kind === 'station' && layout.era == null);
 
@@ -878,7 +878,7 @@ export function build1910(THREE, scene, K) {
   // L10 MUSEUM WORKROOM (British Museum, Natural History, 1912-13): north light, a long bench with the reconstruction, glazed cases of skulls
   L.workroom = () => {
     const x0 = -W / 2, x1 = W / 2, y0 = -5, y1 = D - 1.4, H = 4.6;
-    room(x0, x1, y0, y1, H, { floor: mat.wood('#5a4028', 1.2), wall: mat.plaster('#9aa28e'), back: mat.plaster('#8e9682'), ceil: mat.plaster('#c8c0aa') });
+    room(x0, x1, y0, y1, H, { floor: mat.wood('#5a4028', 1.2), wall: mat.plaster('#9aa28e'), back: mat.plaster('#8e9682'), ceil: mat.spaint('#e8e0cc', .9) });
     pbox('wains', W, .1, 1.2, [0, y1 - .06, 0]); pbox('wains', .1, y1 - y0, 1.2, [x0 + .06, (y0 + y1) / 2, 0]); flush('wains', mat.wood('#4a3020', 1.2), 'wainscot_oak', 'wood');
     // tall north windows on the right wall: cool daylight across the bench
     for (let k = 0; k < 2; k++) { const wy = .8 + k * 3.2; M(new THREE.PlaneGeometry(1.6, 3.0), mat.glow('#d4e0ea'), 'north_window_lamp', 'lamp', [x1 - .03, wy, 2.6], { ry: -Math.PI / 2, cast: false });
@@ -952,7 +952,7 @@ export function build1910(THREE, scene, K) {
   // L12 GEOLOGICAL SOCIETY MEETING ROOM (Burlington House, 18 Dec 1912): tiered benches, a lectern, the lantern screen with the skull slide, gas chandeliers
   L.geosoc = () => {
     const x0 = -W / 2, x1 = W / 2, y0 = -6, y1 = D - 1, H = 6.2;
-    room(x0, x1, y0, y1, H, { floor: mat.wood('#4a3220', 1.4), wall: mat.plaster('#7a3a30'), back: mat.plaster('#6e342c'), ceil: mat.plaster('#d8ccb0') });
+    room(x0, x1, y0, y1, H, { floor: mat.wood('#4a3220', 1.4), wall: mat.plaster('#7a3a30'), back: mat.plaster('#6e342c'), ceil: mat.spaint('#efe4c8', .9) });
     // dado and pilasters with gilt capitals
     pbox('dado', W, .1, 1.1, [0, y1 - .06, 0]); for (const s of [-1, 1]) pbox('dado', .1, y1 - y0, 1.1, [s * (W / 2 - .06), (y0 + y1) / 2, 0]); flush('dado', mat.wood('#3a2416', 1.2), 'oak_dado', 'wood');
     for (const px of [-5.2, -2.6, 2.6, 5.2]) { BOX('pilaster', 'stone', mat.plaster('#cfc2a4'), .4, .2, H - .6, [px, y1 - .12, 0]); BOX('pilaster_capital_gilt', 'metal', mat.gold(), .55, .26, .25, [px, y1 - .14, H - .6]); }
@@ -999,7 +999,7 @@ export function build1910(THREE, scene, K) {
     const terra = mat.tex('terracotta', 256, 256, (g, w, h) => { g.fillStyle = '#c8a888'; g.fillRect(0, 0, w, h); for (let r = 0; r < 8; r++) { g.fillStyle = r % 2 ? '#a8b4c0' : '#c4a282'; g.fillRect(0, r * 32, w, r % 2 ? 10 : 32); g.fillStyle = 'rgba(60,40,30,.25)'; g.fillRect(0, r * 32, w, 2); }
       for (let k = 0; k < 900; k++) { g.fillStyle = `rgba(${hash(k) > .5 ? '255,240,220' : '80,60,40'},.12)`; g.fillRect(hash(k + 1) * w, hash(k + 2) * h, 2, 2); } }, { repeat: [2, 2], rough: .8 });
     const floor = mat.tex('mosaic', 256, 256, (g, w, h) => { for (let i = 0; i < 16; i++) for (let j = 0; j < 16; j++) { g.fillStyle = (i + j) % 2 ? '#8a6a4a' : '#d8ccb0'; if ((i % 8 === 0) || (j % 8 === 0)) g.fillStyle = '#4a2e22'; g.fillRect(i * 16, j * 16, 16, 16); } }, { repeat: [6, 6], rough: .4 });
-    room(x0, x1, y0, y1, H, { floor, wall: terra, back: terra, ceil: mat.plaster('#d8d4c8') });
+    room(x0, x1, y0, y1, H, { floor, wall: terra, back: terra, ceil: mat.spaint('#ece8dc', .9) });
     // Romanesque arcade on the back wall: piers with banded shafts, round arches, blue-grey bands; high windows above
     for (let k = -2; k <= 2; k++) { const ax = k * 2.4; BOX('pier_terracotta', 'stone', terra, .5, .5, 4.2, [ax - 1.2, y1 - .3, 0]); CYL('shaft_blue_grey', 'stone', mat.stone('#8a96a2', .5), .1, 4.0, [ax - 1.2, y1 - .6, 0]);
       M(new THREE.TorusGeometry(.95, .18, 8, 24, Math.PI), terra, 'round_arch', 'stone', [ax, y1 - .3, 4.2], { rx: Math.PI / 2 });
@@ -1032,7 +1032,7 @@ export function build1910(THREE, scene, K) {
   L.lab1953 = () => {
     const x0 = -W / 2, x1 = W / 2, y0 = -5, y1 = D - 1.2, H = 3.6;
     const tiles = mat.tex('labtile', 256, 256, (g, w, h) => { g.fillStyle = '#d8dcd0'; g.fillRect(0, 0, w, h); g.strokeStyle = '#a8ac a0'.replace(' ', ''); g.lineWidth = 2; for (let i = 0; i <= 8; i++) { g.beginPath(); g.moveTo(i * 32, 0); g.lineTo(i * 32, h); g.stroke(); g.beginPath(); g.moveTo(0, i * 32); g.lineTo(w, i * 32); g.stroke(); } }, { repeat: [3, 1.5], rough: .3 });
-    room(x0, x1, y0, y1, H, { floor: mat.tex('lino', 128, 128, (g, w, h) => { g.fillStyle = '#4a4a3e'; g.fillRect(0, 0, w, h); g.fillStyle = '#5a5a4a'; g.fillRect(0, 0, w / 2, h / 2); g.fillRect(w / 2, h / 2, w / 2, h / 2); }, { repeat: [10, 10], rough: .5 }), wall: mat.plaster('#b8c4b4'), back: tiles, ceil: mat.spaint('#e6e6de', .9) });   // smooth painted ceiling (post-war), not cracked plaster
+    room(x0, x1, y0, y1, H, { floor: mat.tex('lino', 128, 128, (g, w, h) => { g.fillStyle = '#4a4a3e'; g.fillRect(0, 0, w, h); g.fillStyle = '#5a5a4a'; g.fillRect(0, 0, w / 2, h / 2); g.fillRect(w / 2, h / 2, w / 2, h / 2); }, { repeat: [10, 10], rough: .5 }), wall: mat.spaint('#a8c8b8', .8), back: tiles, ceil: mat.spaint('#e6e6de', .9) });   // smooth painted ceiling (post-war), not cracked plaster
     // fume cupboard (feature) at the back: wooden carcass, glass sash, flasks inside, extract duct
     const fx = .8, fy = y1 - .55; BOX('fume_cupboard_body', 'wood', mat.wood('#5a4a32', 1), 1.8, .9, 2.4, [fx, fy, 0]); BOX('fume_cupboard_worktop', 'stone', mat.stone('#1e2020', .3), 1.7, .8, .05, [fx, fy - .02, .9]);
     M(new THREE.PlaneGeometry(1.6, 1.0), mat.glass('#d0e0e0', .2), 'fume_sash_glass', 'glass', [fx, fy - .46, 1.5], { cast: false }); BOX('sash_rail', 'wood', mat.wood('#3a2a1a'), 1.7, .05, .06, [fx, fy - .47, 1.0]);
@@ -1074,6 +1074,106 @@ export function build1910(THREE, scene, K) {
     for (const st of [[-.8, y1 - 1.2], [3.4, y1 - 1.6]]) { CYL('lab_stool_seat', 'wood', mat.wood('#6a5232'), .18, .05, [st[0], st[1], .7]); for (let k = 0; k < 3; k++) { const a = k * 2.1; strut('stool_leg', [st[0] + Math.cos(a) * .2, st[1] + Math.sin(a) * .2, 0], [st[0] + Math.cos(a) * .1, st[1] + Math.sin(a) * .1, .7], .015); } }
     flush('stool_leg', mat.steel('#8a8e8a', .4), 'stool_leg_steel', 'metal');
     anchor('fume_cupboard', [fx, fy - .4, 1.4]); anchor('specimen', [.1, by - .32, T + .1]); anchor('bench', [-.4, by, 1.0]); anchor('window', [x1 - .1, 1.0, 1.9]);
+  };
+
+
+  // L15 SUSSEX COUNTRYSIDE (Piltdown, 1912): a sunlit lane through patchwork fields, hedgerows, oaks, Barkham Manor's brick house, sheep
+  L.sussex = () => {
+    const fieldCols = ['#6aa83a', '#8cbc44', '#c8b850', '#5c9a34', '#a8c850', '#d8c060', '#78b040'];
+    const patch = mat.tex('patchwork', 1024, 1024, (g, w, h) => { const n = 8; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const c = fieldCols[Math.floor(hash(i * 13 + j * 7) * fieldCols.length)];
+      g.fillStyle = c; g.fillRect(i * w / n, j * h / n, w / n, h / n); g.strokeStyle = 'rgba(0,0,0,.08)'; g.lineWidth = 2; const vert = hash(i + j * 3) > .5;
+      for (let k = 0; k < 14; k++) { g.beginPath(); if (vert) { g.moveTo(i * w / n + k * w / n / 14, j * h / n); g.lineTo(i * w / n + k * w / n / 14, (j + 1) * h / n); } else { g.moveTo(i * w / n, j * h / n + k * h / n / 14); g.lineTo((i + 1) * w / n, j * h / n + k * h / n / 14); } g.stroke(); }
+      g.strokeStyle = '#2e5a1e'; g.lineWidth = 7; g.strokeRect(i * w / n, j * h / n, w / n, h / n); } }, { repeat: [1, 1], rough: .95 });
+    BOX('patchwork_fields', 'ground', patch, 400, 400, .1, [0, 150, -.12], { cast: false });
+    const grass = RL('grass', '#6aa83a', { normal: .6 }); BOX('verge_grass', 'ground', grass, 60, 70, .1, [0, 6, -.08], { cast: false });
+    // the lane: pale chalky gravel winding away, with wheel ruts
+    const lane = mat.tex('lane', 256, 512, (g, w, h) => { g.fillStyle = '#d8c8a0'; g.fillRect(0, 0, w, h); for (let k = 0; k < 2500; k++) { g.fillStyle = `rgba(${hash(k) > .5 ? '250,240,215' : '120,100,70'},${.2 + hash(k + 1) * .3})`; g.fillRect(hash(k + 2) * w, hash(k + 3) * h, 2, 2); }
+      g.fillStyle = 'rgba(110,90,60,.35)'; g.fillRect(w * .28, 0, 14, h); g.fillRect(w * .66, 0, 14, h); g.fillStyle = 'rgba(90,150,50,.6)'; g.fillRect(w * .46, 0, 12, h); }, { repeat: [1, 4], rough: .9 });
+    const lanePts = []; for (let k = 0; k <= 12; k++) lanePts.push([Math.sin(k * .45) * 3.5 * (k / 12), -8 + k * 9, 0]);
+    for (let k = 0; k < 12; k++) { const a = lanePts[k], b = lanePts[k + 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]); BOX('lane_gravel', 'ground', lane, 3.2, len + .4, .04, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, -.04], { rz: -Math.atan2(b[0] - a[0], b[1] - a[1]), cast: false }); }
+    // hedgerows along both sides of the lane, field gates, a fingerpost sign
+    for (let k = 0; k < 26; k++) for (const s of [-1, 1]) { const y = -6 + k * 3.6, x = Math.sin(y / 9 * .45) * 3.5 * Math.min(1, (y + 8) / 108) + s * (3.2 + hash(k * 3 + s) * .4);
+      if ((s === -1 && k === 4) || k < 3) continue;   // the stage (y < 5) stays open: a hedge there fills a medium shot M(new THREE.IcosahedronGeometry(1.0 + hash(k + s * 9) * .35, 1), mat.cloth(['#3e7a2a', '#4a8a30', '#36702a'][k % 3]), 'hedgerow', 'foliage', [x, y, .7], { scale: [1.3, 1.6, 1.0], cast: k < 8 });
+      if (k % 5 === 2) M(new THREE.IcosahedronGeometry(.25, 0), mat.cloth('#f2f0e6'), 'hawthorn_blossom', 'foliage', [x - s * .5, y, 1.5], { cast: false }); }
+    for (let k = 0; k < 5; k++) BOX('gate_rail', 'wood', mat.wood('#d8d0c0', 1), .08, 2.6, .1, [-3.4, 9.0, .3 + k * .25]); for (const gy of [7.7, 10.3]) BOX('gate_post', 'wood', mat.wood('#6a5a44', 1), .2, .2, 1.5, [-3.4, gy, 0]);
+    CYL('fingerpost', 'wood', mat.paint('#f2efe4'), .06, 2.4, [2.6, 3.2, 0]);
+    for (const [txt, rz, dz] of [['PILTDOWN 1', .3, 2.1], ['UCKFIELD 2½', -2.6, 1.8]]) sign(txt, .9, .2, [2.6, 3.17, dz], { bg: '#f2efe4', fg: '#1a1a1a', size: .55, name: 'fingerpost_arm' }).rotation.y = rz;
+    // Barkham Manor: red brick, tile roof, tall chimneys, white sash windows; the farm's oast house with its white cowl (a Sussex landmark)
+    const brick = RL('brick', '#a8483a', { normal: .7 });
+    const mx = 9, my = 22; BOX('manor_walls', 'brick', brick, 12, 6, 6, [mx, my, 0]);
+    M(new THREE.CylinderGeometry(.01, 4.6, 3.6, 4, 1), mat.spaint('#8a3a2a', .8), 'manor_roof_tiles', 'set', [mx, my, 7.8], { ry: Math.PI / 4, scale: [1.85, 1, 1.0] });
+    for (const cx of [-4.2, 0, 4.2]) BOX('manor_chimney', 'brick', brick, .8, .8, 3.0, [mx + cx, my, 7.2]);
+    for (let r = 0; r < 2; r++) for (let c = 0; c < 5; c++) { const wx = mx - 4.4 + c * 2.2, wz = 1.2 + r * 2.6; BOX('sash_frame', 'set', mat.paint('#f2efe4'), 1.1, .1, 1.6, [wx, my - 3.04, wz]); M(new THREE.PlaneGeometry(.9, 1.4), mat.glass('#5a7a9a', .85), 'sash_glass', 'glass', [wx, my - 3.1, wz + .8], { ry: Math.PI, cast: false }); }
+    BOX('manor_door', 'wood', mat.paint('#2a4a2e'), 1.2, .12, 2.2, [mx, my - 3.05, 0]);
+    const ox = -10, oy = 26; CYL('oast_kiln_brick', 'brick', brick, 3, 6, [ox, oy, 0]); M(new THREE.ConeGeometry(3.2, 4.2, 24), mat.spaint('#7a3428', .8), 'oast_roof', 'set', [ox, oy, 8.1]); M(new THREE.ConeGeometry(.6, 1.6, 12), mat.spaint('#f4f2ea', .5), 'oast_white_cowl', 'set', [ox, oy, 10.6], { rz: .3 });
+    BOX('oast_barn', 'wood', mat.wood('#3a2a1e', 1.2), 9, 5, 5, [ox + 6, oy + 1, 0]); BOX('barn_roof', 'set', mat.spaint('#7a3428', .8), 9.6, 5.6, .3, [ox + 6, oy + 1, 5.0]);
+    // oaks scattered across the fields, sheep grazing, rooks; the small gravel working by the drive (the find spot) with its spoil
+    const oak = (x, y, s) => { CYL('oak_trunk', 'wood', mat.wood('#4a3a2a', 2), .35 * s, 5 * s, [x, y, 0], { r2: .25 * s }); for (let k = 0; k < 6; k++) M(new THREE.IcosahedronGeometry((1.8 + hash(k + x) * 1.2) * s, 1), mat.cloth(['#3e7a2a', '#4e8e30', '#2e6a24'][k % 3]), 'oak_crown', 'foliage', [x + (hash(k + y) - .5) * 3 * s, y + (hash(k * 2 + x) - .5) * 3 * s, (4.6 + hash(k * 3) * 2) * s], { cast: true }); };
+    for (const [x, y, s] of [[-9, 12, 1.1], [14, 9, 1.0], [-18, 30, 1.4], [20, 34, 1.3], [-4, 44, 1.5], [26, 18, 1.2], [-26, 16, 1.3], [8, 60, 1.6], [-30, 60, 1.5]]) oak(x, y, s);
+    for (let k = 0; k < 14; k++) { const x = 8 + hash(k) * 18, y = 30 + hash(k + 20) * 20; M(new THREE.SphereGeometry(.5, 10, 8), mat.cloth('#f2efe4'), 'sheep_fleece', 'set', [x, y, .55], { scale: [1.4, 1, .9] }); M(new THREE.SphereGeometry(.2, 8, 6), mat.paint('#1e1e1e'), 'sheep_head', 'set', [x + .65, y, .75]); }
+    M(new THREE.CylinderGeometry(2.6, 3.0, .8, 18), mat.stone('#b8945a', .7), 'gravel_working', 'stone', [-6, 5.5, -.55]); M(new THREE.ConeGeometry(1.0, .7, 12), mat.stone('#c8a468', .7), 'spoil', 'stone', [-6.5, 8.0, .35]);
+    gulls(0, 26, 18, 6);
+    spot('#fff4dc', 4, [-18, -14, 24], [0, 8, 0], { angle: .7, shadow: true, dist: 80 });
+    anchor('manor', [mx, my - 3, 2.5]); anchor('lane', [0, 12, 0]); anchor('oast', [ox, oy, 6]); anchor('pit', [-6, 5.5, .3]);
+  };
+
+  // L16 THE NATURAL HISTORY MUSEUM, SOUTH KENSINGTON (Waterhouse, 1881): the terracotta facade with blue-grey bands, twin towers, the great arched door, steps, railings, lawns
+  L.nhm = () => {
+    const terra = mat.tex('nhm_terra', 256, 256, (g, w, h) => { for (let r = 0; r < 8; r++) { g.fillStyle = r % 3 === 2 ? '#8a9cb0' : '#d8b48c'; g.fillRect(0, r * 32, w, 32); g.fillStyle = 'rgba(90,60,40,.25)'; g.fillRect(0, r * 32, w, 2); for (let c = 0; c < 8; c++) g.fillRect(c * 32 + (r % 2) * 16, r * 32, 2, 32); }
+      for (let k = 0; k < 600; k++) { g.fillStyle = `rgba(${hash(k) > .5 ? '255,240,220' : '120,80,50'},.12)`; g.fillRect(hash(k + 1) * w, hash(k + 2) * h, 3, 3); } }, { repeat: [6, 4], rough: .75 });
+    const fy = 14, grass = RL('grass', '#5aa034', { normal: .5 });
+    BOX('forecourt_paving', 'ground', mat.tex('paving', 256, 256, (g, w, h) => { g.fillStyle = '#c8c0b0'; g.fillRect(0, 0, w, h); g.strokeStyle = '#a8a090'; g.lineWidth = 2; for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, h); g.stroke(); g.beginPath(); g.moveTo(0, i * 64); g.lineTo(w, i * 64); g.stroke(); } }, { repeat: [10, 10], rough: .7 }), 14, 40, .1, [0, -4, -.08], { cast: false });
+    for (const s of [-1, 1]) BOX('lawn', 'ground', grass, 40, 40, .1, [s * 27, -4, -.06], { cast: false });
+    BOX('road', 'ground', mat.paint('#5a5a5a'), 200, 10, .1, [0, -30, -.1], { cast: false });
+    // the main block, twin towers with pyramid spires, the central arched entrance bay
+    BOX('facade_main', 'stone', terra, 60, 6, 13, [0, fy + 3, 0]); BOX('facade_parapet', 'stone', mat.stone('#8a9cb0', .5), 60, 6.4, .5, [0, fy + 3, 13]);
+    for (let k = 0; k < 14; k++) { const wx = -27 + k * 4.15; if (Math.abs(wx) < 6) continue; for (const wz of [3, 8]) { M(new THREE.PlaneGeometry(1.4, 2.4), mat.glass('#3a4a5a', .9), 'facade_window', 'glass', [wx, fy - .02, wz], { ry: Math.PI, cast: false }); M(new THREE.TorusGeometry(.7, .14, 6, 16, Math.PI), terra, 'window_arch', 'stone', [wx, fy - .05, wz + 1.2], { rx: Math.PI / 2 }); } }
+    for (const tx of [-6.5, 6.5]) { BOX('tower', 'stone', terra, 5, 7, 26, [tx, fy + 2, 0]); M(new THREE.ConeGeometry(3.6, 8, 4), mat.spaint('#5a6a7a', .7), 'tower_spire', 'set', [tx, fy + 2, 30], { ry: Math.PI / 4 });
+      for (const wz of [15, 20]) { M(new THREE.PlaneGeometry(1.2, 3), mat.glass('#3a4a5a', .9), 'tower_window', 'glass', [tx, fy - 1.52, wz], { ry: Math.PI, cast: false }); } }
+    BOX('entrance_bay', 'stone', terra, 8, 2, 16, [0, fy - .6, 0]); BOX('entrance_gable', 'stone', mat.stone('#8a9cb0', .5), 8.4, 2.2, .6, [0, fy - .6, 16]);
+    for (let k = 0; k < 4; k++) M(new THREE.TorusGeometry(2.6 - k * .35, .22, 8, 28, Math.PI), k % 2 ? mat.stone('#8a9cb0', .5) : terra, 'entrance_arch_order', 'stone', [0, fy - 1.62 + k * .25, 6.2], { rx: Math.PI / 2 });
+    M(new THREE.PlaneGeometry(4.0, 6.2), mat.paint('#2a1e18'), 'entrance_doorway', 'set', [0, fy - 1.0, 3.1], { ry: Math.PI, cast: false }); M(new THREE.CircleGeometry(2.0, 24, 0, Math.PI), mat.glass('#3a4a5a', .9), 'entrance_fanlight', 'glass', [0, fy - 1.0, 6.2], { ry: Math.PI, cast: false });
+    sign('NATURAL HISTORY MUSEUM', 6.4, .7, [0, fy - 1.72, 9.4], { bg: '#d8b48c', fg: '#3a2a1e', size: .5, name: 'museum_name_band' });
+    for (let k = 0; k < 6; k++) BOX('entrance_steps', 'stone', mat.stone('#c8c0b0', .6), 12 - k * .6, .6, .22, [0, fy - 2.2 - (5 - k) * .6, k * .22]);
+    // railings and gate piers, gas lamps, a hansom cab, a few strollers' shadows come from the crowd pass
+    for (const s of [-1, 1]) { for (let k = 0; k < 40; k++) pcyl('railing', .02, 1.4, [s * (7.5 + k * .5), -1, 0], { seg: 4 }); pbox('railing', 20, .05, .05, [s * 17.2, -1, 1.3]); BOX('gate_pier', 'stone', mat.stone('#d8b48c', .6), .9, .9, 2.4, [s * 7.2, -1, 0]); M(new THREE.SphereGeometry(.35, 12, 8), mat.stone('#8a9cb0', .5), 'pier_ball', 'stone', [s * 7.2, -1, 2.75]); }
+    flush('railing', mat.iron('#1c2a22'), 'iron_railing', 'metal'); gasLamp(-5, 2); gasLamp(5, 2); flushLamps();
+    gulls(0, 20, 24, 6);
+    spot('#fff4dc', 4, [-20, -20, 30], [0, fy, 6], { angle: .7, shadow: true, dist: 90 });
+    anchor('entrance', [0, fy - 1.5, 3]); anchor('towers', [0, fy, 22]); anchor('steps', [0, fy - 4, .6]); anchor('sign', [0, fy - 1.72, 9.4]);
+  };
+
+  // L17 DAWSON'S OFFICE (solicitor, Uckfield, c. 1912): green walls, mahogany desk, deed boxes, a case of flints and fossils from his collection, sun through the sash window
+  L.solicitor = () => {
+    const x0 = -W / 2, x1 = W / 2, y0 = -5, y1 = D - 1.2, H = 3.8;
+    const paper = mat.tex('wallpaper_green', 256, 256, (g, w, h) => { g.fillStyle = '#2e5a3e'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(220,200,140,.22)'; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { g.beginPath(); g.ellipse(i * 64 + 32 + (j % 2) * 32, j * 64 + 32, 10, 18, 0, 0, 7); g.fill(); } }, { repeat: [4, 2], rough: .8 });
+    room(x0, x1, y0, y1, H, { floor: mat.wood('#5a3420', 1.3), wall: paper, back: paper, ceil: mat.spaint('#efe6d0', .9) });
+    pbox('dado', W, .08, 1.0, [0, y1 - .05, 0]); pbox('dado', .08, y1 - y0, 1.0, [x0 + .05, (y0 + y1) / 2, 0]); flush('dado', mat.wood('#4a2416', 1.2), 'mahogany_dado', 'wood');
+    // Turkey rug, the desk (feature) with a green-shaded lamp, letters, an inkstand, a magnifying glass and a flint on the blotter
+    M(new THREE.PlaneGeometry(4.2, 3.0), mat.tex('rug', 256, 192, (g, w, h) => { g.fillStyle = '#9a2a22'; g.fillRect(0, 0, w, h); g.strokeStyle = '#1e2a5a'; g.lineWidth = 12; g.strokeRect(12, 12, w - 24, h - 24); g.strokeStyle = '#d8b050'; g.lineWidth = 3; g.strokeRect(26, 26, w - 52, h - 52);
+      g.fillStyle = '#1e2a5a'; g.beginPath(); g.moveTo(w / 2, 40); g.lineTo(w - 60, h / 2); g.lineTo(w / 2, h - 40); g.lineTo(60, h / 2); g.closePath(); g.fill(); g.fillStyle = '#d8b050'; g.beginPath(); g.arc(w / 2, h / 2, 16, 0, 7); g.fill(); }), 'turkey_rug', 'cloth', [.4, 2.2, .005], { rx: -Math.PI / 2, cast: false });
+    const dx = .6, dy = 2.6; BOX('desk_top', 'wood', mat.wood('#5a2a18', 1.3), 2.0, 1.0, .07, [dx, dy, .76]); for (const s of [-1, 1]) BOX('desk_pedestal', 'wood', mat.wood('#4a2216', 1.3), .55, .9, .76, [dx + s * .7, dy, 0]);
+    M(new THREE.PlaneGeometry(.9, .55), mat.paint('#2e5a3e'), 'desk_blotter', 'cloth', [dx, dy - .1, .835], { rx: -Math.PI / 2, cast: false });
+    CYL('lamp_base_brass', 'metal', mat.brass(), .07, .3, [dx + .7, dy + .25, .83]); M(new THREE.CylinderGeometry(.06, .2, .14, 16, 1, true), mat.glass('#1e7a3a', .9), 'bankers_lamp_shade', 'glass', [dx + .7, dy + .15, 1.2], { rx: .3 }); light('#ffe0a0', .9, 4, [dx + .7, dy + .1, 1.1]);
+    for (let k = 0; k < 4; k++) BOX('letter', 'set', mat.paint('#f4efe0'), .22, .3, .004, [dx - .6 + hash(k) * .3, dy + (hash(k + 3) - .5) * .3, .835 + k * .004], { rz: (hash(k + 7) - .5) * .8 });
+    BOX('inkstand_brass', 'metal', mat.brass(), .3, .16, .04, [dx + .1, dy + .32, .835]); for (const s of [-1, 1]) CYL('inkwell_glass', 'glass', mat.glass('#1a1a3a', .9), .03, .05, [dx + .1 + s * .08, dy + .32, .875]);
+    M(new THREE.DodecahedronGeometry(.05, 0), mat.stone('#4a3a2e', .4), 'flint_on_blotter', 'stone', [dx + .1, dy - .15, .86], { scale: [1.4, 1, .6] }); CYL('magnifier_lens', 'glass', mat.glass('#d8e8f0', .5), .06, .01, [dx - .2, dy - .2, .84], { seg: 24, cast: false }); CYL('magnifier_handle', 'wood', mat.wood('#2a1a10'), .01, .14, [dx - .1, dy - .27, .84], { rz: Math.PI / 2 - .6 });
+    BOX('desk_chair_seat', 'wood', mat.cloth('#7a2a1e'), .55, .55, .08, [dx, dy + .85, .45]); BOX('desk_chair_back', 'wood', mat.wood('#4a2216', 1), .55, .08, .6, [dx, dy + 1.1, .5]);
+    // black japanned deed boxes with white-painted client names, law books, the collector's case of flints, fossils and a stuffed bird
+    for (let k = 0; k < 8; k++) { const bx = -3.6 + (k % 4) * .62, bz = (k < 4 ? 1.1 : 1.55); BOX('deed_box_japanned', 'metal', mat.spaint('#141414', .35), .55, .35, .4, [bx, y1 - .25, bz]);
+      sign(['ESTATE OF', 'MANOR', 'BARKHAM', 'TRUST', 'LEWES', 'PARISH', 'WILLS', 'DEEDS'][k], .45, .12, [bx, y1 - .43, bz + .2], { bg: '#141414', fg: '#f2efe4', size: .5, name: 'deed_box_label' }).rotation.y = Math.PI; }
+    pbox('shelf', 2.6, .4, .04, [-2.7, y1 - .25, 1.05]); pbox('shelf', 2.6, .4, .04, [-2.7, y1 - .25, 1.5]); pbox('shelf', 2.6, .4, .04, [-2.7, y1 - .25, 1.95]); flush('shelf', mat.wood('#4a2216', 1.2), 'shelf', 'wood');
+    for (let b = 0; b < 16; b++) pbox('lawbook', .14, .26, .32 + hash(b) * .06, [-3.9 + b * .155, y1 - .25, 1.99]); flush('lawbook', mat.tex('lawspines', 64, 64, (g, w, h) => { const cs = ['#7a1e1a', '#1e3a6a', '#2a5a2a', '#8a6a2a']; for (let i = 0; i < 8; i++) { g.fillStyle = cs[i % 4]; g.fillRect(i * 8, 0, 8, h); g.fillStyle = '#e0c060'; g.fillRect(i * 8 + 2, 12, 4, 3); } }), 'law_books', 'set');
+    BOX('collector_case', 'wood', mat.wood('#4a2216', 1.2), 1.6, .5, 1.0, [2.6, y1 - .3, 0]); BOX('collector_case_glass', 'glass', mat.glass('#d0dce4', .15), 1.5, .45, .5, [2.6, y1 - .3, 1.0], { cast: false });
+    shelfSkulls(2.0, y1 - .3, 1.02, 4, .38); M(new THREE.SphereGeometry(.12, 12, 10), mat.spaint('#c88a3a', .6), 'stuffed_bird', 'set', [3.2, y1 - .3, 1.65], { scale: [1.4, 1, 1] }); CYL('bird_perch', 'wood', mat.wood('#3a2416'), .01, .3, [3.2, y1 - .3, 1.5]);
+    // sash window with sun pouring in, a fireplace with a clock, a framed map of Sussex, a hat stand with a bowler
+    const wx = x1 - .03; M(new THREE.PlaneGeometry(1.5, 2.0), mat.glow('#fff4d8'), 'sash_window_lamp', 'lamp', [wx, 1.2, 2.0], { ry: -Math.PI / 2, cast: false }); for (let j = 1; j < 3; j++) pbox('sashbar', .05, 1.5, .05, [wx - .04, 1.2, 1.0 + j * .66]); pbox('sashbar', .05, .05, 2.0, [wx - .04, 1.2, 1.0]); flush('sashbar', mat.paint('#f2efe4'), 'sash_bar', 'wood');
+    spot('#fff0cc', 9, [x1 + 3, 1.0, 3.2], [-.2, 2.4, .4], { angle: .55, shadow: true, dist: 14 });
+    BOX('fireplace_surround', 'stone', mat.stone('#2a2a2a', .3), .3, 1.6, 1.2, [x0 + .2, 2.0, 0]); M(new THREE.PlaneGeometry(.8, .6), mat.glow('#ff8a30'), 'fire_glow_lamp', 'lamp', [x0 + .36, 2.0, .3], { ry: Math.PI / 2, cast: false }); const fire = light('#ff9a40', 1.0, 4, [x0 + .6, 2.0, .5]); anims.push(lt => { fire.intensity = 1.0 * (.85 + .15 * Math.sin(lt * 9.1) * Math.sin(lt * 4.3)); });
+    M(new THREE.PlaneGeometry(1.2, .9), mat.tex('sussexmap', 256, 192, (g, w, h) => { g.fillStyle = '#efe4c4'; g.fillRect(0, 0, w, h); g.fillStyle = '#8ab070'; g.beginPath(); g.moveTo(10, 60); g.bezierCurveTo(80, 20, 180, 40, 246, 70); g.lineTo(246, 160); g.bezierCurveTo(160, 180, 80, 150, 10, 170); g.fill(); g.fillStyle = '#6a8ac8'; g.fillRect(0, 170, w, 22);
+      g.fillStyle = '#2a1e14'; g.font = 'bold 18px Georgia, serif'; g.fillText('SUSSEX', 90, 40); g.fillStyle = '#a8282a'; g.beginPath(); g.arc(150, 100, 5, 0, 7); g.fill(); g.font = '11px Georgia, serif'; g.fillStyle = '#2a1e14'; g.fillText('Piltdown', 158, 104); }), 'framed_map', 'set', [x0 + .05, 2.0, 2.2], { ry: Math.PI / 2, cast: false });
+    CYL('hatstand', 'wood', mat.wood('#3a2416'), .03, 1.8, [x1 - .6, y1 - .6, 0]); CYL('bowler_on_stand', 'cloth', mat.cloth('#2a1e14'), .14, .12, [x1 - .6, y1 - .6, 1.8], { r2: .1 });
+    anchor('desk', [dx, dy, 1.0]); anchor('case', [2.6, y1 - .3, 1.3]); anchor('window', [wx, 1.2, 2]); anchor('boxes', [-2.6, y1 - .3, 1.4]);
   };
 
   if (!L[kind]) return false;

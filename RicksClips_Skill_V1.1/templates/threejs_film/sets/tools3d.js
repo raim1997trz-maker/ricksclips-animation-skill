@@ -1,0 +1,42 @@
+// HAND TOOLS IN 3D (2026-12, competitor study: the cast WORKS with real things - a pickaxe bites the wall, a drill turns, a lens goes
+// up to the eye - on the word). Builders for film.json "held3d" entries with "grip": (THREE, opts) -> { group, grip, tip }.
+// Plan metres; the long axis is +Y; "grip" = where the fist closes, "tip" = the working end.
+const std = (THREE, c, r = .6, m = 0, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m, ...o });
+const cyl = (THREE, r, h, mt, y, r2) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r2 ?? r, r, h, 14), mt); m.position.y = y; m.castShadow = true; return m; };
+
+export function buildSpade(THREE, o = {}) {        // garden spade / gravel shovel: ash shaft, D-handle, iron blade
+  const g = new THREE.Group(), wood = std(THREE, '#b08850', .7), iron = std(THREE, '#5a5c60', .45, .6);
+  g.add(cyl(THREE, .018, .95, wood, .475));
+  const d = new THREE.Mesh(new THREE.TorusGeometry(.06, .012, 8, 16, Math.PI), wood); d.position.y = .97; g.add(d);
+  const b = new THREE.Mesh(new THREE.BoxGeometry(.19, .26, .012), iron); b.position.y = -.1; b.castShadow = true; g.add(b);
+  const s = new THREE.Mesh(new THREE.ConeGeometry(.026, .1, 10), iron); s.position.y = .05; s.rotation.x = Math.PI; g.add(s);
+  return { group: g, grip: new THREE.Vector3(0, .62, 0), tip: new THREE.Vector3(0, -.23, 0) };
+}
+export function buildRasp(THREE, o = {}) {         // a steel file with a wooden handle (filing teeth flat)
+  const g = new THREE.Group(); g.add(cyl(THREE, .016, .11, std(THREE, '#7a5030', .7), .055, .013));
+  const bl = new THREE.Mesh(new THREE.BoxGeometry(.022, .2, .006), std(THREE, '#8a8e94', .35, .8)); bl.position.y = .21; bl.castShadow = true; g.add(bl);
+  return { group: g, grip: new THREE.Vector3(0, .05, 0), tip: new THREE.Vector3(0, .3, 0) };
+}
+export function buildMagnifier(THREE, o = {}) {    // reading glass: dark wood handle, brass ring, a lens that catches the light
+  const g = new THREE.Group(); g.add(cyl(THREE, .014, .12, std(THREE, '#3a2416', .6), .06));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(.06, .007, 8, 28), std(THREE, '#c8a040', .3, .9)); ring.position.y = .185; g.add(ring);
+  const lens = new THREE.Mesh(new THREE.CircleGeometry(.058, 28), std(THREE, '#d8ecff', .02, 0, { transparent: true, opacity: .35, side: THREE.DoubleSide, envMapIntensity: 2 })); lens.position.y = .185; g.add(lens);
+  return { group: g, grip: new THREE.Vector3(0, .05, 0), tip: new THREE.Vector3(0, .185, 0) };
+}
+export function buildTestTube(THREE, o = {}) {     // test tube with a little liquid (the fluorine test)
+  const g = new THREE.Group(); g.add(cyl(THREE, .014, .17, std(THREE, '#e0f0ff', .05, 0, { transparent: true, opacity: .4 }), .085));
+  g.add(cyl(THREE, .012, .05, std(THREE, o.liquid || '#7ad0a8', .2, 0, { transparent: true, opacity: .85 }), .03));
+  return { group: g, grip: new THREE.Vector3(0, .1, 0), tip: new THREE.Vector3(0, .17, 0) };
+}
+export function buildSkull(THREE, o = {}) {        // the Piltdown reconstruction, held up: pale plaster cranium, stained fragments, dark ape jaw
+  const g = new THREE.Group(), pl = std(THREE, '#ecdfc6', .8), bone = std(THREE, '#6a4426', .55), dark = std(THREE, '#1a120c', .9);
+  const c = new THREE.Mesh(new THREE.SphereGeometry(.1, 24, 18), pl); c.scale.set(.92, 1.0, 1.15); c.position.y = .14; c.castShadow = true; g.add(c);
+  for (const [a, b] of [[.5, .6], [2.0, .8], [-.8, 1.1], [3.2, .4]]) { const p = new THREE.Mesh(new THREE.SphereGeometry(.045, 12, 8), bone); p.position.set(Math.cos(a) * Math.sin(b) * .09, .14 + Math.cos(b) * .09, Math.sin(a) * Math.sin(b) * .1); p.scale.set(1, .4, 1); p.lookAt(p.position.clone().multiplyScalar(3)); g.add(p); }
+  for (const sx of [-.035, .035]) { const e = new THREE.Mesh(new THREE.SphereGeometry(.022, 10, 8), dark); e.position.set(sx, .13, .095); e.scale.set(1, .6, .5); g.add(e); }
+  const j = new THREE.Mesh(new THREE.TorusGeometry(.055, .015, 8, 18, Math.PI), bone); j.position.set(0, .05, .03); j.rotation.set(Math.PI / 2 + .3, 0, Math.PI); j.scale.set(1, 1.3, 1); g.add(j);
+  return { group: g, grip: new THREE.Vector3(0, .02, 0), tip: new THREE.Vector3(0, .24, 0) };
+}
+export function buildBone(THREE, o = {}) {         // a stained bone tool / fragment held up for the camera
+  const g = new THREE.Group(), m = new THREE.Mesh(new THREE.CapsuleGeometry(.03, .3, 6, 12), std(THREE, '#7a5430', .55)); m.position.y = .17; m.scale.set(1.6, 1, .6); m.castShadow = true; g.add(m);
+  return { group: g, grip: new THREE.Vector3(0, .03, 0), tip: new THREE.Vector3(0, .34, 0) };
+}

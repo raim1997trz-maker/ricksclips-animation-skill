@@ -25,7 +25,7 @@ sys.path.insert(0, HERE)
 from scene_qc import INVENTED, era_of   # noqa: E402
 
 SUPPORT_KINDS = ("side_table", "table", "crate", "wall_shelf", "bench", "barrel")
-OUTDOOR = ("street", "field", "station", "market", "hospital", "graveyard", "village", "airfield", "battlefield", "camp", "snowfield", "deck", "harbour", "anchorage", "gravelpit")
+OUTDOOR = ("street", "field", "station", "market", "hospital", "graveyard", "village", "airfield", "battlefield", "camp", "snowfield", "deck", "harbour", "anchorage", "gravelpit", "sussex", "nhm")
 
 # period swaps: object kind -> (replacement kind, extra spec) when the story is older than the object
 PERIOD_SWAP = {"pendant_lamp": ("chandelier", {"z": 3.3}), "lamp": ("lantern_post", {}), "telephone": ("letter", {}),
@@ -66,6 +66,9 @@ PACKS.update({   # 1910 Dreadnought sets: ship's gear on deck and jetty, period 
     "telegraph": [("FG", "side_table", (-0.80, 0.25), {"z": .86}), ("FG", "book_stack", "on", {"z": .86}), ("MG", "chair", (-0.55, 2.0), {})],
     "carriage": [("FG", "book_stack", (0.45, 0.30), {})],
     "anchorage": [],
+    "solicitor": [],
+    "nhm": [],
+    "sussex": [],
     "lab1953": [],
     "gallery": [],
     "geosoc": [],
@@ -97,6 +100,9 @@ DESIGN = {
     "geosoc": dict(src="gas chandeliers over tiered benches, a lantern-slide beam", fill=("#c8c0d8", .35), rim=("#ffd8a0", .9), fog=(10, 40, None)),
     "gallery": dict(src="high arched windows, cool daylight on terracotta", fill=("#d8dce4", .45), rim=("#fff0d0", .8), fog=(14, 60, None)),
     "lab1953": dict(src="fluorescent tubes and a north window, a bunsen flame", fill=("#d8e4e8", .45), rim=("#e8f0ff", .7), fog=(10, 36, None)),
+    "sussex": dict(src="bright summer sun over patchwork fields", fill=("#c8d8f0", .5), rim=("#fff4d8", .85), fog=(40, 260, "#cddcf0")),
+    "nhm": dict(src="sunlit terracotta facade, blue sky", fill=("#c8d8f0", .5), rim=("#fff0d0", .85), fog=(40, 260, "#cddcf0")),
+    "solicitor": dict(src="sun through a sash window on green walls and mahogany", fill=("#d8d0c0", .45), rim=("#ffe8c0", .85), fog=(10, 36, None)),
     "anchorage": dict(src="low golden sun over Portland, warm haze on the water", fill=("#b8b8d0", .4), rim=("#ffd8a0", 1.1), fog=(120, 1200, "#c8bcc8")),
     "engine":    dict(src="caged bulkhead lamps, hot orange spill, steam haze", fill=("#ffb870", .3), rim=("#ffd090", .9), fog=(6, 26, "#2a2018")),
     "harbour":   dict(src="silver light on the bay, sea haze toward Portland", fill=("#b0c4d8", .45), rim=("#ffe8c0", 1.0), fog=(70, 620, "#b4c0cc")),
@@ -106,7 +112,7 @@ DESIGN = {
     "press":     dict(src="green-shaded work lamps, hard industrial shadows", fill=("#ffcf8a", .3), rim=("#ffb060", .9), fog=(7, 26, "#20180f")),
 }
 TIME_TINT = {"day": 1.0, "morning": .95, "interior": .9, "golden": .85, "evening": .75, "night": .55, "lab": .6}
-KEY_DIR = {"lab1953": [6,6,-3], "gallery": [-6,8,-2], "geosoc": [6,7,-2], "workroom": [6, 7, -2], "gravelpit": [-6, 9, 5], "anchorage": [-6, -9, 5], "telegraph": [6, 7, -2], "carriage": [6, 6, 0], "engine": [1, 8, -2], "deck": [-6, 9, 4], "harbour": [-8, 6, 2], "cabin": [3, 6, -5], "costumier": [-4, 7, -3], "wireless": [1, 8, -2], "press": [-2, 8, -4], "palace": [-6, 7, 3], "prison": [-2, 8, -6], "ward": [3, 7, -6], "graveyard": [8, 3, -8], "street": [-3, 9, -4], "village": [-9, 3.5, 1]}
+KEY_DIR = {"solicitor": [6,6,-2], "nhm": [-5,8,6], "sussex": [-6,9,5], "lab1953": [6,6,-3], "gallery": [-6,8,-2], "geosoc": [6,7,-2], "workroom": [6, 7, -2], "gravelpit": [-6, 9, 5], "anchorage": [-6, -9, 5], "telegraph": [6, 7, -2], "carriage": [6, 6, 0], "engine": [1, 8, -2], "deck": [-6, 9, 4], "harbour": [-8, 6, 2], "cabin": [3, 6, -5], "costumier": [-4, 7, -3], "wireless": [1, 8, -2], "press": [-2, 8, -4], "palace": [-6, 7, 3], "prison": [-2, 8, -6], "ward": [3, 7, -6], "graveyard": [8, 3, -8], "street": [-3, 9, -4], "village": [-9, 3.5, 1]}
 
 AMBIENT = {
     "deck": [dict(type="smoke", at=[0, 23, 24], rise=9, r=1.1, n=10, color="#4a4a4e"), dict(type="smoke", at=[0, -11, 24], rise=9, r=1.1, n=10, color="#4a4a4e"),
@@ -125,6 +131,9 @@ AMBIENT = {
     "geosoc": [dict(type="dust", at=[0, 2.5, 1.8], size=[6, 3, 2.4], n=90, color="#fff0d0")],
     "gallery": [dict(type="dust", at=[0, 2.5, 1.8], size=[6, 3, 2.4], n=90, color="#fff0d0")],
     "lab1953": [dict(type="dust", at=[0, 2.5, 1.8], size=[6, 3, 2.4], n=90, color="#fff0d0")],
+    "sussex": [dict(type="birds", at=[0, 30, 9], n=5, color="#2a2a2e")],
+    "nhm": [dict(type="birds", at=[0, 30, 9], n=5, color="#2a2a2e")],
+    "solicitor": [dict(type="dust", at=[0, 2.5, 1.8], size=[6, 3, 2.4], n=90, color="#fff0d0")],
     "anchorage": [dict(type="birds", at=[0, 30, 9], n=6, color="#f0f0f2"), dict(type="mist", at=[0, 120], size=[300, 60], n=6, color="#d8c8c8", opacity=.08)],
     "engine": [dict(type="flicker", amount=.12), dict(type="dust", at=[0, 2.5, 1.6], size=[4, 3, 2], n=80, color="#ffcf90")],
     "costumier": [dict(type="flicker", amount=.22), dict(type="dust", at=[0, 2.0, 1.6], size=[5, 2.5, 2.2], n=110, color="#ffdca8"),
@@ -178,6 +187,8 @@ def _lighting(kind, light, n):
     d = DESIGN.get(kind, dict(src="practical lamps", fill=("#b8c4e0", .3), rim=("#fff0d0", .7), fog=(12, 70, None)))
     k = TIME_TINT.get(light, .85)
     fcol, fi = d["fill"]; rcol, ri = d["rim"]; near, far, fogc = d["fog"]
+    if os.environ.get("FILM_LOOK") == "vivid":              # crisp air and fuller fill light
+        near, far, fi = near * 2.5, far * 3.0, fi * 1.3
     if light in ("night", "lab") and kind not in ("prison", "street"):
         rcol = "#9fb6ff" if kind in OUTDOOR else rcol; near, far = near * .7, far * .7
     over = {"fill": {"color": fcol, "i": round(fi * (0.8 + .2 * k), 3), "dir": [6, 3, 5]},
@@ -249,6 +260,8 @@ def direct(rows, row_places, all_places, cast, script_text=""):
         log["lighting"] = dict(source=src, key=over["dir"], fill=over["fill"], rim=over["rim"], fog=over["fog"])
         # ambient life
         amb = [dict(a) for a in AMBIENT.get(kind, AMBIENT_GENERIC_OUT if kind in OUTDOOR else AMBIENT_GENERIC_IN)]
+        if os.environ.get("FILM_LOOK") == "vivid":          # clean air: no floating dust or light shafts
+            amb = [x for x in amb if x.get("type") not in ("dust", "shaft")]
         for a in amb:
             for key in ("at", "to"):
                 if key in a:
