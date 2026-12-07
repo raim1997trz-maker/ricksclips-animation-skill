@@ -28,3 +28,4 @@ RicksClips_Skill_V1.1/episodes/*/out/stills/
 
 # source narration kept local; episodes carry their own voice files
 /*.mp3
+node_modules
