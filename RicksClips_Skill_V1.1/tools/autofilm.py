@@ -19,7 +19,7 @@ Nothing here is hard-coded to one episode. For WHATEVER script it is given, the 
 The result is an ordinary episode: edit film.json or any saved set and use the normal pipeline
 (film_plan.py check -> render.mjs --storyboard / --animatic / --frames).
 """
-import argparse, json, math, os, re, subprocess, sys
+import argparse, json, math, os, re, shutil, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))     # RicksClips_Skill_V1.1
@@ -109,6 +109,9 @@ CAST_WORDS = [
 
 # When a script writes `00:04 [রাফি]: ...`, the label is a stronger casting clue than the words.
 SPEAKER_RULES = [
+    (("queen",), "form:queenbee", 1.35),                  # 2026-12 "So, you're a honeybee": real 3D insects (MODEL3D below), heights sized to the model
+    (("drone",), "form:dronebee", 1.3),
+    (("honeybee", "bee"), "form:bee", 1.3),
     (("mosquito_boy",), "form:mosquito", 1.45),          # 2026-12 "So, you're a mosquito": the male (nectar) mosquito
     (("mosquito",), "form:mosquito", 1.55),              # the lead is the animal
     (("woodward",), "form:standard", 1.76),
@@ -138,6 +141,11 @@ def speaker_puppet(label):
             return puppet, height
     return None
 
+
+# cast drawn as a real 3D model instead of the card (templates/threejs_film/sets/insects3d.js; film.js "model3d")
+MODEL3D = {"form:bee": {"module": "sets/insects3d.js", "builder": "buildBee", "opts": {"kind": "worker", "scale": 0.8}},
+           "form:queenbee": {"module": "sets/insects3d.js", "builder": "buildBee", "opts": {"kind": "queen", "scale": 0.85}},
+           "form:dronebee": {"module": "sets/insects3d.js", "builder": "buildBee", "opts": {"kind": "drone", "scale": 0.8}}}
 
 PROP_WORDS = [
     (("খাতা", "বই", "ডায়েরি", "book", "notebook", "ledger", "diary"), "khata", "notebook"),
@@ -539,6 +547,8 @@ def build_cast(rows, size=3):
         cast[nm] = {"puppet": puppet, "height": height,
                     "heads_tall": 2.4 if height <= 1.3 else 2.8,
                     "head_aspect": HEAD_ASPECT}
+        if puppet in MODEL3D:
+            cast[nm]["model3d"] = MODEL3D[puppet]
     for r in rows:
         r["who"] = "hero"
         spk = (r.get("speaker") or "").lower()
@@ -558,11 +568,11 @@ def build_cast(rows, size=3):
 
 
 # --------------------------------------------------------------------------- sets (data)
-SIZES = {"antarctica": [16, 16], "iceland": [16, 16], "jurassic": [16, 16], "beach": [16, 16], "runway": [16, 16], "stage": [12, 10], "clinic": [10, 8], "kebab": [14, 12], "bedroom": [8, 7], "underwater": [14, 14], "meadow": [14, 14], "yard": [14, 14], "solicitor": [9, 7], "nhm": [30, 24], "sussex": [30, 30], "lab1953": [9, 7], "gallery": [12, 12], "geosoc": [12, 9], "workroom": [10, 8], "gravelpit": [22, 22], "deck": [22, 30], "harbour": [24, 30], "telegraph": [11, 9], "carriage": [3.2, 9], "anchorage": [24, 30], "engine": [7, 14], "cabin": [9, 7], "costumier": [10, 7], "wireless": [9, 7], "press": [12, 7], "battlefield": [28, 26], "camp": [26, 24], "snowfield": [28, 26], "tent": [9, 7], "sky": [40, 40], "gunner": [4, 12], "airfield": [28, 26], "warroom": [11, 8], "palace": [14, 11], "prison": [7, 6], "village": [24, 22], "street": [22, 22], "field": [24, 22], "station": [16, 20], "market": [14, 10], "hospital": [22, 24], "graveyard": [26, 24],
+SIZES = {"picnic": [16, 14], "fruit": [16, 14], "breakfast": [16, 14], "bloomfield": [30, 30], "uvflower": [18, 18], "flowers": [18, 18], "entrance": [16, 12], "hive": [16, 12], "antarctica": [16, 16], "iceland": [16, 16], "jurassic": [16, 16], "beach": [16, 16], "runway": [16, 16], "stage": [12, 10], "clinic": [10, 8], "kebab": [14, 12], "bedroom": [8, 7], "underwater": [14, 14], "meadow": [14, 14], "yard": [14, 14], "solicitor": [9, 7], "nhm": [30, 24], "sussex": [30, 30], "lab1953": [9, 7], "gallery": [12, 12], "geosoc": [12, 9], "workroom": [10, 8], "gravelpit": [22, 22], "deck": [22, 30], "harbour": [24, 30], "telegraph": [11, 9], "carriage": [3.2, 9], "anchorage": [24, 30], "engine": [7, 14], "cabin": [9, 7], "costumier": [10, 7], "wireless": [9, 7], "press": [12, 7], "battlefield": [28, 26], "camp": [26, 24], "snowfield": [28, 26], "tent": [9, 7], "sky": [40, 40], "gunner": [4, 12], "airfield": [28, 26], "warroom": [11, 8], "palace": [14, 11], "prison": [7, 6], "village": [24, 22], "street": [22, 22], "field": [24, 22], "station": [16, 20], "market": [14, 10], "hospital": [22, 24], "graveyard": [26, 24],
          "ward": [13, 9], "hall": [12, 10]}
-OUTDOOR = ("street", "field", "station", "market", "hospital", "graveyard", "village", "airfield", "battlefield", "camp", "snowfield", "deck", "harbour", "anchorage", "gravelpit", "sussex", "nhm", "yard", "meadow", "underwater", "kebab", "runway", "beach", "jurassic", "iceland", "antarctica")
+OUTDOOR = ("street", "field", "station", "market", "hospital", "graveyard", "village", "airfield", "battlefield", "camp", "snowfield", "deck", "harbour", "anchorage", "gravelpit", "sussex", "nhm", "yard", "meadow", "underwater", "kebab", "runway", "beach", "jurassic", "iceland", "antarctica", "entrance", "flowers", "uvflower", "bloomfield", "breakfast", "fruit", "picnic")
 SET_KINDS = ("room", "shop", "office", "kitchen", "class", "lab", "street", "market", "field", "station",
-             "ward", "morgue", "hall", "hospital", "graveyard", "palace", "prison", "village", "airfield", "warroom", "sky", "gunner", "battlefield", "camp", "snowfield", "tent", "deck", "harbour", "cabin", "costumier", "wireless", "press", "telegraph", "carriage", "anchorage", "engine", "workroom", "gravelpit", "geosoc", "gallery", "lab1953", "sussex", "nhm", "solicitor", "yard", "meadow", "underwater", "bedroom", "kebab", "clinic", "stage", "runway", "beach", "jurassic", "iceland", "antarctica")
+             "ward", "morgue", "hall", "hospital", "graveyard", "palace", "prison", "village", "airfield", "warroom", "sky", "gunner", "battlefield", "camp", "snowfield", "tent", "deck", "harbour", "cabin", "costumier", "wireless", "press", "telegraph", "carriage", "anchorage", "engine", "workroom", "gravelpit", "geosoc", "gallery", "lab1953", "sussex", "nhm", "solicitor", "yard", "meadow", "underwater", "bedroom", "kebab", "clinic", "stage", "runway", "beach", "jurassic", "iceland", "antarctica", "hive", "entrance", "flowers", "uvflower", "bloomfield", "breakfast", "fruit", "picnic")
 
 
 def clear_stage(furniture, kind):
@@ -650,7 +660,7 @@ def layout_for(kind, palette, seed, variant=0):
         door = "none"
     elif kind == "graveyard":
         F = []
-    elif kind in ("deck", "harbour", "costumier", "wireless", "press", "telegraph", "carriage", "anchorage", "engine", "workroom", "gravelpit", "geosoc", "gallery", "lab1953", "sussex", "nhm", "solicitor", "yard", "meadow", "underwater", "bedroom", "kebab", "clinic", "stage", "runway", "beach", "jurassic", "iceland", "antarctica"):   # 1910 naval/Edwardian sets: built by the set itself
+    elif kind in ("deck", "harbour", "costumier", "wireless", "press", "telegraph", "carriage", "anchorage", "engine", "workroom", "gravelpit", "geosoc", "gallery", "lab1953", "sussex", "nhm", "solicitor", "yard", "meadow", "underwater", "bedroom", "kebab", "clinic", "stage", "runway", "beach", "jurassic", "iceland", "antarctica", "hive", "entrance", "flowers", "uvflower", "bloomfield", "breakfast", "fruit", "picnic"):   # 1910 naval/Edwardian sets: built by the set itself
         F = []
         door = "none"
     elif kind == "cabin":      # the admiral's desk with a chair behind it; the panelling and portholes are built by the set
@@ -662,7 +672,7 @@ def layout_for(kind, palette, seed, variant=0):
             f["at"] = [f["at"][0] * 0.8, f["at"][1] + 0.1 * (i % 2)]
     if kind in ("room", "office", "kitchen", "class", "shop", "lab", "hall"):
         F.append(dict(kind="rug", at=[0.0, -0.30]))          # something under the camera's feet in a wide shot
-    if kind not in ("ward", "hall", "palace", "warroom", "airfield", "sky", "gunner", "battlefield", "camp", "snowfield", "tent", "deck", "harbour", "costumier", "wireless", "press", "telegraph", "carriage", "anchorage", "engine", "workroom", "gravelpit", "geosoc", "gallery", "lab1953", "sussex", "nhm", "solicitor", "yard", "meadow", "underwater", "bedroom", "kebab", "clinic", "stage", "runway", "beach", "jurassic", "iceland", "antarctica"):
+    if kind not in ("ward", "hall", "palace", "warroom", "airfield", "sky", "gunner", "battlefield", "camp", "snowfield", "tent", "deck", "harbour", "costumier", "wireless", "press", "telegraph", "carriage", "anchorage", "engine", "workroom", "gravelpit", "geosoc", "gallery", "lab1953", "sussex", "nhm", "solicitor", "yard", "meadow", "underwater", "bedroom", "kebab", "clinic", "stage", "runway", "beach", "jurassic", "iceland", "antarctica", "hive", "entrance", "flowers", "uvflower", "bloomfield", "breakfast", "fruit", "picnic"):
         F = clear_stage(F, kind)
     layout = {"kind": kind, "palette": palette, "size": [W, D], "door": door,
               "furniture": F, "seed": seed, "goods": "fruit" if kind == "market" else "jars"}
@@ -670,6 +680,14 @@ def layout_for(kind, palette, seed, variant=0):
 
 
 FEATURES = {
+    "picnic": ("hand", "hand"),
+    "fruit": ("apple", "apple"),
+    "breakfast": ("spoon", "spoon"),
+    "bloomfield": ("field", "field"),
+    "uvflower": ("uvbloom", "uvbloom"),
+    "flowers": ("bloom", "bloom"),
+    "entrance": ("door", "door"),
+    "hive": ("comb", "comb"),
     "antarctica": ("berg", "berg"),
     "iceland": ("houses", "houses"),
     "jurassic": ("dino", "dino"),
@@ -799,6 +817,22 @@ def feature_point(kind, layout):
         return [0, 14, 3, "houses"]
     if kind == "antarctica":
         return [0, 22, 4, "berg"]
+    if kind == "hive":
+        return [2.2, 5.0, 1.2, "comb"]
+    if kind == "entrance":
+        return [0, 5.4, 0.6, "door"]
+    if kind == "flowers":
+        return [1.9, 3.2, 1.6, "bloom"]
+    if kind == "uvflower":
+        return [1.8, 3.0, 1.5, "uvbloom"]
+    if kind == "bloomfield":
+        return [0, 12, 0.5, "field"]
+    if kind == "breakfast":
+        return [1.7, 1.9, 0.5, "spoon"]
+    if kind == "fruit":
+        return [1.9, 3.4, 1.3, "apple"]
+    if kind == "picnic":
+        return [1.4, 3.6, 1.4, "hand"]
     if kind == "telegraph":
         return [0.8, 2.2, 1.1, "morse_key"]
     if kind == "carriage":
@@ -840,7 +874,7 @@ def build_places(rows, slug, cast=None):
     if cast:
         sy0 = STAGE_Y.get(primary, 0.65)
         for who, c in cast.items():
-            if c["height"] >= 1.5:
+            if c["height"] >= 1.5 or c.get("model3d"):   # a 3D insect hovers: no step under it
                 continue
             x, y = SLOTS[who][0], (sy0 if who == "hero" else sy0 + 0.70)
             for p in places:
@@ -873,7 +907,7 @@ def build_story_places(rows, cast=None):
 
 
 PALETTE_CYCLE = ["warm", "cool", "earth", "royal", "night"]
-LIGHT_CYCLE = {"antarctica": ["day", "day", "day"], "iceland": ["day", "golden", "day"], "jurassic": ["golden", "day", "golden"], "beach": ["day", "day", "golden"], "runway": ["day", "golden", "day"], "stage": ["evening", "evening", "evening"], "clinic": ["lab", "interior", "lab"], "kebab": ["night", "night", "night"], "bedroom": ["night", "night", "night"], "underwater": ["day", "day", "day"], "meadow": ["day", "golden", "day"], "yard": ["day", "golden", "day"], "solicitor": ["interior", "golden", "interior"], "nhm": ["day", "golden", "day"], "sussex": ["day", "golden", "day"], "lab1953": ["lab", "interior", "lab"], "gallery": ["interior", "golden", "interior"], "geosoc": ["evening", "interior", "evening"], "workroom": ["interior", "lab", "interior"], "gravelpit": ["day", "golden", "day"], "telegraph": ["interior", "interior", "evening"], "carriage": ["day", "golden", "day"], "anchorage": ["golden", "day", "golden"], "engine": ["interior", "interior", "night"], "deck": ["day", "day", "golden"], "harbour": ["day", "golden", "day"], "cabin": ["interior", "interior", "evening"], "costumier": ["interior", "evening", "interior"], "wireless": ["interior", "interior", "night"], "press": ["night", "interior", "night"], "lab": ["lab", "night", "lab"], "room": ["interior", "evening", "night"], "office": ["evening", "interior", "golden"],
+LIGHT_CYCLE = {"picnic": ["day", "golden", "day"], "fruit": ["day", "golden", "day"], "breakfast": ["interior", "interior", "interior"], "bloomfield": ["day", "golden", "day"], "uvflower": ["night", "night", "night"], "flowers": ["day", "golden", "day"], "entrance": ["day", "golden", "day"], "hive": ["interior", "interior", "interior"], "antarctica": ["day", "day", "day"], "iceland": ["day", "golden", "day"], "jurassic": ["golden", "day", "golden"], "beach": ["day", "day", "golden"], "runway": ["day", "golden", "day"], "stage": ["evening", "evening", "evening"], "clinic": ["lab", "interior", "lab"], "kebab": ["night", "night", "night"], "bedroom": ["night", "night", "night"], "underwater": ["day", "day", "day"], "meadow": ["day", "golden", "day"], "yard": ["day", "golden", "day"], "solicitor": ["interior", "golden", "interior"], "nhm": ["day", "golden", "day"], "sussex": ["day", "golden", "day"], "lab1953": ["lab", "interior", "lab"], "gallery": ["interior", "golden", "interior"], "geosoc": ["evening", "interior", "evening"], "workroom": ["interior", "lab", "interior"], "gravelpit": ["day", "golden", "day"], "telegraph": ["interior", "interior", "evening"], "carriage": ["day", "golden", "day"], "anchorage": ["golden", "day", "golden"], "engine": ["interior", "interior", "night"], "deck": ["day", "day", "golden"], "harbour": ["day", "golden", "day"], "cabin": ["interior", "interior", "evening"], "costumier": ["interior", "evening", "interior"], "wireless": ["interior", "interior", "night"], "press": ["night", "interior", "night"], "lab": ["lab", "night", "lab"], "room": ["interior", "evening", "night"], "office": ["evening", "interior", "golden"],
                "class": ["interior", "golden", "evening"], "kitchen": ["interior", "evening", "morning"], "shop": ["interior", "golden", "evening"],
                "street": ["morning", "golden", "night", "day"], "field": ["day", "golden", "night", "morning"],
                "station": ["golden", "day", "night"], "market": ["day", "golden", "morning"],
@@ -927,7 +961,7 @@ def build_beat_places(rows, seq, cast=None, per=2, cap=16):
             p["layout"]["trainX"] = round(-2.5 + (int(p["name"][1:]) % 3) * 2.0, 1)
     if cast:
         for who, c in cast.items():
-            if c["height"] >= 1.5:
+            if c["height"] >= 1.5 or c.get("model3d"):   # a 3D insect hovers: no step under it
                 continue
             for p in places:
                 yk = STAGE_Y.get(p["kind"], 0.65) + (0 if who == "hero" else 0.70)
@@ -936,8 +970,8 @@ def build_beat_places(rows, seq, cast=None, per=2, cap=16):
 
 
 HOSPITAL_WORDS = ("ward", "hospital", "mothers", "patient", "nurse", "clinic", "হাসপাতাল")
-SET_BUILT = ("cabin", "costumier", "wireless", "press", "telegraph", "carriage", "engine", "workroom", "geosoc", "gallery", "lab1953", "solicitor", "bedroom", "clinic", "stage")
-INDOOR = ("tent", "room", "shop", "office", "kitchen", "class", "lab", "ward", "morgue", "hall", "palace", "prison", "warroom", "gunner", "cabin", "costumier", "wireless", "press", "telegraph", "carriage", "engine", "workroom", "geosoc", "gallery", "lab1953", "solicitor", "bedroom", "clinic", "stage")
+SET_BUILT = ("cabin", "costumier", "wireless", "press", "telegraph", "carriage", "engine", "workroom", "geosoc", "gallery", "lab1953", "solicitor", "bedroom", "clinic", "stage", "hive")
+INDOOR = ("tent", "room", "shop", "office", "kitchen", "class", "lab", "ward", "morgue", "hall", "palace", "prison", "warroom", "gunner", "cabin", "costumier", "wireless", "press", "telegraph", "carriage", "engine", "workroom", "geosoc", "gallery", "lab1953", "solicitor", "bedroom", "clinic", "stage", "hive")
 DRESS = {   # what makes a room read at first sight (Rick's sets are dense): extra makers per kind, beyond layout_for's furniture
     "lab": [("tiles", [0, 1.6], {"a": "#d9e2e6", "b": "#3a4a5a"}), ("pipes", [0, 3.2], {}), ("wall_shelf", [2.6, 3.17], {"z": 1.55}),
             ("pendant_lamp", [0.6, 1.6], {"color": "#d6ecff", "shade": "#2f3a46"}), ("pendant_lamp", [-2.4, 2.4], {"color": "#d6ecff"}), ("poster", [-0.9, 3.29], {"color": "#3e7fd2"})],
@@ -1052,7 +1086,7 @@ def write_sets(ep, places):
 
 
 # --------------------------------------------------------------------------- camera (levelled to the subject)
-PLACE_DIST = {"entrance": 24.0, "berg": 17.0, "dino": 10.0, "plane": 9.0, "houses": 8.0}
+PLACE_DIST = {"field": 9.0, "entrance": 24.0, "berg": 17.0, "dino": 10.0, "plane": 9.0, "houses": 8.0}
 
 
 def cam_for(framing, subject, height, feature=None, deep=False, side=None, ang=0):
@@ -1102,7 +1136,7 @@ def cam_for(framing, subject, height, feature=None, deep=False, side=None, ang=0
 
 VIVID = os.environ.get("FILM_LOOK", "") == "vivid"
 NO_CAST_KINDS = ("sky",)   # 2026-12: places where nobody stands on stage
-STAGE_Y = {"antarctica": 1.20, "iceland": 1.20, "jurassic": 1.20, "beach": 1.20, "runway": 1.20, "stage": 1.40, "clinic": 1.20, "kebab": 1.20, "bedroom": 1.20, "underwater": 1.20, "meadow": 1.20, "yard": 1.20, "solicitor": 1.20, "nhm": 1.20, "sussex": 1.10, "lab1953": 1.20, "gallery": 1.20, "geosoc": 1.20, "workroom": 1.20, "gravelpit": 1.10, "deck": 1.20, "harbour": 1.20, "anchorage": 0.9, "telegraph": 1.20, "carriage": 0.9, "engine": 1.20, "battlefield": 1.10, "camp": 1.10, "snowfield": 1.10, "sky": 2.4, "gunner": 0.9, "airfield": 1.10, "village": 1.10, "street": 1.30, "field": 1.10, "market": 1.15, "station": 1.10, "hospital": 1.30, "graveyard": 1.10}
+STAGE_Y = {"picnic": 0.65, "fruit": 0.65, "breakfast": 0.65, "bloomfield": 0.65, "uvflower": 0.65, "flowers": 0.65, "entrance": 0.65, "hive": 0.65, "antarctica": 1.20, "iceland": 1.20, "jurassic": 1.20, "beach": 1.20, "runway": 1.20, "stage": 1.40, "clinic": 1.20, "kebab": 1.20, "bedroom": 1.20, "underwater": 1.20, "meadow": 1.20, "yard": 1.20, "solicitor": 1.20, "nhm": 1.20, "sussex": 1.10, "lab1953": 1.20, "gallery": 1.20, "geosoc": 1.20, "workroom": 1.20, "gravelpit": 1.10, "deck": 1.20, "harbour": 1.20, "anchorage": 0.9, "telegraph": 1.20, "carriage": 0.9, "engine": 1.20, "battlefield": 1.10, "camp": 1.10, "snowfield": 1.10, "sky": 2.4, "gunner": 0.9, "airfield": 1.10, "village": 1.10, "street": 1.30, "field": 1.10, "market": 1.15, "station": 1.10, "hospital": 1.30, "graveyard": 1.10}
 SLOTS = {"hero": [0.00, 0.65], "partner": [-1.55, 1.30], "other": [1.55, 1.30], "fourth": [-1.9, 1.0], "fifth": [1.9, 1.0]}
 
 
@@ -2020,6 +2054,9 @@ def main():
         f.write("Renders read the **baked** plan in `out/plan/`, never `film.json` directly.\n")
 
     print(out[-2200:])
+    if any(c.get("model3d") for c in film.get("cast", {}).values()):
+        os.makedirs(os.path.join(ep, "sets"), exist_ok=True)
+        shutil.copyfile(os.path.join(ROOT, "templates", "threejs_film", "sets", "insects3d.js"), os.path.join(ep, "sets", "insects3d.js"))
     print("saved: film.json, voice/words.json, %d sets, SCRIPT.md, SETS.md, CAMERA_NOTE.md -> %s" % (len(sets), ep))
     print(result)
     if "0 FAIL" not in result:

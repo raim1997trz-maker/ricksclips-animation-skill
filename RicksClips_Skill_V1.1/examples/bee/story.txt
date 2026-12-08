@@ -1,0 +1,15 @@
+[honeybee @flowers ^day ~smug]: So you're a honey bee A girl obviously In your house the girls do all the work
+[queen @hive ~proud #sign "2,000|EGGS A DAY"]: Your mom is the queen She lays about 2,000 eggs a day That's her whole job
+[drone @hive ~happy]: Your brothers the drones don't collect food and can't even sting
+[honeybee @hive ~confused]: You were born in a wax hexagon Day one you clean your own room
+[honeybee @entrance ^day ~proud]: Then you feed the babies build and guard the door Only then do you get to fly
+[honeybee @flowers ^day ~smug #sign "5|EYES"]: You have five eyes
+[honeybee @uvflower ~happy]: You can't see red but you see ultraviolet so flowers show you landing strips
+[honeybee @flowers ^golden ~proud #sign "230|BEATS A SECOND"]: Your wings beat about 230 times a second That buzz That's you working
+[honeybee @bloomfield ^day ~proud #sign "2,000,000|FLOWERS"]: To make one pound of honey your family visits about two million flowers
+[honeybee @breakfast ~sad #sign "1/12|TEASPOON"]: Your share for your whole life One-twelfth of a teaspoon
+[honeybee @hive ~happy]: Found good flowers You dance The waggle dance tells your sisters which way and how far
+[honeybee @breakfast ~worried]: Humans take your honey but they need you more
+[honeybee @fruit ^day ~smug #sign "1 IN 3|BITES"]: About one in three bites they eat depends on pollinators
+[honeybee @picnic ^day ~worried]: But you know what Your sting is barbed Sting a human and you die
+[honeybee @flowers ^golden ~happy]: You only live about six weeks And you spend them making the world sweeter

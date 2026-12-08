@@ -25,7 +25,7 @@ sys.path.insert(0, HERE)
 from scene_qc import INVENTED, era_of   # noqa: E402
 
 SUPPORT_KINDS = ("side_table", "table", "crate", "wall_shelf", "bench", "barrel")
-OUTDOOR = ("street", "field", "station", "market", "hospital", "graveyard", "village", "airfield", "battlefield", "camp", "snowfield", "deck", "harbour", "anchorage", "gravelpit", "sussex", "nhm", "yard", "meadow", "underwater", "kebab", "runway", "beach", "jurassic", "iceland", "antarctica")
+OUTDOOR = ("street", "field", "station", "market", "hospital", "graveyard", "village", "airfield", "battlefield", "camp", "snowfield", "deck", "harbour", "anchorage", "gravelpit", "sussex", "nhm", "yard", "meadow", "underwater", "kebab", "runway", "beach", "jurassic", "iceland", "antarctica", "entrance", "flowers", "uvflower", "bloomfield", "breakfast", "fruit", "picnic")
 
 # period swaps: object kind -> (replacement kind, extra spec) when the story is older than the object
 PERIOD_SWAP = {"pendant_lamp": ("chandelier", {"z": 3.3}), "lamp": ("lantern_post", {}), "telephone": ("letter", {}),
@@ -66,6 +66,14 @@ PACKS.update({   # 1910 Dreadnought sets: ship's gear on deck and jetty, period 
     "telegraph": [("FG", "side_table", (-0.80, 0.25), {"z": .86}), ("FG", "book_stack", "on", {"z": .86}), ("MG", "chair", (-0.55, 2.0), {})],
     "carriage": [("FG", "book_stack", (0.45, 0.30), {})],
     "anchorage": [],
+    "picnic": [],
+    "fruit": [],
+    "breakfast": [],
+    "bloomfield": [],
+    "uvflower": [],
+    "flowers": [],
+    "entrance": [],
+    "hive": [],
     "antarctica": [],
     "iceland": [],
     "jurassic": [],
@@ -123,6 +131,14 @@ DESIGN = {
     "clinic": dict(src="cool clinic tubes", fill=("#d8f0f0", .6), rim=("#ffffff", .7), fog=(10, 60, "#cfe8ec")),
     "stage": dict(src="theatre spotlights on a gala stage", fill=("#6a3a8a", .5), rim=("#ffe0a0", .95), fog=(10, 60, "#2a1840")),
     "runway": dict(src="open sky over an airfield", fill=("#cfe0f8", .55), rim=("#fff4e0", .85), fog=(60, 400, "#d8e8f8")),
+    "hive": dict(src="warm amber glow off honey cells in the dark", fill=("#ffb060", .5), rim=("#ffd890", .8), fog=(10, 60, "#3a1c04")),
+    "entrance": dict(src="bright morning sun on the landing board", fill=("#e0f0ff", .5), rim=("#fff0c0", .9), fog=(40, 300, "#d8ecd0")),
+    "flowers": dict(src="soft summer sun through petals", fill=("#f0ffe0", .5), rim=("#fffad0", .85), fog=(40, 260, "#e0f0d8")),
+    "uvflower": dict(src="violet ultraviolet glow, the world as a bee sees it", fill=("#a070ff", .6), rim=("#e0b0ff", .9), fog=(20, 120, "#2a1050")),
+    "bloomfield": dict(src="high open sky over a meadow in bloom", fill=("#d8e8ff", .55), rim=("#fff4d8", .8), fog=(60, 400, "#d8e8f4")),
+    "breakfast": dict(src="kitchen window light on a breakfast table", fill=("#fff0dc", .55), rim=("#ffe0b0", .8), fog=(30, 200, "#f4e6cc")),
+    "fruit": dict(src="bright market daylight over fruit", fill=("#f8fff0", .5), rim=("#fff8e0", .85), fog=(40, 260, "#e8f4f8")),
+    "picnic": dict(src="dappled park sun on a picnic blanket", fill=("#e8f8e0", .5), rim=("#fffae0", .9), fog=(40, 260, "#d8ecf8")),
     "beach": dict(src="hot beach sun", fill=("#d8ecff", .55), rim=("#fff4d0", .9), fog=(60, 400, "#d0e8f8")),
     "jurassic": dict(src="humid prehistoric sun through haze", fill=("#e8d0a0", .5), rim=("#ffd890", .9), fog=(30, 220, "#e0c890")),
     "iceland": dict(src="cold clear northern light", fill=("#d0e0f8", .6), rim=("#ffffff", .8), fog=(50, 300, "#dce8f4")),
@@ -136,7 +152,7 @@ DESIGN = {
     "press":     dict(src="green-shaded work lamps, hard industrial shadows", fill=("#ffcf8a", .3), rim=("#ffb060", .9), fog=(7, 26, "#20180f")),
 }
 TIME_TINT = {"day": 1.0, "morning": .95, "interior": .9, "golden": .85, "evening": .75, "night": .55, "lab": .6}
-KEY_DIR = {"antarctica": [-4,-6,9], "iceland": [-4,-6,9], "jurassic": [-4,-6,9], "beach": [-4,-6,9], "runway": [-4,-6,9], "meadow": [-4,-6,9], "yard": [-4,-6,9], "solicitor": [6,6,-2], "nhm": [-5,8,6], "sussex": [-6,9,5], "lab1953": [6,6,-3], "gallery": [-6,8,-2], "geosoc": [6,7,-2], "workroom": [6, 7, -2], "gravelpit": [-6, 9, 5], "anchorage": [-6, -9, 5], "telegraph": [6, 7, -2], "carriage": [6, 6, 0], "engine": [1, 8, -2], "deck": [-6, 9, 4], "harbour": [-8, 6, 2], "cabin": [3, 6, -5], "costumier": [-4, 7, -3], "wireless": [1, 8, -2], "press": [-2, 8, -4], "palace": [-6, 7, 3], "prison": [-2, 8, -6], "ward": [3, 7, -6], "graveyard": [8, 3, -8], "street": [-3, 9, -4], "village": [-9, 3.5, 1]}
+KEY_DIR = {"hive": [3, 5, 4], "entrance": [-5, -6, 8], "flowers": [-4, -6, 9], "uvflower": [2, 4, 6], "bloomfield": [-6, -4, 9], "breakfast": [6, 6, 5], "fruit": [-4, -5, 8], "picnic": [-6, -3, 8], "antarctica": [-4,-6,9], "iceland": [-4,-6,9], "jurassic": [-4,-6,9], "beach": [-4,-6,9], "runway": [-4,-6,9], "meadow": [-4,-6,9], "yard": [-4,-6,9], "solicitor": [6,6,-2], "nhm": [-5,8,6], "sussex": [-6,9,5], "lab1953": [6,6,-3], "gallery": [-6,8,-2], "geosoc": [6,7,-2], "workroom": [6, 7, -2], "gravelpit": [-6, 9, 5], "anchorage": [-6, -9, 5], "telegraph": [6, 7, -2], "carriage": [6, 6, 0], "engine": [1, 8, -2], "deck": [-6, 9, 4], "harbour": [-8, 6, 2], "cabin": [3, 6, -5], "costumier": [-4, 7, -3], "wireless": [1, 8, -2], "press": [-2, 8, -4], "palace": [-6, 7, 3], "prison": [-2, 8, -6], "ward": [3, 7, -6], "graveyard": [8, 3, -8], "street": [-3, 9, -4], "village": [-9, 3.5, 1]}
 
 AMBIENT = {
     "deck": [dict(type="smoke", at=[0, 23, 24], rise=9, r=1.1, n=10, color="#4a4a4e"), dict(type="smoke", at=[0, -11, 24], rise=9, r=1.1, n=10, color="#4a4a4e"),
@@ -170,6 +186,14 @@ AMBIENT = {
     "jurassic": [dict(type="birds", at=[0, 30, 9], n=5, color="#2a2a2e")],
     "iceland": [dict(type="birds", at=[0, 30, 9], n=5, color="#2a2a2e")],
     "antarctica": [dict(type="birds", at=[0, 30, 9], n=5, color="#2a2a2e")],
+    "hive": [dict(type="dust", at=[0, 2.5, 1.8], size=[6, 3, 2.4], n=90, color="#fff0d0")],
+    "entrance": [dict(type="birds", at=[0, 30, 9], n=5, color="#2a2a2e")],
+    "flowers": [dict(type="birds", at=[0, 30, 9], n=5, color="#2a2a2e")],
+    "uvflower": [dict(type="birds", at=[0, 30, 9], n=5, color="#2a2a2e")],
+    "bloomfield": [dict(type="birds", at=[0, 30, 9], n=5, color="#2a2a2e")],
+    "breakfast": [dict(type="birds", at=[0, 30, 9], n=5, color="#2a2a2e")],
+    "fruit": [dict(type="birds", at=[0, 30, 9], n=5, color="#2a2a2e")],
+    "picnic": [dict(type="birds", at=[0, 30, 9], n=5, color="#2a2a2e")],
     "anchorage": [dict(type="birds", at=[0, 30, 9], n=6, color="#f0f0f2"), dict(type="mist", at=[0, 120], size=[300, 60], n=6, color="#d8c8c8", opacity=.08)],
     "engine": [dict(type="flicker", amount=.12), dict(type="dust", at=[0, 2.5, 1.6], size=[4, 3, 2], n=80, color="#ffcf90")],
     "costumier": [dict(type="flicker", amount=.22), dict(type="dust", at=[0, 2.0, 1.6], size=[5, 2.5, 2.2], n=110, color="#ffdca8"),

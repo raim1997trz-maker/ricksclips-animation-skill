@@ -356,6 +356,10 @@ window.setup = async (cfg) => {
     mesh.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, alphaTest: .5 });
     const blob = new THREE.Mesh(new THREE.CircleGeometry(1, 24), new THREE.MeshBasicMaterial({ color: '#1a1028', transparent: true, opacity: .22, depthWrite: false })); blob.rotation.x = -Math.PI / 2; blob.scale.set(m.headPx * k * .42, m.headPx * k * .2, 1);   // contact shadow so feet never float
     mesh.userData.noExport = blob.userData.noExport = true; R.cards[who] = { entry, mesh, blob, k, m, key: null };
+    // MODEL3D CAST (2026-12, "insects that look like the insects"): cast[who].model3d = { module, builder, opts } puts a real 3D model
+    // where the card would stand; the card stays (hidden) so plan measurements, hands and effects keep their anchors.
+    if (entry.model3d) { try { const mm = await import(R.dir + entry.model3d.module), o3 = mm[entry.model3d.builder](THREE, { ...(entry.model3d.opts || {}) });
+      o3.group.userData.noExport = true; R.cards[who].m3 = o3; } catch (e) { console.warn('film.js model3d (' + who + '): ' + e.message); } }
   }
   R.fx = (film.fx || []).map(e => ({ ...e, f: fr(e.at) })); R.moods = (film.moods || []).map(e => ({ ...e, f: fr(e.at) })); R.trans = (film.transitions || []).map(e => ({ ...e, f: fr(e.at) }));
   R.hl = (film.highlights || []).map(e => ({ ...e, f: fr(e.at), n: Math.max(2, Math.round((e.s ?? 1.2) * (film.fps || 30))) }));
@@ -437,7 +441,13 @@ window.renderFrame = async (f, opt = {}) => {
   for (const [who, card] of Object.entries(R.cards)) {
     const st = tweened(who, f), show = st.visible && (!st.place || st.place === c.place);
     if (card.mesh.parent !== pl.scene) { pl.scene.add(card.mesh); pl.scene.add(card.blob); }
-    card.mesh.visible = card.blob.visible = show; if (!show) continue;
+    card.mesh.visible = card.blob.visible = show;
+    if (card.m3) { const g3 = card.m3.group; if (g3.parent !== pl.scene) pl.scene.add(g3); g3.visible = show;
+      if (show) { const p3 = B2T(st.pos), yc = Math.atan2(R.camera.position.x - p3.x, R.camera.position.z - p3.z);
+        g3.position.copy(p3); g3.rotation.set(0, yc + ((st.dir || 1) > 0 ? -.5 : Math.PI + .5), 0);   // three-quarter view, head toward the side the character faces
+        card.m3.update(t, st); card.mesh.visible = false; card.blob.position.set(p3.x, p3.y + .012, p3.z); card.blob.rotation.set(-Math.PI / 2, 0, 0); card.blob.scale.set(.42, .26, 1); }
+      continue; }
+    if (!show) continue;
     const pos = B2T(st.pos); card.mesh.position.copy(pos); card.mesh.scale.set(CARD.W * card.k, CARD.H * card.k, 1);
     { const cs = cardScale(who, f); if (cs[0] !== 1 || cs[1] !== 1) { card.mesh.scale.x *= cs[0]; card.mesh.scale.y *= cs[1]; } }   // kit_patch (animator fix 6): acted size changes (cat puff, squash/stretch), about the feet
     card.blob.rotation.set(-Math.PI / 2, 0, 0); card.blob.scale.set(card.m.headPx * card.k * .42, card.m.headPx * card.k * .2, 1);   // lying may slide / turn them: reset each frame

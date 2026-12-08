@@ -2,6 +2,41 @@
 
 ## Unreleased (2026-12)
 
+### New: real 3D insect cast ("So, you're a honeybee")
+- `sets/insects3d.js`: `buildBee(THREE, {kind: worker|queen|drone, scale})` builds a procedural 3D honeybee instead of a 2D card. It has:
+  - a furry thorax with an instanced hair halo;
+  - hex-textured compound eyes (the drone's are larger and meet on top) and 3 ocelli;
+  - elbowed antennae, mandibles and a banded abdomen (longer on the queen);
+  - a sting (none on the drone);
+  - 6 jointed legs, with pollen baskets on the worker;
+  - 4 veined wings with motion-blur ghosts.
+
+  `update(t, st)` beats the wings (11.3 Hz visual), bobs the hover and shows mood through droop or bounce, antennae, legs and abdomen pumping.
+- `film.js`: a cast entry can carry `model3d: {module, builder, opts}`. The model is imported per episode, placed at the card position in a three-quarter view and animated every frame; the card mesh stays hidden and is used for measurements only.
+- `autofilm.py`:
+  - speaker rules `queen` → `form:queenbee`, `drone` → `form:dronebee`, `honeybee`/`bee` → `form:bee`;
+  - a `MODEL3D` map attaches the 3D builders;
+  - `insects3d.js` is copied into the episode;
+  - no step boxes under model3d cast;
+  - `PLACE_DIST` field 9 m.
+- `gen_cast.py`, `bodies.mjs`: `bee`, `queenbee` and `dronebee` forms; their card is a placeholder only.
+- `era1910.js`: 8 bee-scale place kinds.
+
+  | Kind | Contents |
+  |---|---|
+  | `hive` | honey / capped / larva comb walls, sisters |
+  | `entrance` | landing board, door slot, guards |
+  | `flowers` | giant flowers, grass, pollen |
+  | `uvflower` | ultraviolet "landing strip" petals |
+  | `bloomfield` | instanced flower field |
+  | `breakfast` | toast, honey jar, teaspoon with a honey drop |
+  | `fruit` | apple, strawberry, cherry, almond, watermelon |
+  | `picnic` | hand with nails, sandwich |
+
+  They are registered in `place_kit`, `crowd`, `scene_qc`, the environment director (own light designs) and the autofilm feature points.
+- Example script: `examples/bee/story.txt`.
+
+
 ### New: animal "So, you're a mosquito" film (second-person animal life, English VO)
 - `bodies.mjs`: a `mosquito` form. Striped black body with glassy wings drawn behind it, feathery antennae, and a proboscis from the mouth that points along the facing direction in profile. `gen_cast.py` maps roles `mosquito` / `mosquito_boy` to it (form details kept).
 - `era1910.js`: 12 new place kinds, registered through the pipeline with feature points: yard (tyre, bucket, pickle jar), meadow, underwater (larvae hanging from the surface), bedroom at 3:00 with a sleeper, kebab shop, clinic, stage, runway (side-on plane), beach with a shark fin, jurassic (dinosaur with a bite welt), iceland, antarctica (calm sea, icebergs, penguins).

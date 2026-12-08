@@ -122,6 +122,8 @@ def _has(text, keys):
 def role_spec(label, speaker, texts, index, base_form=None):
     """Turn what the script says about a character into a castkit spec."""
     primary = str(speaker or label or "")
+    if base_form in ("bee", "queenbee", "dronebee"):   # 2026-12: the film draws these as 3D insects (model3d); the card is only a hidden stand-in
+        return {"form": base_form, "keepFormDetails": True, "coat": "#c08a3a", "face": "cool"}
     if base_form == "mosquito":                     # 2026-12 animal lead: no costume, the form draws its own stripes, wings, antennae and proboscis
         male = _has(primary, ("boy", "male", "husband"))
         return {"form": "mosquito", "keepFormDetails": True, "coat": "#3a4a3a" if male else "#2a2a33",

@@ -176,6 +176,8 @@ export const FORMS = {
         `<circle cx="${f(mx)}" cy="${f(my)}" r="16" fill="#2a2a33" stroke="${INK}" stroke-width="4"/>`];
     } } },
 };
+// 2026-12 bees: the film renders these as 3D insects (threejs_film/sets/insects3d.js via film.json cast model3d); the card is a hidden stand-in
+for (const k of ['bee', 'queenbee', 'dronebee']) FORMS[k] = { ...FORMS.mosquito, label: k + ' (3D model in film)' };
 export const ORDER = ['standard', 'chad', 'bigboi', 'noodle', 'kid', 'dad', 'lady', 'elder', 'baby'];
 export const ORDER2 = ['toddler', 'teen', 'teengirl', 'brute', 'ghost'];
 // FOUR BODY SIZES on the same body line (first shown as five) (CB 2026-11-12 03:40: "create 5 different size from thin fot fat in the same body line").

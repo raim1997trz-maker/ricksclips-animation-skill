@@ -1,3 +1,4 @@
+import { buildBee } from './insects3d.js';   // 2026-12 bee-scale sets put sisters on the comb
 // ERA1910 (2026-12, The Dreadnought Hoax): nine full 3D locations built from the user's reference sheet (episodes/dreadnought/env/ref),
 // corrected where the sheet disagrees with the record (see ENVIRONMENT_REFERENCE_ANALYSIS.md):
 //   street (London, Feb 1910: horse omnibus + hansom + open motor car, gas lamps, wet setts, the Westminster clock tower down the vista)
@@ -11,7 +12,7 @@
 // One HMS Dreadnought model (dreadnought()) is used in harbour and anchorage at true size (160 m), so the ship never changes shape.
 // Plan coordinates: metres, x right, y away from the default camera, z up. B2T converts to three.js.
 
-export const KINDS1910 = ['street', 'costumier', 'telegraph', 'station', 'carriage', 'harbour', 'anchorage', 'deck', 'engine', 'workroom', 'gravelpit', 'geosoc', 'gallery', 'lab1953', 'sussex', 'nhm', 'solicitor', 'yard', 'meadow', 'underwater', 'bedroom', 'kebab', 'clinic', 'stage', 'runway', 'beach', 'jurassic', 'iceland', 'antarctica'];
+export const KINDS1910 = ['street', 'costumier', 'telegraph', 'station', 'carriage', 'harbour', 'anchorage', 'deck', 'engine', 'workroom', 'gravelpit', 'geosoc', 'gallery', 'lab1953', 'sussex', 'nhm', 'solicitor', 'yard', 'meadow', 'underwater', 'bedroom', 'kebab', 'clinic', 'stage', 'runway', 'beach', 'jurassic', 'iceland', 'antarctica', 'hive', 'entrance', 'flowers', 'uvflower', 'bloomfield', 'breakfast', 'fruit', 'picnic'];
 export const use1910 = (kind, layout = {}) => KINDS1910.includes(kind) && (layout.era == null || (layout.era >= 1890 && layout.era <= 1925))
   && !(kind === 'street' && layout.era == null) && !(kind === 'station' && layout.era == null);
 
@@ -1394,6 +1395,148 @@ export function build1910(THREE, scene, K) {
     anchor('berg', [0, 26, 4]);
   };
 
+  // ================= BEE-SCALE WORLD (2026-12, "So, you're a honeybee"): about 1 cm of the real world = 1 m here, so the 3D bee
+  // (insects3d.js, ~1.3 m long) meets flowers, wax cells, a honey jar and a human hand at their true size relative to her =================
+  const hexI = (name, role, mt, cells, r, depth, toThree) => {     // many hexagonal prisms in one draw: cells = [[x,y,z], ...] plan coords; toThree orients the prism axis
+    const geo = new THREE.CylinderGeometry(r, r, depth, 6); geo.rotateY(Math.PI / 6); if (toThree) toThree(geo);
+    const im = new THREE.InstancedMesh(geo, mt, cells.length), m4 = new THREE.Matrix4();
+    cells.forEach((c, i) => { m4.makeTranslation(...B2T(c).toArray()); im.setMatrixAt(i, m4); }); im.castShadow = false; im.receiveShadow = true; return add(im, name, role, { cast: false }); };
+  const waxM = () => once('wax', () => new THREE.MeshStandardMaterial({ color: '#e8b84a', roughness: .55, emissive: '#3a2200', emissiveIntensity: .25 }));
+  const honeyM = () => once('honey', () => new THREE.MeshStandardMaterial({ color: '#f0a020', roughness: .08, metalness: .1, emissive: '#7a3c00', emissiveIntensity: .55, transparent: true, opacity: .92 }));
+  const capM = () => once('capwax', () => new THREE.MeshStandardMaterial({ color: '#f6dc8a', roughness: .7 }));
+  const larvaM = () => once('larva', () => new THREE.MeshStandardMaterial({ color: '#fbf6ea', roughness: .35, emissive: '#3a3020', emissiveIntensity: .2 }));
+  const darkCell = () => once('darkcell', () => new THREE.MeshStandardMaterial({ color: '#4a2a0a', roughness: .9 }));
+  // a wall of comb standing at plan y = y0, facing the camera; each cell gets a random content
+  const combWall = (x0, x1, z0, z1, y0, r = .3, key = 'w') => {
+    const walls = [], honey = [], caps = [], lar = [], dark = []; const dx = Math.sqrt(3) * r;
+    for (let row = 0, z = z0; z < z1; row++, z += 1.5 * r) for (let x = x0 + (row % 2) * dx / 2; x < x1; x += dx) {
+      walls.push([x, y0, z]); const h = hash(row * 131 + Math.round(x * 10) + key.length * 7);
+      (h < .42 ? honey : h < .66 ? caps : h < .78 ? lar : dark).push([x, y0 - .12, z]); }
+    const toY = g => g.rotateX(Math.PI / 2);
+    hexI('comb_wall_' + key, 'set', waxM(), walls, r * 1.02, .5, toY);
+    hexI('comb_honey_' + key, 'set', honeyM(), honey, r * .82, .32, toY);
+    hexI('comb_capped_' + key, 'set', capM(), caps, r * .86, .34, toY);
+    hexI('comb_empty_' + key, 'set', darkCell(), dark, r * .84, .3, toY);
+    for (const c of lar) M(new THREE.TorusGeometry(r * .42, r * .2, 8, 16, Math.PI * 1.6), larvaM(), 'larva_in_cell', 'set', [c[0], c[1] - .1, c[2]], { cast: false });
+  };
+  const combFloor = (x0, x1, y0, y1, r = .3) => {
+    const cells = [], honey = []; const dx = Math.sqrt(3) * r;
+    for (let row = 0, y = y0; y < y1; row++, y += 1.5 * r) for (let x = x0 + (row % 2) * dx / 2; x < x1; x += dx) { cells.push([x, y, -.25]); if (hash(row * 17 + Math.round(x * 10)) < .3) honey.push([x, y, -.1]); }
+    hexI('comb_floor', 'ground', waxM(), cells, r * 1.02, .5); hexI('comb_floor_honey', 'set', honeyM(), honey, r * .8, .32);
+  };
+  const sister = (x, y, z, yaw, kind = 'worker', fly = false) => { const b = buildBee(THREE, { kind }); b.update(hash(x * 13 + y) * 9, { fly }); b.group.position.copy(B2T([x, y, z])); b.group.rotation.y = yaw; add(b.group, 'sister_bee', 'set', { cast: true }); return b; };
+  // giant flower: stem, leaves, a ring of petals around a domed pollen disc (with a UV bullseye when uv)
+  const bigFlower = (x, y, h, R, col, o = {}) => {
+    tube('flower_stem', 'foliage', mat.paint(o.stem || '#3f9a30'), [[x, y, 0], [x + .2, y + .1, h * .5], [x, y, h]], R * .07, { seg: 16 });
+    const n = o.petals || 12;
+    for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2;
+      M(new THREE.SphereGeometry(R * .5, 14, 10), o.uv ? uvPetal(col) : mat.spaint(col, .55), 'petal', 'foliage', [x + Math.cos(a) * R * .62, y - .05, h + Math.sin(a) * R * .62 * (o.flat ? .35 : 1)], { scale: [1, .36, .12], rz: a, cast: true }); }
+    M(new THREE.SphereGeometry(R * .34, 20, 14), o.uv ? mat.glow('#fff07a') : mat.tex('pollen' + (o.disc || '#f5b818'), 128, 128, (g, w, hh) => { g.fillStyle = o.disc || '#f5b818'; g.fillRect(0, 0, w, hh); for (let i = 0; i < 700; i++) { g.fillStyle = hash(i) > .5 ? '#ffe070' : '#c07a10'; g.beginPath(); g.arc(hash(i + 1) * w, hash(i + 2) * hh, 1.5 + hash(i + 3) * 2, 0, 7); g.fill(); } }, { rough: .9 }),
+      'flower_disc', 'foliage', [x, y - .1, h], { scale: [1, 1, .45] });
+    for (const s of [-1, 1]) M(new THREE.SphereGeometry(R * .45, 10, 8), mat.paint('#4cae34'), 'leaf', 'foliage', [x + s * R * .5, y, h * .35], { scale: [1.6, .15, .5], ry: s * .5 });
+  };
+  const uvPetal = col => once('uvp' + col, () => { const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d');
+    const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, '#2a0a5a'); gr.addColorStop(.45, '#6a1ac0'); gr.addColorStop(.5, '#e0c0ff'); gr.addColorStop(1, col); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return new THREE.MeshStandardMaterial({ map: t, emissive: '#5a20b0', emissiveIntensity: .6, roughness: .5 }); });
+  const grassBlades = (n, x0, x1, y0, y1, hMin, hMax, col = '#4caf38') => {
+    const geo = new THREE.ConeGeometry(.12, 1, 4); geo.translate(0, .5, 0); const im = new THREE.InstancedMesh(geo, mat.spaint(col, .8), n), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+    let i = 0; for (let k = 0; k < n * 3 && i < n; k++) { const x = x0 + hash(k * 3) * (x1 - x0), y = y0 + hash(k * 3 + 1) * (y1 - y0); if (Math.abs(x) < 2.4 && y < 2.2) continue;
+      const h = hMin + hash(k * 3 + 2) * (hMax - hMin); e.set((hash(k + 5) - .5) * .4, hash(k + 7) * 6, (hash(k + 9) - .5) * .4); q.setFromEuler(e); m4.compose(B2T([x, y, 0]), q, new THREE.Vector3(1, h, 1)); im.setMatrixAt(i++, m4); }
+    im.count = i; return add(im, 'grass_blades', 'foliage', { cast: false }); };
+  const meadowGround = (col = '#5aa83a') => BOX('meadow_soil', 'ground', mat.tex('beesoil' + col, 256, 256, (g, w, h) => { g.fillStyle = col; g.fillRect(0, 0, w, h); for (let k = 0; k < 1500; k++) { g.fillStyle = `rgba(${hash(k) > .5 ? '230,240,170' : '30,70,20'},.15)`; g.fillRect(hash(k + 1) * w, hash(k + 2) * h, 3, 3); } }, { repeat: [10, 10], rough: 1 }), 120, 120, .1, [0, 30, -.1], { cast: false });
+  const pollenDust = (n, x0, x1, y0, y1, z0, z1) => { for (let k = 0; k < n; k++) M(new THREE.SphereGeometry(.035 + hash(k) * .03, 6, 4), mat.glow('#ffe27a'), 'pollen_grain', 'fx', [x0 + hash(k + 1) * (x1 - x0), y0 + hash(k + 2) * (y1 - y0), z0 + hash(k + 3) * (z1 - z0)], { cast: false }); };
+
+  // HIVE: inside the colony. A wall of comb behind (honey, capped brood, larvae curled in their cells), comb underfoot, sisters at work, warm amber gloom
+  L.hive = () => {
+    combFloor(-9, 9, -2, 9);
+    combWall(-10, 10, -.2, 9, 5.2, .3, 'back');
+    combWall(-10, -3.2, -.2, 9, 3.2, .3, 'left');
+    M(new THREE.SphereGeometry(40, 20, 12), once('hivedark', () => new THREE.MeshBasicMaterial({ color: '#2a1404', side: THREE.BackSide, fog: false })), 'hive_dark', 'set', [0, 5, 0], { cast: false });
+    light('#ffb040', 4, 14, [0, 2, 4.5]); light('#ff9a20', 3, 12, [-4, 3, 3]); light('#ffd080', 2.5, 10, [3.5, 1, 2.5]);
+    sister(-2.8, 2.4, 0, .8); sister(3.0, 2.2, 0, -2.2); sister(-4.6, 3.8, 0, 2.6); sister(4.8, 4.0, 0, -.6); sister(1.2, 4.2, .1, 3.6); sister(-1.4, 4.6, 0, -1.2);
+    anchor('comb', [2.2, 5.0, 1.2]);
+  };
+  // ENTRANCE: the landing board at the hive door. Weathered painted boards, the dark slot of the doorway behind, guards on the step, a bright garden blur beyond
+  L.entrance = () => {
+    BOX('landing_board', 'wood', mat.tex('board', 256, 256, (g, w, h) => { g.fillStyle = '#c8b89a'; g.fillRect(0, 0, w, h); for (let k = 0; k < 40; k++) { g.fillStyle = `rgba(90,70,50,${.08 + hash(k) * .12})`; g.fillRect(0, hash(k + 1) * h, w, 1 + hash(k + 2) * 3); } }, { repeat: [3, 3], rough: .9 }), 18, 10, .4, [0, 2, -.4]);
+    BOX('hive_front', 'wood', mat.tex('hivewood', 256, 256, (g, w, h) => { g.fillStyle = '#f0d898'; g.fillRect(0, 0, w, h); for (let k = 0; k < 60; k++) { g.fillStyle = `rgba(150,100,40,${.06 + hash(k) * .1})`; g.fillRect(0, hash(k + 1) * h, w, 1 + hash(k + 2) * 2); } }, { repeat: [4, 2], rough: .85 }), 22, .6, 12, [0, 5.8, -.4]);
+    BOX('hive_door_slot', 'set', mat.glow('#120a04'), 12, .1, 1.6, [0, 5.48, 0]); for (let k = 0; k < 7; k++) sister(-5.5 + k * 1.8, 5.2, 0, Math.PI / 2 + (hash(k + 40) - .5) * .8);
+    BOX('hive_paint_band', 'set', mat.spaint('#6aa8d8', .6), 22, .62, 1.4, [0, 5.8, 4.4]);
+    M(new THREE.SphereGeometry(60, 20, 12), once('gardenblur', () => new THREE.MeshBasicMaterial({ color: '#9fd27a', side: THREE.BackSide, fog: false })), 'garden_blur', 'set', [0, 0, 0], { cast: false });
+    for (let k = 0; k < 6; k++) { const x = -5 + k * 2 + hash(k) * .6; if (Math.abs(x) < 2) continue; sister(x, 4.6 + hash(k + 1) * .6, 0, Math.PI / 2 + (hash(k + 2) - .5)); }
+    sister(-3.5, 1.6, 1.6, 1.2, 'worker', true); sister(4.2, 2.6, 2.4, -1.9, 'worker', true);
+    anchor('door', [0, 5.4, .6]);
+  };
+  // FLOWERS: giant blooms at bee height, grass like a forest, pollen in the air
+  L.flowers = () => {
+    meadowGround(); grassBlades(260, -14, 14, -1, 22, 1.2, 4.2);
+    const cols = ['#ffffff', '#ffd23a', '#ff7aa8', '#9a6aff', '#ff8a3c'];
+    bigFlower(1.9, 3.2, 1.6, 1.7, '#ffffff', { disc: '#f5b818' }); bigFlower(-3.4, 4.6, 3.2, 2.0, '#ffd23a'); bigFlower(4.6, 6.5, 3.8, 2.2, '#ff7aa8');
+    for (let k = 0; k < 14; k++) { const x = -12 + hash(k) * 24, y = 8 + hash(k + 1) * 14; bigFlower(x, y, 2 + hash(k + 2) * 4, 1.4 + hash(k + 3) * 1.4, cols[k % cols.length]); }
+    pollenDust(40, -5, 5, 0, 7, .5, 4);
+    sister(-4.5, 4.8, 3.6, 1.0, 'worker', true);
+    anchor('bloom', [1.9, 3.2, 1.6]);
+  };
+  // UVFLOWER: the same flower as a bee sees it - the petals carry a glowing ultraviolet bullseye, a landing strip into the nectar
+  L.uvflower = () => {
+    BOX('uv_ground', 'ground', mat.spaint('#2a1a4a', .9), 120, 120, .1, [0, 30, -.1], { cast: false });
+    M(new THREE.SphereGeometry(60, 20, 12), once('uvsky', () => new THREE.MeshBasicMaterial({ color: '#3a1a6a', side: THREE.BackSide, fog: false })), 'uv_sky', 'set', [0, 0, 0], { cast: false });
+    bigFlower(1.8, 3.0, 1.5, 2.0, '#f0e0ff', { uv: true, petals: 10 }); bigFlower(-3.6, 5.5, 3.0, 2.2, '#f8e8ff', { uv: true, petals: 10 }); bigFlower(5.2, 7.5, 3.6, 2.4, '#ffe8f8', { uv: true });
+    for (let k = 0; k < 8; k++) bigFlower(-12 + hash(k) * 24, 10 + hash(k + 1) * 10, 2 + hash(k + 2) * 3, 1.6, '#e8d8ff', { uv: true });
+    light('#c080ff', 6, 18, [0, 1, 4]); light('#80a0ff', 3, 20, [-5, 4, 6]);
+    anchor('uvbloom', [1.8, 3.0, 1.5]);
+  };
+  // FIELD: a whole meadow in bloom to the horizon (instanced heads), the hero high above it
+  L.bloomfield = () => {
+    meadowGround('#4f9a32');
+    const n = 1800, geo = new THREE.SphereGeometry(.45, 8, 6); geo.scale(1, .35, 1); const cols = ['#ffffff', '#ffd23a', '#ff7aa8', '#9a6aff', '#ff8a3c', '#ffe680'];
+    for (const [ci, col] of cols.entries()) { const im = new THREE.InstancedMesh(geo, mat.spaint(col, .6), n / cols.length), m4 = new THREE.Matrix4(); let i = 0;
+      for (let k = ci; i < n / cols.length; k += cols.length) { const x = -40 + hash(k * 2) * 80, y = 1 + hash(k * 2 + 1) * 60; m4.makeTranslation(...B2T([x, y, .2 + hash(k) * 1.2]).toArray()); im.setMatrixAt(i++, m4); }
+      add(im, 'field_flowers', 'foliage', { cast: false }); }
+    grassBlades(300, -20, 20, 0, 30, .6, 1.8, '#5ab040');
+    for (let k = 0; k < 5; k++) sister(-6 + k * 3, 6 + hash(k) * 8, 2 + hash(k + 1) * 2, hash(k + 2) * 6, 'worker', true);
+    anchor('field', [0, 12, .5]);
+  };
+  // BREAKFAST: the human table. A honey jar as tall as a house, toast, butter, and the teaspoon with one bee's lifetime of honey on it
+  L.breakfast = () => {
+    BOX('table_top', 'wood', mat.wood ? mat.wood('#b07a48', 2) : mat.paint('#b07a48'), 60, 40, .4, [0, 12, -.4], { cast: false });
+    M(new THREE.SphereGeometry(60, 20, 12), once('kitchenbg', () => new THREE.MeshBasicMaterial({ color: '#f4e6cc', side: THREE.BackSide, fog: false })), 'kitchen_wall', 'set', [0, 0, 0], { cast: false });
+    CYL('honey_jar_glass', 'glass', mat.glass('#ffe0a0', .35), 2.4, 6.0, [3.4, 6.5, 0]); CYL('honey_in_jar', 'set', honeyM(), 2.25, 4.6, [3.4, 6.5, .1]);
+    CYL('jar_lid', 'metal', mat.gold('#d8a830'), 2.5, .5, [3.4, 6.5, 6.0]); BOX('jar_label', 'set', mat.paint('#f8f0d8'), 2.6, .05, 1.6, [3.4, 4.2, 2.2]);
+    BOX('toast', 'set', mat.tex('toast', 128, 128, (g, w, h) => { const gr = g.createRadialGradient(64, 64, 10, 64, 64, 80); gr.addColorStop(0, '#f0c070'); gr.addColorStop(1, '#a8642a'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }, { rough: .95 }), 4.2, 4.2, .5, [-4.4, 5, 0], { ry: .3 });
+    // the teaspoon: bowl near the stage, handle running back; one tiny drop of honey in the bowl (1/12 of it)
+    M(new THREE.SphereGeometry(1.0, 24, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), mat.steel('#d8dce0', .2), 'teaspoon_bowl', 'metal', [1.7, 1.9, .7], { scale: [1.3, .6, 1.9] });
+    tube('teaspoon_handle', 'metal', mat.steel('#d8dce0', .2), [[1.7, 3.6, .7], [1.8, 6, 1.1], [1.9, 9, 1.5]], .22, { seg: 20 });
+    M(new THREE.SphereGeometry(.22, 16, 10), honeyM(), 'honey_drop', 'set', [1.7, 1.9, .42], { scale: [1, .55, 1] });
+    light('#fff0d0', 3, 20, [-2, -2, 6]);
+    anchor('spoon', [1.7, 1.9, .5]); anchor('jar', [3.4, 6.5, 3]);
+  };
+  // FRUIT: the food that needs pollinators, at bee scale - apples, strawberries, cherries, almonds, a slice of watermelon
+  L.fruit = () => {
+    BOX('market_cloth', 'cloth', mat.tex('gingham', 128, 128, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(60,140,80,.55)'; for (let i = 0; i < 8; i++) { g.fillRect(i * 16, 0, 8, h); g.fillRect(0, i * 16, w, 8); } }, { repeat: [12, 12], rough: 1 }), 60, 40, .2, [0, 12, -.2], { cast: false });
+    M(new THREE.SphereGeometry(60, 20, 12), once('fruitbg', () => new THREE.MeshBasicMaterial({ color: '#cfe8f8', side: THREE.BackSide, fog: false })), 'sky_bg', 'set', [0, 0, 0], { cast: false });
+    const apple = (x, y, r, c) => { M(new THREE.SphereGeometry(r, 24, 18), mat.spaint(c, .35), 'apple', 'set', [x, y, r * .9], { scale: [1, .9, 1] }); tube('apple_stalk', 'wood', mat.paint('#5a3a1a'), [[x, y, r * 1.7], [x + .1, y, r * 2.0]], r * .05); };
+    apple(1.9, 3.4, 1.4, '#d83a2a'); apple(4.6, 5.2, 1.6, '#8ac03a'); apple(-4.2, 5.6, 1.5, '#e04a30');
+    for (let k = 0; k < 6; k++) { const x = -2.6 + k * 1.1, y = 7 + hash(k) * 1.5; M(new THREE.ConeGeometry(.55, 1.1, 16), mat.spaint('#e8203a', .3), 'strawberry', 'set', [x, y, .55], { rx: Math.PI }); M(new THREE.ConeGeometry(.4, .25, 6), mat.paint('#3a9a2a'), 'strawberry_leaves', 'set', [x, y, 1.1]); }
+    for (let k = 0; k < 5; k++) { const x = 6 + hash(k) * 3, y = 3 + k * .9; M(new THREE.SphereGeometry(.45, 16, 12), mat.spaint('#8a0a1a', .2), 'cherry', 'set', [x, y, .45]); tube('cherry_stem', 'foliage', mat.paint('#4a7a2a'), [[x, y, .85], [x + .3, y + .2, 1.8]], .04); }
+    for (let k = 0; k < 6; k++) M(new THREE.SphereGeometry(.4, 12, 8), mat.spaint('#b07848', .8), 'almond', 'set', [-6.5 + hash(k) * 2, 2.5 + hash(k + 1) * 2, .2], { scale: [1.6, .6, 1], ry: hash(k + 2) * 3 });
+    M(new THREE.CylinderGeometry(3, 3, .8, 24, 1, false, 0, Math.PI), mat.tex('melon', 128, 128, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#ff4a5a'); gr.addColorStop(.85, '#ff6a6a'); gr.addColorStop(.9, '#f0f8d0'); gr.addColorStop(1, '#2a8a3a'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }, { rough: .5 }), 'watermelon_slice', 'set', [-7, 9, 1.5], { rx: Math.PI / 2 });
+    light('#fff8e8', 2.5, 20, [0, -1, 6]);
+    anchor('apple', [1.9, 3.4, 1.3]);
+  };
+  // PICNIC: a human hand resting on the blanket - the skin the sting is barbed for - and a sandwich
+  L.picnic = () => {
+    BOX('picnic_blanket', 'cloth', mat.tex('picnic', 128, 128, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(220,40,40,.75)'; for (let i = 0; i < 4; i++) { g.fillRect(i * 32, 0, 16, h); g.fillRect(0, i * 32, w, 16); } }, { repeat: [6, 6], rough: 1 }), 60, 40, .2, [0, 12, -.2], { cast: false });
+    M(new THREE.SphereGeometry(60, 20, 12), once('parkbg', () => new THREE.MeshBasicMaterial({ color: '#9fd0f0', side: THREE.BackSide, fog: false })), 'sky_bg', 'set', [0, 0, 0], { cast: false });
+    const skin = mat.spaint('#f0c4a0', .6);
+    M(new THREE.CapsuleGeometry(2.2, 9, 12, 24), skin, 'human_forearm', 'set', [6, 5, 1.9], { rz: Math.PI / 2, ry: .5, scale: [1, 1, .8] });
+    M(new THREE.SphereGeometry(2.6, 24, 18), skin, 'human_hand', 'set', [1.4, 3.6, 1.2], { scale: [1.2, .55, 1.4] });
+    for (let k = 0; k < 4; k++) { const fx = -2.6 - k * .25, fy = 1.6 + k * 1.35, ay = .35 - k * .2; M(new THREE.CapsuleGeometry(.52, 3.0, 8, 12), skin, 'human_finger', 'set', [fx, fy, .6], { rz: Math.PI / 2, ry: ay, scale: [1, 1, .85] }); M(new THREE.SphereGeometry(.42, 12, 8), mat.spaint('#f8dcd0', .25), 'fingernail', 'set', [fx - 1.75 * Math.cos(ay), fy + 1.75 * Math.sin(ay), 1.0], { scale: [1, .25, .8] }); for (const t of [-.5, .5]) M(new THREE.TorusGeometry(.4, .03, 6, 12, Math.PI), mat.paint('#d8a080'), 'knuckle_crease', 'set', [fx + t * Math.cos(ay), fy - t * Math.sin(ay), 1.05], { rx: -Math.PI / 2, ry: ay }); }
+    M(new THREE.CapsuleGeometry(.6, 1.6, 8, 12), skin, 'human_thumb', 'set', [1.2, 1.2, .9], { rz: .9 });
+    BOX('sandwich_bread', 'set', mat.paint('#f0d8a0'), 4, 4, .6, [-6, 6, 0]); BOX('sandwich_lettuce', 'set', mat.paint('#6ac04a'), 4.2, 4.2, .2, [-6, 6, .6]); BOX('sandwich_top', 'set', mat.paint('#e8c888'), 4, 4, .6, [-6, 6, .8]);
+    light('#fff8e8', 2.5, 20, [0, -1, 6]);
+    anchor('hand', [1.4, 3.6, 1.4]);
+  };
   if (!L[kind]) return false;
   L[kind]();
   for (const k of [...batches.keys()]) flush(k, mat.paint('#7a7a7a'), 'part_' + k, 'set');   // nothing left unmerged
