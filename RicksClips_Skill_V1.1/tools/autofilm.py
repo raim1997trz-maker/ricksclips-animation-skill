@@ -1575,6 +1575,8 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
         tc = _station_time(st0)
         if any(qe is not None and -0.2 <= tc - qe <= 0.8 for qe in QUOTE_ENDS):
             last = "cut"; continue                     # a hard cut right after a quote: the punchline lands, then the picture changes (no smear, no black)
+        if float(os.environ.get("FILM_PACE", "1")) > 1:
+            last = "cut"; continue                     # calm pace: every place change is a clean cut, nothing smeared
         if VIVID and k % 2 == 0:
             last = "cut"; continue                     # vivid: every other place change is a clean hard cut (no smear frames at all)
         if VIVID:                                      # vivid: short push / whip only - no pupil disc, no dark head sweep over the lens

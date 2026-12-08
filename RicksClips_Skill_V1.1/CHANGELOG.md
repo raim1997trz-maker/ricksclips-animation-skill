@@ -17,6 +17,12 @@
   - **Interactions:** `interact.py` has animal-film rules, and held tools get a `scale` option. The hero holds a kebab on "grabbing dinner", a syringe on "needles/surgical", a saw (sawing beats) on "two saw" and a glass of red juice on "drink". Effects: steam on "breath", sweat drops, drops on "pee", a hit on "bit the". New builders in `tools3d.js`: `buildKebab`, `buildSaw`, `buildSyringe`, `buildBloodCup`.
   - `interact.py` now reads integer frame station times.
   - `interact.py` never gives three medium shots of one worker in a row; it goes close instead.
+- `FILM_PACE` (calm, e.g. `2`), added after viewer feedback ("too fast to watch and hear"):
+  - camera moves take `pace` times longer;
+  - every place change is a clean cut;
+  - a line under 4.4 s is one picture (the place frame is dropped and the tool beat becomes the whole take);
+  - a sign insert holds at least 2.2 s when the line allows.
+- Calm mosquito cut: the voice runs at natural speed with pauses added (0.5 s between sentences, 0.85 s between scenes), so the film is 76 s. 25 compositions, median 2.9 s, peak camera speed 44 px/f. Script: `examples/mosquito/story_calm.txt`.
 
 ### New: competitor-style "vivid" look and characters working with objects (Piltdown Man, vivid cut)
 - `FILM_LOOK=vivid`, from a study of four competitor shorts: about one new place every 2-3 s, saturated clean colour, the camera always moving.

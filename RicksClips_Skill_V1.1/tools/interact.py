@@ -84,6 +84,9 @@ def main(ep):
         pos, aim = cam_for(fr_, p, F["cast"][who].get("height", 1.7))
         tk0 = starts[k]
         early = t0 - tk0 < 1.3          # the work starts right on the cut: open the take on the work (no hop out of a place frame)
+        nxt0 = starts[k + 1] if k + 1 < len(starts) else 1e9
+        if float(os.environ.get("FILM_PACE", "1")) > 1 and nxt0 - tk0 < 4.4 and F["takes"][k]["stations"] and F["takes"][k]["stations"][0].get("framing") != "O":
+            early = True                # calm pace: a short line is one picture - the work shot is the whole take
         gone = [x for x in T["stations"] if not x.get("_interact") and (early or t0 - 1.0 < (x["at"]["s"] if isinstance(x.get("at"), dict) else x.get("at", 0) / FPS) < t1)]
         T.setdefault("_pre_interact", []).extend(gone)
         T["stations"] = [x for x in T["stations"] if not any(x is g for g in gone)]

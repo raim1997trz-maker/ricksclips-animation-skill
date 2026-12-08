@@ -134,12 +134,24 @@ def direct(film, all_places, fps=30):
             tn = _t(nxt["at"], fps) if nxt else (starts[ti + 1] + 1.0 if ti + 1 < len(takes) else t0 + 3)
             same = s.get("subject") == prev.get("subject") and s.get("framing") not in ("O", "P") and prev.get("framing") not in ("O", "P")
             short = s.get("framing") not in ("O", "P") and tn - t0 < 1.1      # a flash composition of any subject: let the last one hold
-            vivid_split = os.environ.get("FILM_LOOK") == "vivid" and same and tn - tp < 3.4   # vivid: a line under ~3.4 s on one figure is one moving shot, not wide-then-medium
+            vivid_split = os.environ.get("FILM_LOOK") == "vivid" and same and tn - tp < 3.4 * float(os.environ.get("FILM_PACE", "1"))   # vivid: a line under ~3.4 s on one figure is one moving shot, not wide-then-medium
             if (same and (t0 - tp < MIN_HOLD or tn - t0 < MIN_HOLD * 0.8) and len(st) > 2) or (short and len(keep) >= 1 and k == len(st) - 1) or vivid_split:
                 log.append("%s: dropped a %s re-frame of %s at %.2f s (%.2f s after the last, %.2f s before the next)" % (tk["id"], s.get("framing"), s.get("subject"), t0, t0 - tp, tn - t0))
                 continue
             keep.append(s)
         tk["stations"] = st = keep
+        # ---- 1a. FILM_PACE > 1 (calm): give the eye time. A short line is ONE picture (no place frame then a figure),
+        # and a sign insert holds long enough to read (>= 2.2 s) before the camera goes to the figure.
+        if float(os.environ.get("FILM_PACE", "1")) > 1 and len(st) >= 2:
+            t_end = starts[ti + 1] + 1.0 if ti + 1 < len(takes) else dur
+            t_beg = _t(st[0]["at"], fps) if isinstance(st[0].get("at"), dict) else starts[ti]
+            if st[0].get("framing") == "P" and t_end - t_beg < 4.4 and st[1].get("subject") in cast:
+                at0 = st[0].get("at"); st = st[1:]; st[0] = dict(st[0], at=at0); st[0].pop("travel", None)
+                log.append("%s: calm - one picture for a %.1f s line (dropped the place frame)" % (tk["id"], t_end - t_beg))
+            elif st[0].get("framing") == "O" and isinstance(st[1].get("at"), dict) and _t(st[1]["at"], fps) - t_beg < 2.2 and t_end - t_beg >= 4.0:
+                st[1] = dict(st[1], at={"s": round(t_beg + 2.2, 2)})
+                log.append("%s: calm - sign held 2.2 s" % tk["id"])
+            tk["stations"] = st
         # ---- 1b. FILM_LOOK=vivid (competitor study): the camera is always going somewhere. A take left with one parked
         # station opens wider and pushes in fast (one in three pulls out instead), so every place change lands on a move.
         if os.environ.get("FILM_LOOK") == "vivid" and len(st) == 1 and isinstance(st[0].get("at"), dict):
@@ -157,12 +169,13 @@ def direct(film, all_places, fps=30):
                 vx, vy = v[0] * ca - v[1] * sa, v[0] * sa + v[1] * ca
                 far = dict(s0, pos=[round(aim[0] + vx * k_, 3), round(aim[1] + vy * k_, 3), round(pos[2] + up_, 3)], hold=0.12)
                 far.pop("travel", None)
-                t1 = round(t0 + min(0.5, (tn - t0) * 0.25), 2)
+                pace = float(os.environ.get("FILM_PACE", "1"))   # >1 = calmer: the same move over more time (viewers asked for time to look)
+                t1 = round(t0 + min(0.5 * pace, (tn - t0) * 0.25), 2)
                 if push_in:
-                    tv_ = 1.1 if P_ else 0.62
+                    tv_ = (1.1 if P_ else 0.62) * pace
                     st = [far, dict(s0, at={"s": t1}, travel=tv_, hold=round(max(.4, tn - t1 - tv_ - .1), 2))]
                 else:
-                    tv_ = 1.15 if P_ else 0.7
+                    tv_ = (1.15 if P_ else 0.7) * pace
                     st = [dict(s0, hold=0.12), dict(far, at={"s": t1}, travel=tv_, hold=round(max(.4, tn - t1 - tv_ - .1), 2))]
                 st[0].pop("travel", None); tk["stations"] = st
                 log.append("%s: vivid %s on the single station at %.2f s" % (tk["id"], "push-in" if push_in else "pull-out", t0))
