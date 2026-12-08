@@ -31,6 +31,7 @@ RicksClips_Skill_V1.1/          the skill: rules, tools, kits, agents
   episodes/
     law11/                      Bangla Law 11 episode — full plan, sets, voice, storyboard, docs
     lantern/, railway-time/     small test episodes
+pbr_court_film/                 PBR (Court look) three.js + Remotion short: «Жёны Вайнсберга»
 docs/                           architecture, runbook, episode index (start here)
 tools/render-monitor/           optional C++/GTK render progress monitors
 .github/                        issue forms, PR template, CODEOWNERS, dependabot
