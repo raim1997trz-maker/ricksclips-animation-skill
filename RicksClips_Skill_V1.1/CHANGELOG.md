@@ -10,6 +10,13 @@
   - inserts and takes of 1.2 s or more also get a move;
   - the orbit angle shrinks with camera distance (`ang *= min(1, 6 m / distance)`), so a far place frame does not sweep the screen; this took the peak from 137 to 67 px/frame.
 - Example script: `examples/mosquito/story.txt`.
+- Fixes after the first cut:
+  - **Colour:** `FILM_SAT` / `FILM_LIFT` override the vivid grade. The mosquito film uses `sat 0.70`, which puts its colourfulness at 50.6 and saturation at 0.40, inside the competitor's 41-61 and 0.29-0.56 (the first cut measured 90).
+  - **Pacing:** `production/common.py` `shots()` counts one uncut run on one subject and framing as one composition, so the vivid orbit/push-in is no longer counted as two pictures. In vivid mode the cinematographer keeps one moving shot (not wide then medium) for a line under 3.4 s on one figure. Median composition went from 1.33 s (FAIL) to 2 s or more (PASS).
+  - **Transitions:** in vivid mode every other place change is a clean hard cut. The rest are 6-frame push / whip moves, with no pupil disc or dark head-sweep, so far fewer smeared frames.
+  - **Interactions:** `interact.py` has animal-film rules, and held tools get a `scale` option. The hero holds a kebab on "grabbing dinner", a syringe on "needles/surgical", a saw (sawing beats) on "two saw" and a glass of red juice on "drink". Effects: steam on "breath", sweat drops, drops on "pee", a hit on "bit the". New builders in `tools3d.js`: `buildKebab`, `buildSaw`, `buildSyringe`, `buildBloodCup`.
+  - `interact.py` now reads integer frame station times.
+  - `interact.py` never gives three medium shots of one worker in a row; it goes close instead.
 
 ### New: competitor-style "vivid" look and characters working with objects (Piltdown Man, vivid cut)
 - `FILM_LOOK=vivid`, from a study of four competitor shorts: about one new place every 2-3 s, saturated clean colour, the camera always moving.

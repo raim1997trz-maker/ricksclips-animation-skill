@@ -134,7 +134,8 @@ def direct(film, all_places, fps=30):
             tn = _t(nxt["at"], fps) if nxt else (starts[ti + 1] + 1.0 if ti + 1 < len(takes) else t0 + 3)
             same = s.get("subject") == prev.get("subject") and s.get("framing") not in ("O", "P") and prev.get("framing") not in ("O", "P")
             short = s.get("framing") not in ("O", "P") and tn - t0 < 1.1      # a flash composition of any subject: let the last one hold
-            if (same and (t0 - tp < MIN_HOLD or tn - t0 < MIN_HOLD * 0.8) and len(st) > 2) or (short and len(keep) >= 1 and k == len(st) - 1):
+            vivid_split = os.environ.get("FILM_LOOK") == "vivid" and same and tn - tp < 3.4   # vivid: a line under ~3.4 s on one figure is one moving shot, not wide-then-medium
+            if (same and (t0 - tp < MIN_HOLD or tn - t0 < MIN_HOLD * 0.8) and len(st) > 2) or (short and len(keep) >= 1 and k == len(st) - 1) or vivid_split:
                 log.append("%s: dropped a %s re-frame of %s at %.2f s (%.2f s after the last, %.2f s before the next)" % (tk["id"], s.get("framing"), s.get("subject"), t0, t0 - tp, tn - t0))
                 continue
             keep.append(s)

@@ -59,7 +59,10 @@ def shots(cam, fps):
     fr = cam["frames"]; out = []; i = 0
     while i < len(fr):
         j = i
-        while j + 1 < len(fr) and (fr[j + 1]["take"], fr[j + 1]["station"]) == (fr[i]["take"], fr[i]["station"]):
+        # one composition = one uncut run on one subject and framing: a station that only continues the same move
+        # (the vivid orbit/push-in opens on a wider pose of the same frame, then travels in) is not a new picture
+        key = lambda f: (f["take"], f["subject"], f["framing"])
+        while j + 1 < len(fr) and not fr[j + 1].get("cut") and key(fr[j + 1]) == key(fr[i]):
             j += 1
         rest = [k for k in range(i, j + 1) if fr[k]["state"] == "rest"] or list(range(i, j + 1))
         mid = fr[rest[len(rest) // 2]]

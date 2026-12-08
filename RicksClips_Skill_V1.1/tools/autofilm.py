@@ -1559,7 +1559,7 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
         "fx": fx, "moods": moods, "sound": sound, "kicks": kicks,
         "kit3d": True,          # real materials, sky and trees (templates/threejs_film/PBR_FEATURES.md); false = the old toon look
         # FILM_LOOK=vivid (2026-12, competitor study: clean, bright, saturated frames with distinct hues, no haze or motes, little blur)
-        "post": ({"sat": 1.22, "lift": 1.32, "dust": 0, "dof": 0.35, "vignette": 0.45} if VIVID else
+        "post": ({"sat": float(os.environ.get("FILM_SAT", "1.22")), "lift": float(os.environ.get("FILM_LIFT", "1.32")), "dust": 0, "dof": 0.35, "vignette": 0.45} if VIVID else
                  {"sat": 0.72, "lift": 1.3}),   # default: grade into Rick's measured range (luminance 101-119, saturation 0.27-0.50; analyze_video.py)
     }
     # a whip pan (drawn smear + whoosh) on every jump to a new place, centred on the cut
@@ -1575,13 +1575,17 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
         tc = _station_time(st0)
         if any(qe is not None and -0.2 <= tc - qe <= 0.8 for qe in QUOTE_ENDS):
             last = "cut"; continue                     # a hard cut right after a quote: the punchline lands, then the picture changes (no smear, no black)
-        if st0["framing"] in ("O", "P") and last != "push":
+        if VIVID and k % 2 == 0:
+            last = "cut"; continue                     # vivid: every other place change is a clean hard cut (no smear frames at all)
+        if VIVID:                                      # vivid: short push / whip only - no pupil disc, no dark head sweep over the lens
+            kind = "push" if st0["framing"] in ("O", "P") and last != "push" else "whip"
+        elif st0["framing"] in ("O", "P") and last != "push":
             kind = "push"
         elif prev["framing"] in ("M", "C") and prev.get("subject") in cast and last != "pupil":
             kind = "pupil"
         else:
             kind = "headpass" if plain % 2 == 0 and last != "headpass" else "whip"; plain += 1
-        tr = {"at": {"s": round(tc, 2)}, "kind": kind, "frames": 14 if kind in ("push", "pupil") else 12, "dir": 1 if k % 2 else -1}
+        tr = {"at": {"s": round(tc, 2)}, "kind": kind, "frames": 6 if VIVID else 14 if kind in ("push", "pupil") else 12, "dir": 1 if k % 2 else -1}
         if kind == "push":
             tr.update({"from": prev.get("subject"), "to": st0.get("subject")})
         elif kind == "pupil":

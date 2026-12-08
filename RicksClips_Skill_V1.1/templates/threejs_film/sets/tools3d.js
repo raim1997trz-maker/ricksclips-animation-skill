@@ -40,3 +40,29 @@ export function buildBone(THREE, o = {}) {         // a stained bone tool / frag
   const g = new THREE.Group(), m = new THREE.Mesh(new THREE.CapsuleGeometry(.03, .3, 6, 12), std(THREE, '#7a5430', .55)); m.position.y = .17; m.scale.set(1.6, 1, .6); m.castShadow = true; g.add(m);
   return { group: g, grip: new THREE.Vector3(0, .03, 0), tip: new THREE.Vector3(0, .34, 0) };
 }
+export function buildKebab(THREE, o = {}) {        // a doner wrap on a skewer: flatbread cone, meat strips, lettuce
+  const g = new THREE.Group(); g.add(cyl(THREE, .004, .3, std(THREE, '#c0c4c8', .3, .8), .15));
+  const w = new THREE.Mesh(new THREE.ConeGeometry(.055, .17, 16, 1, true), std(THREE, '#f0d098', .8, 0, { side: THREE.DoubleSide, emissive: '#5a4020' })); w.position.y = .2; w.rotation.x = Math.PI; w.castShadow = true; g.add(w);
+  const m = new THREE.Mesh(new THREE.SphereGeometry(.048, 14, 10), std(THREE, '#b8562a', .7, 0, { emissive: '#3a1408' })); m.position.y = .28; m.scale.set(1, .55, 1); g.add(m);
+  const l = new THREE.Mesh(new THREE.SphereGeometry(.03, 10, 8), std(THREE, '#58b030', .7)); l.position.set(.025, .3, .01); l.scale.set(1, .5, 1); g.add(l);
+  return { group: g, grip: new THREE.Vector3(0, .05, 0), tip: new THREE.Vector3(0, .3, 0) };
+}
+export function buildSaw(THREE, o = {}) {          // a small hand saw: red handle, steel blade with teeth
+  const g = new THREE.Group(); g.add(cyl(THREE, .018, .1, std(THREE, '#c83228', .5), .05));
+  const bl = new THREE.Mesh(new THREE.BoxGeometry(.06, .26, .004), std(THREE, '#b8bcc2', .3, .85)); bl.position.set(.012, .23, 0); bl.castShadow = true; g.add(bl);
+  for (let i = 0; i < 9; i++) { const t = new THREE.Mesh(new THREE.ConeGeometry(.007, .014, 4), bl.material); t.position.set(.045, .12 + i * .026, 0); t.rotation.z = -Math.PI / 2; g.add(t); }
+  return { group: g, grip: new THREE.Vector3(0, .05, 0), tip: new THREE.Vector3(.03, .34, 0) };
+}
+export function buildSyringe(THREE, o = {}) {      // a surgical syringe: clear barrel with red, plunger, long needle
+  const g = new THREE.Group(); g.add(cyl(THREE, .022, .03, std(THREE, '#f0f0f0', .4), .015, .03));
+  g.add(cyl(THREE, .018, .16, std(THREE, '#e8f4ff', .05, 0, { transparent: true, opacity: .45 }), .11));
+  g.add(cyl(THREE, .015, .08, std(THREE, '#c01818', .3, 0, { emissive: '#400000' }), .15));
+  g.add(cyl(THREE, .0025, .12, std(THREE, '#d8dce0', .2, .9), .25));
+  return { group: g, grip: new THREE.Vector3(0, .05, 0), tip: new THREE.Vector3(0, .31, 0) };
+}
+export function buildBloodCup(THREE, o = {}) {     // a tall glass of red "juice" with a bendy straw
+  const g = new THREE.Group(); g.add(cyl(THREE, .04, .16, std(THREE, '#e8f4ff', .05, 0, { transparent: true, opacity: .35 }), .08, .046));
+  g.add(cyl(THREE, .037, .12, std(THREE, '#e02020', .25, 0, { emissive: '#a00808' }), .065, .042));
+  const s = cyl(THREE, .005, .2, std(THREE, '#ff7ab0', .4), .2); s.position.x = .015; s.rotation.z = -.25; g.add(s);
+  return { group: g, grip: new THREE.Vector3(0, .07, 0), tip: new THREE.Vector3(.04, .3, 0) };
+}

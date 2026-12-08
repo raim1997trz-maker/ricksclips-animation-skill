@@ -30,9 +30,19 @@ RULES = [
          poses=("grip_raise",), angle=(-90, -90), beat=1.6, n=1, fx="glow", fx_at="tip"),
     dict(keys=("canine tooth", "bone tool", "cricket bat"), tool="buildBone", obj="bone", grip="raise",
          poses=("grip_raise",), angle=(-80, -80), beat=1.2, n=1, fx="glint", fx_at="tip"),
+    # animal films (the mosquito): the hero holds what the line names
+    dict(keys=("grabbing dinner", "grab dinner"), tool="buildKebab", obj="kebab", grip="raise", scale=2.4,
+         poses=("grip_raise",), angle=(-80, -80), beat=1.2, n=1, fx="glint", fx_at="tip"),
+    dict(keys=("two saw", "sawing"), tool="buildSaw", obj="saw", grip="point", scale=1.7,
+         poses=("grip_point", "hold_out"), angle=(-30, 15), beat=.16, n=8, fx="dust", fx_at="tip"),
+    dict(keys=("surgical", "syringe", "needle:"), tool="buildSyringe", obj="syringe", grip="raise", scale=2.4,
+         poses=("grip_raise",), angle=(-75, -75), beat=1.2, n=1, fx="glint", fx_at="tip"),
+    dict(keys=("drink", "sip blood"), tool="buildBloodCup", obj="bloodcup", grip="raise", scale=2.4,
+         poses=("grip_raise", "hold_out", "grip_raise"), angle=(-85, -70), beat=.45, n=3, fx="drop", fx_at="tip"),
 ]
 FX_ONLY = [(("stained", "painted", "dyed"), "ink x2"), (("told the world", "newspaper", "headline", "textbooks"), "paper"),
-           (("fake", "fooled"), "hit dust")]
+           (("fake", "fooled"), "hit dust"),
+           (("breath",), "steam"), (("sweat",), "sweat"), (("pee",), "drop x2"), (("bit the", "bite you"), "hit")]
 
 
 def main(ep):
@@ -61,15 +71,20 @@ def main(ep):
         p = stage_of(who, t0)
         if not p:
             return
-        starts = [min(x["at"]["s"] for x in t["stations"] if isinstance(x.get("at"), dict)) if t["stations"] else 1e9 for t in F["takes"]]
+        starts = [min((x["at"]["s"] if isinstance(x.get("at"), dict) else x.get("at", 0) / FPS) for x in t["stations"]) if t["stations"] else 1e9 for t in F["takes"]]
         k = max((i for i, s0 in enumerate(starts) if s0 <= t0), default=None)
         if k is None:
             return
         T = F["takes"][k]
-        pos, aim = cam_for("M", p, F["cast"][who].get("height", 1.7))
+        # never three medium shots of the worker in a row: if the take before ends on a medium of the same figure, go close instead
+        prevT = F["takes"][k - 1]["stations"] if k > 0 else []
+        fr_ = "C" if prevT and prevT[-1].get("subject") == who and prevT[-1].get("framing") == "M" else "M"
+        if any(x.get("_interact") and x.get("framing") == "C" for x in prevT):
+            fr_ = "M"
+        pos, aim = cam_for(fr_, p, F["cast"][who].get("height", 1.7))
         tk0 = starts[k]
         early = t0 - tk0 < 1.3          # the work starts right on the cut: open the take on the work (no hop out of a place frame)
-        gone = [x for x in T["stations"] if not x.get("_interact") and (early or t0 - 1.0 < x["at"]["s"] < t1)]
+        gone = [x for x in T["stations"] if not x.get("_interact") and (early or t0 - 1.0 < (x["at"]["s"] if isinstance(x.get("at"), dict) else x.get("at", 0) / FPS) < t1)]
         T.setdefault("_pre_interact", []).extend(gone)
         T["stations"] = [x for x in T["stations"] if not any(x is g for g in gone)]
         hold = round(max(.5, t1 - t0), 2)
@@ -77,13 +92,13 @@ def main(ep):
             import math
             sgn = 1 if k % 2 else -1; a_ = math.radians(22 * sgn); v = [pos[0] - aim[0], pos[1] - aim[1]]
             far = [round(aim[0] + (v[0] * math.cos(a_) - v[1] * math.sin(a_)) * 1.45, 3), round(aim[1] + (v[0] * math.sin(a_) + v[1] * math.cos(a_)) * 1.45, 3), round(pos[2] + .15, 3)]
-            T["stations"].append({"_interact": True, "at": {"s": round(tk0, 2)}, "pos": far, "aim": aim, "lens": 24, "subject": who, "framing": "M", "shows": [who, obj], "hold": .1})
+            T["stations"].append({"_interact": True, "at": {"s": round(tk0, 2)}, "pos": far, "aim": aim, "lens": 24, "subject": who, "framing": fr_, "shows": [who, obj], "hold": .1})
             T["stations"].append({"_interact": True, "at": {"s": round(tk0 + .45, 2)}, "pos": pos, "aim": aim, "lens": 24, "subject": who,
-                                  "framing": "M", "shows": [who, obj], "travel": .6, "hold": hold})
+                                  "framing": fr_, "shows": [who, obj], "travel": .6, "hold": hold})
         else:
             T["stations"].append({"_interact": True, "at": {"s": round(t0 - .2, 2)}, "pos": pos, "aim": aim, "lens": 24, "subject": who,
-                                  "framing": "M", "shows": [who, obj], "travel": .7, "hold": hold})
-        T["stations"].sort(key=lambda x: x["at"]["s"])
+                                  "framing": fr_, "shows": [who, obj], "travel": .7, "hold": hold})
+        T["stations"].sort(key=lambda x: x["at"]["s"] if isinstance(x.get("at"), dict) else x.get("at", 0) / FPS)
     for si, S in enumerate(F["sentences"]):
         a, b = S["words"]; who = S.get("subject") or "hero"
         if who not in F["cast"]:
@@ -101,7 +116,7 @@ def main(ep):
             wi = next(at(k) for k in rule["keys"] if at(k) is not None); t0 = max(words[a]["s"], words[wi]["s"] - .25)
             t_end = min(words[b]["e"] + .2, t0 + rule["beat"] * rule["n"] + .6)
             F["held3d"].append({"_interact": True, "who": who, "obj": rule["obj"], "module": "sets/tools3d.js", "builder": rule["tool"],
-                                "grip": rule["grip"], "hand": "R", "when": "always", "f0": {"s": round(t0, 2)}, "f1": {"s": round(t_end, 2)},
+                                "grip": rule["grip"], "hand": "R", "when": "always", "scale": rule.get("scale", 1), "f0": {"s": round(t0, 2)}, "f1": {"s": round(t_end, 2)},
                                 "angle": [[{"s": round(t0 + j * rule["beat"], 2)}, rule["angle"][j % 2]] for j in range(rule["n"] + 1)]})
             for j in range(rule["n"]):
                 F["acts"].append({"_interact": True, "who": who, "at": {"s": round(t0 + j * rule["beat"], 2)}, "pose": rule["poses"][j % len(rule["poses"])]})
