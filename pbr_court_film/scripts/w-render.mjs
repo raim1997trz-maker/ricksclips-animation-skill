@@ -2,7 +2,7 @@ import path from "node:path";
 import { bundle } from "./lib/bundle.mjs";
 import { renderMedia, selectComposition } from "@remotion/renderer";
 import { browserExecutable, chromiumOptions } from "./lib/chrome.mjs";
-const [out = "out/court_pbr.mp4", scale = "1", conc = "4"] = process.argv.slice(2);
+const [out = "out/court_pbr.mp4", scale = "1", conc = "1"] = process.argv.slice(2);
 const serveUrl = await bundle({ entryPoint: path.resolve("src/sandboxes/weinsberg/index.tsx"), publicDir: path.resolve("public") });
 const composition = await selectComposition({ serveUrl, id: "Weinsberg", browserExecutable, chromiumOptions, timeoutInMilliseconds: 180000 });
 let last = -1;

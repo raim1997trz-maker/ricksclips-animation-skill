@@ -37,8 +37,13 @@ python3 tools/make_hdr.py public/court/src/kloofendal_48d_partly_cloudy_puresky_
 # (or download the real CC0 one from Poly Haven under that same file name)
 export CHROME_PATH=/path/to/chrome REMOTION_GL=angle   # REMOTION_GL=swangle on a machine without a GPU
 node scripts/w-stills.mjs out/stills 0.5 63,892,1292 '{"noAudio":true}'
-node scripts/w-render.mjs out/weinsberg.mp4 1 4       # 1080x1920; the scale must give whole pixels
+node scripts/w-render.mjs out/weinsberg.mp4 1 1       # 1080x1920, one tab; the scale must give whole pixels
 ```
+
+**Render with concurrency 1.** With several browser tabs (concurrency > 1) the software-GL renderer sometimes captures
+a frame before the post-processing chain has finished, and about one frame in five comes out tiled and broken (the
+video flickers). One tab gives clean frames at about the same speed. `scripts/w-chunks.sh` renders the film in six
+parts this way (each part ~27 min), skipping parts that already exist.
 
 Without a GPU a frame takes several seconds; the whole film is about 3 hours at 810x1440 on 4 CPU cores.
 
