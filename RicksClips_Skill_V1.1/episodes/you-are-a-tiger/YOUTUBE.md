@@ -1,6 +1,12 @@
 # you-are-a-tiger
 
-**Title:** So You're a Tiger 🐯 (the real king of beasts)
+**Title:** The Lion Is Just a Blond With Good PR 🐯
+
+**Other title options:**
+- So You're a Tiger… The REAL King 👑
+- Tigers Smell Like Popcorn?! 🍿
+- Two Presidents Argued About ONE Tiger
+- Your Cat Is a Budget Tiger 🐱
 
 **Description:** Orange in a green forest, loser 90% of the time, smells like popcorn and still the real king. The lion? Just a blond with good PR. #tiger #animals #facts #shorts
 

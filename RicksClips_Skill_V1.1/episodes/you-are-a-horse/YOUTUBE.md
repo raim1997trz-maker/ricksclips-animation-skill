@@ -1,6 +1,12 @@
 # you-are-a-horse
 
-**Title:** So You're a Horse 🐴 (a delicious legend)
+**Title:** Half a Ton of Muscle, Scared of a Bag 🐴
+
+**Other title options:**
+- So You're a Horse… A Delicious Legend
+- Horses Can't Throw Up. At All. 🤢
+- Why Horses Sleep Standing Up 😴
+- The Kazakhs Love Horses… Differently 🇰🇿
 
 **Description:** Half a ton of muscle, 70 km/h, terrified of a plastic bag. Everyone loves you, the Kazakhs most of all. #horse #kazakhstan #animals #shorts
 

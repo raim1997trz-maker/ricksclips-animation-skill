@@ -1,6 +1,12 @@
 # you-are-a-spider
 
-**Title:** So You're a Spider 🕷️ (everyone wants to eat you)
+**Title:** Everyone Wants to Eat You 🕷️
+
+**Other title options:**
+- So You're a Spider… Your Wife Eats You 💀
+- Spiders Can FLY Hundreds of Kilometers?!
+- Your Silk Is Stronger Than Steel 🕸️
+- Spiders Outlived the Dinosaurs 🦖
 
 **Description:** Your siblings, the wind, a slipper and your wife all want you gone. But spiders outlived the dinosaurs. #spider #animals #facts #shorts
 
