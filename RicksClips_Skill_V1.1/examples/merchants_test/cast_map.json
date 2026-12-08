@@ -1,0 +1,41 @@
+{
+ "sheet": "templates/vector2d_characters/code/sheets/merchants_test_cast.mjs",
+ "cast": {
+  "sami_kid": {
+   "spec": "sami_kid",
+   "height": 1.2
+  },
+  "sami": {
+   "spec": "sami",
+   "height": 1.75
+  },
+  "beggar": {
+   "spec": "beggar",
+   "height": 1.62
+  },
+  "baker": {
+   "spec": "baker",
+   "height": 1.72
+  },
+  "clerk": {
+   "spec": "clerk",
+   "height": 1.78
+  },
+  "victor": {
+   "spec": "victor",
+   "height": 1.8
+  },
+  "lena": {
+   "spec": "lena",
+   "height": 1.55
+  },
+  "lena2": {
+   "spec": "lena2",
+   "height": 1.6
+  },
+  "boy": {
+   "spec": "boy",
+   "height": 1.2
+  }
+ }
+}

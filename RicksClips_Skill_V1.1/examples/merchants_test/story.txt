@@ -1,0 +1,77 @@
+# THE MERCHANT'S TEST  (long version, ~9-10 min, ~1400 words)  - a parable, not a true story
+# format: [who @place ^light ~mood #sign "..." +prop>to]: line      (+prop>to = an object passed from who to "to" on that line)
+
+## CHAPTER 1 - THE BOY WITH THE RED SCARF
+[sami_kid @market ^morning ~sad]: Thirty years ago, a hungry boy with a red scarf stood at a bakery window and stared at the warm bread.
+[baker @shop ^morning ~happy +loaf>sami_kid]: The old baker did not shout at him. He did not chase him away. He wrapped a fresh loaf in paper and put it in the boy's hands.
+[sami_kid @shop ^morning ~happy]: The boy never forgot the smell of that bread. And he never forgot the old man's words. "Pay it forward, son. Not back. Forward."
+[sami @office ^golden ~proud #sign "30|YEARS LATER"]: Thirty years later, that boy is Sami, the richest merchant in the city. Three shops. Twelve ships. A warehouse full of silk and spice.
+[sami @room ^evening ~worried]: And the same red scarf, older and softer now, still around his neck.
+[sami @room ^evening ~worried]: But Sami is getting old too. His hands shake when he counts the coins. Someone must run his shops when he no longer can.
+[sami @room ^night ~confused]: Every young man in the city wants the job. They come in their best coats. They bow. They smile. They all say the same thing. "I am honest, sir."
+[sami @room ^night ~smug]: Sami smiles back. Words are cheap, he thinks. Bread is not. So he makes a plan.
+
+## CHAPTER 2 - THE DISGUISE
+[sami @room ^night ~smug +coat>sami]: That night he takes off his silk coat and puts on an old one, torn at the elbows, that smells of the stable.
+[sami @room ^night ~smug]: He rubs ash on his face. He leaves his rings in a drawer. He bends his back like a man who has carried heavy sacks all his life.
+[beggar @room ^night ~worried]: The red scarf he cannot leave behind. So he hides it under the collar, where nobody will see.
+[beggar @street ^morning ~sad #sign "3|CANDIDATES"]: In the morning, a poor old man walks out into the city. In his pocket, a small leather purse with ten gold coins. He has three names on a piece of paper.
+
+## CHAPTER 3 - THE CLERK
+[clerk @office ^morning ~smug]: The first name is Pell, the clerk. Pell keeps the best ledgers in the city. Not one coin is ever lost when Pell counts them.
+[beggar @office ^morning ~sad]: The old man knocks at the counting house. "Please, sir. I have walked since dawn. Could I have a cup of water?"
+[clerk @office ^morning ~angry]: Pell does not even look up from his book. "Water costs money, old man. Out."
+[beggar @office ^morning ~sad +purse>floor]: On his way out, the old man lets the leather purse slip from his pocket. It lands on the floor with a heavy, golden sound.
+[clerk @office ^morning ~smug +purse>clerk]: Pell hears it. Pell looks at the door. Then Pell picks up the purse and slides it into his own desk drawer.
+[beggar @street ^morning ~sad]: Outside, the old man waits. One minute. Five. Ten. Nobody comes running after him.
+[beggar @street ^morning ~sad]: Sami crosses the first name off his list. A man who counts every coin perfectly, but keeps the ones that are not his.
+
+## CHAPTER 4 - THE GENTLEMAN
+[victor @market ^day ~proud]: The second name is Victor. Victor is handsome and polite, and everyone at the market says how generous he is.
+[victor @market ^day ~happy +bread>beggar]: And it is true. When the old man holds out his hand, Victor gives him a whole loaf of bread. People turn to watch. Someone claps.
+[beggar @market ^day ~happy]: "Thank you, young sir." The old man limps away with the bread under his arm, around the corner, into a quiet alley.
+[victor @street ^day ~angry +bread>victor]: A minute later, Victor walks into the same alley. Nobody is watching now. "Give that back," he says. "The show is over."
+[victor @street ^day ~smug]: He takes the loaf and throws it to his dog.
+[beggar @street ^day ~sad]: Sami crosses the second name off. A man who is kind only when somebody is clapping.
+[beggar @street ^golden ~worried]: Two names gone. The sun is going down. And the old man is really tired now, and really hungry.
+
+## CHAPTER 5 - THE APPLE GIRL
+[lena @market ^golden ~worried]: The third name is not a man at all. It is Lena, a girl of sixteen, who sells apples from a broken cart at the edge of the market.
+[lena @market ^golden ~worried]: She has sold only four apples today. Her mother is sick. Her shoes have holes in them.
+[beggar @market ^golden ~sad]: The old man sits down on the curb next to her cart. He does not ask for anything. He just sits.
+[lena @market ^golden ~happy +apple>beggar]: Lena looks at him for a long time. Then she picks the biggest apple in her cart, rubs it on her sleeve until it shines, and holds it out to him.
+[beggar @market ^golden ~confused]: "I cannot pay you," the old man says. "I know," says Lena. "That's why it is free."
+[beggar @market ^evening ~happy]: They eat apples together as the lamps come on. She tells him about her mother. He tells her nothing true at all.
+[beggar @market ^evening ~smug +purse>floor]: When he stands up to leave, he drops a second purse. This one is fat. Fifty gold coins. More than Lena could earn in ten years.
+[lena @market ^evening ~worried +purse>lena]: Lena sees it. She picks it up. She opens it. For a moment she just stares at the gold.
+[lena @street ^night ~worried]: Then she leaves her cart, her apples, everything she owns, and runs into the dark street after the old man.
+[lena @street ^night ~happy +purse>beggar]: "Sir! Sir! You dropped this!" She is out of breath. She presses the purse into his hands and closes his fingers around it.
+[beggar @street ^night ~happy]: Sami almost tells her right then. But a good merchant tests twice.
+
+## CHAPTER 6 - THE SEALED BOX
+[beggar @street ^night ~smug +box>lena]: "Child, I have one more favour to ask." He takes out a small wooden box, sealed with red wax, and a letter.
+[beggar @street ^night ~smug +letter>lena]: "Take these to the house of Sami the merchant, on the hill. Do not open the box. Whatever happens, do not open it."
+[beggar @street ^night ~smug #sign "1|GOLD COIN"]: "And here is one gold coin for your trouble."
+[lena @street ^night ~proud +coin>beggar]: Lena pushes the coin back. "You need it more than I do. I will take your box."
+[lena @street ^night ~worried]: All the way up the hill, the box rattles in her hands. Something heavy is inside. Something that clinks.
+[clerk @street ^night ~smug]: Pell would have opened it. Victor would have opened it, and then smiled, and closed it again so nobody would know.
+[lena @hall ^night ~worried]: Lena does not open it. She knocks at the great door of the merchant's house, gives the box and the letter to the servant, and turns to go home.
+[beggar @hall ^night ~proud]: "Wait," says a voice from the stairs. "Please. Come in."
+
+## CHAPTER 7 - THE RED SCARF
+[beggar @hall ^interior ~proud +coat>floor]: The old man walks down the stairs. But he does not limp anymore. His back is straight. He takes off the torn coat and lets it fall.
+[sami @hall ^interior ~proud]: And from under the collar he pulls out a red scarf.
+[lena @hall ^interior ~confused]: Lena knows that scarf. Everyone in the city knows that scarf.
+[sami @hall ^interior ~happy +box>sami]: Sami breaks the wax seal on the box. Inside there are no coins. Only a heavy iron key, and a small loaf of bread.
+[sami @hall ^interior ~happy +key>lena]: "This is the key to my first shop," he says. "From tomorrow, it is yours to run. Your mother will see a doctor tonight."
+[lena @hall ^interior ~sad]: Lena starts to cry. "Why me? I am nobody. I sell apples."
+[sami @hall ^interior ~happy +loaf>lena]: Sami puts the little loaf in her hands. "Thirty years ago, an old baker gave a nobody some bread. He told me: pay it forward. Today, you gave a nobody your best apple."
+[sami @hall ^golden ~proud]: "A man who keeps a lost purse will one day keep my money. A man who is kind only when people clap will one day sell me for applause."
+[sami @hall ^golden ~happy]: "But a girl who gives away her best apple when nobody is watching. That is who I want counting my coins."
+
+## EPILOGUE
+[lena2 @shop ^morning ~proud #sign "10|YEARS LATER"]: Ten years later, Lena runs all three shops. She is fair, she is strict, and not one coin is ever lost.
+[boy @shop ^morning ~sad]: And one cold morning, a hungry boy stands at her shop window, staring at the warm bread.
+[lena2 @shop ^morning ~happy +loaf>boy]: Lena does not shout at him. She does not chase him away. She wraps a fresh loaf in paper and puts it in his hands.
+[lena2 @shop ^morning ~happy +scarf>boy]: And around his neck, against the cold, she ties an old red scarf.
+[lena2 @shop ^golden ~happy]: Pay it forward. Not back. Forward.

@@ -381,6 +381,9 @@ def parse_label(label, out=None):
             act = tok[1:]
         elif tok.startswith("*") and len(tok) > 1 and out is not None:     # *tin_cans: this line's story object, by maker name (*none: no object)
             out["_obj"] = tok[1:]
+        elif tok.startswith("+") and ">" in tok and out is not None:        # +loaf>lena: this line's speaker hands a loaf to lena (tools/interact.py GIVE)
+            o_, to_ = tok[1:].split(">", 1)
+            out.setdefault("give", []).append((o_.lower(), to_.lower()))
         elif tok.startswith("^") and len(tok) > 1 and out is not None:     # ^night ^golden ^day ...: the light of this line's place
             out["light"] = tok[1:]
         elif tok.startswith("&") and len(tok) > 1 and out is not None:     # &guard8: a crowd of 8 guards in this line's place
@@ -517,7 +520,43 @@ def analyse(sentences):
     return rows
 
 
+def cast_map_cast(rows, M):
+    """FILM_CAST_MAP (2026-12, named cast): {"sheet": "<path>.mjs", "cast": {speaker: {"spec": name, "height": m}}}.
+    Each speaker (and each receiver of a +prop>to) is its own body, drawn from the given sheet; no role guessing."""
+    names = ["hero", "partner", "other", "fourth", "fifth"]
+    order = []
+    tok = lambda r: ((r.get("speaker") or "").split() or [""])[0].lower()
+    for r in rows:
+        for t in [tok(r)] + [to for _o, to in r.get("give", [])]:
+            if t in M["cast"] and t not in order:
+                order.append(t)
+    if len(order) > 5:
+        sys.exit("FILM_CAST_MAP: %d bodies in one episode (%s) - split the story, 5 at most" % (len(order), ", ".join(order)))
+    role = {t: names[i] for i, t in enumerate(order)}
+    cast = {}
+    for t, nm in role.items():
+        h = M["cast"][t]["height"]
+        cast[nm] = {"puppet": "cast:story_cast/" + nm, "height": h, "heads_tall": 2.4 if h <= 1.3 else 2.8,
+                    "head_aspect": HEAD_ASPECT, "_spec": M["cast"][t]["spec"], "_speaker": t}
+    for r in rows:
+        r["who"] = role.get(tok(r), names[0])
+        r["give"] = [(o, role[to]) if to in role else (o, to) for o, to in r.get("give", [])]
+    return cast
+
+
+def write_mapped_sheet(ep, cast, M):
+    d = os.path.join(ep, "cast", "sheets"); os.makedirs(d, exist_ok=True)
+    src = os.path.basename(M["sheet"]); shutil.copy(M["sheet"], os.path.join(d, src))
+    pairs = ", ".join('["%s", "%s"]' % (nm, c["_spec"]) for nm, c in cast.items())
+    open(os.path.join(d, "story_cast.mjs"), "w").write(
+        "// GENERATED from FILM_CAST_MAP: each role is a named character of %s\n"
+        "import { CAST as SRC } from './%s';\nexport const TITLE = 'story cast';\n"
+        "export const CAST = [%s].map(([role, n]) => { const s = SRC.find(x => x.name === n); if (!s) throw new Error('no spec ' + n); return { ...s, name: role }; });\n" % (src, src, pairs))
+
+
 def build_cast(rows, size=3):
+    if os.environ.get("FILM_CAST_MAP"):
+        return cast_map_cast(rows, json.load(open(os.environ["FILM_CAST_MAP"])))
     counts = {}
     for r in rows:
         if r["cast"]:
@@ -1174,6 +1213,7 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
         pres = set()
         for _i, _r, _p in t:
             pres.add(_r["who"])
+            pres.update(to for _o, to in _r.get("give", []) if to in cast)
             if _r.get("cast"):
                 pres.update(nm for nm, c in cast.items() if c["puppet"] == _r["cast"][0])
         for _i, _r, _p in t:
@@ -1421,6 +1461,7 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
         pres = set()
         for _, r, _p in t:
             pres.add(r["who"])
+            pres.update(to for _o, to in r.get("give", []) if to in cast)     # who takes the thing is in the picture
             if r.get("cast"):
                 pres.update(nm for nm, c in cast.items() if c["puppet"] == r["cast"][0])
         return pres or {"hero"}
@@ -1538,6 +1579,8 @@ def build_film(rows, places, cast, words, title, all_places=None, audio=None):
             t0, t1 = words[a]["s"], words[b]["e"]
             nouns.append({"word": words[a]["w"], "at": {"s": round(t0 + (t1 - t0) * 0.5, 2)}, "show": r["prop"][0]})
         row["nouns"] = nouns
+        if r.get("give"):
+            row["give"] = [list(g) for g in r["give"]]
         sentences.append(row)
 
     # ---- moods / fx / sound / kicks (when audio was analysed, loudness picks the accents)
@@ -1961,7 +2004,9 @@ def main():
                     print("WARNING: unknown action !%s (known: %s)" % (act, ", ".join(a[0] for a in ACTIONS)))
     cast = build_cast(rows, size=max(2, min(5, a.cast_size)))
     title = a.title or (sents[0][:58] + ("..." if len(sents[0]) > 58 else ""))
-    if not a.reuse_cast:
+    if os.environ.get("FILM_CAST_MAP"):
+        write_mapped_sheet(ep, cast, json.load(open(os.environ["FILM_CAST_MAP"])))
+    elif not a.reuse_cast:
         import gen_cast
         gen_cast.write_cast_sheet(ep, cast, rows, title)
     all_places = build_story_places(rows, cast)

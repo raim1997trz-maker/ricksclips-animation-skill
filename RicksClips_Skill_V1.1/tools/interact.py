@@ -133,6 +133,55 @@ def main(ep):
             if wi is not None:
                 F["fx"].append({"_interact": True, "at": {"s": round(words[wi]["s"] + .1, 2)}, "kind": kind, "on": who, "s": .9})
                 log.append("%5.2f s  %-8s fx %-6s on '%s'" % (words[wi]["s"], who, kind, words[wi]["w"]))
+    # GIVE (2026-12, "characters interact with objects with each other"): +loaf>lena in the script. The giver holds the thing up,
+    # the taker steps in close and faces the giver, both reach out (hold_out), and on the handover beat the thing leaves one
+    # fist and is in the other; the taker keeps it into the next line. "floor" = it is dropped; the giver itself = shown and kept.
+    GIVE = {"loaf": "buildLoaf", "bread": "buildLoaf", "apple": "buildApple", "purse": "buildPurse", "box": "buildBox", "letter": "buildLetter",
+            "key": "buildKey", "coin": "buildCoin", "scarf": "buildScarf", "coat": "buildCoat"}
+    for si, S in enumerate(F["sentences"]):
+        for obj, to in S.get("give", []):
+            if obj not in GIVE:
+                log.append("GIVE: no builder for '%s' (known: %s)" % (obj, ", ".join(GIVE))); continue
+            a, b = S["words"]; who = S.get("subject") or "hero"; t1 = words[b]["e"]
+            toks_ = [re.sub(r"[^a-z']", "", w["w"].lower()) for w in words[a:b + 1]]
+            # the thing shows on its own word or on "picks / takes / wraps" (else at the line's start) ...
+            k0 = next((i for i, w in enumerate(toks_) if w.startswith(obj) or w in ("picks", "takes", "wraps", "pulls", "lets", "drops")), 0)
+            t0 = words[a + k0]["s"] - (.1 if k0 else 0)
+            # ... and changes hands on the LAST giving verb ("holds it out to him", "presses", "puts", "gives", "ties", "hands")
+            kv = [i for i, w in enumerate(toks_) if w in ("holds", "presses", "puts", "gives", "gave", "give", "ties", "hands", "throws", "slides", "pushes", "lets", "drops", "falls", "lands")]
+            tm = round(min(t1 - .5, max(t0 + .9, words[a + kv[-1]]["s"] + .35 if kv else t0 + .6 * (t1 - t0))), 2)
+            sc_ = {"loaf": 1.5, "bread": 1.5, "coat": 1.1, "scarf": 1.3, "box": 1.5}.get(obj, 2.0)     # small things larger, so they read on a phone
+            item = lambda w, f0, f1, ang=-80, hand="R": {"_interact": True, "who": w, "obj": obj, "module": "sets/tools3d.js", "builder": GIVE[obj], "grip": "raise",
+                                               "hand": hand, "when": "always", "scale": sc_, "f0": {"s": round(f0, 2)}, "f1": {"s": round(f1, 2)}, "angle": ang}
+            p = stage_of(who, t0)
+            if to not in F["cast"] or to == who:          # dropped (or shown and kept): the giver alone
+                F["held3d"].append(item(who, t0 + .15, tm if to not in F["cast"] else t1 + .8))
+                F["acts"].append({"_interact": True, "who": who, "at": {"s": round(t0 + .1, 2)}, "pose": "hold_out"})
+                F["acts"].append({"_interact": True, "who": who, "at": {"s": round(tm + .3, 2)}, "pose": "stand"})
+                if to not in F["cast"]:
+                    F["fx"].append({"_interact": True, "at": {"s": round(tm + .15, 2)}, "kind": "hit dust", "on": who, "s": .6})
+                log.append("%5.2f s  GIVE %s %s -> %s" % (tm, who, obj, to)); continue
+            q = stage_of(to, t0)
+            if not p or not q:
+                continue
+            side = 1 if q[0] >= p[0] else -1                 # the taker comes in on the side it already stands
+            near = [round(p[0] + side * 1.15, 3), p[1], q[2] if len(q) > 2 else p[2]]    # side by side at the same depth: neither hides the other
+            hg, ht = ("L", "R") if side > 0 else ("R", "L")      # cards face the lens: a figure's own L hand is on screen-right - each reaches with the hand nearer the other
+            F["acts"].append({"_interact": True, "who": to, "at": {"s": round(max(t0 - .05, tm - 1.6), 2)}, "pos": near, "dir": -side, "view": "34", "walk": True, "move_s": 1.1})
+            F["acts"].append({"_interact": True, "who": who, "at": {"s": round(t0 + .05, 2)}, "dir": side, "view": "34", "pose": "hold_out"})
+            F["acts"].append({"_interact": True, "who": to, "at": {"s": round(tm - .5, 2)}, "pose": "hold_out", "face": "delight"})
+            F["acts"].append({"_interact": True, "who": who, "at": {"s": round(tm + .45, 2)}, "pose": "stand"})
+            F["acts"].append({"_interact": True, "who": to, "at": {"s": round(tm + .9, 2)}, "pose": "hold_out"})
+            F["held3d"].append(item(who, t0 + .1, tm, hand=hg))
+            F["held3d"].append({**item(to, tm, t1 + 1.2, hand=ht), "from": who, "from_hand": hg, "pass_f": 12})
+            F["fx"].append({"_interact": True, "at": {"s": round(tm + .4, 2)}, "kind": "glint", "on": to, "s": .5})
+            frame_work(who, obj, t0, t1)
+            for st_ in (x for T in F["takes"] for x in T["stations"] if x.get("_interact") and x.get("subject") == who and abs((x["at"]["s"] if isinstance(x["at"], dict) else 0) - t0) < 1.5):
+                st_["shows"] = list(dict.fromkeys(st_.get("shows", []) + [to]))       # a two-shot: both hands are the picture
+                mx = round((p[0] + near[0]) / 2, 3); hh = max(F["cast"][who].get("height", 1.7), F["cast"][to].get("height", 1.7))
+                st_["pos"], st_["aim"], st_["framing"] = [mx, round(p[1] - 2.9, 3), round(hh * .72, 3)], [mx, p[1], round(hh * .55, 3)], "M"   # a level two-shot from the front: both figures, both hands
+            log.append("%5.2f s  GIVE %s %s -> %s (handover at %.2f s)" % (t0, who, obj, to, tm))
+
     # the competitor puts 1-2 effects in 10 s, on the action word: keep the tool hits, then the rest only 4.5 s apart
     ts = lambda e: e["at"]["s"] if isinstance(e["at"], dict) else e["at"] / FPS
     rank = lambda e: 0 if (e.get("_interact") and e.get("kind") not in ("paper", "ink x2")) else 1 if e.get("_interact") else 2

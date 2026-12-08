@@ -2,6 +2,30 @@
 
 ## Unreleased (2026-12)
 
+### New: things change hands, named cast, long films by chapter ("The Merchant's Test")
+- **Script tag `+thing>who`** (`autofilm.py` `parse_label`): the line's speaker gives a thing to `who`.
+  - `who` comes into the picture on that line, with no extra line needed.
+  - `>floor` drops the thing.
+  - Giving it to yourself shows the thing and keeps it.
+- **`interact.py` GIVE** handles each pass:
+  - the giver holds the thing up from its own word or from "picks/takes/wraps";
+  - the taker walks in beside the giver at the same depth;
+  - both reach out with the hand nearer the other;
+  - on the last giving verb ("holds it out", "presses", "puts", "gives", "ties"), the thing changes hands;
+  - the camera holds a level front two-shot;
+  - the taker keeps the thing into the next line.
+- **`film.js`**: a `held3d` entry with `"from": "<giver>"` starts in the giver's fist and travels to the taker's fist over `pass_f` frames (default 12), eased. Entries without `"from"` are unchanged.
+- **`tools3d.js`**: `buildLoaf`, `buildApple`, `buildPurse`, `buildBox`, `buildLetter`, `buildKey`, `buildCoin`, `buildScarf`, `buildCoat`.
+- **`FILM_CAST_MAP=<json>`** (`autofilm.py`): every speaker is its own named character from a given cast sheet (`{"sheet": ..., "cast": {speaker: {spec, height}}}`), with no role guessing and at most 5 bodies per episode. `cast/sheets/story_cast.mjs` maps the roles onto the sheet.
+- **`tools/build_chapters.py`**: builds a long film from one narration.
+  - `## ` lines in the story mark chapters.
+  - The narration is cut per chapter on its word timings.
+  - Each chapter is built (`voice_to_episode.py` + `interact.py`) and rendered.
+  - The chapters are joined into one film.
+  - `--plan-only` plans every chapter without rendering.
+- **Example:** `examples/merchants_test/` (story with 8 chapters, about 9.7 min; cast map). The cast sheet is `sheets/merchants_test_cast.mjs`: Sami as boy, merchant and in disguise (same red scarf), the old baker, Pell the clerk, Victor, Lena at 16 and 26, and the epilogue boy.
+
+
 ### New: real 3D insect cast ("So, you're a honeybee")
 - `sets/insects3d.js`: `buildBee(THREE, {kind: worker|queen|drone, scale})` builds a procedural 3D honeybee instead of a 2D card. It has:
   - a furry thorax with an instanced hair halo;

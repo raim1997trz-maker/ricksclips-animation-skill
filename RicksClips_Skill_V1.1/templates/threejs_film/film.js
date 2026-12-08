@@ -223,7 +223,13 @@ function h3State(who, f, st) {   // the drawn state of a card that holds a gener
   for (const h of R.hat || []) { if (h.who !== who || f < fr(h.f0) || f > fr(h.f1 ?? h.f0) || /^m:/.test(st.pose || '')) continue; const CF = h3Frame(who, f, st), q = CF.toCard(B2T(h.at)); if (out === st) out = { ...st }; out.hat = { ...(out.hat || {}), [h.hand]: [Math.round(q[0] * 2) / 2, Math.round(q[1] * 2) / 2] }; }   // hand_at with "hand": "R" | "L" on a PLAIN pose
   return out;
 }
-function h3gPose(E, f) {   // where the prop and its fists are on frame f (three.js world), or null when it is not held
+// PASS (2026-12, things change hands: interact.py GIVE): an entry with "from": "<giver>" starts its hold with the thing in the GIVER's fist and
+// carries it across to the taker's fist over "pass_f" frames (default 12), eased; the fists stay on the cards. Entries without "from" are untouched.
+function h3gPose(E, f) { const P = h3gPose0(E, f), hd = E.hd; if (!P || !hd.from || !R.cards[hd.from] || P.fists.length !== 1) return P;
+  const f0 = fr(hd.f0 ?? 0), n = hd.pass_f ?? 12; if (f >= f0 + n) return P;
+  const st = tweened(hd.from, f), H = h3Hands(hd.from, st); if (!H) return P; const CF = h3Frame(hd.from, f, st), Wg = CF.W(H.px[hd.from_hand || 'R']);
+  const d = Wg.sub(P.G).multiplyScalar(1 - h3sm((f - f0) / n)); return { ...P, origin: P.origin.clone().add(d) }; }
+function h3gPose0(E, f) {   // where the prop and its fists are on frame f (three.js world), or null when it is not held
   const hd = h3Eff(E, f), K = H3_KIND[hd.grip] || H3_KIND.pole; if (!h3Live(E, f)) return null;
   const fistOf = (who, hand, p, shaft, wrap) => { const st = tweened(who, f), H = h3Hands(who, st), CF = h3Frame(who, f, st); if (!H) return null; const hp = CF.W(H.px[hand]);
     return { who, hand, p, shaft, wrap, CF, r: H.r * CF.k * (hd.fist ?? 1), sh: H.sh ? CF.W(H.sh[hand]) : null, far: !!H.far[hand], armEnd: hp, gap: +hp.distanceTo(CF.W(CF.toCard(p))).toFixed(4) }; };
