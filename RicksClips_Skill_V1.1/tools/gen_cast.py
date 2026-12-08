@@ -122,6 +122,10 @@ def _has(text, keys):
 def role_spec(label, speaker, texts, index, base_form=None):
     """Turn what the script says about a character into a castkit spec."""
     primary = str(speaker or label or "")
+    if base_form == "mosquito":                     # 2026-12 animal lead: no costume, the form draws its own stripes, wings, antennae and proboscis
+        male = _has(primary, ("boy", "male", "husband"))
+        return {"form": "mosquito", "keepFormDetails": True, "coat": "#3a4a3a" if male else "#2a2a33",
+                "face": "delight" if male else "cool"}
     form, size, outfit, coat, hair, face = "standard", "standard", "threePiece", COATS[index % len(COATS)], None, "standard"
     chosen = None
     if base_form and base_form != "standard":       # the body autofilm picked for this slot is the strongest clue
@@ -209,7 +213,7 @@ def write_cast_sheet(ep, cast, rows, title="Generated cast"):
             if isinstance(face, list):
                 face = "/".join(face)
             f.write("| `%s` | %s | %s | %s | %s |\n" %
-                    (s["name"], s["label"], s["form"], s["outfit"], face))
+                    (s["name"], s["label"], s["form"], s.get("outfit", "-"), face))
     return ["cast:story_cast/" + who for who in cast]
 
 

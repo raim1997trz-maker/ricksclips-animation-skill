@@ -2,6 +2,15 @@
 
 ## Unreleased (2026-12)
 
+### New: animal "So, you're a mosquito" film (second-person animal life, English VO)
+- `bodies.mjs`: a `mosquito` form. Striped black body with glassy wings drawn behind it, feathery antennae, and a proboscis from the mouth that points along the facing direction in profile. `gen_cast.py` maps roles `mosquito` / `mosquito_boy` to it (form details kept).
+- `era1910.js`: 12 new place kinds, registered through the pipeline with feature points: yard (tyre, bucket, pickle jar), meadow, underwater (larvae hanging from the surface), bedroom at 3:00 with a sleeper, kebab shop, clinic, stage, runway (side-on plane), beach with a shark fin, jurassic (dinosaur with a bite welt), iceland, antarctica (calm sea, icebergs, penguins).
+- `autofilm.py`: `PLACE_DIST` for icebergs, dinosaurs, planes and houses, so the place frame stands back far enough not to sit inside the object.
+- `cinematographer.py`, vivid mode:
+  - inserts and takes of 1.2 s or more also get a move;
+  - the orbit angle shrinks with camera distance (`ang *= min(1, 6 m / distance)`), so a far place frame does not sweep the screen; this took the peak from 137 to 67 px/frame.
+- Example script: `examples/mosquito/story.txt`.
+
 ### New: competitor-style "vivid" look and characters working with objects (Piltdown Man, vivid cut)
 - `FILM_LOOK=vivid`, from a study of four competitor shorts: about one new place every 2-3 s, saturated clean colour, the camera always moving.
   - `autofilm.py`: up to 24 places per film; an establishing frame only on the first visit to a place; post `sat 1.22, lift 1.32`, no dust; `PLACE_DIST` for facades seen from far back.

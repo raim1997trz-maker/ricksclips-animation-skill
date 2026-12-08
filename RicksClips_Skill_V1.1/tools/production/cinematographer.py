@@ -28,7 +28,7 @@ MIN_HOLD = 1.7
 ROOM_BOX = {"carriage": {"x": (-0.95, 0.95), "z": 2.15, "y0": -4.6, "push": 0.6}, "engine": {"x": (-3.0, 3.0), "z": 5.6, "y0": -4.6},
             "telegraph": {"x": (-5.0, 5.0), "z": 3.6, "y0": None},
             "deck": {"x": (-3.0, 3.0), "z": 6.0, "y0": None, "push": 0.35}}   # between the wing-turret houses (x -3.6 / +3.6)
-OUTDOOR = ("street", "field", "station", "market", "hospital", "graveyard", "village", "airfield", "battlefield", "camp", "snowfield", "deck", "harbour", "anchorage", "gravelpit", "sussex", "nhm")
+OUTDOOR = ("street", "field", "station", "market", "hospital", "graveyard", "village", "airfield", "battlefield", "camp", "snowfield", "deck", "harbour", "anchorage", "gravelpit", "sussex", "nhm", "yard", "meadow", "underwater", "kebab", "runway", "beach", "jurassic", "iceland", "antarctica")
 POWER = ("king", "boss", "dad", "chad", "general", "emperor", "queen", "captain", "guard")
 
 
@@ -141,25 +141,27 @@ def direct(film, all_places, fps=30):
         tk["stations"] = st = keep
         # ---- 1b. FILM_LOOK=vivid (competitor study): the camera is always going somewhere. A take left with one parked
         # station opens wider and pushes in fast (one in three pulls out instead), so every place change lands on a move.
-        if os.environ.get("FILM_LOOK") == "vivid" and len(st) == 1 and isinstance(st[0].get("at"), dict) and st[0].get("framing") != "O":
+        if os.environ.get("FILM_LOOK") == "vivid" and len(st) == 1 and isinstance(st[0].get("at"), dict):
             s0 = st[0]; t0 = _t(s0["at"], fps)
             tn = starts[ti + 1] + 1.0 if ti + 1 < len(takes) else t0 + 3
-            if tn - t0 >= 1.5:
+            if tn - t0 >= 1.2:
                 pos, aim = s0["pos"], s0["aim"]; v = [pos[i] - aim[i] for i in range(3)]
-                push_in = ti % 3 != 2
                 P_ = s0.get("framing") == "P"
-                k_, up_, ang = (1.15, .2, 24) if P_ else (1.6, .4, 34) if out else (1.2, 0.0, 32)   # orbit + dolly: the picture sweeps, the camera stays in the room
+                push_in = ti % 3 != 2 or s0.get("framing") == "O"
+                O_ = s0.get("framing") == "O"     # an object / sign insert: a straight push onto it (no orbit: the text stays square to the lens)
+                k_, up_, ang = (2.15, .1, 0) if O_ else (1.15, .25, 36) if P_ else (1.6, .4, 44) if out else (1.2, 0.0, 34)
+                ang *= min(1.0, 6.0 / max(1e-3, (v[0] ** 2 + v[1] ** 2) ** .5))   # a far place frame (a facade, an iceberg) sweeps the same screen distance with a smaller angle   # orbit + dolly: the picture sweeps, the camera stays in the room
                 import math as _m
                 a = _m.radians(ang if ti % 2 else -ang); ca, sa = _m.cos(a), _m.sin(a)
                 vx, vy = v[0] * ca - v[1] * sa, v[0] * sa + v[1] * ca
                 far = dict(s0, pos=[round(aim[0] + vx * k_, 3), round(aim[1] + vy * k_, 3), round(pos[2] + up_, 3)], hold=0.12)
                 far.pop("travel", None)
-                t1 = round(t0 + min(0.8, (tn - t0) * 0.4), 2)
+                t1 = round(t0 + min(0.5, (tn - t0) * 0.25), 2)
                 if push_in:
-                    tv_ = 0.75 if P_ else 0.45
+                    tv_ = 1.1 if P_ else 0.62
                     st = [far, dict(s0, at={"s": t1}, travel=tv_, hold=round(max(.4, tn - t1 - tv_ - .1), 2))]
                 else:
-                    tv_ = 0.8 if P_ else 0.55
+                    tv_ = 1.15 if P_ else 0.7
                     st = [dict(s0, hold=0.12), dict(far, at={"s": t1}, travel=tv_, hold=round(max(.4, tn - t1 - tv_ - .1), 2))]
                 st[0].pop("travel", None); tk["stations"] = st
                 log.append("%s: vivid %s on the single station at %.2f s" % (tk["id"], "push-in" if push_in else "pull-out", t0))

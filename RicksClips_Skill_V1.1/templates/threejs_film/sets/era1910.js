@@ -11,7 +11,7 @@
 // One HMS Dreadnought model (dreadnought()) is used in harbour and anchorage at true size (160 m), so the ship never changes shape.
 // Plan coordinates: metres, x right, y away from the default camera, z up. B2T converts to three.js.
 
-export const KINDS1910 = ['street', 'costumier', 'telegraph', 'station', 'carriage', 'harbour', 'anchorage', 'deck', 'engine', 'workroom', 'gravelpit', 'geosoc', 'gallery', 'lab1953', 'sussex', 'nhm', 'solicitor'];
+export const KINDS1910 = ['street', 'costumier', 'telegraph', 'station', 'carriage', 'harbour', 'anchorage', 'deck', 'engine', 'workroom', 'gravelpit', 'geosoc', 'gallery', 'lab1953', 'sussex', 'nhm', 'solicitor', 'yard', 'meadow', 'underwater', 'bedroom', 'kebab', 'clinic', 'stage', 'runway', 'beach', 'jurassic', 'iceland', 'antarctica'];
 export const use1910 = (kind, layout = {}) => KINDS1910.includes(kind) && (layout.era == null || (layout.era >= 1890 && layout.era <= 1925))
   && !(kind === 'street' && layout.era == null) && !(kind === 'station' && layout.era == null);
 
@@ -1174,6 +1174,224 @@ export function build1910(THREE, scene, K) {
       g.fillStyle = '#2a1e14'; g.font = 'bold 18px Georgia, serif'; g.fillText('SUSSEX', 90, 40); g.fillStyle = '#a8282a'; g.beginPath(); g.arc(150, 100, 5, 0, 7); g.fill(); g.font = '11px Georgia, serif'; g.fillStyle = '#2a1e14'; g.fillText('Piltdown', 158, 104); }), 'framed_map', 'set', [x0 + .05, 2.0, 2.2], { ry: Math.PI / 2, cast: false });
     CYL('hatstand', 'wood', mat.wood('#3a2416'), .03, 1.8, [x1 - .6, y1 - .6, 0]); CYL('bowler_on_stand', 'cloth', mat.cloth('#2a1e14'), .14, .12, [x1 - .6, y1 - .6, 1.8], { r2: .1 });
     anchor('desk', [dx, dy, 1.0]); anchor('case', [2.6, y1 - .3, 1.3]); anchor('window', [wx, 1.2, 2]); anchor('boxes', [-2.6, y1 - .3, 1.4]);
+  };
+
+
+  // ================= MODERN CARTOON WORLD (2026-12, "So, you're a mosquito"): bright, saturated, toy-like sets =================
+  const grassG = (key, col = '#6cc040') => mat.tex('mgrass' + key + col, 512, 512, (g, w, h) => { g.fillStyle = col; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 2600; k++) { g.fillStyle = `rgba(${hash(k) > .5 ? '255,255,200' : '20,80,10'},${.08 + hash(k + 1) * .12})`; g.fillRect(hash(k + 2) * w, hash(k + 3) * h, 2, 5 + hash(k + 4) * 6); } }, { repeat: [8, 8], rough: .95 });
+  const flower = (x, y, s = 1, col = '#ff4d8a', ctr = '#ffd23a') => {
+    tube('flower_stem', 'foliage', mat.paint('#3e9a2e'), [[x, y, 0], [x + .05 * s, y, .5 * s], [x, y, 1.0 * s]], .035 * s, { seg: 10 });
+    for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2; M(new THREE.SphereGeometry(.16 * s, 12, 8), mat.paint(col), 'petal', 'foliage', [x + Math.cos(a) * .17 * s, y - .02, 1.0 * s + Math.sin(a) * .17 * s], { scale: [1, .35, 1], cast: false }); }
+    M(new THREE.SphereGeometry(.11 * s, 12, 8), mat.paint(ctr), 'flower_centre', 'foliage', [x, y - .05, 1.0 * s], { scale: [1, .5, 1], cast: false });
+    M(new THREE.SphereGeometry(.14 * s, 8, 6), mat.paint('#4cae34'), 'leaf', 'foliage', [x + .12 * s, y, .45 * s], { scale: [1.4, .3, .6], rz: .5, cast: false }); };
+  const bush = (x, y, s = 1, col = '#3f9a30') => { for (let k = 0; k < 4; k++) M(new THREE.IcosahedronGeometry((.7 + hash(k + x) * .3) * s, 1), mat.paint(k % 2 ? col : '#4cae3a'), 'bush', 'foliage', [x + (hash(k + y) - .5) * s, y + (hash(k * 3) - .5) * .6 * s, (.6 + hash(k * 7) * .3) * s], { cast: k < 2 }); };
+  const tree = (x, y, s = 1) => { CYL('tree_trunk', 'wood', mat.paint('#7a5232'), .22 * s, 3 * s, [x, y, 0], { r2: .16 * s }); for (let k = 0; k < 5; k++) M(new THREE.IcosahedronGeometry((1.2 + hash(k + x) * .5) * s, 1), mat.paint(['#3e9a2e', '#4cb038', '#358a28'][k % 3]), 'tree_crown', 'foliage', [x + (hash(k + y) - .5) * 1.8 * s, y + (hash(k * 2) - .5) * 1.2 * s, (3.4 + hash(k * 3) * 1.2) * s]); };
+  const waterMat = (c = '#3aa8d8', o = .8) => once('water' + c + o, () => new THREE.MeshStandardMaterial({ color: c, roughness: .05, metalness: .25, transparent: true, opacity: o }));
+  const humanLump = (x, y, z, o = {}) => {        // a sleeper under a duvet: one long soft lump, the head on the pillow, closed eyes
+    const g = new THREE.CapsuleGeometry(.42, 1.3, 8, 16); M(g, mat.paint(o.duvet || '#ff9a3c'), 'duvet_lump', 'cloth', [x, y + .2, z + .32], { rz: Math.PI / 2, scale: [1, 1, .7] });
+    M(new THREE.SphereGeometry(.3, 20, 14), mat.paint('#ffffff'), 'sleeper_head', 'set', [x - 1.05, y + .05, z + .45]);
+    M(new THREE.SphereGeometry(.31, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2.2), mat.paint('#4a3426'), 'sleeper_hair', 'set', [x - 1.05, y + .08, z + .5], { rx: -.3 });
+    for (const dx of [-.09, .09]) tube('sleeper_eye_closed', 'set', mat.paint('#1a1420'), [[x - 1.05 + dx - .05, y - .26, z + .5], [x - 1.05 + dx, y - .29, z + .47], [x - 1.05 + dx + .05, y - .26, z + .5]], .012, { seg: 6 });
+    M(new THREE.SphereGeometry(.09, 10, 8), mat.paint('#f2e2d6'), 'sleeper_ear', 'set', [x - 1.05 + .29, y + .02, z + .45], { scale: [.5, 1, 1.3] }); };
+
+  // YARD: suburban back garden. The old tyre full of rainwater (feature), the garden bucket, the pickle jar, flowers, a fence and the house corner
+  L.yard = () => {
+    BOX('lawn', 'ground', grassG('yard'), 60, 60, .1, [0, 10, -.1], { cast: false });
+    BOX('path_slabs', 'stone', mat.paint('#d8d0c0'), 1.4, 9, .06, [-2.6, 2, 0], { cast: false });
+    for (let k = -14; k <= 14; k++) { BOX('fence_plank', 'wood', mat.paint(k % 2 ? '#e8a05a' : '#dc9450'), .32, .06, 2.0, [k * .36, 9, 0]); }
+    BOX('fence_rail', 'wood', mat.paint('#b87638'), 10.4, .08, .12, [0, 9.05, .5]); BOX('fence_rail', 'wood', mat.paint('#b87638'), 10.4, .08, .12, [0, 9.05, 1.6]);
+    BOX('house_wall', 'plaster', mat.paint('#f4e2b8'), 4, 4, 4.5, [-6.5, 6, 0]); BOX('house_window', 'glass', mat.glow('#bfe6ff'), 1.2, .05, 1.2, [-4.48, 5.2, 2.2]); BOX('window_frame', 'wood', mat.paint('#ffffff'), 1.4, .04, 1.4, [-4.46, 5.2, 2.1]);
+    M(new THREE.ConeGeometry(3.4, 1.8, 4), mat.paint('#d84a3a'), 'house_roof', 'set', [-6.5, 6, 5.4], { ry: Math.PI / 4 });
+    // the tyre: black rubber torus lying flat, tread notches, a disc of greenish rainwater with floating rafts of eggs
+    const tx = 1.7, ty = 2.8; M(new THREE.TorusGeometry(.62, .26, 16, 40), mat.paint('#26262c'), 'old_tyre', 'set', [tx, ty, .26], { rx: Math.PI / 2 });
+    for (let k = 0; k < 24; k++) { const a = k / 24 * Math.PI * 2; BOX('tyre_tread', 'set', mat.paint('#3a3a42'), .06, .14, .06, [tx + Math.cos(a) * .86, ty + Math.sin(a) * .86, .3], { rz: a }); }
+    CYL('tyre_water', 'water', waterMat('#5aa880', .85), .62, .02, [tx, ty, .34], { cast: false });
+    for (let k = 0; k < 5; k++) M(new THREE.CapsuleGeometry(.025, .12, 4, 6), mat.paint('#3a2a1a'), 'egg_raft', 'set', [tx - .2 + k * .09, ty + .1, .37], { rz: Math.PI / 2, cast: false });
+    // garden bucket (galvanised, water inside) and the pickle jar (glass, green pickles, red lid)
+    CYL('bucket', 'metal', mat.steel('#b8c4cc', .35), .32, .55, [-.9, 3.4, 0], { r2: .4, open: true }); CYL('bucket_water', 'water', waterMat('#4a9ac0', .9), .37, .02, [-.9, 3.4, .48], { cast: false });
+    tube('bucket_handle', 'metal', mat.steel(), [[-1.3, 3.4, .55], [-.9, 3.4, .95], [-.5, 3.4, .55]], .015);
+    CYL('pickle_jar', 'glass', mat.glass('#cfeede', .4), .17, .42, [.4, 1.9, 0], { cast: false }); CYL('jar_lid', 'set', mat.paint('#e8423a'), .18, .06, [.4, 1.9, .42]);
+    for (let k = 0; k < 4; k++) M(new THREE.CapsuleGeometry(.04, .2, 4, 8), mat.paint('#5a9a2a'), 'pickle', 'set', [.35 + (k % 2) * .09, 1.9, .14 + k * .06], { rz: .3 * k });
+    tube('garden_hose', 'set', mat.paint('#34b04a'), [[-3, 4.5, .05], [-2, 3.8, .05], [-2.4, 2.6, .05], [-1.4, 2.2, .05], [-1.8, 1.4, .05]], .05, { seg: 40 });
+    for (let k = 0; k < 9; k++) flower(-4 + k * .45 + hash(k) * .2, 7.4 + hash(k + 3) * .8, .8 + hash(k + 5) * .4, ['#ff4d8a', '#ffd23a', '#8a5cff', '#ff7a3c'][k % 4]);
+    bush(4.5, 7, 1.1); bush(-3.6, 8, .9); tree(5.5, 11, 1.2);
+    anchor('tyre', [tx, ty, .35]); anchor('bucket', [-.9, 3.4, .5]); anchor('jar', [.4, 1.9, .3]);
+  };
+
+  // MEADOW: a flower patch at nectar height, giant cartoon blooms around the stage, bees and butterflies
+  L.meadow = () => {
+    BOX('meadow_grass', 'ground', grassG('meadow', '#78c848'), 80, 80, .1, [0, 20, -.1], { cast: false });
+    const cols = ['#ff4d8a', '#ffd23a', '#8a5cff', '#ff7a3c', '#ffffff', '#3cc8ff'];
+    for (let k = 0; k < 46; k++) { const a = hash(k) * Math.PI * 2, r = 2.6 + hash(k + 9) * 9, x = Math.cos(a) * r, y = 3 + Math.sin(a) * r * .9; if (y < 1.2 && Math.abs(x) < 3) continue; flower(x, y, 1.0 + hash(k + 4) * 1.4, cols[k % cols.length]); }
+    flower(-1.4, 2.6, 1.5, '#ff4d8a'); flower(2.2, 3.4, 1.7, '#ffd23a');
+    for (let k = 0; k < 4; k++) { const x = -3 + k * 2, y = 5 + hash(k) * 3, z = 1.6 + hash(k + 2); M(new THREE.SphereGeometry(.12, 10, 8), mat.paint('#ffcf2a'), 'bee', 'set', [x, y, z], { scale: [1.3, 1, 1] }); M(new THREE.PlaneGeometry(.18, .12), mat.glass('#ffffff', .6), 'bee_wing', 'set', [x, y, z + .12], { cast: false }); }
+    for (let k = 0; k < 7; k++) tree(-16 + k * 5.5, 22 + hash(k) * 6, 1 + hash(k + 1) * .5);
+    anchor('flower', [-1.4, 2.6, 1.5]);
+  };
+
+  // UNDERWATER: inside the puddle. Mud floor, pebbles as boulders, weed strands, bubbles, the bright silver surface overhead with larvae hanging from it
+  L.underwater = () => {
+    BOX('mud_floor', 'ground', mat.tex('mud', 256, 256, (g, w, h) => { g.fillStyle = '#6a8a5a'; g.fillRect(0, 0, w, h); for (let k = 0; k < 900; k++) { g.fillStyle = `rgba(${hash(k) > .5 ? '200,220,160' : '40,60,30'},.18)`; g.beginPath(); g.arc(hash(k + 1) * w, hash(k + 2) * h, 1 + hash(k + 3) * 4, 0, 7); g.fill(); } }, { repeat: [10, 10] }), 60, 60, .1, [0, 10, -.1], { cast: false });
+    M(new THREE.PlaneGeometry(80, 80), mat.tex('surface', 256, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#d8fbff'); gr.addColorStop(1, '#8ae0f0'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 3; for (let k = 0; k < 30; k++) { g.beginPath(); g.ellipse(hash(k) * w, hash(k + 1) * h, 20 + hash(k + 2) * 30, 8, hash(k + 3) * 3, 0, 7); g.stroke(); } }, { basic: true, repeat: [6, 6], side: THREE.DoubleSide }), 'water_surface', 'water', [0, 10, 5.2], { rx: Math.PI / 2, cast: false });
+    M(new THREE.SphereGeometry(60, 24, 16), once('uwdome', () => new THREE.MeshBasicMaterial({ color: '#2f9fc0', side: THREE.BackSide, fog: false })), 'water_dome', 'water', [0, 10, 0], { cast: false });
+    for (let k = 0; k < 14; k++) { const x = -7 + hash(k) * 14, y = 4 + hash(k + 1) * 12; if (Math.abs(x) < 2.2 && y < 5) continue; M(new THREE.DodecahedronGeometry(.5 + hash(k + 2) * 1.2, 1), mat.paint(['#8a8a7a', '#a89a7a', '#6a7a6a'][k % 3]), 'pebble_boulder', 'stone', [x, y, .2], { scale: [1, .8, .6] }); }
+    for (let k = 0; k < 18; k++) { const x = -8 + hash(k + 20) * 16, y = 5 + hash(k + 21) * 12, hgt = 2 + hash(k + 22) * 2.6; tube('weed_strand', 'foliage', mat.paint(['#3cae5a', '#2e9a4a', '#5ac06a'][k % 3]), [[x, y, 0], [x + .3, y, hgt * .35], [x - .3, y, hgt * .7], [x + .2, y, hgt]], .07, { seg: 16 }); }
+    for (let k = 0; k < 30; k++) M(new THREE.SphereGeometry(.05 + hash(k + 40) * .12, 10, 8), mat.glass('#ffffff', .45), 'bubble', 'water', [-5 + hash(k + 41) * 10, 1.5 + hash(k + 42) * 10, .5 + hash(k + 43) * 4.5], { cast: false });
+    // wriggling larvae hanging head-down from the surface, breathing through the siphon at the tail
+    for (let k = 0; k < 6; k++) { const x = -4 + k * 1.7 + hash(k) * .5, y = 5 + hash(k + 60) * 4; tube('larva_body', 'set', mat.paint('#8a7a5a'), [[x, y, 5.15], [x + .08, y, 4.7], [x - .05, y, 4.3], [x, y, 3.9]], .09, { seg: 12 }); M(new THREE.SphereGeometry(.14, 12, 10), mat.paint('#5a4a3a'), 'larva_head', 'set', [x, y, 3.82]); }
+    anchor('larva', [1.6, 3.2, 2.0]);
+  };
+
+  // BEDROOM: night, moonlight through the window, the sleeper under an orange duvet (feature), the glowing alarm clock reading 3:00
+  L.bedroom = () => {
+    const wall = mat.tex('bedwall', 256, 256, (g, w, h) => { g.fillStyle = '#3e5aa8'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(255,255,255,.12)'; for (let k = 0; k < 40; k++) { g.beginPath(); g.arc(hash(k) * w, hash(k + 1) * h, 3, 0, 7); g.fill(); } }, { repeat: [3, 2], rough: .9 });
+    room(-4, 4, -3, 5, 3.0, { floor: mat.wood('#a8784a', 2), wall, ceil: mat.spaint('#2a3a70', .9) });
+    BOX('rug', 'cloth', mat.paint('#e85a7a'), 3.2, 2.2, .02, [-.6, 1.4, 0], { cast: false });
+    const bx = 1.0, by = 2.8; BOX('bed_frame', 'wood', mat.paint('#c88a4a'), 2.4, 1.6, .45, [bx, by, 0]); BOX('mattress', 'cloth', mat.paint('#f4f0e8'), 2.3, 1.5, .2, [bx, by, .45]);
+    BOX('headboard', 'wood', mat.paint('#b07636'), .12, 1.7, 1.2, [bx - 1.25, by, 0]); BOX('pillow', 'cloth', mat.paint('#ffffff'), .5, .9, .18, [bx - .95, by, .65]);
+    humanLump(bx + .1, by - .1, .62);
+    BOX('nightstand', 'wood', mat.paint('#c88a4a'), .6, .5, .6, [bx - 1.7, by - .6, 0]);
+    BOX('clock_body', 'set', mat.paint('#222228'), .42, .16, .22, [bx - 1.7, by - .66, .6]);
+    M(new THREE.PlaneGeometry(.36, .15), mat.tex('clock3am', 256, 108, (g, w, h) => { g.fillStyle = '#100808'; g.fillRect(0, 0, w, h); g.fillStyle = '#ff3a2a'; g.font = 'bold 84px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('3:00', w / 2, h / 2 + 4); }, { basic: true }), 'clock_face_3am', 'lamp', [bx - 1.7, by - .75, .71], { cast: false });
+    light('#ff5040', .5, 1.6, [bx - 1.7, by - 1.0, .8]);
+    // the window: night sky with a big moon and stars, curtains
+    M(new THREE.PlaneGeometry(1.8, 1.4), mat.tex('nightwin', 256, 200, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0a1440'); gr.addColorStop(1, '#2a3a8a'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = '#fff6c8'; g.beginPath(); g.arc(w * .7, h * .32, 30, 0, 7); g.fill(); g.fillStyle = '#ffffff'; for (let k = 0; k < 40; k++) g.fillRect(hash(k) * w, hash(k + 1) * h * .8, 2, 2); }, { basic: true }), 'night_window', 'lamp', [-1.6, 4.97, 1.7], { ry: Math.PI, cast: false });
+    BOX('window_frame', 'wood', mat.paint('#ffffff'), 2.0, .06, .1, [-1.6, 4.94, 2.42]); BOX('window_frame', 'wood', mat.paint('#ffffff'), 2.0, .06, .1, [-1.6, 4.94, .95]);
+    for (const s of [-1, 1]) BOX('curtain', 'cloth', mat.paint('#8a3aa8'), .5, .1, 2.0, [-1.6 + s * 1.15, 4.88, .7]);
+    spot('#a8c0ff', 6, [-1.6, 6.5, 2.6], [bx, by, .6], { angle: .5, shadow: true });
+    BOX('wardrobe', 'wood', mat.paint('#d89a5a'), 1.4, .7, 2.3, [-3.2, 3.6, 0]); BOX('poster', 'set', mat.paint('#ffd23a'), .9, .02, 1.2, [3.0, 4.97, 1.4]);
+    BOX('slippers', 'cloth', mat.paint('#ff7aa8'), .5, .3, .08, [bx - .2, by - 1.0, 0]);
+    anchor('bed', [bx, by, .6]); anchor('clock', [bx - 1.7, by - .75, .7]); anchor('ear', [bx - .66, by - .08, 1.07]);
+  };
+
+  // KEBAB: a street at midnight. The kebab shop's glowing window and huge sign (feature), the rotating doner in the window, neon, a lamp post, a scooter
+  L.kebab = () => {
+    BOX('asphalt', 'ground', mat.paint('#3a3a46'), 60, 60, .1, [0, 10, -.1], { cast: false }); BOX('pavement', 'stone', mat.paint('#8a8a96'), 30, 3, .15, [0, 4.2, 0], { cast: false });
+    BOX('kebab_shopfront', 'plaster', mat.paint('#c84a3a'), 7, 1.4, 4.2, [0, 6.4, 0]);
+    BOX('kebab_window', 'glass', mat.glow('#ffd890'), 4.6, .05, 1.8, [0, 5.68, .7]);
+    M(new THREE.PlaneGeometry(5.4, 1.1), mat.tex('kebabsign', 512, 104, (g, w, h) => { g.fillStyle = '#1a0a0a'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffe24a'; g.font = 'bold 74px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('KEBAB  24/7', w / 2, h / 2 + 4); g.strokeStyle = '#ff3a6a'; g.lineWidth = 6; g.strokeRect(6, 6, w - 12, h - 12); }, { basic: true }), 'kebab_sign', 'lamp', [0, 5.66, 3.3], { cast: false });
+    CYL('doner_spit', 'set', mat.paint('#9a5a2a'), .32, 1.1, [-1.2, 6.2, .8], { r2: .5 }); CYL('doner_rod', 'metal', mat.steel(), .03, 1.5, [-1.2, 6.2, .6]);
+    BOX('awning', 'cloth', mat.paint('#ffd23a'), 7, 1.0, .1, [0, 5.3, 2.75], { rx: -.3 });
+    for (let k = 0; k < 7; k++) BOX('awning_stripe', 'cloth', mat.paint('#e83a3a'), .45, 1.02, .11, [-3 + k, 5.3, 2.76], { rx: -.3 });
+    for (const [x, c] of [[-6, '#5a7ac8'], [6.2, '#4aa86a'], [-11, '#a85ac8'], [11.4, '#c8a04a']]) { BOX('neighbour_house', 'plaster', mat.paint(c), 5, 3, 6 + hash(x) * 3, [x, 7.4, 0]); for (let r = 0; r < 2; r++) for (let q = -1; q <= 1; q++) BOX('lit_window', 'glass', mat.glow(hash(x + r + q) > .5 ? '#ffe0a0' : '#2a3050'), .7, .05, .8, [x + q * 1.4, 5.88, 2.2 + r * 1.8]); }
+    CYL('lamp_post', 'metal', mat.iron(), .07, 4.2, [3.6, 3.6, 0]); M(new THREE.SphereGeometry(.22, 12, 10), mat.glow('#fff0c0'), 'street_lamp', 'lamp', [3.6, 3.6, 4.3]); light('#ffd8a0', 3, 9, [3.6, 3.4, 4.0], { shadow: true });
+    light('#ffc070', 6, 10, [0, 4.4, 2.0]); light('#ff3a8a', 2, 7, [-3, 4.6, 3.2]);
+    BOX('scooter_body', 'set', mat.paint('#3ac8e8'), .4, 1.2, .5, [-3.2, 3.3, .3]); for (const dy of [-.5, .5]) M(new THREE.TorusGeometry(.2, .07, 8, 18), mat.paint('#202024'), 'scooter_wheel', 'set', [-3.2, 3.3 + dy, .22], { ry: Math.PI / 2 });
+    CYL('bin', 'set', mat.paint('#2a8a4a'), .3, .8, [2.6, 3.4, 0]);
+    anchor('shop', [0, 6, 2.6]);
+  };
+
+  // CLINIC: a bright modern clinic / lab. Microscope, blood bags on a stand, test tubes, a mosquito model under a glass dome, a wall screen
+  L.clinic = () => {
+    room(-5, 5, -3, 5, 3.2, { floor: mat.paint('#d8e8ec'), wall: mat.paint('#aee0e0'), back: mat.paint('#8ad0d8'), ceil: mat.spaint('#f4f8f8', .9) });
+    for (let k = -1; k <= 1; k++) { BOX('ceiling_light', 'lamp', mat.glow('#ffffff'), 1.6, .3, .05, [k * 3, 2, 3.1]); }
+    const bx = 1.7, by = 2.6; BOX('lab_bench', 'set', mat.paint('#ffffff'), 2.6, .9, .95, [bx, by + .4, 0]); BOX('bench_top', 'stone', mat.paint('#2a6a8a'), 2.7, 1.0, .06, [bx, by + .4, .95]);
+    CYL('microscope_base', 'metal', mat.paint('#e8e8ee'), .16, .06, [bx - .9, by + .3, 1.0]); BOX('microscope_arm', 'metal', mat.paint('#e8e8ee'), .1, .1, .5, [bx - .9, by + .42, 1.0]); CYL('microscope_tube', 'metal', mat.paint('#2a2a33'), .05, .35, [bx - .9, by + .3, 1.35], { rx: -.4 });
+    for (let k = 0; k < 6; k++) { CYL('test_tube', 'glass', mat.glass('#ffffff', .4), .03, .26, [bx + .3 + k * .1, by + .2, 1.0], { cast: false }); CYL('tube_liquid', 'set', mat.paint(k % 2 ? '#e8303a' : '#3ac8ff'), .025, .14, [bx + .3 + k * .1, by + .2, 1.0]); }
+    CYL('iv_stand', 'metal', mat.steel(), .025, 2.0, [-3.2, 3.0, 0]); for (const dx of [-.15, .15]) BOX('blood_bag', 'set', mat.paint('#c81a2a'), .26, .08, .4, [-3.2 + dx, 3.0, 1.55]);
+    M(new THREE.SphereGeometry(.35, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2), mat.glass('#e0f4ff', .3), 'glass_dome', 'glass', [bx + 1.2, by + .5, .98], { cast: false });
+    M(new THREE.CapsuleGeometry(.04, .2, 4, 8), mat.paint('#2a2a33'), 'specimen_mosquito', 'set', [bx + 1.2, by + .5, 1.12], { rz: Math.PI / 2 });
+    BOX('wall_screen', 'set', mat.paint('#1a1a22'), 2.6, .06, 1.4, [1.6, 4.95, 1.4]); BOX('screen_glow', 'lamp', mat.glow('#3ae0ff'), 2.4, .04, 1.2, [1.6, 4.9, 1.5]);
+    BOX('cabinet', 'set', mat.paint('#ffffff'), 1.2, .5, 2.0, [3.8, 4.4, 0]); BOX('cabinet_cross', 'set', mat.paint('#e8303a'), .4, .04, .12, [3.8, 4.14, 1.5]); BOX('cabinet_cross', 'set', mat.paint('#e8303a'), .12, .04, .4, [3.8, 4.14, 1.36]);
+    anchor('bench', [bx, by, 1.0]); anchor('dome', [bx + 1.2, by + .5, 1.1]);
+  };
+
+  // STAGE: a gala awards stage. Curtains, spotlights, a podium (feature) with a golden trophy, a step and footlights
+  L.stage = () => {
+    room(-6, 6, -4, 6, 6, { floor: mat.wood('#6a3a2a', 2), wall: mat.paint('#3a1a4a'), back: mat.paint('#2a1038'), ceil: mat.spaint('#1a0a24', .9) });
+    BOX('stage_floor', 'wood', mat.wood('#a8683a', 2), 10, 5, .4, [0, 3.2, 0], { cast: false });
+    for (let k = 0; k < 18; k++) BOX('curtain_fold', 'cloth', mat.paint(k % 2 ? '#c81a3a' : '#a8102a'), .62, .2, 5.6, [-5.4 + k * .64, 5.8, .4]);
+    for (const s of [-1, 1]) BOX('side_curtain', 'cloth', mat.paint('#b8142e'), 1.6, .3, 5.6, [s * 5, 4.8, .4]);
+    BOX('podium', 'wood', mat.paint('#2a2a3a'), 1.0, .7, 1.1, [0, 3.2, .4]); BOX('podium_gold', 'metal', mat.gold(), 1.02, .72, .08, [0, 3.2, 1.45]);
+    CYL('trophy_base', 'metal', mat.gold(), .14, .1, [0, 3.2, 1.55]); CYL('trophy_stem', 'metal', mat.gold(), .03, .2, [0, 3.2, 1.65]); M(new THREE.SphereGeometry(.16, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat.gold(), 'trophy_cup', 'metal', [0, 3.2, 2.0], { rx: Math.PI });
+    for (let k = -4; k <= 4; k++) M(new THREE.SphereGeometry(.07, 8, 6), mat.glow('#fff0b0'), 'footlight', 'lamp', [k * 1.1, .8, .45]);
+    for (const [x, c] of [[-3, '#ffe0a0'], [3, '#ffd0f0'], [0, '#ffffff']]) spot(c, 9, [x, -2, 5.6], [0, 2.4, .8], { angle: .35, shadow: x === 0 });
+    BOX('step', 'wood', mat.wood('#8a5030', 2), 3, .5, .2, [0, .6, 0]);
+    anchor('podium', [0, 3.2, 1.2]);
+  };
+
+  // RUNWAY: an airfield in the sun. Long runway with markings (take-off), a small plane at the far end (feature), windsock, control tower
+  L.runway = () => {
+    BOX('airfield_grass', 'ground', grassG('runway', '#7ac850'), 200, 200, .1, [0, 60, -.1], { cast: false });
+    BOX('runway_tarmac', 'ground', mat.paint('#4a4a52'), 12, 140, .05, [0, 70, 0], { cast: false });
+    for (let k = 0; k < 24; k++) BOX('centre_dash', 'set', mat.paint('#ffffff'), .3, 2.4, .02, [0, 6 + k * 5.5, .05], { cast: false });
+    for (let k = 0; k < 8; k++) BOX('threshold_bar', 'set', mat.paint('#ffffff'), .4, 4, .02, [-4.2 + k * 1.2, 2.8, .05], { cast: false });
+    const px = 0, py = 18; BOX('plane_fuselage', 'set', mat.paint('#ffffff'), 6, 1.2, 1.2, [px, py, 1.0]); BOX('plane_wing', 'set', mat.paint('#e8423a'), 1.4, 9, .12, [px - .4, py, 1.5]); BOX('plane_tail', 'set', mat.paint('#e8423a'), 1.0, .12, 1.4, [px + 2.6, py, 2.2]);
+    BOX('plane_stabiliser', 'set', mat.paint('#e8423a'), .8, 3, .1, [px + 2.7, py, 2.2]); M(new THREE.ConeGeometry(.6, 1.0, 16), mat.paint('#3a8ae8'), 'plane_nose', 'set', [px - 3.5, py, 1.6], { rz: Math.PI / 2 });
+    for (let k = 0; k < 4; k++) BOX('plane_window', 'glass', mat.glow('#9ad8ff'), .4, .02, .3, [px - 1.8 + k * .9, py - .62, 1.9]); for (const dx of [-1.4, 1.6]) CYL('plane_wheel', 'set', mat.paint('#202024'), .25, .2, [px + dx, py, 0], { rx: Math.PI / 2 });
+    CYL('tower', 'stone', mat.paint('#f0e8d8'), .9, 7, [14, 30, 0]); CYL('tower_cab', 'glass', mat.glass('#9ad8ff', .7), 1.4, 1.4, [14, 30, 7]); CYL('tower_roof', 'set', mat.paint('#e8423a'), 1.5, .2, [14, 30, 8.4]);
+    CYL('windsock_pole', 'metal', mat.steel(), .05, 4, [-7, 8, 0]); M(new THREE.ConeGeometry(.35, 1.6, 12, 1, true), mat.paint('#ff7a1a'), 'windsock', 'cloth', [-6.2, 8, 3.9], { rz: Math.PI / 2 });
+    for (let k = 0; k < 10; k++) M(new THREE.SphereGeometry(.12, 8, 6), mat.glow('#3a8aff'), 'edge_light', 'lamp', [6.3, 4 + k * 6, .1]);
+    anchor('plane', [px, py, 1.6]);
+  };
+
+  // BEACH: hot sand, the sea, a striped umbrella and towel, a lifeguard tower, and the shark fin cutting the water (feature)
+  L.beach = () => {
+    BOX('sand', 'ground', mat.tex('sand', 256, 256, (g, w, h) => { g.fillStyle = '#f4d898'; g.fillRect(0, 0, w, h); for (let k = 0; k < 1500; k++) { g.fillStyle = `rgba(${hash(k) > .5 ? '255,250,230' : '180,140,80'},.2)`; g.fillRect(hash(k + 1) * w, hash(k + 2) * h, 2, 2); } }, { repeat: [12, 12] }), 80, 30, .1, [0, -2, -.1], { cast: false });
+    sea(-.05, 1400, '#1a8ab8', 0, { amp: .4 });
+    BOX('wet_sand', 'ground', mat.paint('#d8b878'), 80, 3, .08, [0, 11.5, -.08], { cast: false });
+    const fx = 3, fy = 16; M(new THREE.ConeGeometry(.55, 1.2, 3), mat.spaint('#5a6a7a', .4), 'shark_fin', 'set', [fx, fy, .45], { scale: [1, 1, .3], rz: -.25 });
+    tube('fin_wake', 'water', mat.paint('#ffffff'), [[fx - .4, fy - .2, .02], [fx - 1.6, fy - .5, .02], [fx - 3, fy - .4, .02]], .08, { seg: 12 });
+    CYL('umbrella_pole', 'wood', mat.paint('#ffffff'), .04, 2.4, [-2.8, 3.2, 0], { rz: .12 });
+    const umb = new THREE.ConeGeometry(1.4, .6, 16, 1, true); const um = M(umb, mat.tex('umbr', 256, 64, (g, w, h) => { for (let k = 0; k < 8; k++) { g.fillStyle = k % 2 ? '#ffffff' : '#ff3a5a'; g.fillRect(k * w / 8, 0, w / 8, h); } }, { lambert: true, side: THREE.DoubleSide }), 'umbrella', 'cloth', [-2.65, 3.2, 2.5]);
+    BOX('towel', 'cloth', mat.paint('#3ac8e8'), 1.0, 1.9, .02, [-1.8, 2.4, 0], { cast: false }); for (let k = 0; k < 4; k++) BOX('towel_stripe', 'cloth', mat.paint('#ffffff'), 1.0, .12, .021, [-1.8, 1.7 + k * .45, 0], { cast: false });
+    BOX('lifeguard_seat', 'wood', mat.paint('#e8423a'), 1.2, 1.0, .2, [6, 6, 2.2]); for (const [dx, dy] of [[-.5, -.4], [.5, -.4], [-.5, .4], [.5, .4]]) CYL('lifeguard_leg', 'wood', mat.paint('#ffffff'), .06, 2.2, [6 + dx, 6 + dy, 0]);
+    M(new THREE.PlaneGeometry(1.1, .5), mat.tex('sharksign', 256, 116, (g, w, h) => { g.fillStyle = '#ffd23a'; g.fillRect(0, 0, w, h); g.fillStyle = '#1a1a1a'; g.font = 'bold 44px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('SHARKS!', w / 2, h / 2 + 2); }, { basic: true }), 'shark_warning', 'set', [6, 5.45, 2.0], { cast: false });
+    M(new THREE.TorusGeometry(.3, .1, 10, 20), mat.paint('#ff6a2a'), 'swim_ring', 'set', [1.4, 3.0, .1], { rx: Math.PI / 2 });
+    CYL('bucket_toy', 'set', mat.paint('#3a8aff'), .16, .25, [.6, 2.0, 0], { r2: .2 });
+    anchor('fin', [fx, fy, .6]);
+  };
+
+  // JURASSIC: ferns, cycads, a smoking volcano and a big friendly-scary dinosaur (feature) the mosquito once bit
+  L.jurassic = () => {
+    BOX('jungle_floor', 'ground', grassG('jur', '#6a9a3a'), 120, 120, .1, [0, 30, -.1], { cast: false });
+    M(new THREE.ConeGeometry(18, 16, 24, 1, true), mat.paint('#6a4a3a'), 'volcano', 'stone', [-14, 70, 8]); M(new THREE.SphereGeometry(4, 12, 10), mat.glow('#ff7a2a'), 'lava_glow', 'lamp', [-14, 70, 15.5], { scale: [1, 1, .3] });
+    for (let k = 0; k < 6; k++) M(new THREE.SphereGeometry(3 + k * .8, 10, 8), mat.paint('#8a8a8a'), 'volcano_smoke', 'set', [-14 + k * 1.2, 70, 18 + k * 2.6], { cast: false });
+    const fern = (x, y, s = 1) => { for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2; tube('fern_frond', 'foliage', mat.paint(k % 2 ? '#3e9a2e' : '#58b03a'), [[x, y, 0], [x + Math.cos(a) * .6 * s, y + Math.sin(a) * .6 * s, .9 * s], [x + Math.cos(a) * 1.3 * s, y + Math.sin(a) * 1.3 * s, .6 * s]], .06 * s, { seg: 8 }); } };
+    for (let k = 0; k < 16; k++) { const x = -9 + hash(k) * 18, y = 3 + hash(k + 1) * 14; if (Math.abs(x) < 2.5 && y < 5) continue; fern(x, y, 1 + hash(k + 2)); }
+    const palm = (x, y, h) => { tube('cycad_trunk', 'wood', mat.paint('#8a6a3a'), [[x, y, 0], [x + .3, y, h * .5], [x, y, h]], .25, { seg: 10 }); for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2; tube('palm_leaf', 'foliage', mat.paint('#3e9a2e'), [[x, y, h], [x + Math.cos(a) * 1.4, y + Math.sin(a) * 1.4, h + .5], [x + Math.cos(a) * 2.6, y + Math.sin(a) * 2.6, h - .6]], .1, { seg: 8 }); } };
+    palm(-5, 8, 5); palm(6, 12, 6); palm(-9, 14, 7); palm(10, 20, 6.5);
+    // the dinosaur: green body, long tail, neck up, big head with teeth and a cartoon eye; one red welt where the mosquito bit
+    const dx = 3.5, dy = 9, G = mat.paint('#5ab848'), D = mat.paint('#3a8a34');
+    M(new THREE.SphereGeometry(1.6, 24, 18), G, 'dino_body', 'set', [dx, dy, 2.6], { scale: [1.5, 1, 1] });
+    tube('dino_tail', 'set', G, [[dx + 2, dy, 2.6], [dx + 4, dy + .6, 1.8], [dx + 6, dy + 1.4, .8]], .5, { seg: 16 });
+    tube('dino_neck', 'set', G, [[dx - 1.6, dy, 3.2], [dx - 2.4, dy - .2, 4.6], [dx - 2.6, dy - .3, 5.6]], .55, { seg: 12 });
+    M(new THREE.SphereGeometry(.9, 20, 14), G, 'dino_head', 'set', [dx - 2.9, dy - .5, 6.1], { scale: [1.4, 1, .9] });
+    for (const s of [-1, 1]) { M(new THREE.SphereGeometry(.26, 12, 10), mat.paint('#ffffff'), 'dino_eye', 'set', [dx - 3.1, dy - 1.2, 6.5 + s * 0]); }
+    M(new THREE.SphereGeometry(.12, 10, 8), mat.paint('#1a1420'), 'dino_pupil', 'set', [dx - 3.2, dy - 1.42, 6.5]);
+    for (let k = 0; k < 6; k++) M(new THREE.ConeGeometry(.07, .2, 6), mat.paint('#ffffff'), 'dino_tooth', 'set', [dx - 3.9 + k * .16, dy - 1.05, 5.75], { rx: Math.PI });
+    for (const [lx, ly] of [[-.8, -.6], [.8, -.6], [-.8, .6], [.8, .6]]) CYL('dino_leg', 'set', D, .42, 1.6, [dx + lx, dy + ly, 0]);
+    for (let k = 0; k < 6; k++) M(new THREE.ConeGeometry(.25, .5, 6), mat.paint('#e8a03a'), 'dino_plate', 'set', [dx - 1 + k * .7, dy, 4.2 - Math.abs(k - 2) * .15]);
+    M(new THREE.SphereGeometry(.22, 12, 10), mat.paint('#e83a3a'), 'mosquito_bite_welt', 'set', [dx - .6, dy - 1.5, 3.0]);
+    anchor('dino', [dx, dy, 3.2]);
+  };
+
+  // ICELAND: snow, black basalt mountains, a row of brightly painted houses with red roofs (feature), a church spire, a steaming geyser
+  L.iceland = () => {
+    BOX('snow_field', 'ground', mat.paint('#f4f8fc'), 160, 160, .1, [0, 40, -.1], { cast: false });
+    for (let k = 0; k < 7; k++) M(new THREE.ConeGeometry(14 + hash(k) * 10, 16 + hash(k + 1) * 10, 6), mat.paint(k % 2 ? '#3a3a44' : '#4a4a56'), 'basalt_mountain', 'stone', [-50 + k * 17, 90 + hash(k + 2) * 20, 8], { cast: false });
+    for (let k = 0; k < 7; k++) M(new THREE.ConeGeometry(5 + hash(k) * 3, 4, 6), mat.paint('#ffffff'), 'snow_cap', 'stone', [-50 + k * 17, 90 + hash(k + 2) * 20, 20 + hash(k + 1) * 4], { cast: false });
+    const cols = ['#e83a3a', '#ffd23a', '#3a8ae8', '#3ab86a', '#ff7a2a', '#a85ac8'];
+    for (let k = 0; k < 6; k++) { const x = -7.5 + k * 3, y = 14; BOX('icelandic_house', 'plaster', mat.paint(cols[k]), 2.4, 2.4, 2.4, [x, y, 0]); M(new THREE.ConeGeometry(2.0, 1.4, 4), mat.paint(k % 2 ? '#c81a1a' : '#2a2a33'), 'house_roof', 'set', [x, y, 3.1], { ry: Math.PI / 4 });
+      BOX('house_window', 'glass', mat.glow('#fff0b0'), .6, .05, .6, [x - .5, y - 1.23, 1.4]); BOX('house_door', 'wood', mat.paint('#ffffff'), .6, .05, 1.1, [x + .5, y - 1.23, 0]); }
+    BOX('church_tower', 'stone', mat.paint('#e8e8e8'), 2, 2, 9, [10, 22, 0]); M(new THREE.ConeGeometry(1.4, 4, 4), mat.paint('#5a5a66'), 'church_spire', 'set', [10, 22, 11], { ry: Math.PI / 4 });
+    for (let k = 0; k < 8; k++) M(new THREE.SphereGeometry(.6 + k * .2, 10, 8), mat.paint('#ffffff'), 'geyser_steam', 'set', [-11, 10, .6 + k * .9], { cast: false });
+    for (let k = 0; k < 12; k++) M(new THREE.SphereGeometry(.4 + hash(k) * .5, 10, 8), mat.paint('#ffffff'), 'snow_drift', 'ground', [-8 + hash(k + 5) * 16, 4 + hash(k + 6) * 8, 0], { scale: [1.6, 1, .5] });
+    anchor('houses', [0, 14, 3]);
+  };
+
+  // ANTARCTICA: an ice shelf under a white sky, blue icebergs (feature), penguins, a flag, NO mosquitoes
+  L.antarctica = () => {
+    BOX('ice_shelf', 'ground', mat.paint('#eef6fc'), 160, 160, .1, [0, 40, -.1], { cast: false });
+    sea(-.6, 1400, '#2a6a9a', 0, { amp: .2, calm: [6, 40, .1] }); BOX('ice_edge', 'ground', mat.paint('#cfe8f8'), 160, 6, .6, [0, 12, -.6], { cast: false });
+    for (const [x, y, s] of [[0, 26, 1.4], [-14, 34, 1.8], [16, 40, 2], [-28, 50, 1.5]]) { M(new THREE.DodecahedronGeometry(5 * s, 0), mat.paint('#bfe4f8'), 'iceberg', 'stone', [x, y, 2 * s], { scale: [1.3, .8, .9] }); M(new THREE.DodecahedronGeometry(3 * s, 0), mat.paint('#e8f6ff'), 'iceberg_top', 'stone', [x + 1, y, 5 * s], { scale: [1, .8, .7] }); }
+    const peng = (x, y, s = 1) => { M(new THREE.CapsuleGeometry(.22 * s, .4 * s, 6, 12), mat.paint('#1a1a22'), 'penguin_body', 'set', [x, y, .45 * s]); M(new THREE.SphereGeometry(.18 * s, 12, 10), mat.paint('#ffffff'), 'penguin_belly', 'set', [x, y - .1 * s, .42 * s], { scale: [1, .6, 1.6] }); M(new THREE.ConeGeometry(.05 * s, .14 * s, 8), mat.paint('#ff9a1a'), 'penguin_beak', 'set', [x, y - .24 * s, .78 * s], { rx: -Math.PI / 2 }); };
+    for (let k = 0; k < 9; k++) peng(-6 + hash(k) * 12, 5 + hash(k + 1) * 5, 1 + hash(k + 2) * .4);
+    CYL('flag_pole', 'metal', mat.steel(), .04, 3, [5, 6, 0]); BOX('flag', 'cloth', mat.paint('#e83a3a'), .9, .02, .55, [5.47, 6, 2.6]);
+    M(new THREE.PlaneGeometry(1.2, .55), mat.tex('nomosq', 256, 118, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); g.strokeStyle = '#e83a3a'; g.lineWidth = 10; g.beginPath(); g.arc(w / 2, h / 2, 46, 0, 7); g.stroke(); g.beginPath(); g.moveTo(w / 2 - 32, h / 2 - 32); g.lineTo(w / 2 + 32, h / 2 + 32); g.stroke(); g.strokeStyle = '#1a1a1a'; g.lineWidth = 4; g.beginPath(); g.ellipse(w / 2, h / 2, 18, 6, -.4, 0, 7); g.moveTo(w / 2 - 14, h / 2 + 6); g.lineTo(w / 2 - 34, h / 2 + 20); g.moveTo(w / 2 - 4, h / 2 - 4); g.lineTo(w / 2 - 14, h / 2 - 22); g.moveTo(w / 2 + 6, h / 2 - 6); g.lineTo(w / 2 + 14, h / 2 - 24); g.stroke(); }, { basic: true }), 'no_mosquito_sign', 'set', [-3.4, 4.5, 1.6], { cast: false });
+    CYL('sign_post', 'wood', mat.paint('#8a5a3a'), .04, 1.4, [-3.4, 4.52, 0]);
+    anchor('berg', [0, 26, 4]);
   };
 
   if (!L[kind]) return false;

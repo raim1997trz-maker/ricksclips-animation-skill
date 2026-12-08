@@ -148,6 +148,33 @@ export const FORMS = {
       return [...R, ...hem, ...Lf]; },
     arms: armsGen(360, [70, 70], [176, -6], -10),
     details: ({ cx, bodyTop: t, bodyBot: b }) => [...[0, 1, 2].map(k => `<path d="M${cx - 60 + k * 50},${t + 160 + k * 30} q-14,160 ${10 - k * 6},${300 - k * 40}" fill="none" stroke="#b9c3d8" stroke-width="7" stroke-linecap="round"/>`)] } },
+
+  // 99 MOSQUITO (2026-12, "So, you're a mosquito"): slim black thorax, a tiger-striped abdomen hanging under it, two glassy wings behind,
+  // feathery antennae on the head and the long proboscis from the mouth. The head stays the house white so the faces work unchanged.
+  mosquito: { label: 'mosquito', S: { coat: '#2a2a33', legs: '#3b393f', bodyTop: 330, bodyBot: 690, headK: 1.45, legW: 12, hipW: 8, stance: -4, armW: 11, handR: 12, meme: MEMES.cool,
+    bodyPts: prof([0, 54, 70, 66, 74, 80, 70, 34], { belly: [0, 4, 6, 6, 14, 18, 12, 0] }),
+    arms: armsGen(330, [50, 40], [100, 230], 24),
+    details: ({ cx, bodyTop: t, bodyBot: b }) => [...[0, 1, 2, 3, 4].map(k => `<rect x="${cx - 200}" y="${t + 120 + k * ((b - t - 130) / 5)}" width="400" height="${(b - t - 130) / 10}" fill="#f4f1ea" opacity=".95"/>`),
+      `<path d="M${cx - 30},${t + 40} q30,30 60,0" fill="none" stroke="#f4f1ea" stroke-width="7" stroke-linecap="round"/>`],
+    backDetails: ({ cx, bodyTop: t, bodyBot: b }) => [...[0, 1, 2, 3, 4].map(k => `<rect x="${cx - 200}" y="${t + 120 + k * ((b - t - 130) / 5)}" width="400" height="${(b - t - 130) / 10}" fill="#f4f1ea" opacity=".95"/>`)],
+    behind: ({ cx, bodyTop: t, view, dir }) => {
+      const wing = (s, rot, len, wid) => `<g transform="translate(${cx + s * 30},${t + 40}) rotate(${s * rot})"><ellipse cx="0" cy="${-len / 2}" rx="${wid}" ry="${len / 2}" fill="#dff1ff" fill-opacity=".55" stroke="${INK}" stroke-width="4"/>` +
+        `<path d="M0,-10 L0,${-len + 20} M0,${-len * .35} L${s * wid * .7},${-len * .62} M0,${-len * .55} L${-s * wid * .6},${-len * .8}" stroke="${INK}" stroke-opacity=".45" stroke-width="2.5" fill="none"/></g>`;
+      if (view === 'side') return [wing(-dir, 58, 330, 62), wing(-dir, 34, 300, 54)];
+      return [wing(-1, 38, 340, 64), wing(1, 38, 340, 64), wing(-1, 70, 270, 50), wing(1, 70, 270, 50)];
+    },
+    over: ({ cx, view, dir, turn }) => {
+      const K = 1.45, R = 100, hy = 330 - R * K * .78, f = v => v.toFixed(1), side = view === 'side';
+      const mx = cx + turn * R * (side ? .62 : .42), my = hy + R * K * .42;
+      const tip = side ? [mx + dir * 210, my + 120] : [mx + turn * 120 + 18, my + 230];
+      const ant = s => { const x0 = cx + turn * 40 + s * 46, y0 = hy - R * K * .78, x1 = x0 + s * 70 + turn * 40, y1 = y0 - 150;
+        return `<path d="M${f(x0)},${f(y0)} Q${f(x0 + s * 10)},${f(y0 - 90)} ${f(x1)},${f(y1)}" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>` +
+          [0, 1, 2, 3, 4, 5].map(k => { const u = .25 + k * .13, px = x0 + (x1 - x0) * u, py = y0 + (y1 - y0) * u; return `<path d="M${f(px - 16)},${f(py + 6)} L${f(px + 16)},${f(py - 6)}" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>`; }).join(''); };
+      if (view === 'back') return [];
+      return [ant(-1), ant(1), `<path d="M${f(mx)},${f(my)} Q${f((mx + tip[0]) / 2)},${f((my + tip[1]) / 2 - 10)} ${f(tip[0])},${f(tip[1])}" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/>` +
+        `<path d="M${f(mx)},${f(my)} Q${f((mx + tip[0]) / 2)},${f((my + tip[1]) / 2 - 10)} ${f(tip[0])},${f(tip[1])}" fill="none" stroke="#6b4a3a" stroke-width="6" stroke-linecap="round"/>`,
+        `<circle cx="${f(mx)}" cy="${f(my)}" r="16" fill="#2a2a33" stroke="${INK}" stroke-width="4"/>`];
+    } } },
 };
 export const ORDER = ['standard', 'chad', 'bigboi', 'noodle', 'kid', 'dad', 'lady', 'elder', 'baby'];
 export const ORDER2 = ['toddler', 'teen', 'teengirl', 'brute', 'ghost'];

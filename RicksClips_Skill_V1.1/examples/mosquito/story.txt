@@ -1,0 +1,24 @@
+[mosquito @yard ^day ~smug]: So you're a mosquito
+[mosquito @stage ~proud #sign "ONLY|FEMALES BITE"]: Well a lady mosquito because only the females bite
+[mosquito_boy @meadow ^day ~happy]: The boys sip flower nectar like vegans
+[mosquito @clinic ~worried]: You need blood Not for you for your kids No blood no eggs
+[mosquito @bedroom ^night ~smug]: You're not a vampire
+[mosquito @kebab ^night ~happy]: You're a single mom grabbing dinner
+[mosquito @underwater ~happy]: You were born in a puddle
+[mosquito @yard ^golden ~proud]: An old tire a garden bucket a pickle jar
+[mosquito @underwater ~confused]: As a larva you hung upside down breathing through a snorkel in your butt
+[mosquito @bedroom ^night ~smug]: You find humans by their breath
+[mosquito @clinic #sign "CO2|HEAT|SWEAT"]: Carbon dioxide first then heat then sweat
+[mosquito @bedroom ^night ~smug]: They hide under the blanket
+[mosquito @kebab ^night ~happy]: and to you they glow like a kebab shop at midnight
+[mosquito @stage ~proud #sign "6|NEEDLES"]: Your nose isn't a nose It's six needles
+[mosquito @clinic ~worried]: Two saw two hold the skin one spits saliva one sucks A surgical kit on your face
+[mosquito @bedroom ^night ~happy]: You drink two to three times your own weight
+[mosquito @runway ^day ~confused]: and you pee while you eat just so you can take off
+[mosquito @beach ^day ~smug #sign "SHARKS|10 A YEAR"]: Sharks kill about 10 people a year
+[mosquito @clinic ~worried #sign "MALARIA|600,000 A YEAR"]: You through malaria about 600,000
+[mosquito @stage ~proud #sign "DEADLIEST|ANIMAL"]: The deadliest animal on earth weighs two milligrams
+[mosquito @jurassic ^golden ~smug]: But you know what You bit the dinosaurs
+[mosquito @iceland ^day ~happy #sign "ICELAND|2025"]: In 2025 you even made it to Iceland
+[mosquito @antarctica ^day ~sad]: Only Antarctica is left
+[mosquito @bedroom ^night ~smug]: And tonight at 3AM you'll find that ear
