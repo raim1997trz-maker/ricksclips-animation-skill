@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<style>
+  html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#000;font-family:"DejaVu Sans",sans-serif}
+  #wrap{position:relative;width:1280px;height:720px;overflow:hidden}
+  canvas{display:block}
+  .ov{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+  .stroke{-webkit-text-stroke:3px #111;text-shadow:5px 5px 0 #111;color:#fff;font-weight:900}
+  #intro{display:flex;align-items:center;justify-content:center;opacity:0}
+  #intro .t{font-size:84px;text-align:center;line-height:1.05}
+  #intro .t b{color:#ffd23f}
+  #cap{display:flex;align-items:flex-end;justify-content:center;padding-bottom:50px;box-sizing:border-box;opacity:0}
+  #cap span{font-size:44px}
+  #cap span b{color:#7dff6a}
+  #say{opacity:0}
+  #say span{position:absolute;left:600px;top:120px;background:#fff;color:#111;font-weight:900;font-size:46px;padding:10px 26px;border-radius:30px;border:4px solid #111}
+  #hud{opacity:0}
+  #hud div{position:absolute;right:28px;top:24px;background:rgba(20,20,30,.75);border-radius:14px;padding:10px 22px;color:#fff;font-weight:900;font-size:34px;border:3px solid rgba(255,255,255,.25)}
+  #hud div b{color:#ff4d4d}
+  #title{display:flex;align-items:flex-end;justify-content:center;padding-bottom:60px;box-sizing:border-box;opacity:0}
+  #title .t{font-size:62px;text-align:center;line-height:1.05}
+  #title .t b{color:#ff4d4d}
+  #flash{background:#fff;opacity:0}
+  #red{background:radial-gradient(ellipse at center,rgba(255,0,0,0) 40%,rgba(255,0,0,.55) 100%);opacity:0}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c" width="1280" height="720"></canvas>
+  <div id="red" class="ov"></div>
+  <div id="intro" class="ov"><div class="t stroke">ОББИ, КОТОРОЕ<br><b>ВРЁТ</b></div></div>
+  <div id="cap" class="ov"><span class="stroke">Уровень 1: <b>«просто прыгай»</b></span></div>
+  <div id="say" class="ov"><span>ИЗИ!</span></div>
+  <div id="hud" class="ov"><div>СМЕРТИ: <b id="deaths">0</b></div></div>
+  <div id="title" class="ov"><div class="t stroke">ЭТО ОББИ <b>ВРЁТ</b> МНЕ<br>НА КАЖДОМ УРОВНЕ</div></div>
+  <div id="flash" class="ov"></div>
+</div>
+<script type="module">
+import * as THREE from './three.module.js';
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const sstep=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const $=id=>document.getElementById(id);
+
+const canvas=$('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);renderer.setSize(1280,720,false);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+const scene=new THREE.Scene();
+// gradient sky
+{const c=document.createElement('canvas');c.width=2;c.height=256;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,256);
+ gr.addColorStop(0,'#3d8bff');gr.addColorStop(.6,'#9fd3ff');gr.addColorStop(1,'#ffd9b0');g.fillStyle=gr;g.fillRect(0,0,2,256);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;scene.background=t;}
+scene.fog=new THREE.Fog('#ffd2ad',14,42);
+const camera=new THREE.PerspectiveCamera(50,1280/720,0.05,300);
+scene.add(new THREE.HemisphereLight('#e8f4ff','#ff8a4a',1.2));
+const sun=new THREE.DirectionalLight('#ffffff',2.4);sun.position.set(6,14,8);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-12,right:20,top:12,bottom:-12,near:1,far:60});
+sun.shadow.bias=-0.0004;scene.add(sun);scene.add(sun.target);sun.target.position.set(6,0,0);
+
+// studded plastic texture
+function studTex(){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');
+  g.fillStyle='#fff';g.fillRect(0,0,64,64);g.fillStyle='rgba(0,0,0,.08)';g.fillRect(0,0,64,2);g.fillRect(0,0,2,64);
+  g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(32,32,13,0,7);g.fill();g.strokeStyle='rgba(0,0,0,.12)';g.lineWidth=3;g.beginPath();g.arc(33,34,13,0,7);g.stroke();
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;return t}
+const plast=(col,w,d)=>{const t=studTex();t.repeat.set(w*2,d*2);return new THREE.MeshStandardMaterial({color:col,map:t,roughness:.38,metalness:0})};
+function platform(x,y,z,w,h,d,col){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),plast(col,w,d));m.position.set(x,y-h/2,z);m.castShadow=m.receiveShadow=true;scene.add(m);return m}
+
+// obby layout
+const start=platform(0,0,0,3.2,.6,3.2,'#3ccf5a');
+const P=[platform(3.5,0,0,1.4,.5,1.4,'#ffcc2e'),platform(6,0,0,1.4,.5,1.4,'#ff5fa8'),platform(8.5,0,0,1.4,.5,1.4,'#41b6ff')];
+const safe=platform(11.6,0,0,2.2,.5,2.2,'#3ccf5a');
+platform(15.5,0,0,3,.6,3,'#a77bff');
+// kill bricks between
+const neon=new THREE.MeshStandardMaterial({color:'#ff2020',emissive:'#ff1a1a',emissiveIntensity:1.6,roughness:.3});
+[[4.75,.25],[7.25,-.25],[10,.2]].forEach(([x,z])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.35,.35,1.2),neon);m.position.set(x,-.9,z);scene.add(m)});
+// checkpoint ring + flag
+const ring=new THREE.Mesh(new THREE.TorusGeometry(.75,.06,10,40),new THREE.MeshStandardMaterial({color:'#bfffcf',emissive:'#4dff7a',emissiveIntensity:1.5}));
+ring.rotation.x=Math.PI/2;ring.position.set(0,.03,0);scene.add(ring);
+const pole=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,2.2),new THREE.MeshStandardMaterial({color:'#ddd'}));pole.position.set(-1.2,1.1,-1.2);pole.castShadow=true;scene.add(pole);
+const flag=new THREE.Mesh(new THREE.BoxGeometry(.8,.5,.03),new THREE.MeshStandardMaterial({color:'#3ccf5a',roughness:.5}));flag.position.set(-.78,1.9,-1.2);scene.add(flag);
+// sign above safe pad
+function signTex(text,bg,fg){const c=document.createElement('canvas');c.width=512;c.height=160;const g=c.getContext('2d');
+  g.fillStyle=bg;g.fillRect(0,0,512,160);g.lineWidth=12;g.strokeStyle='#111';g.strokeRect(6,6,500,148);
+  g.fillStyle=fg;g.font='900 64px DejaVu Sans';g.textAlign='center';g.textBaseline='middle';g.fillText(text,256,84);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const signOK=signTex('БЕЗОПАСНО ✔','#3ccf5a','#fff'),signNO=signTex('ШУТКА :)','#ff3030','#fff');
+const sign=new THREE.Mesh(new THREE.PlaneGeometry(2.2,.69),new THREE.MeshBasicMaterial({map:signOK}));sign.position.set(11.6,3.4,-1.6);scene.add(sign);
+const signPole=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,3.2),new THREE.MeshStandardMaterial({color:'#ddd'}));signPole.position.set(11.6,1.6,-1.65);scene.add(signPole);
+// decorative far platforms
+const dr=rng(5);const cols=['#ffcc2e','#ff5fa8','#41b6ff','#a77bff','#3ccf5a','#ff8a2e'];
+for(let i=0;i<26;i++){platform(-14+dr()*44,-1+dr()*6,-8-dr()*26,1.5+dr()*3,.5,1.5+dr()*3,cols[i%6])}
+// lava sea
+const lc=document.createElement('canvas');lc.width=lc.height=128;const lg=lc.getContext('2d');const lr=rng(8);
+for(let y=0;y<128;y+=8)for(let x=0;x<128;x+=8){const v=lr();lg.fillStyle=v>.7?'#ffd23a':v>.35?'#ff7a1a':'#e8380d';lg.fillRect(x,y,8,8)}
+const lavaTex=new THREE.CanvasTexture(lc);lavaTex.wrapS=lavaTex.wrapT=THREE.RepeatWrapping;lavaTex.repeat.set(30,30);lavaTex.magFilter=THREE.NearestFilter;lavaTex.colorSpace=THREE.SRGBColorSpace;
+const lava=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({map:lavaTex,emissive:'#ff5a10',emissiveMap:lavaTex,emissiveIntensity:1.1}));
+lava.rotation.x=-Math.PI/2;lava.position.y=-4;scene.add(lava);
+
+// ---------- hero (original avatar) ----------
+function faceTex(kind){const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');
+  g.fillStyle='#f2c79c';g.fillRect(0,0,512,128);g.fillStyle='#1d1d1d';g.strokeStyle='#1d1d1d';g.lineCap='round';
+  const cx=256;
+  if(kind==='happy'){g.beginPath();g.ellipse(cx-26,52,8,13,0,0,7);g.ellipse(cx+26,52,8,13,0,0,7);g.fill();g.lineWidth=7;g.beginPath();g.arc(cx,72,24,.2*Math.PI,.8*Math.PI);g.stroke()}
+  if(kind==='shock'){g.beginPath();g.arc(cx-26,50,11,0,7);g.arc(cx+26,50,11,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(cx-23,46,4,0,7);g.arc(cx+29,46,4,0,7);g.fill();
+    g.fillStyle='#5a1414';g.beginPath();g.ellipse(cx,92,12,16,0,0,7);g.fill()}
+  if(kind==='annoyed'){g.lineWidth=8;g.beginPath();g.moveTo(cx-40,48);g.lineTo(cx-12,52);g.moveTo(cx+12,52);g.lineTo(cx+40,48);g.stroke();
+    g.beginPath();g.moveTo(cx-34,62);g.lineTo(cx-18,62);g.moveTo(cx+18,62);g.lineTo(cx+34,62);g.stroke();g.lineWidth=6;g.beginPath();g.moveTo(cx-16,92);g.lineTo(cx+16,92);g.stroke()}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const faces={happy:faceTex('happy'),shock:faceTex('shock'),annoyed:faceTex('annoyed')};
+const skinM=new THREE.MeshStandardMaterial({color:'#f2c79c',roughness:.45});
+const headSide=new THREE.MeshStandardMaterial({map:faces.happy,roughness:.45});
+const hoodie=new THREE.MeshStandardMaterial({color:'#ff7a2e',roughness:.5});
+const pantsM=new THREE.MeshStandardMaterial({color:'#3b4256',roughness:.55});
+const capM=new THREE.MeshStandardMaterial({color:'#2a6cff',roughness:.45});
+const hero=new THREE.Group();scene.add(hero);
+const piv=(x,y,z)=>{const g=new THREE.Group();g.position.set(x,y,z);return g};
+function bx(w,h,d,m,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;return o}
+const legL=piv(-.2,.8,0),legR=piv(.2,.8,0);legL.add(bx(.39,.8,.4,pantsM,0,-.4,0));legR.add(bx(.39,.8,.4,pantsM,0,-.4,0));
+const torso=piv(0,1.2,0);torso.add(bx(.8,.8,.4,hoodie,0,0,0));
+const armL=piv(-.6,1.55,0),armR=piv(.6,1.55,0);
+armL.add(bx(.39,.6,.4,hoodie,0,-.25,0),bx(.37,.22,.37,skinM,0,-.68,0));armR.add(bx(.39,.6,.4,hoodie,0,-.25,0),bx(.37,.22,.37,skinM,0,-.68,0));
+const head=piv(0,1.62,0);
+const hg=new THREE.CylinderGeometry(.3,.3,.52,32,1,false,Math.PI);
+const headMesh=new THREE.Mesh(hg,[headSide,skinM,skinM]);headMesh.position.y=.27;headMesh.castShadow=true;head.add(headMesh);
+const cap=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.16,32),capM);cap.position.y=.56;head.add(cap);
+const brim=bx(.4,.05,.3,capM,0,.5,.3);head.add(brim);
+hero.add(legL,legR,torso,armL,armR,head);
+const parts=[legL,legR,torso,armL,armR,head];
+const base=parts.map(p=>p.position.clone());
+const pr=rng(77);const vel=parts.map(()=>new THREE.Vector3((pr()-.5)*5,3+pr()*3,(pr()-.5)*5));const angv=parts.map(()=>new THREE.Vector3((pr()-.5)*14,(pr()-.5)*14,(pr()-.5)*14));
+// "?!" sprite
+const qc=document.createElement('canvas');qc.width=256;qc.height=128;const qg=qc.getContext('2d');qg.font='900 110px DejaVu Sans';qg.textAlign='center';qg.textBaseline='middle';
+qg.lineWidth=14;qg.strokeStyle='#fff';qg.strokeText('?!',128,68);qg.fillStyle='#ff2e2e';qg.fillText('?!',128,68);
+const qs=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(qc),depthTest:false}));qs.scale.set(1,.5,1);hero.add(qs);
+// respawn sparkles
+const spk=new THREE.InstancedMesh(new THREE.OctahedronGeometry(.07),new THREE.MeshBasicMaterial({color:'#b8ffcc'}),50);scene.add(spk);
+const sr=rng(3);const spd=[...Array(50)].map(()=>({a:sr()*6.28,r:.3+sr()*.9,v:1+sr()*2}));
+const respRing=new THREE.Mesh(new THREE.TorusGeometry(1,.05,8,40),new THREE.MeshBasicMaterial({color:'#9dffb5',transparent:true}));respRing.rotation.x=Math.PI/2;scene.add(respRing);
+
+// motion: jumps [t0, x0, x1]
+const J=[[1.9,1.3,3.5],[2.55,3.5,6],[3.2,6,8.5],[3.85,8.5,11.3]];const JD=.5;
+const DROP=4.85,BREAK=DROP+Math.sqrt(8/9.8),RESP=6.9;
+function heroState(t){
+  let x=0,y=0,air=0,run=0;
+  if(t<1.55){x=0}
+  else if(t<1.9){x=lerp(0,1.3,(t-1.55)/.35);run=1}
+  else{x=1.3;for(const [t0,x0,x1] of J){if(t>=t0){const p=clamp((t-t0)/JD);x=lerp(x0,x1,p);y=Math.sin(Math.PI*p)*1.1;if(p<1)air=1;else{x=x1;y=0}}}}
+  if(t>DROP)y=-4.9*(t-DROP)**2;
+  return{x,y,air,run};
+}
+
+const tmp=new THREE.Vector3(),M=new THREE.Matrix4();
+window.renderAt=function(T){
+  const t=T;
+  const respawned=t>=RESP;
+  const s=heroState(t);
+  if(!respawned){hero.position.set(s.x,s.y,0);hero.rotation.y=lerp(Math.PI/2,-.45,sstep(4.3,4.45,t))}
+  else{hero.position.set(0,0,0);hero.rotation.y=.55}
+  // face
+  headSide.map=respawned?faces.annoyed:(t>4.62?faces.shock:faces.happy);
+  // pose
+  parts.forEach((p,i)=>{p.position.copy(base[i]);p.rotation.set(0,0,0)});
+  const sw=Math.sin(t*16);
+  if(!respawned){
+    if(s.run){legL.rotation.x=sw*.8;legR.rotation.x=-sw*.8;armL.rotation.x=-sw*.8;armR.rotation.x=sw*.8}
+    if(s.air&&t<DROP){legL.rotation.x=-.7;legR.rotation.x=.4;armL.rotation.x=-2.6;armR.rotation.x=-2.6}
+    if(t>4.35&&t<4.62){armL.rotation.z=-2.6;armR.rotation.z=2.6} // "easy!"
+    if(t>DROP){armL.rotation.z=-2.8+Math.sin(t*30)*.3;armR.rotation.z=2.8+Math.sin(t*33)*.3;legL.rotation.x=Math.sin(t*25)*.6;legR.rotation.x=-Math.sin(t*25)*.6}
+    if(t<1.55){const b=Math.sin(t*3)*.03;torso.position.y+=b;head.position.y+=b;armL.rotation.z=-.08;armR.rotation.z=.08}
+    if(t>=BREAK){const dt=t-BREAK;parts.forEach((p,i)=>{p.position.copy(base[i]).addScaledVector(vel[i],dt);p.position.y-=4.9*dt*dt*.6;
+      p.rotation.set(angv[i].x*dt,angv[i].y*dt,angv[i].z*dt)})}
+  }else{
+    const e=sstep(RESP,RESP+.25,t);hero.scale.setScalar(lerp(.2,1,e));
+    // arms crossed-ish, foot tap
+    armL.rotation.x=-1.2;armR.rotation.x=-1.2;armL.rotation.z=.5;armR.rotation.z=-.5;
+    legR.rotation.x=Math.max(0,Math.sin(t*12))*-.25;head.rotation.y=-.35;
+  }
+  if(!respawned)hero.scale.setScalar(1);
+  hero.visible=!(t>=BREAK+1.1&&!respawned);
+  qs.visible=t>4.62&&t<BREAK;qs.position.set(-.55,2.35,0);qs.scale.set(1*(1+.3*(1-sstep(4.62,4.75,t))),.5,1);
+
+  // safe pad betrayal
+  const flick=t>4.5&&t<DROP&&Math.floor(t*14)%2===0;
+  safe.material.color.set(t>4.5?(flick?'#ffffff':'#ff3030'):'#3ccf5a');
+  sign.material.map=t>4.5?signNO:signOK;
+  safe.position.y=-.25-(t>DROP?5*(t-DROP)**2:0);
+  sign.position.y=3.4-(t>DROP?5*(t-DROP)**2:0);signPole.position.y=1.6-(t>DROP?5*(t-DROP)**2:0);
+
+  // checkpoint / respawn fx
+  ring.material.emissiveIntensity=1.2+Math.sin(t*5)*.4;
+  const rt=t-RESP;
+  respRing.visible=rt>0&&rt<.8;respRing.position.set(0,.1+rt*1.5,0);respRing.scale.setScalar(.6+rt);respRing.material.opacity=1-rt/.8;
+  spd.forEach((p,i)=>{if(rt<0||rt>1.2){M.makeScale(0,0,0)}else{const r=p.r+rt*.6;M.makeTranslation(Math.cos(p.a+rt*3)*r,rt*p.v,Math.sin(p.a+rt*3)*r)}spk.setMatrixAt(i,M)});spk.instanceMatrix.needsUpdate=true;
+  flag.rotation.y=Math.sin(t*4)*.15;
+  lavaTex.offset.set(t*.02,t*.03);
+  lava.material.emissiveIntensity=1+Math.sin(t*2)*.15;
+
+  // camera
+  let cp,cl;
+  if(t<1.5){const u=sstep(0,1.5,t);cp=[lerp(10,6,u),lerp(4.5,3.6,u),lerp(15,12,u)];cl=[6,1.2,0]}
+  else if(!respawned){const fy=Math.max(-1.6,s.y);const follow=[s.x-3.2,fy+2.2,6.2],fl=[s.x+2,fy+1.1,0];
+    const u=sstep(1.5,2.1,t);cp=[lerp(6,follow[0],u),lerp(3.6,follow[1],u),lerp(12,follow[2],u)];cl=[lerp(6,fl[0],u),lerp(1.2,fl[1],u),0];
+    if(t>DROP){const d=sstep(DROP,BREAK,t);cp[1]+=d*1.5;cp[2]-=d*1.5}}
+  else{const u=sstep(RESP,10,t);cp=[lerp(2.4,1.9,u),lerp(2.1,2.0,u),lerp(4.4,3.7,u)];cl=[0,1.55,0]}
+  camera.position.set(...cp);
+  if(t>BREAK&&t<BREAK+.35&&!respawned){const k=(1-(t-BREAK)/.35)*.15;camera.position.x+=Math.sin(t*90)*k;camera.position.y+=Math.cos(t*80)*k}
+  camera.lookAt(...cl);
+  renderer.render(scene,camera);
+
+  // overlays
+  $('intro').style.opacity=sstep(.15,.35,t)*(1-sstep(1.3,1.5,t));
+  $('intro').firstChild.style.transform=`scale(${lerp(1.8,1,sstep(.15,.4,t))})`;
+  $('cap').style.opacity=sstep(1.6,1.8,t)*(1-sstep(4.2,4.35,t));
+  $('say').style.opacity=sstep(4.35,4.42,t)*(1-sstep(4.58,4.62,t));
+  $('red').style.opacity=sstep(BREAK-.05,BREAK,t)*(1-sstep(BREAK+.4,BREAK+.9,t));
+  $('flash').style.opacity=t>=RESP&&t<RESP+.2?1-(t-RESP)/.2:0;
+  $('hud').style.opacity=sstep(1.6,1.8,t);
+  let d=t<BREAK?0:1;if(t>8.2)d=Math.round(lerp(1,47,sstep(8.2,9.0,t)));
+  $('deaths').textContent=d;
+  const bump=t>BREAK&&t<BREAK+.3?1.4:(t>8.2&&t<9.0?1.2:1);$('hud').firstChild.style.transform=`scale(${bump})`;
+  const ti=sstep(7.6,7.7,t);$('title').style.opacity=ti;
+  const sh=t>7.6?Math.max(0,1-(t-7.72)/.3)*8:0;
+  $('title').firstChild.style.transform=`translate(${Math.sin(t*80)*sh}px,${Math.cos(t*70)*sh}px) scale(${lerp(2.3,1,sstep(7.6,7.73,t))})`;
+};
+window.ready=true;
+</script>
+</body>
+</html>

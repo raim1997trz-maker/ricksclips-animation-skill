@@ -10,3 +10,8 @@ cp RicksClips_Skill_V1.1/templates/threejs_film/vendor/three.module.js teaser_ou
 cd teaser_out/src && NODE_PATH=$(npm root -g) node render.mjs
 ffmpeg -framerate 30 -i frames/f%04d.jpg -c:v libx264 -pix_fmt yuv420p -crf 18 ../minecraft_style_teaser_10s.mp4
 ```
+
+# Тизер 10 сек — «Обби, которое врёт» (стиль Roblox-обби)
+
+- `roblox_style_obby_teaser_10s.mp4` — 1280×720, 30 fps, без звука. Оригинальный аватар и мир, без логотипов и ассетов Roblox.
+- `src_obby/` — сцена и рендер, собирается так же, как выше.
