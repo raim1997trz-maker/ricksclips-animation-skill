@@ -12,3 +12,7 @@
 
 Rebuild: `build_vo.py` → `build_timeline.py` → render `film.html` with `render_film.mjs`
 (copy `three.module.js` from `RicksClips_Skill_V1.1/templates/threejs_film/vendor/`) → `build_audio.py` → `assemble.sh`.
+
+v2 look & sound: same upgrade as the Floor 2 episode — EffectComposer (GTAO ambient occlusion, soft bloom,
+room-environment reflections), rounded parts, glossier floors; denoised VO, tonal SFX instead of noise bursts,
+limiter + 13 kHz low-pass master. Needs three.js r165 addons in `src/jsm/` (from the `three@0.165.0` npm package).

@@ -11,8 +11,10 @@ vo=np.zeros(N,np.float32);sfx=np.zeros(N,np.float32)
 def put(buf,sig,t,g=1.0):
     i=int(t*SR);j=min(N,i+len(sig))
     if i<N: buf[i:j]+=sig[:j-i]*g
+import noisereduce as nr
 for c in tl['clips']:
-    put(vo,load(c['file']),HOOK+c['start'],1.0)
+    a_=load(c['file']);a_=nr.reduce_noise(y=a_,sr=SR,stationary=True,prop_decrease=.85).astype(np.float32)
+    put(vo,a_,HOOK+c['start'],1.0)
 rng=np.random.default_rng(1)
 def tt(d): return np.arange(int(d*SR))/SR
 def env(d,a=.005,r=None):
@@ -36,7 +38,7 @@ def lowp(x,f):
 def noise(d): return rng.standard_normal(int(d*SR)).astype(np.float32)
 def boom(d=2.5): t=tt(d);return (np.sin(2*np.pi*(38+50*np.exp(-t*6))*t)*np.exp(-t*2)*0.9+lowp(noise(d),200)*np.exp(-t*3)*0.4).astype(np.float32)
 def whoosh(d=1.5,lo=400,hi=3000):
-    t=tt(d);e=np.sin(np.pi*t/d)**2;return bp(noise(d),lo,hi)*e*0.5
+    t=tt(d);e=np.sin(np.pi*t/d)**2;return bp(noise(d),min(lo,300),min(hi,1800))*e*0.35
 def tick(): t=tt(.15);return (np.sin(2*np.pi*1400*t)*np.exp(-t*50)*0.45).astype(np.float32)
 def beep(f=880,d=.12): t=tt(d);return (np.sin(2*np.pi*f*t)*env(d,.003)*np.minimum(1,(d-t)/.02)*0.3).astype(np.float32)
 def chime():
@@ -45,12 +47,12 @@ def step(): t=tt(.12);return (lowp(noise(.12),900)*np.exp(-t*40)*0.8).astype(np.
 def crackle(d):
     out=np.zeros(int(d*SR),np.float32)
     for _ in range(int(d*25)):
-        i=rng.integers(0,len(out)-2000);out[i:i+1500]+=bp(noise(1500/SR),2000,8000)*np.exp(-np.arange(1500)/200)*rng.uniform(.2,.6)
+        i=rng.integers(0,len(out)-2000);out[i:i+1500]+=bp(noise(1500/SR),500,2500)*np.exp(-np.arange(1500)/200)*rng.uniform(.2,.6)
     return out
 def rumble(d): t=tt(d);return lowp(noise(d),120)*np.minimum(1,t/1)*np.minimum(1,(d-t)/1)*1.2
 def clunk(): t=tt(.3);return (np.sin(2*np.pi*120*t)*np.exp(-t*25)*0.7+bp(noise(.3),800,3000)*np.exp(-t*40)*.3).astype(np.float32)
 def ping(): return np.concatenate([beep(988,.12),np.zeros(int(.04*SR),np.float32),beep(1319,.22)])*1.4
-def paper(): t=tt(.5);return bp(noise(.5),2000,7000)*np.exp(-t*6)*.35
+def paper(): t=tt(.5);return bp(noise(.5),600,2500)*np.exp(-t*8)*.25
 def blip(f=1200): t=tt(.18);return (np.sin(2*np.pi*(f+f*t*3)*t)*np.exp(-t*20)*.25).astype(np.float32)
 def sting():
     t=tt(2.5);s=sum(np.sin(2*np.pi*f*t) for f in [220,277.2,329.6,440]);return (s*np.exp(-t*1.2)*np.minimum(1,t/.02)*.12).astype(np.float32)
@@ -80,12 +82,12 @@ def bubble(d):
     for _ in range(int(d*6)):
         i=rng.integers(0,int(d*SR)-3000);f=rng.uniform(200,600);tb=tt(.06);out[i:i+len(tb)]+=np.sin(2*np.pi*f*(1+tb*8)*tb)*np.exp(-tb*40)*.25
     return out.astype(np.float32)
-def splash(): t=tt(.9);return (bp(noise(.9),300,4000)*np.exp(-t*5)*.8).astype(np.float32)
+def splash(): t=tt(.9);return (bp(noise(.9),200,1800)*np.exp(-t*5)*.8).astype(np.float32)
 def creak(): t=tt(.8);return (np.sin(2*np.pi*(180+60*np.sin(2*np.pi*3*t))*t)*.12*np.sin(np.pi*t/.8)+bp(noise(.8),600,1500)*.1).astype(np.float32)
 def shimmer(): t=tt(1.6);return (sum(np.sin(2*np.pi*f*t)*np.exp(-t*2) for f in [2093,2637,3136,3951])*.06*np.minimum(1,t/.3)).astype(np.float32)
 def glitch(d):
-    t=tt(d);sq=np.sign(np.sin(2*np.pi*90*t))*(np.sin(2*np.pi*13*t)>0)
-    return (bp(noise(d),1500,6000)*.3+sq*.08).astype(np.float32)*np.minimum(1,(d-t)/.05)
+    t=tt(d);f=300+200*np.sign(np.sin(2*np.pi*7*t));sq=np.sin(2*np.pi*f*t)*(np.sin(2*np.pi*11*t)>0)
+    return (lowp((sq*.07).astype(np.float32),2500)*np.minimum(1,(d-t)/.05)*np.minimum(1,t/.02)).astype(np.float32)
 def steps(t0,t1,dt,g=.6):
     x=t0
     while x<t1: ev(x,step(),g); x+=dt
@@ -205,6 +207,9 @@ vo_env=lowp(np.abs(vo),4);duck=1-.55*np.minimum(1,vo_env*12)
 music=(mz*gm+eerie*ge*(1-gw*.7)+wz)*duck;chase=chase*duck
 mix=vo*1.15+sfx+amb+music+chase*.6
 peak=np.max(np.abs(mix));print('peak',peak)
-mix=np.tanh(mix*1.1/max(1,peak*0.9)).astype(np.float32)
+from scipy.ndimage import maximum_filter1d
+env_=maximum_filter1d(np.abs(mix),size=int(.01*SR));thr=.6;g=np.minimum(1,thr/np.maximum(env_,1e-6))
+g=lfilter([1-np.exp(-1/(.08*SR))],[1,-np.exp(-1/(.08*SR))],g).astype(np.float32);g=np.minimum(g,np.minimum(1,thr/np.maximum(env_,1e-6)))
+mix=(mix*g);mix=lowp(mix,13000);mix=(mix/np.max(np.abs(mix))*.95).astype(np.float32)
 subprocess.run(['ffmpeg','-loglevel','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-ac','2','full_mix.wav'],input=mix.tobytes(),check=True)
 print('wrote full_mix.wav',round(len(mix)/SR,2),'s')

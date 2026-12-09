@@ -1,5 +1,6 @@
 // Roblox-style (original) world kit: batched plastic parts, characters, sets.
 import * as THREE from './three.module.js';
+import {RoundedBoxGeometry} from './jsm/geometries/RoundedBoxGeometry.js';
 export function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 
 // ---------- textures ----------
@@ -17,12 +18,13 @@ export function textTex(lines,{w=512,h=128,bg='#ffd23f',fg='#b3261e',font='900 4
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
 
 // ---------- batching ----------
-const GEO={box:new THREE.BoxGeometry(1,1,1),cyl:new THREE.CylinderGeometry(.5,.5,1,20),sph:new THREE.IcosahedronGeometry(.5,2),cone:new THREE.ConeGeometry(.5,1,12),
+const GEO={rbox:new RoundedBoxGeometry(1,1,1,2,.12),box:new THREE.BoxGeometry(1,1,1),cyl:new THREE.CylinderGeometry(.5,.5,1,20),sph:new THREE.IcosahedronGeometry(.5,2),cone:new THREE.ConeGeometry(.5,1,12),
   wedge:(()=>{const s=new THREE.Shape();s.moveTo(-.5,0);s.lineTo(.5,0);s.lineTo(0,1);s.lineTo(-.5,0);const g=new THREE.ExtrudeGeometry(s,{depth:1,bevelEnabled:false});g.translate(0,-.5,-.5);return g})()};
 export class Batch{
   constructor(scene){this.scene=scene;this.lists={}}
   add(kind,mat,x,y,z,sx,sy,sz,color,ry=0,rx=0,rz=0){const k=kind+'|'+mat;(this.lists[k]||(this.lists[k]=[])).push([x,y,z,sx,sy,sz,color,ry,rx,rz])}
-  build(){const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler(),P=new THREE.Vector3(),S=new THREE.Vector3(),C=new THREE.Color();const out=[];
+  build(){for(const k of Object.keys(this.lists)){const [kind,mat]=k.split('|');if(kind!=='box'||mat==='neon')continue;const sm=this.lists[k].filter(a=>Math.max(a[3],a[4],a[5])<=3.2&&Math.min(a[3],a[4],a[5])>=.05);if(!sm.length)continue;this.lists[k]=this.lists[k].filter(a=>!sm.includes(a));(this.lists['rbox|'+mat]||(this.lists['rbox|'+mat]=[])).push(...sm)}
+    const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler(),P=new THREE.Vector3(),S=new THREE.Vector3(),C=new THREE.Color();const out=[];
     for(const k in this.lists){const [kind,mat]=k.split('|');const L=this.lists[k];
       let m;if(mat==='neon')m=new THREE.MeshBasicMaterial({});else if(mat==='glass')m=new THREE.MeshStandardMaterial({roughness:.08,metalness:.35});
       else if(mat==='glow')m=new THREE.MeshStandardMaterial({roughness:.4,emissive:'#ffe9a8',emissiveIntensity:.8});else m=new THREE.MeshStandardMaterial({roughness:.5});
@@ -171,7 +173,7 @@ export function makeAvatar(scene,o){
   const headSide=new THREE.MeshStandardMaterial({map:tex.calm,roughness:.4});
   const root=new THREE.Group();scene.add(root);
   const piv=(x,y,z,p=root)=>{const g=new THREE.Group();g.position.set(x,y,z);p.add(g);return g};
-  const bx=(w,h,d,m,x,y,z,p)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);b.castShadow=true;b.receiveShadow=true;p.add(b);return b};
+  const bx=(w,h,d,m,x,y,z,p)=>{const b=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,3,Math.min(w,h,d)*.16),m);b.position.set(x,y,z);b.castShadow=true;b.receiveShadow=true;p.add(b);return b};
   const legL=piv(-.2,.8,0),legR=piv(.2,.8,0);
   for(const L of [legL,legR]){bx(.39,.66,.4,pantsM,0,-.33,0,L);bx(.41,.16,.46,shoeM,0,-.72,.03,L)}
   const torso=piv(0,1.2,0);bx(.8,.8,.4,[shirtM,shirtM,shirtM,shirtM,shirtFront,shirtM],0,0,0,torso);
