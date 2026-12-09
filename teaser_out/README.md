@@ -15,3 +15,8 @@ ffmpeg -framerate 30 -i frames/f%04d.jpg -c:v libx264 -pix_fmt yuv420p -crf 18 .
 
 - `roblox_style_obby_teaser_10s.mp4` — 1280×720, 30 fps, без звука. Оригинальный аватар и мир, без логотипов и ассетов Roblox.
 - `src_obby/` — сцена и рендер, собирается так же, как выше.
+
+# Хук 18,5 сек — «I Got Stuck in a Game That Was Shut Down Forever» (EN)
+
+- `shut_down_game_hook_EN.mp4` — 1280×720, 30 fps, английская озвучка (ElevenLabs, голос PJ) + звуковые эффекты, субтитры по словам.
+- `src_shutdown/` — сцена, рендер и исходная озвучка `voiceover_en.mp3` (в видео со сдвигом +1,0 с).
