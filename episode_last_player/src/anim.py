@@ -80,7 +80,7 @@ def cam(lt, shots):
     t0, t1, p0, p1, l0, l1 = s; u = sstep(t0, t1, lt)
     p = Vector(L3(p0, p1, u)); l = Vector(L3(l0, l1, u)); c = W['cam']; c.location = p
     c.rotation_euler = (l-p).to_track_quat('-Z', 'Y').to_euler()
-def lens(mm): W['cam'].data.lens = mm
+def lens(mm): W['cam'].data.lens = mm*.78 if mm >= 40 else mm
 def fshot(lt, t0, t1, a, d=2.8, side=.35, dz=.1, mm=45, push=.12, hz=.25):
     bpy.context.view_layer.update()
     h = a.head.matrix_world.translation.copy()+Vector((0, 0, hz*a.root.scale.z))
@@ -303,8 +303,7 @@ def setup(mode):
         r.engine = 'CYCLES'; cy = SC.cycles; cy.device = 'CPU'; cy.samples = 8; cy.use_denoising = True; cy.use_adaptive_sampling = True
         cy.max_bounces = 3; cy.diffuse_bounces = 2; cy.glossy_bounces = 1; cy.transmission_bounces = 2; cy.transparent_max_bounces = 4; r.use_persistent_data = True
         r.resolution_x, r.resolution_y = 960, 540
-        try: SC.view_settings.view_transform = 'AgX'; SC.view_settings.look = 'AgX - Punchy'
-        except Exception: pass
+        SC.view_settings.view_transform = 'Standard'; SC.view_settings.exposure = -0.25
     r.image_settings.file_format = 'PNG'
 
 if __name__ == '__main__':
