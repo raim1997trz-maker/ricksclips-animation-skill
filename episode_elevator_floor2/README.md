@@ -12,3 +12,8 @@
 
 Rebuild: `build_vo.py` → `build_timeline.py` → render `film.html` with `render_film.mjs`
 (copy `three.module.js` from `RicksClips_Skill_V1.1/templates/threejs_film/vendor/`) → `build_audio.py` → `assemble.sh`.
+
+v2 look & sound: rendered through an EffectComposer (GTAO ambient occlusion, soft bloom, room-environment reflections),
+rounded parts on characters and props, glossier floors. VO is denoised (`noisereduce`), noise-based SFX replaced with
+tonal ones, and the master uses a limiter + 13 kHz low-pass instead of soft clipping (no hiss).
+Needs three.js r165 addons in `src/jsm/` (copy `examples/jsm` from the `three@0.165.0` npm package).
