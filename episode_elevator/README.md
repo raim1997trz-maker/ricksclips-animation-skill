@@ -1,9 +1,9 @@
 # I Rode an Elevator That Goes Nowhere — full episode (EN)
 
-`I_Rode_An_Elevator_That_Goes_Nowhere_EN.mp4` — 3:35, 1280×720, 30 fps, −14 LUFS.
+`I_Rode_An_Elevator_That_Goes_Nowhere_EN.mp4` — 5:14, 1280×720, 30 fps, −14 LUFS.
 
 - Story: Pixel finds a hotel game with 12 visits and a lift with buttons "1" and "?". Floors: the looping office,
-  the giant kitchen (Big Cook), the silent library (The Listener), the mirror hall (Other Pixel), back to the lobby,
+  the giant kitchen (Big Cook), the ballroom of faceless dancers (musical statues), the silent library (The Listener), the mirror hall (Other Pixel), back to the lobby (guest book with every name crossed out but his),
   twist ending with a new button "2".
 - Voices: Kokoro TTS — Pixel `am_puck`, Bell `bm_fable`, the Cook `am_onyx` (pitched down), Other Pixel `am_puck` (pitched down).
   WAVs in `vo/`. Script: `SCRIPT_EN.md` (the voiced lines are in `src/build_vo.py`).

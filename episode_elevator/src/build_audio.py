@@ -101,6 +101,7 @@ ev(spin+2,boom(),1.2);ev(spin+2.1,sting(),1.0)
 t1=T0('s01');ev(t1+.3,chime(),.8);ev(t1+3.6,whoosh(.8,800,5000),.6)
 ev(Ss('s01','02',8)+.3,chime(),.5)
 ev(Ss('s01','03c',0)+.4,glitch(.8),.7)
+ev(Ss('s01','03d',3),sting(),.7);ev(Ss('s01','03d',4)+.3,glitch(1.6),.6);ev(Ss('s01','03d',4)+.3,boom(2),.6)
 ev(T0('s01')+SC['s01']['dur']-1.5,ding(),1.0);ev(T0('s01')+SC['s01']['dur']-1.4,slide(),1.0)
 # ---- s02 office
 t2=T0('s02');ev(t2+2.0,ding());ev(t2+2.2,slide())
@@ -119,6 +120,15 @@ for k in range(4): ev(c(2)+k*.9,step(),1.6)
 ev(c(3)+.8,creak(),1.0)
 thr=Ee('s03','05c');ev(thr,whoosh(.8,500,4000),1.0);ev(thr+1.35,splash(),1.0)
 dash=thr+1.6;shut=dash+1.8;steps(dash,shut,.2,.8);ev(shut,slide(),1.0);ev(shut+.6,clunk(),.8)
+# ---- ballroom
+tB0=T0('sB');bS=lambda cid,i:Ss('sB',cid,i)
+stopB=bS('BA',6)+.5;lookB=bS('BA',8)+.2;restartB=Ee('sB','BB')+1.6;lopenB=bS('BC',2)-.2;inTB=bS('BC',2)+2.9;shutB=inTB+.8
+ev(tB0+1.4,ding(),.8);ev(tB0+1.6,slide(),.8);ev(tB0+6.5,slide(),.6)
+def scratch(): t=tt(.45);return (bp(noise(.45),800,5000)*np.exp(-t*6)*.7+np.sin(2*np.pi*(900-1500*t)*t)*np.exp(-t*8)*.25).astype(np.float32)
+ev(stopB-.05,scratch(),1.2);ev(stopB+.9,boom(1.6),.7);ev(lookB,sting(),1.0);ev(lookB,creak(),1.2);ev(lookB+.4,creak(),.9)
+ev(lookB+.5,heartbeat(restartB-lookB-.5),.9)
+ev(restartB-.6,clunk(),.5);ev(lopenB,ding(),1.0);ev(lopenB+.1,slide(),.9);ev(shutB,slide(),.9);ev(shutB+.7,clunk(),.8)
+steps(tB0+2.4,stopB+2.5,.55,.35);steps(bS('BC',0),inTB,.3,.5)
 # ---- s04 library
 t4=T0('s04');ev(t4+1.4,ding(),.6);ev(t4+1.6,slide(),.7)
 ev(Ss('s04','06a',1),whoosh(1.2,2500,7000),.5)
@@ -131,17 +141,21 @@ steps(run0,run0+2.2,.2,.9);ev(run0+2.4,slide(.7),1.0);ev(run0+3.1,clunk(),1.2)
 t5=T0('s05');ev(t5+.9,ding(),.8);ev(t5+1.0,slide(),.8)
 st=Ee('s05','07a')+.1;ev(st,shimmer(),1.4);ev(st,glitch(1.2),.4)
 c7=lambda i:Ss('s05','07c',i);crash=Ee('s05','07c')+.6
-steps(c7(0)+.2,crash,.19,.8);ev(crash,clunk(),1.6);ev(crash,boom(1.2),.6)
+steps(c7(0)+.2,crash,.19,.8);ev(Ss('s05','07f',2),glitch(1.5),.6);ev(Ss('s05','07f',2),sting(),.7);ev(crash,clunk(),1.6);ev(crash,boom(1.2),.6)
 bOpen=crash+1.2;ev(bOpen-.2,ding(),1.0);ev(bOpen,slide(),.9)
 steps(Ss('s05','07d',1),Ss('s05','07d',2)+.6,.42,.45);ev(Ee('s05','07d'),slide(),.8)
 # ---- s06 lobby
 t6=T0('s06');ev(t6+.1,ding(),.9);ev(t6+.2,slide(),.8)
-lo=Ss('s06','08b',1)+1.0;ev(lo,blip(700),1.2);ev(lo,whoosh(.4,1500,6000),.5)
+lo=Ss('s06','08c',1);ev(Ss('s06','08e',0),paper(),1.2);ev(Ss('s06','08e',1),paper(),.8);ev(Ss('s06','08e',3),sting(),1.0);ev(Ss('s06','08e',3),boom(1.5),.5);ev(lo,blip(700),1.2);ev(lo,whoosh(.4,1500,6000),.5)
 ev(Ss('s06','08c',1),glitch(3),.6)
 # ---- s07 room / s08
 ev(Ss('s07','09a',0)+.6,ping(),1.0);ev(Ss('s07','09a',1),blip(500),1.0)
 ev(Ss('s07','09a',5),sting(),.7);ev(Ss('s07','09b',0)-.2,boom(),.9)
 ev(Ss('s08','10',1),sting())
+w2=Ss('s07','09c',2)
+for k in range(20): ev(w2+k*.05,tick(),.5)
+ev(w2+1.1,glitch(1.2),.6);ev(w2+1.1,sting(),.9)
+ev(Ss('s08','10',3),boom(1.5),.7);ev(Ss('s08','10',3),chime(),1.0)
 for t0,sig,g in E: put(sfx,sig,t0,g)
 amb=np.zeros(N,np.float32)
 # ---- music: muzak (lobby, rides) + eerie bed + chase pulse
@@ -163,6 +177,19 @@ for k in range(int(total/beat)):
     n=(np.sin(2*np.pi*f*tb)+.3*np.sin(2*np.pi*2*f*tb))*np.exp(-tb*6)*.05
     if k%2==0:n+=np.sin(2*np.pi*cc[0]/2*tb)*np.exp(-tb*4)*.07
     j=min(N,i0+len(n));mz[i0:j]+=n[:j-i0]
+# waltz (gramophone)
+wz=np.zeros(N,np.float32);wb=.42;C=[[130.8,261.6,329.6,392],[98,246.9,293.7,349.2],[98,246.9,293.7,349.2],[130.8,261.6,329.6,392],[174.6,261.6,349.2,440],[130.8,261.6,329.6,392],[98,246.9,293.7,349.2],[130.8,261.6,329.6,392]]
+mel=[784,659,523, 587,698,784, 740,698,587, 659,523,523, 698,880,784, 659,784,659, 587,494,587, 523,523,523]
+for k in range(int(SC['sB']['dur']/wb)+1):
+    bar=k//3;cc=C[bar%8];beat=k%3;i0=int((tB0+k*wb)*SR);tq=tt(.5)
+    n=np.zeros_like(tq)
+    if beat==0:n+=np.sin(2*np.pi*cc[0]*tq)*np.exp(-tq*5)*.12
+    else:n+=sum(np.sin(2*np.pi*f*tq) for f in cc[1:])*np.exp(-tq*9)*.035
+    f=mel[k%24];n+=(np.sin(2*np.pi*f*tq)+.4*np.sin(2*np.pi*2*f*tq))*np.exp(-tq*4)*.06
+    j=min(N,i0+len(n));wz[i0:j]+=n[:j-i0].astype(np.float32)
+wz=bp(wz,250,3500)*1.6+crackle(N/SR)*.08*0
+gw=np.zeros(N,np.float32);gw[int(tB0*SR):int(stopB*SR)]=1;gw[int(restartB*SR):int((tB0+SC['sB']['dur']-.8)*SR)]=1
+wz=wz*gw;wcr=np.zeros(N,np.float32);put(wcr,crackle(SC['sB']['dur']),tB0,1);wz+=wcr*gw*.15
 chase=np.zeros(N,np.float32);kick=(np.sin(2*np.pi*(55+60*np.exp(-tt(.3)*25))*tt(.3))*np.exp(-tt(.3)*10)*.35).astype(np.float32)
 for a,b in [(Ss('s03','05c',0),Ee('s03','05c')+3.4),(Ee('s04','06b'),Ee('s04','06b')+3.2),(Ss('s05','07c',0),Ee('s05','07c')+.8),(T0('s00')+spin-h,T0('s00')+spin+2)]:
     x=a
@@ -172,10 +199,10 @@ def gcurve(spec):
     for a,b,v in spec: g[int(a*SR):int(b*SR)]=v
     return lowp(g,1.2)
 SE=lambda sc:(T0(sc),T0(sc)+SC[sc]['dur'])
-gm=gcurve([(SE('s01')[0]+3.6,SE('s01')[1]-2,.9),(SE('s02')[0],SE('s02')[0]+3,.6),(SE('s06')[0],Ss('s06','08c',1),.7)])
+gm=gcurve([(SE('s01')[0]+3.6,SE('s01')[1]-2,.9),(SE('s02')[0],SE('s02')[0]+3,.6),(SE('s06')[0],Ss('s06','08c',1),.7),(SE('sB')[0],SE('sB')[0]+.01,0)])
 ge=gcurve([(0,spin+h,.7),(SE('s01')[1]-2,SE('s01')[1],.8),(SE('s02')[0]+3,SE('s05')[1],.9),(Ss('s06','08c',1),SE('s06')[1],1.0),(SE('s07')[0],SE('s08')[1],.8)])
 vo_env=lowp(np.abs(vo),4);duck=1-.55*np.minimum(1,vo_env*12)
-music=(mz*gm+eerie*ge)*duck;chase=chase*duck
+music=(mz*gm+eerie*ge*(1-gw*.7)+wz)*duck;chase=chase*duck
 mix=vo*1.15+sfx+amb+music+chase*.6
 peak=np.max(np.abs(mix));print('peak',peak)
 mix=np.tanh(mix*1.1/max(1,peak*0.9)).astype(np.float32)
