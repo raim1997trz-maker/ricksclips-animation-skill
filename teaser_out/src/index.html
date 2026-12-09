@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<style>
+  html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#000;font-family:"DejaVu Sans",sans-serif}
+  #wrap{position:relative;width:1280px;height:720px;overflow:hidden}
+  canvas{display:block}
+  .ov{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+  #sky{display:flex;align-items:flex-start;justify-content:center;padding-top:110px;box-sizing:border-box;opacity:0}
+  #sky .box{font-weight:900;font-size:64px;letter-spacing:3px;color:#fff6c8;text-align:center;line-height:1.15;
+    text-shadow:0 0 18px #ffb000,0 0 40px #ff6a00,6px 6px 0 #7a2a00}
+  #sky .day{font-size:40px;color:#ffe066;display:block;letter-spacing:8px}
+  #sub{display:flex;align-items:flex-end;justify-content:center;padding-bottom:48px;box-sizing:border-box;opacity:0}
+  #sub span{background:rgba(0,0,0,.62);color:#fff;font-size:30px;padding:8px 18px;border-radius:6px}
+  #scream{opacity:0}
+  #scream span{position:absolute;left:640px;top:150px;font-weight:900;font-size:96px;color:#ffeb3b;
+    -webkit-text-stroke:5px #3a0d00;transform:rotate(-8deg);text-shadow:7px 7px 0 #c62828}
+  #flash{background:#fff;opacity:0}
+  #vig{background:radial-gradient(ellipse at center,rgba(0,0,0,0) 50%,rgba(0,0,0,.7) 100%);opacity:0}
+  #title{display:flex;align-items:flex-end;justify-content:center;padding-bottom:70px;box-sizing:border-box;opacity:0}
+  #title .t{font-weight:900;font-size:58px;line-height:1.05;text-align:center;color:#fff;
+    -webkit-text-stroke:3px #111;text-shadow:6px 6px 0 #111}
+  #title .t b{color:#ff9a1f}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c" width="1280" height="720"></canvas>
+  <div id="vig" class="ov"></div>
+  <div id="sky" class="ov"><div class="box"><span class="day">ДЕНЬ 1</span>ТРАВА — ЭТО ЛАВА</div></div>
+  <div id="sub" class="ov"><span>«Тогда я ещё не знал, что это худшее утро в моей жизни…»</span></div>
+  <div id="scream" class="ov"><span>А-А-А!</span></div>
+  <div id="title" class="ov"><div class="t">Я ПРОЖИЛ <b>100 ДНЕЙ</b>,<br>НО МИР МЕНЯЛ ПРАВИЛА<br><b>КАЖДЫЙ ДЕНЬ</b></div></div>
+  <div id="flash" class="ov"></div>
+</div>
+<script type="module">
+import * as THREE from './three.module.js';
+
+// ---------- helpers ----------
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const sstep=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+
+function pixTex(draw,seed){
+  const c=document.createElement('canvas');c.width=c.height=16;const g=c.getContext('2d');const r=rng(seed);
+  for(let y=0;y<16;y++)for(let x=0;x<16;x++){g.fillStyle=draw(x,y,r);g.fillRect(x,y,1,1)}
+  const t=new THREE.CanvasTexture(c);t.magFilter=THREE.NearestFilter;t.minFilter=THREE.NearestFilter;
+  t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;
+}
+const hsl=(h,s,l)=>`hsl(${h},${s}%,${l}%)`;
+const grassTop=pixTex((x,y,r)=>hsl(100+r()*14,55,34+r()*12),1);
+const grassSide=pixTex((x,y,r)=>y<4-(r()<.4?1:0)?hsl(100,55,34+r()*10):hsl(28,40,28+r()*10),2);
+const dirt=pixTex((x,y,r)=>hsl(28,40,28+r()*10),3);
+const stone=pixTex((x,y,r)=>hsl(0,0,46+r()*16),4);
+const wood=pixTex((x,y,r)=>hsl(30,45,(x%4===0?22:30)+r()*6),5);
+const leaves=pixTex((x,y,r)=>r()<.12?hsl(110,40,18):hsl(115,50,26+r()*14),6);
+const lavaT=pixTex((x,y,r)=>{const v=Math.sin(x*.7+y*1.3)*.8+Math.cos(y*.45-x*1.1)*.7+r()*1.4-.4;return v>1.1?hsl(52,100,62):v>0?hsl(30,100,52):hsl(14,95,42)},7);
+
+// ---------- renderer / scene ----------
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);renderer.setSize(1280,720,false);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+const skyCol=new THREE.Color('#8fd0ff');
+scene.background=skyCol.clone();
+scene.fog=new THREE.Fog(skyCol.clone(),18,42);
+const camera=new THREE.PerspectiveCamera(45,1280/720,0.05,200);
+
+const hemi=new THREE.HemisphereLight('#dff2ff','#5a6b3a',1.1);scene.add(hemi);
+const sun=new THREE.DirectionalLight('#fff3d6',2.2);sun.position.set(8,14,6);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14,near:1,far:50});
+sun.shadow.bias=-0.0005;scene.add(sun);
+const lavaLight=new THREE.PointLight('#ff7a1a',0,14,1.6);lavaLight.position.set(0,2,1);scene.add(lavaLight);
+
+// sun disc
+const sunSpr=new THREE.Mesh(new THREE.PlaneGeometry(4,4),new THREE.MeshBasicMaterial({color:'#fff7b0',fog:false}));
+sunSpr.position.set(7,16,-28);sunSpr.lookAt(2,1.4,6.5);scene.add(sunSpr);
+const sunHalo=new THREE.Mesh(new THREE.PlaneGeometry(6,6),new THREE.MeshBasicMaterial({color:'#fff7b0',transparent:true,opacity:.25,fog:false}));
+sunHalo.position.copy(sunSpr.position).add(new THREE.Vector3(0,0,-.1));sunHalo.lookAt(2,1.4,6.5);scene.add(sunHalo);
+// blocky clouds
+const cloudMat=new THREE.MeshLambertMaterial({color:'#ffffff',emissive:'#ffffff',emissiveIntensity:.35});
+const cr=rng(11);
+for(let i=0;i<9;i++){const g=new THREE.Group();const n=3+Math.floor(cr()*3);
+  for(let k=0;k<n;k++){const m=new THREE.Mesh(new THREE.BoxGeometry(3+cr()*3,1,2+cr()*2),cloudMat);m.position.set(k*2.2,cr()*.4,cr()*1.5);g.add(m)}
+  g.position.set(-22+cr()*44,13+cr()*4,-26+cr()*20);scene.add(g)}
+
+// ---------- terrain ----------
+const R=rng(42);const N=16; // grid -N..N
+const isStone=new Set(['2,0','3,0','2,-1','3,-1','-4,3','6,-5','-7,-2','5,4']);
+const trees=[[-6,-7],[8,-9],[-10,-2],[11,-5],[-3,-12],[13,2],[-12,-10],[5,-14]];
+const treeSet=new Set(trees.map(p=>p.join(',')));
+function hAt(x,z){if(Math.abs(x)<=9&&z>=-6)return 0;const v=Math.sin(x*.35)+Math.cos(z*.3)+Math.sin((x+z)*.2);return v>1.3?2:v>.6?1:0}
+const grassCells=[],dirtCells=[],stoneCells=[];
+for(let x=-N;x<=N;x++)for(let z=-N;z<=N;z++){
+  const k=x+','+z;const h=hAt(x,z);
+  for(let y=0;y<h;y++)dirtCells.push([x,y-.5,z]);
+  if(isStone.has(k)){stoneCells.push([x,h-.5,z]);continue}
+  grassCells.push([x,h-.5,z]);
+}
+stoneCells.push([2,0.5,0]);stoneCells.push([3,0.5,-1]); // jump target
+const box=new THREE.BoxGeometry(1,1,1);
+const grassMat=[grassSide,grassSide,grassTop,dirt,grassSide,grassSide].map(t=>new THREE.MeshLambertMaterial({map:t}));
+const lavaMat=new THREE.MeshBasicMaterial({map:lavaT});
+const grassIM=new THREE.InstancedMesh(box,grassMat,grassCells.length);grassIM.receiveShadow=true;grassIM.castShadow=true;
+const lavaIM=new THREE.InstancedMesh(box,lavaMat,grassCells.length);
+const dirtIM=new THREE.InstancedMesh(box,new THREE.MeshLambertMaterial({map:dirt}),dirtCells.length);dirtIM.receiveShadow=true;
+const stoneIM=new THREE.InstancedMesh(box,new THREE.MeshLambertMaterial({map:stone}),stoneCells.length);stoneIM.receiveShadow=stoneIM.castShadow=true;
+const M=new THREE.Matrix4();
+dirtCells.forEach((p,i)=>{M.makeTranslation(...p);dirtIM.setMatrixAt(i,M)});
+stoneCells.forEach((p,i)=>{M.makeTranslation(...p);stoneIM.setMatrixAt(i,M)});
+scene.add(grassIM,lavaIM,dirtIM,stoneIM);
+const grassDist=grassCells.map(p=>Math.hypot(p[0],p[2])+R()*.8);
+// trees
+const woodMat=new THREE.MeshLambertMaterial({map:wood}),leafMat=new THREE.MeshLambertMaterial({map:leaves});
+trees.forEach(([x,z])=>{const h=hAt(x,z);
+  for(let y=0;y<4;y++){const m=new THREE.Mesh(box,woodMat);m.position.set(x,h+y+.5,z);m.castShadow=true;scene.add(m)}
+  for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++)for(let dy=0;dy<2;dy++){
+    if(Math.abs(dx)==2&&Math.abs(dz)==2)continue;if(dx==0&&dz==0&&dy==0)continue;
+    const m=new THREE.Mesh(box,leafMat);m.position.set(x+dx,h+3.5+dy,z+dz);m.castShadow=true;scene.add(m)}
+  const top=new THREE.Mesh(box,leafMat);top.position.set(x,h+5.5,z);scene.add(top);
+});
+
+// sparks
+const sparkGeo=new THREE.BoxGeometry(.08,.08,.08);
+const sparkMat=new THREE.MeshBasicMaterial({color:'#ffc040'});
+const SP=140,sparkIM=new THREE.InstancedMesh(sparkGeo,sparkMat,SP);scene.add(sparkIM);
+const sr=rng(99);const sparks=[...Array(SP)].map(()=>({x:(sr()-.5)*16,z:(sr()-.5)*12,ph:sr()*1.2,sp:.8+sr()*1.2}));
+
+// ---------- hero (original design: "Блоки") ----------
+const skin=new THREE.MeshLambertMaterial({color:'#e9b48a'});
+const shirt=new THREE.MeshLambertMaterial({color:'#3f8fe0'});
+const pants=new THREE.MeshLambertMaterial({color:'#4b3a8a'});
+const hairM=new THREE.MeshLambertMaterial({color:'#6b3b1c'});
+const white=new THREE.MeshBasicMaterial({color:'#ffffff'});
+const dark=new THREE.MeshBasicMaterial({color:'#1b1b2a'});
+const mouthM=new THREE.MeshBasicMaterial({color:'#5a1f1f'});
+const shoe=new THREE.MeshLambertMaterial({color:'#3a3a3a'});
+function part(w,h,d,mat,px,py,pz){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(px,py,pz);m.castShadow=true;return m}
+const hero=new THREE.Group();scene.add(hero);
+const pivot=(x,y,z)=>{const g=new THREE.Group();g.position.set(x,y,z);return g};
+const legL=pivot(-.11,.62,0),legR=pivot(.11,.62,0);
+legL.add(part(.2,.62,.22,pants,0,-.31,0),part(.21,.1,.25,shoe,0,-.57,.02));
+legR.add(part(.2,.62,.22,pants,0,-.31,0),part(.21,.1,.25,shoe,0,-.57,.02));
+const torso=part(.46,.62,.26,shirt,0,.93,0);
+const armL=pivot(-.31,1.18,0),armR=pivot(.31,1.18,0);
+armL.add(part(.16,.56,.18,shirt,0,-.2,0),part(.15,.14,.17,skin,0,-.5,0));
+armR.add(part(.16,.56,.18,shirt,0,-.2,0),part(.15,.14,.17,skin,0,-.5,0));
+const head=pivot(0,1.24,0);
+head.add(part(.5,.5,.5,skin,0,.25,0));
+head.add(part(.54,.14,.54,hairM,0,.46,0),part(.54,.28,.1,hairM,0,.32,-.23),part(.1,.2,.4,hairM,-.24,.34,-.04),part(.1,.2,.4,hairM,.24,.34,-.04));
+head.add(part(.18,.06,.06,hairM,-.1,.49,.26)); // fringe
+function eye(x){const g=pivot(x,.26,.252);const w=new THREE.Mesh(new THREE.BoxGeometry(.12,.09,.01),white);
+  const p=new THREE.Mesh(new THREE.BoxGeometry(.06,.07,.012),dark);p.position.set(x<0?.02:-.02,0,.002);g.add(w,p);g.userData.p=p;return g}
+const eyeL=eye(-.12),eyeR=eye(.12);head.add(eyeL,eyeR);
+const browL=part(.13,.025,.01,hairM,-.12,.345,.255),browR=part(.13,.025,.01,hairM,.12,.345,.255);head.add(browL,browR);
+const mouth=new THREE.Mesh(new THREE.BoxGeometry(.14,.03,.01),mouthM);mouth.position.set(0,.12,.252);head.add(mouth);
+hero.add(legL,legR,torso,armL,armR,head);
+
+// "!" sprite
+const ec=document.createElement('canvas');ec.width=ec.height=128;const eg=ec.getContext('2d');
+eg.font='900 120px DejaVu Sans';eg.textAlign='center';eg.textBaseline='middle';eg.lineWidth=12;eg.strokeStyle='#fff';eg.strokeText('!',64,70);eg.fillStyle='#e53935';eg.fillText('!',64,70);
+const exc=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(ec),depthTest:false}));exc.scale.set(.6,.6,.6);hero.add(exc);
+
+// ---------- camera keys ----------
+const K=[
+ [0.0,[0,1.58,1.22],[0,1.53,0]],
+ [1.4,[0.05,1.58,1.05],[0,1.53,0]],
+ [2.9,[2.2,2.0,5.5],[0,1.1,0]],
+ [3.5,[2.2,1.8,6.0],[0,1.4,0]],
+ [4.4,[2.0,1.4,6.5],[1.5,9.5,-14]],
+ [5.3,[2.0,1.4,6.5],[1.5,9.3,-14]],
+ [6.1,[4.6,3.3,8.6],[0.4,0.3,0]],
+ [6.9,[3.6,2.4,7.2],[0.6,1.1,0]],
+ [7.3,[3.0,2.6,7.4],[1.4,1.9,0]],
+];
+const vA=new THREE.Vector3(),vB=new THREE.Vector3();
+function camAt(t){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;
+  const [t0,p0,l0]=K[i],[t1,p1,l1]=K[i+1];const u=sstep(t0,t1,t);
+  camera.position.set(lerp(p0[0],p1[0],u),lerp(p0[1],p1[1],u),lerp(p0[2],p1[2],u));
+  vA.set(lerp(l0[0],l1[0],u),lerp(l0[1],l1[1],u),lerp(l0[2],l1[2],u));camera.lookAt(vA)}
+
+const FREEZE=7.3;
+const $=id=>document.getElementById(id);
+const fireCol=new THREE.Color('#ffb070');
+
+window.renderAt=function(T){
+  const t=Math.min(T,FREEZE);
+  // ----- hero pose -----
+  const blink=(a)=>{const d=Math.abs(t-a);return d<.09?d/.09:1};
+  let open=t<.55?.08:(t<.75?sstep(.55,.75,t):1)*blink(1.15);
+  const shock=sstep(6.0,6.15,t);
+  const ey=open*(1+shock*.45);eyeL.scale.set(1+shock*.2,ey,1);eyeR.scale.set(1+shock*.2,ey,1);
+  // pupils look up at sky text
+  const look=sstep(3.6,4.0,t)*(1-sstep(5.3,5.6,t));
+  eyeL.userData.p.position.y=eyeR.userData.p.position.y=look*.015;
+  browL.position.y=browR.position.y=.345+shock*.04+look*.02;
+  browL.rotation.z=-shock*.25;browR.rotation.z=shock*.25;
+  // stretch / yawn
+  const st=sstep(1.6,2.1,t)*(1-sstep(2.6,3.0,t));
+  armL.rotation.z=-st*2.7;armR.rotation.z=st*2.7;
+  const yawn=st*.12;
+  let mouthH=.03+yawn+shock*.1;
+  mouth.scale.set(1+shock*.3,mouthH/.03,1);mouth.position.y=.12-(mouthH-.03)/2;
+  head.rotation.x=-look*.45+st*-.1;
+  torso.rotation.z=0;
+  // hot feet dance
+  const dance=sstep(6.15,6.3,t)*(1-sstep(6.85,6.95,t));
+  const ph=Math.sin((t-6.15)*22);
+  legL.rotation.x=dance*Math.max(0,ph)*-.9;legR.rotation.x=dance*Math.max(0,-ph)*-.9;
+  armL.rotation.z+=-dance*1.1;armR.rotation.z+=dance*1.1;
+  armL.rotation.x=dance*ph*.4;armR.rotation.x=-dance*ph*.4;
+  // jump
+  const jp=clamp((t-6.95)/.8);
+  const jx=lerp(0,2.0,sstep(0,1,jp)),jy=lerp(0,1,jp)+Math.sin(Math.PI*jp)*1.7*(jp>0?1:0);
+  hero.position.set(jx,jy,0);
+  if(jp>0){legL.rotation.x=-.9;legR.rotation.x=.5;armL.rotation.z=-2.6;armR.rotation.z=2.6;hero.rotation.z=-.18*Math.sin(Math.PI*jp);mouth.scale.y=6;mouth.position.y=.08}
+  hero.rotation.y=jp>0?.5*sstep(0,.3,jp):0;
+  exc.position.set(0,2.15+Math.sin(t*20)*.03,0);
+  const ex=sstep(6.05,6.15,t);exc.visible=ex>0&&jp<=0;exc.scale.setScalar(.6*(ex>0?1+.6*(1-ex):0));
+
+  // ----- lava wave -----
+  const wave=(t-5.4)*9; // blocks radius
+  const S=new THREE.Matrix4(),q=new THREE.Quaternion(),one=new THREE.Vector3(1,1,1),sv=new THREE.Vector3(),pv=new THREE.Vector3();
+  let lavaAmt=0;
+  grassCells.forEach((p,i)=>{
+    const k=clamp((wave-grassDist[i])/1.2);
+    pv.set(p[0],p[1],p[2]);
+    if(k<=0){S.compose(pv,q,one);grassIM.setMatrixAt(i,S);sv.set(0,0,0);S.compose(pv,q,sv);lavaIM.setMatrixAt(i,S)}
+    else{sv.set(0,0,0);S.compose(pv,q,sv);grassIM.setMatrixAt(i,S);
+      const pop=1+.12*Math.sin(Math.PI*k);sv.set(1.001*pop,1.001,1.001*pop);S.compose(pv,q,sv);lavaIM.setMatrixAt(i,S);lavaAmt++}
+  });
+  grassIM.instanceMatrix.needsUpdate=lavaIM.instanceMatrix.needsUpdate=true;
+  const lv=lavaAmt/grassCells.length;
+  lavaT.offset.set(t*.05,t*.12);
+  lavaLight.intensity=lv*30;lavaLight.position.set(hero.position.x,1.5,1);
+  hemi.groundColor.set('#5a6b3a').lerp(new THREE.Color('#ff6a10'),lv);
+  scene.background.copy(skyCol).lerp(fireCol,lv*.55);scene.fog.color.copy(scene.background);
+  // sparks
+  sparks.forEach((s,i)=>{const d=Math.hypot(s.x,s.z);const age=t-5.4-d/9-s.ph;
+    if(age<0){S.makeScale(0,0,0);}else{const a=(age*s.sp)%1.6;S.makeTranslation(s.x+Math.sin(age*3+i)*.15,a*1.8,s.z)}
+    sparkIM.setMatrixAt(i,S)});sparkIM.instanceMatrix.needsUpdate=true;
+
+  camAt(t);
+  // camera shake at slam
+  if(T>FREEZE){const s=Math.max(0,1-(T-7.5)/.35)*.06;if(T>7.45){camera.position.x+=Math.sin(T*90)*s;camera.position.y+=Math.cos(T*77)*s}}
+  renderer.render(scene,camera);
+
+  // ----- overlays -----
+  $('sub').style.opacity=sstep(1.3,1.5,T)*(1-sstep(3.4,3.6,T));
+  const sk=sstep(3.9,4.2,T)*(1-sstep(5.35,5.6,T));
+  $('sky').style.opacity=sk;$('sky').firstChild.style.transform=`scale(${.7+.3*sstep(3.9,4.3,T)})`;
+  const sc=sstep(6.95,7.05,T);$('scream').style.opacity=sc;
+  $('scream').firstChild.style.transform=`rotate(-8deg) scale(${1+.4*(1-sstep(6.95,7.15,T))})`;
+  const fz=T>FREEZE;
+  $('flash').style.opacity=fz?Math.max(0,1-(T-FREEZE)/.25):0;
+  $('vig').style.opacity=fz?.9:0;
+  canvas.style.filter=fz?'saturate(1.35) contrast(1.12)':'none';
+  const ti=sstep(7.45,7.55,T);$('title').style.opacity=ti;
+  const sh=T>7.45?Math.max(0,1-(T-7.55)/.3)*8:0;
+  $('title').firstChild.style.transform=`translate(${Math.sin(T*80)*sh}px,${Math.cos(T*70)*sh}px) scale(${lerp(2.4,1,sstep(7.45,7.58,T))})`;
+};
+window.ready=true;
+</script>
+</body>
+</html>
