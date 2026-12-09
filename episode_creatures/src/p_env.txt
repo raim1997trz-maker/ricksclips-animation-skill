@@ -1,0 +1,11 @@
+const ENV={
+  hub:{bg:'#0c0a18',fog:'#0c0a18',f:[24,75],hemi:.75,sun:.6,sc:'#c9b6ff'},
+  gray:{bg:'#b4b7bc',fog:'#b4b7bc',f:[14,75],hemi:1.0,sun:.8,sc:'#ffffff'},
+  park:{bg:'#8fd0ff',fog:'#bfe4ff',f:[40,120],hemi:1.0,sun:1.4,sc:'#fff1dc'},
+  sky:{bg:'#7ec0ff',fog:'#bfe4ff',f:[70,180],hemi:1.0,sun:1.4,sc:'#fff1dc'},
+  bug:{bg:'#5a6a5a',fog:'#6a7a6a',f:[10,48],hemi:.85,sun:.7,sc:'#e0ffe0'},
+  field:{bg:'#7ec0ff',fog:'#cfe8ff',f:[80,400],hemi:1.0,sun:1.5,sc:'#fff1dc'},
+  dark:{bg:'#030308',fog:'#05050c',f:[6,28],hemi:.2,sun:.12,sc:'#7a8aff'},
+  town:{bg:'#8fc8ff',fog:'#bfe4ff',f:[40,120],hemi:1.0,sun:1.4,sc:'#fff1dc'},
+  spawn:{bg:'#ffd0a0',fog:'#ffe0c0',f:[40,140],hemi:1.0,sun:1.5,sc:'#ffe0b0'},
+};

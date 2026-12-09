@@ -1,0 +1,61 @@
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+<script type="module">
+import * as THREE from './three.module.js';
+import {EffectComposer} from './jsm/postprocessing/EffectComposer.js';
+import {RenderPass} from './jsm/postprocessing/RenderPass.js';
+import {GTAOPass} from './jsm/postprocessing/GTAOPass.js';
+import {UnrealBloomPass} from './jsm/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from './jsm/postprocessing/OutputPass.js';
+import {RoomEnvironment} from './jsm/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from './jsm/geometries/RoundedBoxGeometry.js';
+import {rng,studTex,gridTex,textTex,Batch,Kit,makeAvatar} from './world.js';
+const TL=await (await fetch('./timeline.json')).json();
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const SEED=1;const sstep=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const L3=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u),lerp(a[2],b[2],u)];
+const $=id=>document.getElementById(id);
+
+const renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);renderer.setSize(1280,720,false);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene();scene.fog=new THREE.Fog('#000',20,80);scene.background=new THREE.Color('#000');
+const camera=new THREE.PerspectiveCamera(50,1280/720,0.05,500);
+{const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.35}
+const composer=new EffectComposer(renderer);composer.setPixelRatio(1);composer.setSize(1280,720);
+composer.addPass(new RenderPass(scene,camera));
+const gtao=new GTAOPass(scene,camera,1280,720);gtao.updateGtaoMaterial({radius:.6,distanceExponent:1.2,thickness:1.5,scale:1.2,samples:12});gtao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:6,rings:2,samples:12});gtao.blendIntensity=.85;composer.addPass(gtao);
+const bloom=new UnrealBloomPass(new THREE.Vector2(640,360),.32,.5,.86);composer.addPass(bloom);
+composer.addPass(new OutputPass());
+const hemi=new THREE.HemisphereLight('#fff2e0','#4a3a30',1);scene.add(hemi);
+const sun=new THREE.DirectionalLight('#fff1dc',1.5);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-26,right:26,top:26,bottom:-26,near:1,far:80});sun.shadow.bias=-.0005;sun.shadow.normalBias=.02;
+scene.add(sun,sun.target);
+const ENV={
+  lift:{bg:'#05050a',fog:'#05050a',f:[12,40],hemi:.55,sun:0},
+  lobby:{bg:'#1a0f0c',fog:'#2a1a12',f:[18,50],hemi:.6,sun:.9,sc:'#ffd8a0'},
+  hall:{bg:'#120805',fog:'#1e0e08',f:[12,48],hemi:.75,sun:.35,sc:'#ffcf9a'},
+  laundry:{bg:'#aeb8c0',fog:'#a8b4bc',f:[24,80],hemi:1.05,sun:1.0,sc:'#eef6ff'},
+  office:{bg:'#0a0806',fog:'#120c08',f:[12,30],hemi:.55,sun:.45,sc:'#ffcf8a'},
+  room:{bg:'#05060a',fog:'#05060a',f:[30,80],hemi:.3,sun:0},
+  morning:{bg:'#05060a',fog:'#05060a',f:[30,80],hemi:.75,sun:0},
+};
+function env(n){const e=ENV[n];scene.background.set(e.bg);scene.fog.color.set(e.fog);scene.fog.near=e.f[0];scene.fog.far=e.f[1];hemi.intensity=e.hemi;sun.intensity=e.sun;if(e.sc)sun.color.set(e.sc)}
+function sunAt(x,z){sun.position.set(x-4,30,z+6);sun.target.position.set(x,0,z)}
+
+const matCache={};
+const plastic=(col,o={})=>{const k=col+JSON.stringify(o);return matCache[k]||(matCache[k]=new THREE.MeshStandardMaterial({color:col,roughness:.45,...o}))};
+const BOXG=new THREE.BoxGeometry(1,1,1);
+const RBOXG=new RoundedBoxGeometry(1,1,1,2,.1);
+function box(w,h,d,mat,x,y,z,parent=scene,cast=true){const m=new THREE.Mesh(Math.max(w,h,d)<=3.2&&Math.min(w,h,d)>=.05?RBOXG:BOXG,typeof mat==='string'?plastic(mat):mat);m.scale.set(w,h,d);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;parent.add(m);return m}
+function grp(x=0,y=0,z=0,parent=scene){const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);return g}
+function plane(w,h,tex,x,y,z,ry=0,parent=scene,o={}){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,transparent:true,...o}));m.position.set(x,y,z);m.rotation.y=ry;parent.add(m);return m}
+function floorT(x,z,w,d,col,rep=1,y=0){const t=studTex(1);t.repeat.set(w*rep/2,d*rep/2);const g=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshStandardMaterial({color:col,map:t,roughness:.32,metalness:.05}));g.rotation.x=-Math.PI/2;g.position.set(x,y,z);g.receiveShadow=true;scene.add(g);return g}
+function checkerFloor(x,z,w,d,a,b,s=1){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.fillStyle=a;g.fillRect(0,0,64,64);g.fillStyle=b;g.fillRect(0,0,32,32);g.fillRect(32,32,32,32);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(w/(2*s),d/(2*s));t.magFilter=THREE.NearestFilter;
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshStandardMaterial({map:t,roughness:.22,metalness:.05}));m.rotation.x=-Math.PI/2;m.position.set(x,0,z);m.receiveShadow=true;scene.add(m);return m}
+function ceiling(x,y,z,w,d,col){return box(w,.2,d,col,x,y,z,scene,false)}
+function dynTex(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return{c,g:c.getContext('2d'),t}}
+
+const B=new Batch(scene);const K=Kit(B,scene);

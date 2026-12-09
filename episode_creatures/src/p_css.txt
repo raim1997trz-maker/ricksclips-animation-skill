@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#000;font-family:"DejaVu Sans",sans-serif}
+  #wrap{position:relative;width:1280px;height:720px;overflow:hidden}
+  canvas{display:block}
+  .ov{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+  .stroke{-webkit-text-stroke:3px #111;text-shadow:5px 5px 0 #111;color:#fff;font-weight:900}
+  #vig{background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+  #chat{position:absolute;left:18px;top:16px;width:560px;background:rgba(20,22,30,.6);border-radius:10px;padding:10px 14px;font-size:22px;line-height:1.45;color:#f2f2f2;display:none;font-weight:700}
+  #chat .n{font-weight:900}
+  #chat div{opacity:0}
+  #plist{position:absolute;right:16px;top:16px;width:250px;background:rgba(20,22,30,.55);border-radius:10px;padding:8px 0 10px;color:#fff;display:none}
+  #plist h4{margin:0 14px 6px;font-size:16px;letter-spacing:2px;color:#cfd6e6;display:flex;justify-content:space-between}
+  #plist .r{display:flex;align-items:center;gap:10px;padding:4px 14px;font-size:20px;font-weight:800}
+  #plist .r i{width:22px;height:22px;border-radius:5px;display:inline-block;border:2px solid rgba(255,255,255,.6)}
+  #plist .r.me{background:rgba(255,255,255,.12)}
+  #plist .r.bad{color:#b8c0cc}
+  #cap{display:flex;align-items:flex-end;justify-content:center;padding-bottom:40px;box-sizing:border-box}
+  #cap div{font-size:42px;text-align:center;max-width:1150px}
+  #cap .on{color:#ffd23f}
+  #cap.B .on{color:#ffb36b}#cap.K .on{color:#ff8a6b}#cap.M .on{color:#b8c0cc}
+  #cap .who{font-size:28px;display:block;letter-spacing:3px}
+  #cap.B .who{color:#ffb36b}#cap.K .who{color:#ff8a6b}#cap.M .who{color:#b8c0cc}
+  #hud{display:flex;justify-content:center;align-items:flex-start;padding-top:16px;box-sizing:border-box}
+  #hud span{font-family:"DejaVu Sans Mono",monospace;font-weight:900;font-size:30px;color:#e9d8ff;background:rgba(10,10,14,.6);padding:4px 18px;border-radius:10px;letter-spacing:3px;text-shadow:0 0 10px #a060ff;display:none}
+  #title{display:flex;align-items:center;justify-content:center;opacity:0}
+  #title div{font-size:92px;text-align:center;line-height:1.08}
+  #title b{color:#c77dff}
+  #load{background:linear-gradient(160deg,#2a0f1e,#5a1a2a 55%,#c9a050);opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  #load .logo{font-size:96px;color:#ffe9b0;font-family:"DejaVu Serif",serif;font-weight:900;letter-spacing:6px;text-shadow:6px 6px 0 #3a0a14}
+  #load .by{color:#ffe9b0;font-size:26px;font-weight:700;margin-top:10px;opacity:.8;letter-spacing:4px}
+  #load .bar{width:520px;height:22px;border-radius:11px;background:rgba(0,0,0,.35);margin-top:60px;overflow:hidden;border:3px solid rgba(255,233,176,.7)}
+  #load .bar i{display:block;height:100%;width:0;background:#c9a050}
+  #load .st{color:#fff;font-size:24px;font-weight:800;margin-top:16px}
+  #card{display:flex;align-items:center;justify-content:flex-start;padding-left:70px;box-sizing:border-box;opacity:0}
+  #card .c{width:440px;background:#1d2030;border-radius:16px;overflow:hidden;box-shadow:10px 10px 0 rgba(0,0,0,.4);color:#fff}
+  #card .th{height:240px;background:#3a3d48;display:flex;align-items:center;justify-content:center;font-size:150px;font-weight:900;color:#5a5e6c}
+  #card .tx{padding:16px 22px;font-size:26px;line-height:1.55;font-weight:700}
+  #card .tx p{margin:0;opacity:.35}
+  #card .tx p.on{opacity:1}
+  #flash{background:#fff;opacity:0}
+  #timer{display:flex;justify-content:center;align-items:flex-start;padding-top:80px;box-sizing:border-box;opacity:0}
+  #timer span{font-family:"DejaVu Sans Mono",monospace;font-weight:900;font-size:72px;color:#ff4b4b;background:rgba(10,10,14,.7);padding:6px 28px;border-radius:14px;text-shadow:0 0 14px #ff2a2a}
+  #black{background:#000;opacity:0}
+  #redv{opacity:0;background:radial-gradient(ellipse at center,rgba(255,0,0,0) 40%,rgba(200,0,30,.5) 100%)}
+  #glitch{opacity:0;mix-blend-mode:screen;background:repeating-linear-gradient(0deg,rgba(255,0,255,.2) 0 3px,rgba(0,0,0,0) 3px 9px)}

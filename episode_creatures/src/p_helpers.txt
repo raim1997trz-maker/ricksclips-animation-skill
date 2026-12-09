@@ -1,0 +1,26 @@
+function reset(a){a.root.visible=false;a.root.position.set(0,0,0);a.root.rotation.set(0,0,0);a.root.scale.setScalar(1);
+  [a.legL,a.legR,a.armL,a.armR,a.head,a.torso].forEach(p=>{p.rotation.set(0,0,0);p.scale.set(1,1,1);p.visible=true});a.torso.position.y=1.2;a.head.position.set(0,1.62,0);a.armR.position.set(.6,1.55,0);a.armL.position.set(-.6,1.55,0);a.face='calm';
+  if(a.tag)a.tag.visible=true}
+function place(a,x,y,z,ry=0){a.root.visible=true;a.root.position.set(x,y,z);a.root.rotation.y=ry}
+function walk(a,t,amt=1,speed=9){const s=Math.sin(t*speed)*amt;a.legL.rotation.x=s*.7;a.legR.rotation.x=-s*.7;a.armL.rotation.x=-s*.6;a.armR.rotation.x=s*.6;a.root.position.y+=Math.abs(Math.cos(t*speed))*.05*amt*a.root.scale.y}
+function run(a,t,amt=1){walk(a,t,amt*1.4,14);a.torso.rotation.x=.12*amt}
+function sneak(a,t){const s=Math.sin(t*4);a.legL.rotation.x=s*.4;a.legR.rotation.x=-s*.4;a.torso.rotation.x=.3;a.head.rotation.x=-.2;a.armL.rotation.x=-.6;a.armR.rotation.x=-.6;a.root.position.y-=.12}
+function breathe(a,t){const b=Math.sin(t*2.2)*.015;a.torso.position.y+=b;a.head.position.y+=b}
+function sit(a){a.legL.rotation.x=-1.5;a.legR.rotation.x=-1.5}
+function wave(a,t,on=true){if(on)a.armR.rotation.z=2.5+Math.sin(t*9)*.35}
+function speaking(sp,t){for(const c of TL.clips){if(c.sp!==sp||t<c.start||t>c.start+c.dur)continue;const lt=t-c.start;
+  for(let i=0;i<c.words.length;i++){const s=c.words[i][1],e=i+1<c.words.length?Math.min(c.words[i+1][1],s+.5):s+.5;if(lt>=s&&lt<e)return true}}return false}
+function applyFace(a,t){const talk=a.sp&&speaking(a.sp,t)&&Math.sin(t*19)>-.2;a.headSide.map=a.tex[a.face+(talk&&a.face!=='blank'?'_t':'')]||a.tex.calm}
+
+const fxIM=new THREE.InstancedMesh(new THREE.BoxGeometry(.09,.09,.09),new THREE.MeshBasicMaterial({color:'#7ff6ff'}),60);scene.add(fxIM);
+const fxR=rng(4);const fxD=[...Array(60)].map(()=>({x:(fxR()-.5),z:(fxR()-.5),v:.4+fxR()*.9,d:fxR()*.8}));
+const M4=new THREE.Matrix4();
+function fxBurst(c,t,on,spread=.4,color,size=1){fxIM.material.color.set(color||'#7ff6ff');fxD.forEach((p,i)=>{const a=t-p.d;if(!on||a<0){M4.makeScale(0,0,0)}else{const k=(a*p.v)%1.2;M4.makeScale(size,size,size);M4.setPosition(c.x+p.x*spread,c.y+k*1.3,c.z+p.z*spread)}fxIM.setMatrixAt(i,M4)});fxIM.instanceMatrix.needsUpdate=true}
+
+function cam(lt,shots){let s=shots[0];for(const x of shots)if(lt>=x[0])s=x;const [t0,t1,p0,p1,l0,l1]=s;const u=sstep(t0,t1,lt);
+  camera.position.set(...L3(p0,p1,u));camera.lookAt(...L3(l0,l1,u));return s}
+let CUR=null;
+const norm=w=>w.replace(/[^A-Z0-9]/g,'');
+function W(id,word,n=0){const c=TL.clips.find(c=>c.id===id);let k=0;for(const w of c.words)if(norm(w[0])===word){if(k===n)return c.start+w[1]-CUR.start;k++}console.log('MISSING',id,word,n);return 0}
+function S(id,i){return CUR.clips[id][2][i]}
+function E(id){const c=CUR.clips[id];return c[0]+c[1]}

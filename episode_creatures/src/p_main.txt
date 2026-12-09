@@ -1,0 +1,33 @@
+// ================= captions =================
+const WHO={N:'THE BOOK',L:'LILY',X:'LILY?',H:'NEW PLAYER',S:'SHELLY'};
+function captions(t){let c=null;for(const x of TL.clips)if(t>=x.start-.05&&t<=x.start+x.dur+.3){c=x}
+  const el=$('capt'),cap=$('cap');if(!c){el.innerHTML='';return}
+  const lt=t-c.start;const Wd=c.words;const groups=[];let cur=[];
+  Wd.forEach((w,i)=>{cur.push(i);if(/[.?!:]$/.test(w[0])||w[0].endsWith('...')||cur.length>=7){groups.push(cur);cur=[]}});if(cur.length)groups.push(cur);
+  let g=groups[0];for(const gg of groups)if(lt>=Wd[gg[0]][1]-.05)g=gg;
+  cap.className='ov '+c.sp;
+  el.innerHTML=(WHO[c.sp]?`<span class="who">${WHO[c.sp]}</span>`:'')+g.map(i=>`<span class="${lt>=Wd[i][1]?'on':''}">${Wd[i][0]}</span>`).join(' ')}
+// ================= main =================
+const V3=new THREE.Vector3();
+window.DUR=TL.total;
+window.renderAt=function(t){window.__t=t;
+  let s=TL.scenes[0];for(const x of TL.scenes)if(t>=x.start)s=x;const lt=t-s.start;CUR=s;
+  ACT.forEach(reset);HX.forEach(r=>r.visible=false);PATCH.root.visible=false;GM.visible=false;GM.scale.setScalar(1);SH.visible=false;EYE.visible=false;EYE.scale.setScalar(1);crown.visible=false;ICE.visible=false;
+  [PATCH.legL,PATCH.legR,PATCH.armL,PATCH.armR,PATCH.head].forEach(p=>p.rotation.set(0,0,0));
+  camera.fov=50;camera.updateProjectionMatrix();bookL.intensity=0;hangL.forEach(l=>l.intensity=0);DOORS.forEach(d=>d.inner.material.opacity=.85);
+  ['title','flash','black','glitch','redv','load','card','lag'].forEach(id=>$(id).style.opacity=0);$('flash').style.background='#fff';$('c').style.filter='';
+  ['chat2','spec','cursor','inv'].forEach(id=>$(id).style.display='none');$('menu').style.display='none';$('spec').style.top='16px';fxBurst({x:0,y:0,z:0},0,false);
+  players=null;hudTxt=null;
+  SC[s.id](lt,s.dur);
+  ACT.forEach(a=>{if(a.root.visible){applyFace(a,t);if(a.tag&&a.tag.visible){a.head.getWorldPosition(V3);a.tag.visible=camera.position.distanceTo(V3)>4.2*a.root.scale.y}}});
+  const fin=1-sstep(0,.35,lt),fout=sstep(s.dur-.25,s.dur,lt);const dip=Math.max(fin,fout)*.85;
+  if(!['s00','s9'].includes(s.id))$('black').style.opacity=Math.max(parseFloat($('black').style.opacity)||0,dip);
+  const hs=$('hudt');if(hudTxt&&parseFloat($('load').style.opacity||0)<.5){hs.style.display='inline-block';hs.textContent=hudTxt}else hs.style.display='none';
+  const pl=$('plist');if(players&&players.length&&parseFloat($('load').style.opacity||0)<.5){pl.style.display='block';$('pcount').textContent=players._n||players.length;$('prows').innerHTML=players.map(k=>`<div class="r${k==='P'?' me':''} ${PL[k][2]}"><i style="background:${PL[k][1]}"></i>${PL[k][0]}</div>`).join('')}else pl.style.display='none';
+  captions(t);
+  composer.render();
+};
+window.ready=true;
+</script>
+</body>
+</html>

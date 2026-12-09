@@ -1,0 +1,21 @@
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c" width="1280" height="720"></canvas>
+  <div id="vig" class="ov"></div>
+  <div id="redv" class="ov"></div>
+  <div id="glitch" class="ov"></div>
+  <div class="ov"><div id="chat2"></div><div id="spec">◉ <b id="specn">1</b> SPECTATOR WATCHING</div><div id="menu">≡</div>
+    <svg id="cursor" viewBox="0 0 34 46"><path d="M2 2 L2 38 L11 29 L17 43 L23 40 L17 27 L30 27 Z" fill="#fff" stroke="#000" stroke-width="3"/></svg>
+    <div id="inv">COOKIES <b id="invn">×3</b></div></div>
+  <div class="ov"><div id="plist"><h4><span>PLAYERS</span><span id="pcount">1</span></h4><div id="prows"></div></div></div>
+  <div id="hud" class="ov"><span id="hudt">?</span></div>
+  <div id="card" class="ov"><div class="c"><div class="th">?</div><div class="tx"><p id="g0" style="font-size:30px">Creature Test Place</p><p id="g1">by dev_unknown</p><p id="g2">Visits: 0</p><p id="g3">Description: Do not publish.</p></div></div></div>
+  <div id="lag" class="ov"><i id="lagi"></i><b>LOADING…</b></div>
+  <div id="cap" class="ov"><div class="stroke" id="capt"></div></div>
+  <div id="title" class="ov"><div class="stroke" id="titlet"></div></div>
+  <div id="load" class="ov"><div class="logo" style="font-family:'DejaVu Sans Mono',monospace;font-size:64px">CREATURE TEST PLACE</div><div class="by">UNPUBLISHED · 0 VISITS</div><div class="bar"><i id="lbar"></i></div><div class="st" id="lst">Joining server…</div></div>
+  <div id="flash" class="ov"></div>
+  <div id="black" class="ov"></div>
+</div>
