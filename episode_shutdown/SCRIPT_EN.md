@@ -1,8 +1,7 @@
 # I Got Stuck in a Game That Was Shut Down Forever — full episode script (EN, ~5–6 min)
 
-Voices (ElevenLabs, eleven_v4): **Pixel** = "PJ - Casual Young Storyteller" (74JBhfOHNPZlaH7OrVs9),
-**Nova** = "Emma - Wry, Gritty Hero" (dmWfLQZJq7wNPv9WmtiM).
-Status: ✅ = audio in `vo/`, ⏳ = still to generate (ElevenLabs credits ran out).
+Voices in v2: Kokoro TTS (open model) — **Pixel** = `am_puck`, **Nova** = `af_heart`; all lines voiced (`vo_kokoro/<id>.wav`).
+The Status column below refers to the earlier ElevenLabs attempt (v1).
 
 | # | File | Who | Line | Status |
 |---|------|-----|------|--------|
