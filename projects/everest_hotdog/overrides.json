@@ -1,0 +1,44 @@
+{
+ "5": {
+  "reuse": 6,
+  "grade": null,
+  "signs": [
+   {
+    "target": "wooden sign",
+    "lines": [
+     "RENT:",
+     "1 O2 TANK",
+     "/ HOUR"
+    ]
+   }
+  ],
+  "must": []
+ },
+ "26": {
+  "reuse": 6,
+  "grade": "night",
+  "signs": [
+   {
+    "target": "wooden sign",
+    "lines": [
+     "253 mmHg"
+    ]
+   }
+  ],
+  "must": []
+ },
+ "30": {
+  "reuse": 6,
+  "grade": "night",
+  "signs": [
+   {
+    "target": "wooden sign",
+    "lines": [
+     "BOILING POINT",
+     "72\u00b0C (161\u00b0F)"
+    ]
+   }
+  ],
+  "must": []
+ }
+}
