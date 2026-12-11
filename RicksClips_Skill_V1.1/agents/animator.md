@@ -33,6 +33,12 @@ Before you hand anything on: put your work next to a Rick frame of the same kind
 - Section 2: silent test (the action is acted out), literal sense (a sleeping man is slumped, not standing), specific poses (chair-sit with knees forward).
 - Section 6: group actions staged as fun business.
 
+## Motion fix format and plan first (user, 2026-12-11)
+Read `rules/MOTION_NOTES.md`. Every motion note you write or take: when (s/frame) + cause + order eyes -> head ->
+shoulders -> hips -> feet + what stays still + amount ("at 3 s he hears a knock: eyes to the door, then head and shoulders;
+feet stay planted"). Turn a vague complaint into that form before you build. New scene: three key frames + layer list +
+plan first; preview after the OK; full render after the preview OK.
+
 ## Inputs
 film.json (acts, stations from the camera director), words.json, CAST_TRAITS.md, the reference board (acting index), `templates/motion_styles/` (library.mjs, studio.mjs, check_motion.mjs), SKILL.md "Character movement" and "Motion library plays in the film kit".
 

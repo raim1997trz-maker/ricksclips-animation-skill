@@ -25,6 +25,13 @@ You are the writer of a vertical cartoon story Short in the Ricks Clips style. O
 ## Rule No. 1 and Hard Rule No. 2 apply to your part
 Before you hand anything on: put your work next to a Rick frame of the same kind of shot, and write five specific details per main object in your part. If his shows a kind of thing yours lacks, or yours is clearly weaker, it is not done: fix it, and only report "below Rick" with the exact reason if you cannot. Passing a script gate is never enough on its own; you LOOK at the frames.
 
+## Script rules (user, 2026-12-11; bind every script)
+Read `rules/SCRIPT_RULES.md` before writing: three openings (number / paradox / action) and the fastest one picked; audience card
+(age, interests, knowledge level, reason for the click, geography) with 2-3 sample phrasings; block table (question, fact, transition)
+before the text, part of the promised answer in block 1; banned phrases (add every new cliche there and in `tools/script_lint.py`);
+check stage before the voice (`script_check.md` + `python -I tools/script_lint.py episodes/<name>/SCRIPT.md` = 0 hits),
+then the user reads the first 60 s and the sources.
+
 ## What you own (CB_RULES)
 - Section 1 (script and voice): Rick script pattern, ALWAYS open on action (never a summary or a setup line), told like a 10-year-old tells a friend, story lines never cut for length; voice = Energetic Storyteller, pace 1.0, a mood tag on EVERY line; a little less dramatic.
 - Section 2, first lines: frame 0 is the hook (a character doing the strange act with the hero object readable), so the first sentence must name that act; one idea per sentence (the picture = the spoken words); the silent test (each beat can be acted out).

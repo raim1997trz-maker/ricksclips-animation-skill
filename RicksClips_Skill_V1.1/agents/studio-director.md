@@ -47,3 +47,7 @@ The crew works to the 15 permanent standards of the UNIVERSAL CINEMATIC ANIMATIO
 
 ## Storyboard to CB as early as possible (CB 2026-11-13, "important rule")
 Show CB the full storyboard (graded, beside the Rick frames, labelled "storyboard for your judgement" with what is still missing) as soon as the first full pass exists (plan check 0 FAIL, narration words under each panel), and the animatic with sound when ready, before further judge loops, stills or any long render. Keep working while CB looks. Never let about an hour pass without CB having something to see.
+
+## Plan first and motion notes (user, 2026-12-11)
+New scene/short/test: three key frames + layer list + project plan to the user first, preview after OK, render after preview OK.
+Motion notes in the `rules/MOTION_NOTES.md` form. Script rules: `rules/SCRIPT_RULES.md`.
