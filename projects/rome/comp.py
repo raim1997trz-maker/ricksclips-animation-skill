@@ -1,0 +1,269 @@
+"""ROME short, stage 3: puppets into the 3D plates (relight, shadows, depth occlusion, world ink, grade),
+the always-moving virtual camera, transitions (dissolve / whip / hard cut), shakes, the night torch sweep, subtitles.
+usage: python3 comp.py puppets   -> renders the puppet frames (chars/anim)    python3 comp.py [sids]  -> parts/NN.mp4"""
+import os, sys, json, glob, math, functools, subprocess
+import numpy as np, cv2
+from PIL import Image, ImageDraw
+from multiprocessing import Pool
+EV = '/home/user/everest_build'
+sys.path.insert(0, EV); sys.path.insert(0, os.path.join(EV, 'world'))
+import relight, gfx
+from blender_look import grade as GR
+import rome_jobs as RJ
+
+HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
+CW, CH, G, FPS, W, H = 1188, 2112, 1010, 30, 1080, 1920
+NC, PANIM, ANIM = 'world/plates', 'world/plates_anim', 'chars/anim'
+INK = (59, 38, 24)
+LIGHT = json.load(open(os.path.join(EV, 'world/presets_light.json')))
+TL = json.load(open('timeline.json'))
+SEGS = {s: (a, b) for s, a, b in TL['segs']}
+ORDER = [s for s, a, b in TL['segs']]
+# per scene: camera move, transition INTO the scene, impacts (shake), extra
+SC = {
+    1: dict(cam='push', shake=[3.0]),
+    2: dict(cam='tilt_up', into='whip'),
+    3: dict(cam='push', shake=[2.25, 3.0]),
+    4: dict(cam='truck', into='cut'),
+    5: dict(cam='push_face'),
+    6: dict(cam='truck'),
+    7: dict(cam='push'),
+    8: dict(cam='pull'),
+    9: dict(cam='pan', into='cut', shake=[4.6]),
+    10: dict(cam='push', into='whip'),
+    11: dict(cam='push', shake=[1.4, 3.6, 5.4, 6.7], torch=[1.4, 3.6, 5.4, 6.7]),
+}
+
+
+@functools.lru_cache(None)
+def logs():
+    return RJ.logs(NC)
+
+
+def read_depth(path):
+    d = cv2.imread(path, cv2.IMREAD_UNCHANGED)
+    if d is None:
+        return None
+    return d[..., 2], d[..., 1].astype(np.float32) / 65535 * 100, d[..., 3] < 1000
+
+
+def ink_layer(oid, dep, sky, size=(CW, CH)):
+    """RicksClips ink on the 3D world: lines where the object changes or the depth jumps; thinner with distance"""
+    h, w = oid.shape
+    e = np.zeros((h, w), bool)
+    for dy, dx in ((0, 1), (1, 0)):
+        a_id, b_id = oid[:h - dy, :w - dx], oid[dy:, dx:]
+        a_d, b_d = dep[:h - dy, :w - dx], dep[dy:, dx:]; a_s, b_s = sky[:h - dy, :w - dx], sky[dy:, dx:]
+        both = ~a_s & ~b_s
+        jump = np.abs(a_d - b_d) > .03 + .05 * np.minimum(a_d, b_d)
+        idc = np.abs(a_id.astype(np.int32) - b_id.astype(np.int32)) > 40
+        e[:h - dy, :w - dx] |= (both & (idc | jump)) | (a_s ^ b_s)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(e.astype(np.uint8), connectivity=8)
+    keep = st[:, cv2.CC_STAT_AREA] >= 7; keep[0] = False
+    e = keep[lab]
+    near = np.where(sky, 0, np.clip(1.3 - dep / 25, .35, 1)).astype(np.float32)
+    m = cv2.resize(e.astype(np.float32) * near, size, interpolation=cv2.INTER_LINEAR)
+    m = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2, 2)))
+    m = cv2.GaussianBlur(m, (0, 0), .7)
+    return np.clip(m * 1.8, 0, .9)
+
+
+def _load(path, depth_path):
+    plate = Image.open(path).convert('RGB').resize((CW, CH), Image.LANCZOS)
+    r = read_depth(depth_path)
+    oid, dep, sky = r
+    ink = ink_layer(oid, dep, sky)
+    g = cv2.cvtColor(np.asarray(plate), cv2.COLOR_RGB2GRAY).astype(np.float32)
+    gm = cv2.GaussianBlur(np.abs(cv2.Laplacian(g, cv2.CV_32F, ksize=3)), (0, 0), 3)
+    ink = ink * np.clip((gm - 1.5) / 8, 0.15, 1)
+    a = np.asarray(plate).astype(np.float32); a = a * (1 - ink[..., None]) + np.array(INK, np.float32) * ink[..., None]
+    plate = Image.fromarray(a.astype(np.uint8))
+    dep = dep.copy(); dep[sky] = 1e4
+    dep = cv2.resize(dep, (CW, CH), interpolation=cv2.INTER_NEAREST)
+    sky = cv2.resize(sky.astype(np.uint8), (CW, CH), interpolation=cv2.INTER_NEAREST) > 0
+    return plate, dep, sky
+
+
+@functools.lru_cache(4)
+def still(sid):
+    return _load(os.path.join(NC, '%02d.png' % sid), os.path.join(NC, '%02d_depth.png' % sid))
+
+
+@functools.lru_cache(6)
+def anim_frame(sid, i):
+    d = os.path.join(PANIM, '%02d' % sid)
+    return _load(os.path.join(d, '%04d.png' % i), os.path.join(d, '%04d_depth.png' % i))
+
+
+def plate_at(sid, t):
+    """still plate, or the 3D prop animation: window (t0..t1 at fps, hold after) or loop (n frames per period)"""
+    d = os.path.join(PANIM, '%02d' % sid); aj = os.path.join(d, 'anim.json')
+    if not os.path.exists(aj):
+        return still(sid)
+    A = json.load(open(aj)); a = A['anim']; n = len(A['times'])
+    if a[0] == 'window':
+        if t < a[1]:
+            return still(sid)
+        return anim_frame(sid, min(n - 1, int(round((t - a[1]) * a[3]))))
+    return anim_frame(sid, int((t % a[2]) / a[2] * n) % n)
+
+
+@functools.lru_cache(12)
+def chars_of(sid):
+    lg = logs()[sid]; pre = lg.get('preset', 'day')
+    col = tuple(min(1, c) for c in LIGHT[pre]['key']); amb = tuple(min(1, c) for c in LIGHT[pre]['fill'])
+    out = []
+    for job, a in lg['anchors'].items():
+        who = job.split('_', 1)[1]; fx, fy = a['feet']; hpx = a['h_px']
+        L = dict(pos=(fx + a['key'][0] * 5000, fy - hpx * .55 + a['key'][1] * 5000), col=col, amb=amb, strength=.6 if pre == 'night' else .8, backlit=a['backlit'])
+        aid = 'a%02d_%s' % (sid, who)
+        meta = json.load(open(os.path.join(ANIM, aid, 'meta.json')))
+        out.append(dict(job=job, aid=aid, feet=(fx, fy), hpx=hpx, dist=a['dist'], L=L, meta=meta))
+    out.sort(key=lambda c: -c['dist'])
+    return out, pre
+
+
+def torch(a, sid, t):
+    """night carts: warm torchlight running across the wall and ceiling, flicker"""
+    cfg = SC[sid].get('torch') or []
+    yy, xx = np.indices(a.shape[:2], np.float32)
+    add = np.zeros(a.shape[:2], np.float32)
+    for t0 in cfg:
+        u = (t - t0) / 1.3
+        if 0 <= u <= 1:
+            cx = CW * (1.25 - 1.6 * u); k = math.sin(math.pi * u) * (.85 + .15 * math.sin(t * 37))
+            add += k * np.exp(-((xx - cx) / (CW * .28)) ** 2) * np.clip(1.2 - yy / CH, 0, 1)
+    return a + add[..., None] * np.array([1.0, .55, .18], np.float32) * .55
+
+
+def frame(sid, f):
+    t = f / FPS
+    plate, dep, sky = plate_at(sid, t)
+    chars, pre = chars_of(sid)
+    canvas = plate.convert('RGBA')
+    for c in chars:
+        fx, fy = c['feet']; hpx = c['hpx']; fr = c['meta']['frames']; i = min(len(fr) - 1, f); k = c['meta']['k']
+        im = Image.open(os.path.join(ANIM, c['aid'], '%04d.png' % i)).convert('RGBA')
+        if im.width < 4:
+            continue
+        X, Y = int(round(fx + fr[i][0] * k)), int(round(fy + (fr[i][1] - G) * k))
+        lay = Image.new('RGBA', (CW, CH), (0, 0, 0, 0)); lay.alpha_composite(im, (max(0, X), max(0, Y)), (max(0, -X), max(0, -Y)))
+        occ = cv2.GaussianBlur((dep < c['dist'] - .3).astype(np.float32), (0, 0), 1.0)
+        arr = np.asarray(lay).copy(); arr[..., 3] = (arr[..., 3] * (1 - occ)).astype(np.uint8); lay = Image.fromarray(arr, 'RGBA')
+        lit, _ = relight.relight_char(lay, c['L'], (fx, fy - hpx * .55), hpx, 1.2)
+        canvas.alpha_composite(relight.ground_shadows((CW, CH), lit, (fx, fy), hpx, c['L'], sky))
+        canvas.alpha_composite(lit)
+    a = np.asarray(canvas.convert('RGB')).astype(np.float32) / 255
+    if SC[sid].get('torch'):
+        a = torch(a, sid, t)
+    gp = pre if pre in GR.P else 'day'
+    out = GR.grade(np.clip(a, 0, 1), gp, GR.P[gp]['vig'] * .6)
+    return Image.fromarray((np.clip(out, 0, 1) * 255 + .5).astype(np.uint8))
+
+
+def focus_of(sid):
+    an = logs()[sid]['anchors']
+    xs = [a['feet'][0] for a in an.values()]; ys = [a['feet'][1] - a['h_px'] * .6 for a in an.values()]
+    return sum(xs) / len(xs), sum(ys) / len(ys)
+
+
+def camera(canvas, sid, t, dur):
+    """RicksClips camera: a new framing every ~1.3 s (push in / pull out / slide), each move eased over ~0.6 s,
+    a slow drift in between, handheld float and impact shakes. Rick: camera moving 53-95% of the time."""
+    rng = np.random.default_rng(sid * 7 + 3); step = 1.3; nk = int(dur / step) + 3
+    base = {'push': (1.08, 1.3), 'push_face': (1.12, 1.45), 'pull': (1.3, 1.08), 'truck': (1.14, 1.22), 'pan': (1.1, 1.2), 'tilt_up': (1.12, 1.25)}[SC[sid]['cam']]
+    keys = []
+    for k in range(nk):
+        u = min(1, k * step / max(dur, .1)); z = base[0] + (base[1] - base[0]) * u + (.1 if k % 2 else -.02) + rng.uniform(-.03, .03)
+        sx = (1 if k % 2 else -1) * rng.uniform(.25, .7) * (1 if sid % 2 else -1); sy = rng.uniform(-.35, .25)
+        keys.append((max(1.02, z), sx, sy))
+    k = int(t / step); f = (t - k * step) / step; mv = min(1, f / .5); e = mv * mv * (3 - 2 * mv) * .85 + f * .15
+    z0, x0, y0 = keys[k]; z1, x1, y1 = keys[k + 1]
+    z = z0 + (z1 - z0) * e; sx = x0 + (x1 - x0) * e; sy = y0 + (y1 - y0) * e
+    vw, vh = CW / z, CH / z
+    fx, fy = focus_of(sid)
+    cx = fx + sx * (CW - vw) / 2; cy = fy + sy * (CH - vh) / 2
+    if SC[sid]['cam'] == 'tilt_up':
+        cy += (.5 - min(1, t / dur)) * (CH - vh) * .6
+    tm = t * 1.3 + sid
+    cx += 7 * math.sin(tm * 2.1) + 4 * math.sin(tm * 3.7); cy += 5 * math.sin(tm * 1.7 + 1)
+    for imp in SC[sid].get('shake', []):
+        if imp <= t < imp + .35:
+            amp = 22 * (1 - (t - imp) / .35); cx += amp * math.sin(t * 190); cy += amp * math.cos(t * 230)
+    cx = float(np.clip(cx, vw / 2, CW - vw / 2)); cy = float(np.clip(cy, vh / 2, CH - vh / 2))
+    return canvas.resize((W, H), Image.BICUBIC, box=(cx - vw / 2, cy - vh / 2, cx + vw / 2, cy + vh / 2))
+
+
+def whip_mix(a, b, p):
+    A = np.asarray(a).astype(np.float32); B = np.asarray(b).astype(np.float32)
+    q = p * p * (3 - 2 * p); off = int(W * q); out = np.zeros_like(A)
+    out[:, :W - off] = A[:, off:]; out[:, W - off:] = B[:, :off]
+    return Image.fromarray(cv2.blur(out, (int(10 + 90 * math.sin(math.pi * p)), 1)).astype(np.uint8))
+
+
+def draw_sub(img, text):
+    d = ImageDraw.Draw(img)
+    d.text((W // 2, int(H * .65)), text, font=gfx.font(100, 'ExtraBold'), fill=(255, 255, 255), anchor='mm', stroke_width=5, stroke_fill=(20, 20, 24))
+
+
+DISS = 8
+
+
+def view(sid, f):
+    a, b = SEGS[sid]; dur = b - a
+    return camera(frame(sid, f), sid, f / FPS, dur)
+
+
+def render_scene(sid):
+    a, b = SEGS[sid]; idx = ORDER.index(sid)
+    n = round(b * FPS) - round(a * FPS)
+    out = 'parts/%02d.mp4' % sid
+    p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                          '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
+    kind = None if idx == 0 else SC[sid].get('into', 'dissolve')
+    if kind == 'cut':
+        kind = None
+    if kind:
+        ps = ORDER[idx - 1]; pa, pb = SEGS[ps]; pn = round(pb * FPS) - round(pa * FPS)
+    for f in range(n):
+        fr = view(sid, f)
+        if kind and f < DISS:
+            q = (f + 1) / (DISS + 1); old = view(ps, pn + f)
+            fr = Image.blend(old, fr, q) if kind == 'dissolve' else whip_mix(old, fr, q)
+        gt = a + f / FPS
+        for s0, s1, txt in TL['subs']:
+            if s0 <= gt < s1:
+                draw_sub(fr, txt); break
+        p.stdin.write(np.asarray(fr.convert('RGB')).tobytes())
+    p.stdin.close(); p.wait()
+    return sid, n
+
+
+def render_puppets(procs=4):
+    js = RJ.jobs(NC, FPS, pad=DISS / FPS + .1)
+    os.makedirs(ANIM, exist_ok=True); js.sort(key=lambda j: -j['dur'] * j['k'])
+    chunks = [js[i::procs] for i in range(procs)]; ps = []
+    for i, chn in enumerate(chunks):
+        pth = os.path.join(ANIM, 'jobs_%d.json' % i); json.dump(chn, open(pth, 'w'))
+        ps.append(subprocess.Popen(['node', 'chars/anim_rome.mjs', pth, ANIM]))
+    for p in ps:
+        p.wait()
+    return len(js)
+
+
+if __name__ == '__main__':
+    if sys.argv[1:2] == ['puppets']:
+        print('puppet jobs', render_puppets()); sys.exit()
+    if sys.argv[1:2] == ['test']:
+        sid = int(sys.argv[2])
+        for f in [int(x) for x in sys.argv[3].split(',')]:
+            view(sid, f).save('/tmp/claude-0/s/622972777355/scratchpad/cf_%02d_%d.jpg' % (sid, f), quality=88)
+        sys.exit()
+    os.makedirs('parts', exist_ok=True)
+    only = [int(x) for x in sys.argv[1:]] or ORDER
+    with Pool(4) as pool:
+        for sid, n in pool.imap_unordered(render_scene, sorted(only, key=lambda s: -(SEGS[s][1] - SEGS[s][0]))):
+            print('scene', sid, n, flush=True)
+    with open('parts/list.txt', 'w') as fl:
+        for s in ORDER:
+            fl.write("file '%02d.mp4'\n" % s)
