@@ -1,0 +1,23 @@
+{
+ "egypt_pyramid_worker.mp4": {
+  "frames": 1765,
+  "cut_frames": 0,
+  "hold_pct": 5.7,
+  "drift_pct": 20.8,
+  "move_pct": 73.5,
+  "speed_median": 5.11,
+  "speed_p90": 12.11,
+  "moves_per_10s": 9.35,
+  "move_peak_median": 10.8,
+  "move_peak_p25_p75": [
+   9.1,
+   13.7
+  ],
+  "attack_median_f": 10.0,
+  "release_median_f": 12.0,
+  "quiet_zoom_active_pct": 67.5,
+  "quiet_zoom_pushin_pct": 75.5,
+  "quiet_zoom_rate_median": 0.172,
+  "hf_residual_median_px": 0.394
+ }
+}
