@@ -66,7 +66,7 @@ def build(sid):
         LT.practical(sc, (0, 2.0, 2.6), rgb=(1, .93, .82), energy=320, radius=1.2); LT.practical(sc, (0, -1.5, 2.2), rgb=(1, .95, .9), energy=160, radius=1.2)
     if st == 'garage':
         LT.practical(sc, (1.2, 2.9, 1.16), rgb=(1, .5, .25), energy=40, radius=.3)
-    G.dress(sc, M_, st); G.bevel_all(sc); G.light(sc, spec, st)
+    G.dress(sc, M_, st); G.detail(sc, M_, st); G.bevel_all(sc); G.light(sc, spec, st)
     pos, tgt, lens, focus, fstop = spec['cam']
     cam = R.camera(sc, pos, tgt, lens=lens, focus=focus, fstop=fstop); cam.data.clip_end = 500
     spec['info'] = info; spec['M'] = M_

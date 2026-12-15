@@ -26,3 +26,9 @@ voice.py 0.97 -> timeline.py -> world/render_all.sh (res 150, 48 samples, f/11) 
 | corner/centre | .393 | .32–.54 |
 
 Lessons: a volume object must be hidden in the depth pass or every puppet gets occluded; bright game plates need a darker grade than the 3D-painted look.
+
+## v2 (user notes: no vignette, more world detail, remove "pshhh" sounds)
+- Vignette removed everywhere (comp punch vig=1.0, GR vignette 0, final grade `eq=gamma=0.68:contrast=1.0:saturation=1.3,unsharp`).
+- Removed all noise-based SFX (whoosh transitions, hiss, press, rustle, pour, grain, unroll, crowd, cheer, pump, rumble, sigh, sneeze...). Press -> metallic clanks, pump -> squeaks.
+- gamelook.detail(): ceiling beams + shade lamps, office ceiling tiles + fluorescent panels, warehouse roof trusses + industrial lamps, window views (hedge/trees/house), radiators, doors, switches, outlets, wall grime, desk clutter, paint cans/broom/vise, clouds, flowers, grass tufts, benches, bins.
+- Metrics v2: move 78.3 %, hold 2.5 %, moves/10 s 10.2, push-in share 85.8 % (now in Rick range), saturation .597, luma .474 (too bright: white tile floors clip in the comp punch; fix = lower comp punch gamma for game plates, not a post grade).

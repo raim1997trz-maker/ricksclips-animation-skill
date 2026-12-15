@@ -158,12 +158,12 @@ def frame(sid, f):
     if SC[sid].get('lapse'):
         a = lapse(a, sid, t)
     gp = pre if pre in GR.P else 'day'
-    out = punch(GR.grade(np.clip(a, 0, 1), gp, GR.P[gp]['vig'] * .6), pre)
+    out = punch(GR.grade(np.clip(a, 0, 1), gp, 0.0), pre)
     return Image.fromarray((np.clip(out, 0, 1) * 255 + .5).astype(np.uint8))
 
 
-PUNCH = dict(day=dict(sat=1.85, gamma=1.32, contrast=1.12, black=.03, vig=.62), morning=dict(sat=1.8, gamma=1.3, contrast=1.1, black=.03, vig=.64),
-             golden=dict(sat=1.35, gamma=1.12, contrast=1.08, black=.03, vig=.62), night=dict(sat=1.2, gamma=.92, contrast=1.0, black=.0, vig=.9))
+PUNCH = dict(day=dict(sat=1.85, gamma=1.32, contrast=1.12, black=.03, vig=1.0), morning=dict(sat=1.8, gamma=1.3, contrast=1.1, black=.03, vig=1.0),
+             golden=dict(sat=1.35, gamma=1.12, contrast=1.08, black=.03, vig=1.0), night=dict(sat=1.2, gamma=.92, contrast=1.0, black=.0, vig=1.0))
 
 
 def punch(a, pre):

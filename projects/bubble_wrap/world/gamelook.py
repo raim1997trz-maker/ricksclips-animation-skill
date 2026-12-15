@@ -78,10 +78,18 @@ def _ceil(nt, col, c=(206, 194, 176)):
     return _mix(nt, _mr(nt, ab.outputs[0], .45, .55, 0, 1), col, _rgb(nt, c))
 
 
-def solid(color, rough=.5, coat=0.0, metal=0.0, vary=.05, name='g_solid'):
+def _grime(nt, col, k=.8, h=.55):
+    """game-style ambient dirt: walls darken toward the floor."""
+    tc = nt.nodes.new('ShaderNodeTexCoord'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Object'], sp.inputs[0])
+    return _mul(nt, col, _mr(nt, sp.outputs[2], 0, h, k, 1))
+
+
+def solid(color, rough=.5, coat=0.0, metal=0.0, vary=.05, name='g_solid', wall=False):
     """clean painted game surface: very low-frequency tone drift only (no blotchy grain)."""
     m, nt = _new(name); v = _vec(nt, 'floor'); col = _rgb(nt, color)
     col = _mul(nt, col, _mr(nt, _noise(nt, v, .45, 2), .3, .7, 1 - vary, 1 + vary))
+    if wall:
+        col = _grime(nt, _ceil(nt, col))
     return _finish(m, nt, col, rough, coat, metal)
 
 
@@ -93,8 +101,6 @@ def planks(c1, c2, c3=None, width=.2, length=1.4, rough=.38, plane='floor', name
     br.inputs['Color1'].default_value = (*lin(c1), 1); br.inputs['Color2'].default_value = (*lin(c2), 1); br.inputs['Mortar'].default_value = (*lin(tuple(x * .45 for x in c2)), 1)
     L(v, br.inputs['Vector'])
     col = br.outputs['Color']
-    if c3:
-        col = _mix(nt, _mr(nt, _noise(nt, v, 3.1, 1), .55, .6, 0, 1), col, _rgb(nt, c3))
     w = nt.nodes.new('ShaderNodeTexWave'); w.bands_direction = 'X'; w.inputs['Scale'].default_value = 7; w.inputs['Distortion'].default_value = 6; w.inputs['Detail'].default_value = 2; L(v, w.inputs[0])
     col = _mul(nt, col, _mr(nt, w.outputs['Fac'], 0, 1, .9, 1.06))
     return _finish(m, nt, col, rough, coat=.25, bump=br.outputs['Fac'], bump_k=-.35)
@@ -114,7 +120,7 @@ def bricks(c1=(176, 84, 62), c2=(150, 70, 54), mortar=(214, 204, 188), plane='wa
     br = nt.nodes.new('ShaderNodeTexBrick'); br.offset = .5; br.inputs['Scale'].default_value = 1; br.inputs['Mortar Size'].default_value = .012; br.inputs['Mortar Smooth'].default_value = .15; br.inputs['Bias'].default_value = -.2
     br.inputs['Brick Width'].default_value = .36; br.inputs['Row Height'].default_value = .12
     br.inputs['Color1'].default_value = (*lin(c1), 1); br.inputs['Color2'].default_value = (*lin(c2), 1); br.inputs['Mortar'].default_value = (*lin(mortar), 1); L(v, br.inputs['Vector'])
-    col = _ceil(nt, _mul(nt, br.outputs['Color'], _mr(nt, _noise(nt, v, .7, 2), .3, .7, .9, 1.08)))
+    col = _grime(nt, _ceil(nt, _mul(nt, br.outputs['Color'], _mr(nt, _noise(nt, v, .7, 2), .3, .7, .9, 1.08))))
     return _finish(m, nt, col, .78, bump=br.outputs['Fac'], bump_k=-.5)
 
 
@@ -126,7 +132,7 @@ def stripes(c1, c2, width=.16, wains=None, wains_h=.95, name='g_stripes'):
     f = _mr(nt, md.outputs[0], width * .48, width * .52, 0, 1); col = _mix(nt, f, _rgb(nt, c1), _rgb(nt, c2))
     if wains:
         col = _mix(nt, _mr(nt, sp.outputs[1], wains_h - .005, wains_h + .005, 1, 0), col, _rgb(nt, wains))
-    col = _ceil(nt, _mul(nt, col, _mr(nt, _noise(nt, v, .6, 2), .3, .7, .95, 1.05)))
+    col = _grime(nt, _ceil(nt, _mul(nt, col, _mr(nt, _noise(nt, v, .6, 2), .3, .7, .95, 1.05))))
     return _finish(m, nt, col, .6)
 
 
@@ -148,14 +154,16 @@ def game_mats(M_):
     M_.update(
         floor=planks((196, 136, 84), (176, 116, 70), (210, 152, 96), name='g_floor'),
         floor2=planks((150, 98, 62), (132, 84, 54), (166, 110, 70), name='g_floor2'),
-        concrete=tiles((150, 140, 126), (136, 126, 114), size=.9, grout=(90, 84, 78), rough=.4, name='g_concrete'),
+        concrete=tiles((128, 122, 114), (116, 110, 104), size=.9, grout=(80, 76, 72), rough=.55, name='g_concrete'),
         tile=tiles((244, 240, 230), (226, 222, 210), size=.3, grout=(150, 150, 150), name='g_tile'),
         lino=tiles((230, 226, 214), (60, 64, 72), size=.4, grout=(90, 90, 90), name='g_lino'),
         carpet=carpet((84, 110, 150)), rug=carpet((196, 70, 64), name='g_rug'),
         brick=bricks(), wall=stripes((240, 222, 176), (226, 200, 150), wains=(130, 86, 60), name='g_wall'),
-        wall2=solid((112, 176, 166), rough=.6, name='g_wall2'), wall3=solid((244, 236, 218), rough=.6, name='g_wall3'),
+        wall2=solid((112, 176, 166), rough=.6, name='g_wall2', wall=True), wall3=solid((244, 236, 218), rough=.6, name='g_wall3', wall=True),
         cream=stripes((246, 232, 196), (236, 220, 180), width=.2, wains=(70, 120, 150), name='g_cream'),
-        white=solid((246, 246, 242), rough=.45, name='g_white'), side=solid((200, 194, 184), rough=.7, name='g_side'),
+        white=solid((246, 246, 242), rough=.45, name='g_white'), side=solid((200, 194, 184), rough=.7, name='g_side', wall=True),
+        wallw=solid((240, 240, 234), rough=.5, name='g_wallw', wall=True), cloudm=solid((255, 255, 255), rough=.9, name='g_cloud'),
+        fluo=M.emissive_lamp(color=(235, 245, 255), strength=3.0), shade=solid((60, 120, 90), rough=.35, coat=.5, name='g_shade'), brass=solid((214, 170, 80), rough=.25, metal=1.0, name='g_brass'),
         wood=planks((150, 96, 58), (138, 86, 52), width=.09, length=.9, rough=.42, name='g_wood'),
         wood2=solid((104, 64, 40), rough=.45, coat=.3, name='g_wood2'),
         metal=solid((80, 128, 140), rough=.32, coat=.5, name='g_metal'), steel=solid((176, 184, 192), rough=.22, metal=1.0, name='g_steel'),
@@ -310,10 +318,10 @@ def dress(sc, M_, st):
         for k in range(10):
             mb.box((-4.5 + k, 9.0, .5), (.06, .06, 1.0), I['white']); mb.box((-4.5 + k + .5, 9.0, .8), (1.0, .04, .08), I['white'])   # picket fence
     elif st in ('street', 'party', 'dock'):
-        for k in range(8):
+        for k in range(8 if st != 'dock' else 0):
             x = R.choice([-1, 1]) * R.uniform(2.4, 5); y = R.uniform(3, 9)
             mb.ico((x, y, .3), R.uniform(.4, .7), I['leaf'], 2, sq=(1, 1, .75))
-        for x in (-2.6, 2.9):
+        for x in ((-2.6, 2.9) if st != 'dock' else (-2.6,)):
             mb.cyl((x, 3.8, 1.6), .05, 3.2, I['black'], 10); mb.ico((x, 3.8, 3.25), .18, I['lamp'], 2)                        # lamp posts
         if st == 'street':
             mb.cyl((-2.0, 1.2, .3), .14, .6, I['red'], 14); mb.ico((-2.0, 1.2, .62), .12, I['red'], 2)                     # hydrant
@@ -348,3 +356,109 @@ def light(sc, spec, st):
         so = bpy.data.objects.new('WinSun', s); sc.collection.objects.link(so); so.location = (wx, dd + 1.4, wz + 1.6)
         aim = Vector((wx * .4, dd - 3.2, 0)); so.rotation_euler = (aim - Vector(so.location)).to_track_quat('-Z', 'Y').to_euler()
         LT.air(sc, (0, dd / 2, h / 2), (w, dd + 1, h), density=.005, col=(1, .95, .85))
+
+
+# ------------------------------------------------------------------ second detail pass: ceilings, windows, doors, desk clutter, outdoor dressing
+def _lampshade(mb, c, I, drop=.5):
+    x, y, z = c; mb.rod((x, y, z + drop), (x, y, z + .1), .01, I['black'])
+    mb.cyl((x, y, z + .1), .09, .1, I['shade'], 14); mb.cyl((x, y, z), .26, .12, I['shade'], 20); mb.ico((x, y, z - .05), .08, I['lamp'], 2)
+
+
+def detail(sc, M_, st):
+    keys = ['wood2', 'white', 'black', 'steel', 'lamp', 'fluo', 'shade', 'brass', 'leaf', 'pot', 'jar1', 'jar2', 'jar3', 'red', 'yellow', 'blue', 'cardboard', 'cloudm', 'metal', 'paper', 'wood', 'green', 'orange', 'rug']
+    mb = S.MB('detail_' + st, [M_[k] for k in keys]); I = {k: i for i, k in enumerate(keys)}
+    if st in ROOMS:
+        w, d, h = ROOMS[st]; xl, xr = -w / 2 + .08, w / 2 - .08; wx, wz, ww, wh = WIN[st]
+        # view through the window: hedge, trees, a house front
+        for k in range(7):
+            mb.ico((wx - 1.2 + k * .4, d + 1.0, wz - wh / 2 + .15), .32, I['leaf'], 2)
+        for dx in (-.5, .6):
+            mb.cyl((wx + dx, d + 2.2, wz - .6), .07, 1.2, I['wood'], 8); mb.ico((wx + dx, d + 2.2, wz + .35), .55, I['green'], 2)
+        mb.box((wx + .1, d + 2.7, wz), (1.6, .2, 1.8), I['red']); mb.box((wx + .1, d + 2.6, wz + .3), (.4, .05, .35), I['white'])
+        if st not in ('garage', 'warehouse', 'warehouse2015'):                                                     # radiator under the window
+            rz = (wz - wh / 2) / 2; mb.box((wx, d - .14, rz), (ww * .8, .08, wz - wh / 2 - .25), I['white'])
+            for k in range(int(ww * 8)):
+                mb.box((wx - ww * .38 + k * .1, d - .19, rz), (.04, .04, wz - wh / 2 - .3), I['white'])
+        # door with frame, knob, switch, outlet on the left wall
+        dy = d - 3.0
+        mb.box((xl + .03, dy, 1.05), (.06, 1.0, 2.1), I['wood2']); mb.box((xl + .05, dy, 1.02), (.04, .86, 2.02), I['wood'])
+        for zz in (.55, 1.5):
+            mb.box((xl + .075, dy, zz), (.01, .6, .7), I['wood2'])
+        mb.ico((xl + .1, dy + .33, 1.0), .04, I['brass'], 2)
+        mb.box((xl + .06, dy + .75, 1.2), (.02, .08, .12), I['white']); mb.box((xl + .06, dy + 1.2, .3), (.02, .08, .1), I['white'])
+        mb.box((wx + ww / 2 + .5, d - .08, .3), (.08, .02, .1), I['white'])
+        # ceilings
+        if st == 'office90':
+            for yy in [i * .6 - .5 for i in range(int(d / .6) + 2)]:
+                mb.box((0, yy, h - .01), (w, .03, .02), I['white'])
+            for xx in [i * .6 - w / 2 for i in range(int(w / .6) + 1)]:
+                mb.box((xx, d / 2 - .5, h - .01), (.03, d + 1, .02), I['white'])
+            for xx in (-1.2, 1.2):
+                for yy in (1.0, 3.0, 5.0):
+                    mb.box((xx, yy, h - .03), (.55, 1.15, .04), I['fluo'])
+        elif st in ('garage', 'parlor', 'startup'):
+            for yy in [i * 1.1 for i in range(int(d / 1.1) + 1)]:
+                mb.box((0, yy, h - .09), (w, .16, .18), I['wood2'])
+            for xx in (-1.6, 1.6):
+                _lampshade(mb, (xx, 2.6, h - .75), I, .6)
+            if st == 'parlor':
+                mb.cyl((0, 2.4, h - .02), .35, .03, I['white'], 24); mb.ico((0, 2.4, h - .4), .2, I['lamp'], 2)
+                for k in range(5):
+                    a = k * 2 * math.pi / 5; mb.rod((0, 2.4, h - .3), (.35 * math.cos(a), 2.4 + .35 * math.sin(a), h - .45), .012, I['brass']); mb.cyl((.35 * math.cos(a), 2.4 + .35 * math.sin(a), h - .42), .06, .1, I['lamp'], 10)
+        elif st in ('warehouse', 'warehouse2015'):
+            for yy in (1.0, 3.0, 5.0):
+                mb.rod((-w / 2, yy, h - .1), (w / 2, yy, h - .1), .05, I['steel'])
+                for xx in [-w / 2 + i * .75 for i in range(13)]:
+                    mb.rod((xx, yy, h - .1), (xx + .375, yy, h - .55), .025, I['steel']); mb.rod((xx + .375, yy, h - .55), (xx + .75, yy, h - .1), .025, I['steel'])
+                mb.rod((-w / 2, yy, h - .55), (w / 2, yy, h - .55), .04, I['steel'])
+            for xx in (-2.0, 0, 2.0):
+                for yy in (2.0, 4.2):
+                    x, y, z = xx, yy, h - 1.1; mb.rod((x, y, h - .55), (x, y, z + .1), .012, I['black']); mb.cyl((x, y, z), .35, .16, I['metal'], 20); mb.ico((x, y, z - .07), .1, I['lamp'], 2)
+            for k in range(6):                                                                                       # coloured labels on rack boxes
+                mb.box((-3.4 + R.uniform(-.25, .25) + (6.8 if k % 2 else 0), 3.2 + (k // 2) * .85 - .31, .45 + (k % 3) * 1.1), (.22, .01, .14), I[['red', 'yellow', 'blue'][k % 3]])
+        # desk clutter
+        desks = {'office90': [(-1.2, 1.6), (1.2, 1.6), (-1.2, 3.6), (1.2, 3.6)], 'startup': [(1.2, 2.6)], 'garage': [(-1.7, 2.8)]}.get(st, [])
+        top = .9 if st == 'garage' else .78
+        for k, (x, y) in enumerate(desks):
+            mb.cyl((x + .55, y - .2, top + .05), .045, .1, I[['jar1', 'jar2', 'jar3'][k % 3]], 12)                        # mug
+            mb.cyl((x - .6, y + .15, top + .06), .04, .12, I['black'], 10)                                               # pencil cup
+            for j in range(3):
+                mb.rod((x - .6 + .015 * j, y + .15, top + .1), (x - .62 + .03 * j, y + .17, top + .2), .006, I[['yellow', 'red', 'blue'][j]])
+            if st != 'garage':
+                mb.box((x + .2, y - .25, top + .012), (.4, .14, .02), I['black'])                                        # keyboard / blotter
+            if st == 'startup':
+                mb.rod((x - .45, y + .2, top), (x - .4, y + .1, top + .45), .015, I['black']); mb.cyl((x - .32, y + .05, top + .42), .1, .12, I['shade'], 14)   # desk lamp
+        if st == 'garage':
+            for k, c in enumerate(['red', 'blue', 'yellow']):                                                           # paint cans + broom
+                mb.cyl((-2.5 + k * .25, 3.2, .12), .1, .24, I['steel'], 14); mb.cyl((-2.5 + k * .25, 3.2, .245), .1, .01, I[c], 14)
+            mb.rod((xr - .1, 3.6, 1.5), (xr - .3, 3.75, 0.2), .02, I['wood']); mb.box((xr - .3, 3.77, .12), (.35, .08, .2), I['yellow'])
+            mb.box((-1.7, 2.55, .99), (.16, .1, .12), I['steel'])                                                       # vise
+        if st == 'parlor':
+            mb.box((-2.6, 3.0, .02), (1.0, .7, .02), I['rug'])                                                          # doormat by the door
+    else:
+        # sky: puffy game clouds
+        for k, (x, z, wd) in enumerate([(-30, 60, 40), (25, 72, 50), (65, 52, 32), (-75, 66, 42)]):
+            LT.cloud(sc, (x, 150, z), wd, M_['cloudm'], seed=k + 3, n=12)
+        nod = st == 'dock'
+        for k in range(0 if nod else 26):                                                                                             # flowers along the edges
+            x = R.choice([-1, 1]) * R.uniform(2.0, 4.0); y = R.uniform(1.0, 6.0)
+            mb.rod((x, y, 0), (x, y, .18), .006, I['green']); mb.ico((x, y, .2), .045, I[['jar1', 'jar3', 'white', 'jar2'][k % 4]], 1)
+        for k in range(0 if nod else 16):                                                                                             # grass tufts
+            x = R.choice([-1, 1]) * R.uniform(1.8, 5); y = R.uniform(.5, 8)
+            mb.ico((x, y, .03), .12, I['leaf'], 1, sq=(1, 1, .5))
+        if st in ('street', 'party', 'dock'):
+            for x in (-2.7, 3.0):                                                                                       # bench + bin
+                bx, by = x, 5.2
+                mb.box((bx, by, .45), (1.2, .4, .05), I['wood']); mb.box((bx, by + .2, .7), (1.2, .05, .35), I['wood'])
+                for s in (-1, 1):
+                    mb.box((bx + s * .5, by, .22), (.05, .35, .44), I['black'])
+                mb.cyl((bx + (1.0 if x > 0 else -1.0), by, .35), .2, .7, I['green'], 16)
+        if st == 'dock':
+            for k in range(3):
+                mb.cyl((-2.6 + k * .4, 1.0, .25), .02, .5, I['orange'], 8); mb.cyl((-2.6 + k * .4, 1.0, .25), .15 - .0, .02, I['orange'], 12)
+            mb.box((-3.3, 3.0, .07), (1.2, 1.0, .14), I['wood']); mb.box((-3.3, 3.0, .45), (1.0, .8, .6), I['cardboard'])
+        if st == 'greenhouse':
+            for k in range(6):
+                mb.box((-3.5 + k * 1.4, 6.0, .02), (.5, .5, .04), I['white'])                                           # stepping stones
+    if len(mb.bm.verts):
+        S.place(sc, mb.mesh(), (0, 0, 0), kind='detail')
