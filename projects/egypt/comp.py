@@ -157,8 +157,28 @@ def frame(sid, f):
     if SC[sid].get('lapse'):
         a = lapse(a, sid, t)
     gp = pre if pre in GR.P else 'day'
-    out = GR.grade(np.clip(a, 0, 1), gp, GR.P[gp]['vig'] * .6)
+    out = punch(GR.grade(np.clip(a, 0, 1), gp, GR.P[gp]['vig'] * .6), pre)
     return Image.fromarray((np.clip(out, 0, 1) * 255 + .5).astype(np.uint8))
+
+
+PUNCH = dict(day=dict(sat=1.85, gamma=1.32, contrast=1.12, black=.03, vig=.62), morning=dict(sat=1.8, gamma=1.3, contrast=1.1, black=.03, vig=.64),
+             golden=dict(sat=1.35, gamma=1.12, contrast=1.08, black=.03, vig=.62), night=dict(sat=1.2, gamma=.92, contrast=1.0, black=.0, vig=.9))
+
+
+def punch(a, pre):
+    """RicksClips colour: saturated, darker mids, deep warm blacks, strong vignette (grade_metrics vs Rick refs)"""
+    P = PUNCH.get(pre, PUNCH['day']); h, w = a.shape[:2]
+    y = (a * np.array([.2126, .7152, .0722], np.float32)).sum(-1, keepdims=True)
+    mx, mn = a.max(-1, keepdims=True), a.min(-1, keepdims=True); s0 = (mx - mn) / (mx + 1e-4)
+    a = y + (a - y) * (1 + (P['sat'] - 1) * (1 - s0) ** 1.5)       # vibrance: lifts dull colours, leaves vivid ones
+    a = np.clip(a, 0, 1) ** P['gamma']                             # mids down
+    a = .5 + (a - .5) * P['contrast']                              # S-ish contrast
+    a = (a - P['black']) / (1 - P['black'])                        # black point down
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    r = np.sqrt(((xx - w / 2) / (w / 2)) ** 2 + ((yy - h * .46) / (h / 2)) ** 2) / 1.41
+    v = 1 - (1 - P['vig']) * np.clip(r, 0, 1) ** 1.8
+    a = a * v[..., None] * np.array([1.0, .985, .955], np.float32)  # slightly warm
+    return np.clip(a, 0, 1)
 
 
 def focus_of(sid):

@@ -22,3 +22,15 @@ Camera vs Rick (cam_track.py, cam_track.json):
 
 Fixes made after comparing with RicksClips: subtitles auto-shrink to fit the width, flood only to the ankles,
 top-down night room so the sleepers read, livelier camera (1.1 s framings, bigger moves, continuous push-in).
+
+## Colour vs Rick (grade_metrics.py, grade.json)
+
+The first cut was pale (raw 3D desert + soft film grade). Added `punch()` in comp.py: vibrance, darker mids, deeper blacks, strong vignette, tuned per light preset.
+
+| metric | before | after | Rick (3 refs) |
+|---|---|---|---|
+| HSV saturation mean | 0.28 | 0.45 | 0.47-0.63 |
+| lit chroma C* p50 | 17.7 | 35.7 | 28-45 |
+| luma mean | 0.56 | 0.46 | 0.23-0.37 |
+| corner / centre | 0.77 | 0.56 | 0.32-0.54 |
+| black point | 28,17,20 | 1,0,1 | 4-22 |
