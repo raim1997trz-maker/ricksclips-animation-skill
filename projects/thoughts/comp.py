@@ -177,6 +177,7 @@ def frame(sid, f):
             continue
         lay = Image.new('RGBA', (CW, CH), (0, 0, 0, 0)); lay.alpha_composite(im, (max(0, X), max(0, Y)), (max(0, -X), max(0, -Y)))
         occ = cv2.GaussianBlur((dep < c['dist'] - .3).astype(np.float32), (0, 0), 1.0)
+        occ[:max(0, int(fy - hpx * 1.03))] = 0  # thought bubbles float above the head: never hidden by walls/ceiling
         arr = np.asarray(lay).copy(); arr[..., 3] = (arr[..., 3] * (1 - occ)).astype(np.uint8); lay = Image.fromarray(arr, 'RGBA')
         lit, _ = relight.relight_char(lay, c['L'], (fx, fy - hpx * .55), hpx, 1.2)
         canvas.alpha_composite(relight.ground_shadows((CW, CH), lit, (fx, fy), hpx, c['L'], sky))
@@ -220,7 +221,7 @@ def punch(a, pre):
 
 def focus_of(sid):
     an = logs()[sid]['anchors']
-    xs = [a['feet'][0] for a in an.values()]; ys = [a['feet'][1] - a['h_px'] * .6 for a in an.values()]
+    xs = [a['feet'][0] for a in an.values()]; ys = [a['feet'][1] - a['h_px'] * 1.0 for a in an.values()]     # head + thought bubble, not the belly
     return sum(xs) / len(xs), sum(ys) / len(ys)
 
 
@@ -228,16 +229,16 @@ def camera(canvas, sid, t, dur):
     """RicksClips camera: a new framing every ~1.3 s (push in / pull out / slide), each move eased over ~0.6 s,
     a slow drift in between, handheld float and impact shakes. Rick: camera moving 53-95% of the time."""
     rng = np.random.default_rng(sid * 7 + 3); step = 1.1; nk = int(dur / step) + 3
-    base = {'push': (1.08, 1.3), 'push_face': (1.12, 1.45), 'pull': (1.3, 1.08), 'truck': (1.14, 1.22), 'pan': (1.1, 1.2), 'tilt_up': (1.12, 1.25)}[SC[sid]['cam']]
+    base = {'push': (1.03, 1.14), 'push_face': (1.05, 1.2), 'pull': (1.15, 1.03), 'truck': (1.06, 1.12), 'pan': (1.05, 1.1), 'tilt_up': (1.06, 1.12)}[SC[sid]['cam']]
     keys = []
     for k in range(nk):
-        u = min(1, k * step / max(dur, .1)); z = base[0] + (base[1] - base[0]) * u + (.14 if k % 2 else -.03) + rng.uniform(-.03, .03)
+        u = min(1, k * step / max(dur, .1)); z = base[0] + (base[1] - base[0]) * u + (.07 if k % 2 else -.02) + rng.uniform(-.02, .02)
         sx = (1 if k % 2 else -1) * rng.uniform(.45, .95) * (1 if sid % 2 else -1); sy = rng.uniform(-.35, .25)
         keys.append((max(1.02, z), sx, sy))
     k = int(t / step); f = (t - k * step) / step; mv = min(1, f / .7); e = mv * mv * (3 - 2 * mv) * .8 + f * .2
     z0, x0, y0 = keys[k]; z1, x1, y1 = keys[k + 1]
     z = z0 + (z1 - z0) * e; sx = x0 + (x1 - x0) * e; sy = y0 + (y1 - y0) * e
-    z *= 1 + .1 * t / max(dur, .1)                      # quiet push-in all the way through (Rick: 85-95% push-ins)
+    z *= 1 + .05 * t / max(dur, .1)                      # quiet push-in all the way through (Rick: 85-95% push-ins)
     vw, vh = CW / z, CH / z
     fx, fy = focus_of(sid)
     cx = fx + sx * (CW - vw) / 2; cy = fy + sy * (CH - vh) / 2

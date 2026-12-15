@@ -27,7 +27,7 @@ function charFor(who, coat) {
   if (!chars[key]) { const spec = { ...BY[who] }; if (coat) spec.outfitPal = { ...(spec.outfitPal || {}), a: coat }; chars[key] = R.makeChar(spec.form, { spec }); }
   return chars[key];
 }
-const X0 = -1900, X1 = 1900, Y0 = -1250, Y1 = 1150, M = 26;
+const X0 = -2600, X1 = 2600, Y0 = -1500, Y1 = 1150, M = 26;
 const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 400, height: 400 } });
 await pg.setContent('<html><body style="margin:0;background:transparent"></body></html>');
 for (const job of jobs) {

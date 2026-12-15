@@ -11,8 +11,8 @@ const appear = (t, t0, T = .45) => (t - t0) / T;          // > 1 after it has po
 // ------------------------------------------------ the elevator riders (scenes 1-4)
 // glance(t): the moments everybody's eyes slide to Hank
 const RIDE = {
-  rider1: { side: -1, lift: 0, txt: 'KETCHUP?', t0: .5, idle: (t, ch, g) => ({ hands: tk([[0, 0], [.4, 1], [1.4, 1], [1.8, 0], [3.6, 0]], t % 3.6) > .3 ? [{ lx: -40, ly: 440, over: true, bow: .5 }, { lx: 60, ly: 470, over: true, bow: .5 }] : [REST, REST], face: g ? 'sideeye' : 'cool', head: g ? -6 : 8 }) },
-  rider2: { side: -1, lift: 230, txt: "DON'T|STARE", t0: 1.1, idle: (t, ch, g) => ({ hands: [REST, { lx: 40, ly: 400, over: true, bow: .5 }], held: [{ hand: 1, svg: phone }], face: g ? 'sideeye' : 'k:standard', head: g ? -4 : 10 }) },
+  rider1: { side: -1, lift: 230, txt: 'KETCHUP?', t0: .5, idle: (t, ch, g) => ({ hands: tk([[0, 0], [.4, 1], [1.4, 1], [1.8, 0], [3.6, 0]], t % 3.6) > .3 ? [{ lx: -40, ly: 440, over: true, bow: .5 }, { lx: 60, ly: 470, over: true, bow: .5 }] : [REST, REST], face: g ? 'sideeye' : 'cool', head: g ? -6 : 8 }) },
+  rider2: { side: 1, lift: 0, txt: "DON'T|STARE", t0: 1.1, idle: (t, ch, g) => ({ hands: [REST, { lx: 40, ly: 400, over: true, bow: .5 }], held: [{ hand: 1, svg: phone }], face: g ? 'sideeye' : 'k:standard', head: g ? -4 : 10 }) },
   rider3: { side: 1, lift: 0, txt: 'OR|MUSTARD?', t0: 1.7, idle: (t, ch, g) => { const y = (t % 4.5) > 3.2 && (t % 4.5) < 4.2; return { hands: y ? [REST, { lx: 40, ly: 300, over: true, bow: .5 }] : [REST, REST], face: g ? 'sideeye' : y ? 'k:open' : 'tired', head: g ? 6 : 3 * sin(t) }; } },
   rider4: { side: 1, lift: 230, txt: 'SLOB.', t0: 2.3, idle: (t, ch, g) => ({ hands: CROSS, face: g ? 'disgust' : 'sus', head: g ? 6 : 2 }) },
 };
@@ -34,7 +34,7 @@ function hankEl(sid) {
     if (sid === 3) { const down = tk([[3.1, 0], [3.4, 1, 'out']], t), k = seg(t, [0, .45, 1.1, 1.7, 2.3]);
       const heads = [0, -14, -8, 10, 14][k];
       return { P: stand(ch, 'front', 1, { hands: down > .5 ? [{ lx: 30, ly: 460, over: true, bow: .5 }, REST] : [REST, REST], face: down > .5 ? 'jawdrop' : t > .45 ? 'terrified' : 'confused', head: down > 0 ? 16 * down : heads, blink: down > .5 ? null : blink(t, 1.5) }, breathe(t, 3) + 6 * down),
-        front: FX4.think(-330, 330, 'OH NO.', appear(t, 3.7), { side: -1, size: 100, t, notail: 1 }) + (t > 3.3 ? FX.sparkle(-10, 470, .35 + .1 * sin(t * 12), t * 200) : ''), ...stainOver(t, 1 + .3 * down) }; }
+        front: FX4.think(-360, 760, 'OH NO.', appear(t, 3.7), { side: -1, size: 100, t, notail: 1 }) + (t > 3.3 ? FX.sparkle(-10, 470, .35 + .1 * sin(t * 12), t * 200) : ''), ...stainOver(t, 1 + .3 * down) }; }
     const turn = t > 1.1;                                   // 4: slowly turns to Earl, can't believe it, facepalm
     return { P: stand(ch, turn ? '34' : 'front', 1, { hands: t > 3.6 ? [REST, facepalm] : [REST, REST], face: t < 1.1 ? 'jawdrop' : t < 3.6 ? 'bruh' : 'deadInside', head: t > 1.1 && t < 3.6 ? -4 : 0, blink: blink(t, 2.6) }, breathe(t, 3)), ...stainOver(t) };
   };

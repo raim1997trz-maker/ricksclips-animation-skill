@@ -1,0 +1,23 @@
+{
+ "thoughts_ch1.mp4": {
+  "frames": 1745,
+  "cut_frames": 0,
+  "hold_pct": 8.4,
+  "drift_pct": 28.9,
+  "move_pct": 62.8,
+  "speed_median": 3.27,
+  "speed_p90": 6.99,
+  "moves_per_10s": 6.53,
+  "move_peak_median": 7.7,
+  "move_peak_p25_p75": [
+   6.9,
+   9.2
+  ],
+  "attack_median_f": 9.0,
+  "release_median_f": 12.0,
+  "quiet_zoom_active_pct": 64.2,
+  "quiet_zoom_pushin_pct": 68.5,
+  "quiet_zoom_rate_median": 0.132,
+  "hf_residual_median_px": 0.249
+ }
+}
