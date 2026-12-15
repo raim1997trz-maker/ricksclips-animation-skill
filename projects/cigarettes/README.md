@@ -26,3 +26,9 @@ Pipeline (same as projects/egypt):
 | corner / centre | .589 | .32-.54 |
 
 Open points: slightly too bright and the vignette is weaker than Rick's (corner/centre .59); the push-in share is a bit low.
+
+## Detail pass ("the video looks murky")
+
+The first cut was soft: plates rendered at 75 % (891 px wide) and then the camera zoomed in 1.1-1.6x, so pixels were stretched ~1.7x; puppets were drawn for the small canvas too.
+Fix: plates at 150 % (1782x3168) with 48 samples, shallower depth of field (f/11 instead of f/5.6), comp canvas 1.5x (CIG_SCALE in cig_jobs.py, puppets drawn 1.5x bigger),
+a light unsharp mask on output and CRF 15. Laplacian sharpness on the same frame: 375 -> 804. Camera and colour metrics are unchanged.

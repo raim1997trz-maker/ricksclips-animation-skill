@@ -2,22 +2,22 @@
  "smoking_history.mp4": {
   "frames": 1827,
   "cut_frames": 0,
-  "hold_pct": 5.1,
+  "hold_pct": 5.2,
   "drift_pct": 20.6,
-  "move_pct": 74.3,
-  "speed_median": 5.23,
-  "speed_p90": 11.94,
+  "move_pct": 74.2,
+  "speed_median": 5.25,
+  "speed_p90": 11.95,
   "moves_per_10s": 10.51,
-  "move_peak_median": 11.5,
+  "move_peak_median": 11.7,
   "move_peak_p25_p75": [
-   9.5,
+   9.7,
    13.5
   ],
   "attack_median_f": 9.0,
   "release_median_f": 12.0,
-  "quiet_zoom_active_pct": 62.6,
-  "quiet_zoom_pushin_pct": 76.2,
-  "quiet_zoom_rate_median": 0.155,
-  "hf_residual_median_px": 0.453
+  "quiet_zoom_active_pct": 62.3,
+  "quiet_zoom_pushin_pct": 77.0,
+  "quiet_zoom_rate_median": 0.157,
+  "hf_residual_median_px": 0.449
  }
 }

@@ -3,7 +3,7 @@ the always-moving virtual camera, transitions (dissolve / whip / hard cut), shak
 usage: python3 comp.py puppets   -> renders the puppet frames (chars/anim)    python3 comp.py [sids]  -> parts/NN.mp4"""
 import os, sys, json, glob, math, functools, subprocess
 import numpy as np, cv2
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 from multiprocessing import Pool
 EV = '/home/user/everest_build'
 sys.path.insert(0, EV); sys.path.insert(0, os.path.join(EV, 'world'))
@@ -12,7 +12,8 @@ from blender_look import grade as GR
 import cig_jobs as RJ
 
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
-CW, CH, G, FPS, W, H = 1188, 2112, 1010, 30, 1080, 1920
+S = RJ.SCALE
+CW, CH, G, FPS, W, H = round(1188 * S), round(2112 * S), 1010, 30, 1080, 1920
 NC, PANIM, ANIM = 'world/plates', 'world/plates_anim', 'chars/anim'
 INK = (59, 38, 24)
 LIGHT = json.load(open(os.path.join(EV, 'world/presets_light.json')))
@@ -207,10 +208,10 @@ def camera(canvas, sid, t, dur):
     if SC[sid]['cam'] == 'tilt_up':
         cy += (.5 - min(1, t / dur)) * (CH - vh) * .6
     tm = t * 1.3 + sid
-    cx += 7 * math.sin(tm * 2.1) + 4 * math.sin(tm * 3.7); cy += 5 * math.sin(tm * 1.7 + 1)
+    cx += S * (7 * math.sin(tm * 2.1) + 4 * math.sin(tm * 3.7)); cy += S * 5 * math.sin(tm * 1.7 + 1)
     for imp in SC[sid].get('shake', []):
         if imp <= t < imp + .35:
-            amp = 22 * (1 - (t - imp) / .35); cx += amp * math.sin(t * 190); cy += amp * math.cos(t * 230)
+            amp = 22 * S * (1 - (t - imp) / .35); cx += amp * math.sin(t * 190); cy += amp * math.cos(t * 230)
     cx = float(np.clip(cx, vw / 2, CW - vw / 2)); cy = float(np.clip(cy, vh / 2, CH - vh / 2))
     return canvas.resize((W, H), Image.BICUBIC, box=(cx - vw / 2, cy - vh / 2, cx + vw / 2, cy + vh / 2))
 
@@ -234,7 +235,7 @@ DISS = 8
 
 def view(sid, f):
     a, b = SEGS[sid]; dur = b - a
-    return camera(frame(sid, f), sid, f / FPS, dur)
+    return camera(frame(sid, f), sid, f / FPS, dur).filter(ImageFilter.UnsharpMask(radius=1.6, percent=60, threshold=2))
 
 
 def render_scene(sid):
@@ -242,7 +243,7 @@ def render_scene(sid):
     n = round(b * FPS) - round(a * FPS)
     out = 'parts/%02d.mp4' % sid
     p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                          '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
+                          '-c:v', 'libx264', '-preset', 'medium', '-crf', '15', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
     kind = None if idx == 0 else SC[sid].get('into', 'dissolve')
     if kind == 'cut':
         kind = None
