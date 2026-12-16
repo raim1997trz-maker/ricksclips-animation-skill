@@ -132,7 +132,7 @@ def main():
             add(SFX[TRANS[sid]](), max(0, a - .12), .5)
     for sid, t, name, vol in CUES:
         add(SFX[name](), segs[sid][0] + t, vol)
-    m = lyre(total) * .16
+    m = np.zeros(1, np.float32)  # no music (CB: "убери музыку")
     m = np.pad(m, (0, n - len(m)))[:n]
     venv = np.convolve(np.abs(v), np.ones(4800) / 4800, mode='same')
     duck = 1 - .5 * np.clip(venv / (venv.max() + 1e-6) * 4, 0, 1)
