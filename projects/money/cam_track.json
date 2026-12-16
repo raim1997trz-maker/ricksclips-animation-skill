@@ -1,0 +1,23 @@
+{
+ "money.mp4": {
+  "frames": 1724,
+  "cut_frames": 0,
+  "hold_pct": 4.8,
+  "drift_pct": 22.7,
+  "move_pct": 72.5,
+  "speed_median": 5.32,
+  "speed_p90": 12.65,
+  "moves_per_10s": 9.57,
+  "move_peak_median": 11.4,
+  "move_peak_p25_p75": [
+   9.5,
+   14.5
+  ],
+  "attack_median_f": 9.0,
+  "release_median_f": 13.0,
+  "quiet_zoom_active_pct": 66.9,
+  "quiet_zoom_pushin_pct": 75.0,
+  "quiet_zoom_rate_median": 0.176,
+  "hf_residual_median_px": 0.376
+ }
+}
