@@ -1,0 +1,23 @@
+{
+ "ball.mp4": {
+  "frames": 1700,
+  "cut_frames": 0,
+  "hold_pct": 2.9,
+  "drift_pct": 22.1,
+  "move_pct": 75.0,
+  "speed_median": 6.19,
+  "speed_p90": 13.08,
+  "moves_per_10s": 10.41,
+  "move_peak_median": 11.8,
+  "move_peak_p25_p75": [
+   10.2,
+   14.4
+  ],
+  "attack_median_f": 9.0,
+  "release_median_f": 13.0,
+  "quiet_zoom_active_pct": 62.6,
+  "quiet_zoom_pushin_pct": 83.2,
+  "quiet_zoom_rate_median": 0.148,
+  "hf_residual_median_px": 0.476
+ }
+}
