@@ -134,6 +134,29 @@ def lapse(a, sid, t):
     return a * (1 - env + env * k * tint)
 
 
+ENV = dict(day=(.86, .42), morning=(.85, .45), golden=(.82, .5), dusk=(.78, .55), night=(.62, .7), interior=(.8, .5))
+
+
+def env_wrap(lit, plate, fx, fy, hpx, pre):
+    """Rick look: the puppet sits IN the scene light - whites drop to ~.85 and take the colour of the set around them
+    (night faces go blue, golden faces warm), plus a soft top-to-bottom falloff so the body has form."""
+    arr = np.asarray(lit).astype(np.float32) / 255; al = arr[..., 3]
+    if al.max() == 0:
+        return lit
+    x0, x1 = int(max(0, fx - hpx * .9)), int(min(CW, fx + hpx * .9)); y0, y1 = int(max(0, fy - hpx * 1.4)), int(min(CH, fy + hpx * .1))
+    pa = np.asarray(plate.convert('RGB'), np.float32)[y0:y1, x0:x1] / 255
+    if pa.size == 0:
+        return lit
+    env = pa.reshape(-1, 3).mean(0); env = env / max(env.max(), 1e-3)
+    gain, mix = ENV.get(pre, ENV['day'])
+    tint = (1 - mix) + mix * env
+    yy = np.arange(CH, dtype=np.float32)[:, None]
+    fall = 1 - .12 * np.clip((yy - (fy - hpx)) / max(hpx, 1), 0, 1)                    # head brighter than the feet
+    rgb = arr[..., :3] * tint * gain * fall[..., None]
+    out = np.concatenate([np.clip(rgb, 0, 1), al[..., None]], -1)
+    return Image.fromarray((out * 255 + .5).astype(np.uint8), 'RGBA')
+
+
 def frame(sid, f):
     t = f / FPS
     plate, dep, sky = plate_at(sid, t)
@@ -152,6 +175,7 @@ def frame(sid, f):
         occ[:max(0, int(fy - hpx * 1.03))] = 0
         arr = np.asarray(lay).copy(); arr[..., 3] = (arr[..., 3] * (1 - occ)).astype(np.uint8); lay = Image.fromarray(arr, 'RGBA')
         lit, _ = relight.relight_char(lay, c['L'], (fx, fy - hpx * .55), hpx, 1.2)
+        lit = env_wrap(lit, plate, fx, fy, hpx, pre)
         canvas.alpha_composite(relight.ground_shadows((CW, CH), lit, (fx, fy), hpx, c['L'], sky))
         canvas.alpha_composite(lit)
     a = np.asarray(canvas.convert('RGB')).astype(np.float32) / 255
@@ -197,7 +221,7 @@ def rick_tone(a, sid, pre):
     y = (a * np.array([.2126, .7152, .0722], np.float32)).sum(-1, keepdims=True)
     y2 = np.clip(y, 1e-4, 1) ** g
     out = a * (y2 / np.maximum(y, 1e-4))                          # luma-only gamma: hue kept
-    out = out / (1 + .25 * np.clip(out - .75, 0, None))           # soft shoulder
+    out = out / (1 + .9 * np.clip(out - .62, 0, None))            # strong shoulder: no flat paper-white areas (Rick p99 ~.85-.95)
     yy = (out * np.array([.2126, .7152, .0722], np.float32)).sum(-1, keepdims=True)
     out = yy + (out - yy) * .8                                   # calmer colour (Rick sat ~.39-.50)
     return np.clip(out, 0, 1)
