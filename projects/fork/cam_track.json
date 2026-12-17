@@ -1,0 +1,23 @@
+{
+ "fk.mp4": {
+  "frames": 1232,
+  "cut_frames": 0,
+  "hold_pct": 5.9,
+  "drift_pct": 19.0,
+  "move_pct": 75.1,
+  "speed_median": 6.01,
+  "speed_p90": 12.65,
+  "moves_per_10s": 10.71,
+  "move_peak_median": 12.5,
+  "move_peak_p25_p75": [
+   9.1,
+   13.5
+  ],
+  "attack_median_f": 9.0,
+  "release_median_f": 12.5,
+  "quiet_zoom_active_pct": 63.5,
+  "quiet_zoom_pushin_pct": 78.9,
+  "quiet_zoom_rate_median": 0.16,
+  "hf_residual_median_px": 0.452
+ }
+}
