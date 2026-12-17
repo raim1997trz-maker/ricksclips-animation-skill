@@ -9,3 +9,8 @@ Quality ("no murky video"), take from projects/cigarettes:
 
 Style: RicksClips; Montserrat ExtraBold subtitles, white with dark outline, at 65 % height, 1-3 words; second character always active; running gag; punch() grade; compare with Rick via cam_track.py and grade_metrics.py.
 Costs: everything local and free; ask before spending any credits.
+
+## Added later (user feedback)
+- Brightness: normal, NOT dark ("Без тёмной картинки") — comp.py RICK_Y targets day .47 / interior .44, exposure clip (.55, 2.2), see projects/pirates/comp.py.
+- Scripts in Rick's pattern: open on the strange act, mocker quote (+3 semitones), escalation, "You see," at 60-85 %, biggest reveal as last line looping to frame 1.
+- MORE ACTION ("Больше экшен сцен"): at least half the shots are action beats — chases (runners crossing frame, shift over time), falls / slapstick hits with ko face + stars, throws and catches, things breaking/flying, vehicles or animals bursting through. Every shot changes something physical, not just faces and pointing. Camera: whip pans between shots, hit-shake on impacts, speed lines (SPEED), more cuts (shots 2.5-4 s). Talking-head shots (two characters standing, only gestures) max 1-2 per video.
