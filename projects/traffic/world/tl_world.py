@@ -1,0 +1,176 @@
+"""Procedural sets for 'Why are traffic lights red, yellow and green?' (Blender 5, game look). Ground z = 0, camera looks from -y toward +y.
+  street  - modern crossroads: asphalt, zebra crossing, kerbs, a 3-lamp traffic light (red lit), shops, trees, parked car (1, 8)
+  london  - London 1868: cobbles, brick terraces, iron railings, the gas signal pillar with semaphore arms + red/green gas lamp, carriage (2-5)
+  railway - steam-age railway: rails + sleepers on gravel, signal post with red/green lamps, platform, small station, locomotive (6)
+  detroit - Detroit 1920: brick blocks, the 4-way tower signal with red/yellow/green on every face, boxy black car, poles (7)"""
+import math, random, sys, os
+HERE = os.path.dirname(os.path.abspath(__file__))
+for p in ('/home/user/everest_build/world', '/home/user/cig_build/world', '/home/user/ocean_build/world', '/home/user/ball_build/world', '/home/user/thoughts_build/world', '/home/user/money_build/world', '/home/user/cat_build/world', '/home/user/glasses_build/world', '/home/user/pirate_build/world', HERE):
+    sys.path.insert(0, p)
+import bpy
+from blender_look import materials as M, scatter as S
+import gamelook as G
+import ball_world as BW
+import thoughts_world as TW
+import gl_world as GW
+import pirate_world as PW
+
+kit = BW.kit
+LIT = ['red']
+
+
+def mats():
+    M_ = GW.mats()
+    for k, v in PW.mats().items():
+        M_.setdefault(k, v)
+    M_.update(
+        road=G.solid((70, 72, 78), rough=.85, vary=.08, micro=.5, name='t_road'), zebra=G.solid((236, 236, 230), rough=.6, name='t_zebra'), kerb=G.solid((170, 168, 160), rough=.8, vary=.1, name='t_kerb'),
+        pave=G.tiles((176, 170, 160), (160, 154, 146), size=.5, grout=(120, 116, 110), rough=.8, plane='floor', name='t_pave'),
+        cobble=G.tiles((120, 112, 104), (100, 94, 88), size=.18, grout=(70, 66, 62), rough=.9, plane='floor', name='t_cobble'),
+        brk=G.bricks((150, 80, 60), (130, 70, 52), mortar=(190, 180, 166), name='t_brick'), brk2=G.bricks((120, 96, 80), (104, 84, 70), mortar=(170, 160, 150), name='t_brick2'),
+        red_on=M.emissive_lamp(color=(255, 40, 30), strength=14.0), grn_on=M.emissive_lamp(color=(40, 255, 90), strength=10.0), yel_on=M.emissive_lamp(color=(255, 200, 40), strength=10.0),
+        lamp_off=G.solid((40, 42, 46), rough=.3, coat=.6, name='t_lampoff'), signal=G.solid((40, 60, 48), rough=.5, coat=.3, name='t_signal'), pole=G.solid((60, 64, 70), rough=.4, coat=.3, name='t_pole'),
+        carred=G.solid((200, 40, 40), rough=.2, coat=1.0, name='t_carred'), carblk=G.solid((30, 30, 34), rough=.2, coat=1.0, name='t_carblk'), tyre=G.solid((26, 26, 28), rough=.8, name='t_tyre'),
+        gravel=G.solid((128, 120, 110), rough=1.0, vary=.15, micro=.8, name='t_gravel'), sleeper=G.woodgrain((90, 66, 46), .9, coat=0, name='t_sleeper', scale=1.5), rail=G.solid((150, 150, 156), rough=.3, coat=.5, name='t_rail'),
+        loco=G.solid((30, 70, 50), rough=.4, coat=.6, name='t_loco'), awning=G.fabric((200, 70, 60), 't_awn', 40), awning2=G.fabric((60, 110, 170), 't_awn2', 40), shopwin=G.solid((150, 196, 220), rough=.05, coat=1.0, name='t_shopwin'),
+        horse=G.solid((120, 80, 50), rough=.7, name='t_horse'), gold2=G.solid((214, 170, 70), rough=.3, coat=.5, name='t_gold'),
+    )
+    return M_
+
+
+def lamp3(mb, I, x, y, z, lit='red', face=-1, s=1.0, yellow=True):
+    """a 3 (or 2) lamp head facing -y (face=-1)"""
+    n = 3 if yellow else 2
+    mb.box((x, y, z), (.3 * s, .22 * s, (.32 * n + .08) * s), I['pole'])
+    cols = ['red', 'yellow', 'green'] if yellow else ['red', 'green']
+    for k, cname in enumerate(cols):
+        zz = z + (n - 1) * .16 * s - k * .32 * s
+        on = (cname == lit)
+        mat = {'red': 'red_on', 'yellow': 'yel_on', 'green': 'grn_on'}[cname] if on else 'lamp_off'
+        mb.cyl((x, y + face * .115 * s, zz), .11 * s, .03 * s, I[mat], 16, rot=(math.pi / 2, 0, 0))
+        mb.box((x, y + face * .16 * s, zz + .1 * s), (.26 * s, .08 * s, .03 * s), I['pole'])
+
+
+def tree(mb, I, x, y, s=1):
+    mb.cyl((x, y, .9 * s), .07 * s, 1.8 * s, I['bark'], 8)
+    G.crown(mb, (x, y, 2.0 * s), .7 * s, I['leaf'], n=24, seed=int(abs(x) * 10))
+
+
+def car(mb, I, x, y, col='carred', rz=0):
+    c, s = math.cos(rz), math.sin(rz)
+    P = lambda dx, dy, z: (x + dx * c - dy * s, y + dx * s + dy * c, z)
+    mb.box(P(0, 0, .45), (1.8, .8, .45), I[col], rz=rz); mb.box(P(-.1, 0, .82), (1.0, .74, .38), I[col], rz=rz)
+    mb.box(P(-.1, -.38, .82), (.9, .02, .28), I['shopwin'], rz=rz)
+    for dx in (-.6, .6):
+        for dy in (-.4, .4):
+            mb.cyl(P(dx, dy, .26), .26, .14, I['tyre'], 16, rot=(math.pi / 2, 0, rz))
+
+
+def build_street(sc, M_, info):
+    mb, I = kit('street', M_, ['road', 'zebra', 'kerb', 'pave', 'pole', 'red_on', 'grn_on', 'yel_on', 'lamp_off', 'brk', 'brk2', 'awning', 'awning2', 'shopwin', 'carred', 'carblk', 'tyre', 'bark', 'leaf', 'white', 'black', 'glass', 'oldwood'])
+    mb.box((0, 2.5, -.05), (30, 6, .1), I['road'])
+    for k in range(9):                                                                   # zebra crossing
+        mb.box((-2.0 + k * .5, 1.4, .005), (.28, 1.8, .01), I['zebra'])
+    mb.box((0, 5.9, .07), (30, .3, .14), I['kerb']); mb.box((0, 7.5, .06), (30, 3.0, .12), I['pave'])
+    for k in range(10):
+        mb.box((-8 + k * 1.6, 3.0, .006), (.8, .1, .01), I['zebra'])                       # lane dashes
+    for k, x in enumerate((-5.5, -2.6, .3, 3.2, 6.1)):                                   # shop fronts
+        hgt = 5.5 + (k % 2) * 1.5
+        mb.box((x, 9.6, hgt / 2), (2.8, 1.0, hgt), I['brk' if k % 2 else 'brk2'])
+        mb.box((x, 9.08, 1.2), (2.2, .05, 1.6), I['shopwin']); mb.box((x, 8.8, 2.2), (2.5, .6, .08), I['awning' if k % 2 else 'awning2'], rx=-.3)
+        for j in range(3):
+            mb.box((x - .8 + j * .8, 9.08, 3.6), (.5, .05, .8), I['shopwin'])
+    for x in (-4.0, 4.5):
+        tree(mb, I, x, 7.0)
+    px, py = -1.25, 3.6                                                                  # the traffic light (red lit, facing camera)
+    mb.cyl((px, py, 1.6), .07, 3.2, I['pole'], 12); lamp3(mb, I, px, py - .05, 2.7, LIT[0])
+    car(mb, I, 3.2, 4.4, 'carblk', 0)
+    S.place(sc, mb.mesh(), (0, 0, 0), kind='street')
+    info.update(light=(px, py - .2, 2.7), road=(0, 2.0, 0), zebra=(0, 1.4, 0))
+
+
+def build_london(sc, M_, info):
+    mb, I = kit('london', M_, ['cobble', 'kerb', 'pave', 'brk', 'brk2', 'pole', 'red_on', 'grn_on', 'lamp_off', 'gold2', 'iron', 'black', 'shopwin', 'oldwood', 'horse', 'tyre', 'white', 'flame', 'glass', 'yel_on'])
+    mb.box((0, 2.5, -.05), (30, 7, .1), I['cobble']); mb.box((0, 6.3, .07), (30, .3, .14), I['kerb']); mb.box((0, 7.6, .06), (30, 2.6, .12), I['pave'])
+    for k, x in enumerate((-6, -3, 0, 3, 6)):                                            # brick terrace with sash windows + chimneys
+        mb.box((x, 9.6, 3.6), (3.0, 1.0, 7.2), I['brk' if k % 2 else 'brk2'])
+        for j in range(3):
+            for r in range(2):
+                wx, wz = x - .9 + j * .9, 2.0 + r * 2.4; mb.box((wx, 9.08, wz), (.5, .05, 1.1), I['shopwin']); mb.box((wx, 9.06, wz), (.56, .03, .04), I['white']); mb.box((wx, 9.06, wz - .6), (.62, .08, .06), I['white'])
+        mb.box((x + .6, 9.6, 7.6), (.5, .5, .9), I['brk2'])
+        mb.box((x - .1, 9.07, .9), (.8, .06, 1.8), I['black'])
+    for k in range(30):                                                                  # iron railings
+        mb.box((-7 + k * .5, 8.4, .5), (.03, .03, 1.0), I['iron'])
+    mb.box((0, 8.4, 1.0), (15, .04, .04), I['iron'])
+    px, py = -1.15, 3.6                                                                  # 1868 gas signal: fluted iron pillar, semaphore arms, gas lantern
+    mb.cyl((px, py, .3), .32, .6, I['pole'], 16); mb.cyl((px, py, 2.6), .12, 4.2, I['pole'], 12, r2=.09)
+    for k in range(4):
+        mb.cyl((px, py, .7 + k * 1.0), .14, .06, I['gold2'], 12)
+    mb.box((px + .55, py - .12, 4.2), (1.0, .06, .14), I['red_on'], ry=-.4); mb.box((px - .55, py - .12, 4.2), (1.0, .06, .14), I['red_on'], ry=.4)
+    mb.box((px, py, 4.75), (.36, .36, .45), I['glass']); mb.ico((px, py - .05, 4.75), .14, I['red_on'], 1); mb.cyl((px, py, 5.05), .22, .14, I['pole'], 12, r2=.05)
+    mb.box((px, py - .25, 1.3), (.15, .12, .3), I['gold2'], ry=.0); mb.rod((px, py - .3, 1.3), (px + .25, py - .45, 1.1), .025, I['gold2'])     # hand lever
+    for x in (2.6, -4.2):                                                                # gas street lamps
+        mb.cyl((x, 6.6, 1.6), .05, 3.2, I['black'], 8); mb.box((x, 6.6, 3.3), (.3, .3, .4), I['glass']); mb.ico((x, 6.6, 3.3), .07, I['flame'], 1)
+    cx, cy = 2.4, 4.6                                                                    # hansom carriage + horse
+    mb.box((cx, cy, 1.1), (1.2, 1.0, 1.0), I['black']); mb.box((cx, cy - .51, 1.2), (.6, .02, .5), I['shopwin'])
+    for s in (-1, 1):
+        mb.cyl((cx + s * .1, cy - .55 * s, .6), .55, .06, I['oldwood'], 20, rot=(math.pi / 2, 0, 0))
+    mb.rod((cx - .6, cy, .8), (cx - 2.0, cy, .9), .03, I['oldwood'])
+    hx = cx - 2.2; mb.ico((hx, cy, 1.25), .32, I['horse'], 1, sq=(1.6, .7, .8)); mb.ico((hx - .55, cy, 1.6), .16, I['horse'], 1, sq=(1.4, .8, 1))
+    for dx in (-.3, .3):
+        for dy in (-.12, .12):
+            mb.cyl((hx + dx, cy + dy, .5), .05, 1.0, I['horse'], 8)
+    S.place(sc, mb.mesh(), (0, 0, 0), kind='london')
+    info.update(signal=(px, py, 4.5), lever=(px + .2, py - .4, 1.2), carriage=(cx, cy, 1.1), lamp=(px, py, 4.75))
+
+
+def build_railway(sc, M_, info):
+    mb, I = kit('rail', M_, ['gravel', 'sleeper', 'rail', 'pole', 'red_on', 'grn_on', 'lamp_off', 'loco', 'black', 'gold2', 'brk', 'pave', 'oldwood', 'white', 'shopwin', 'bark', 'leaf', 'hill', 'red'])
+    mb.box((0, 6, -.06), (40, 20, .1), I['hill'])
+    mb.box((0, 4.0, -.02), (40, 2.0, .1), I['gravel'])
+    for k in range(40):
+        mb.box((-10 + k * .5, 4.0, .05), (.2, 1.8, .08), I['sleeper'])
+    for s in (-1, 1):
+        mb.box((0, 4.0 + s * .55, .14), (40, .06, .1), I['rail'])
+    mb.box((0, 2.2, .1), (40, 1.4, .2), I['pave'])                                       # platform near camera
+    sx, sy = -1.3, 3.0                                                                   # signal post: red + green lamps and a semaphore arm
+    mb.cyl((sx, sy, 2.0), .08, 4.0, I['black'], 10); mb.box((sx, sy - .06, 3.6), (.3, .12, .7), I['black'])
+    mb.cyl((sx, sy - .13, 3.8), .1, .03, I['red_on'], 16, rot=(math.pi / 2, 0, 0)); mb.cyl((sx, sy - .13, 3.45), .1, .03, I['lamp_off'], 16, rot=(math.pi / 2, 0, 0))
+    mb.box((sx + .6, sy - .1, 4.1), (1.1, .05, .2), I['red']); mb.box((sx + .9, sy - .12, 4.1), (.08, .04, .18), I['white'])
+    for k in range(4):
+        mb.box((sx, sy - .1, .5 + k * .4), (.3, .04, .04), I['black'])
+    lx, ly = 2.2, 4.0                                                                    # steam locomotive
+    mb.cyl((lx, ly, 1.4), .55, 3.0, I['loco'], 20, rot=(0, math.pi / 2, 0)); mb.box((lx + 1.7, ly, 1.5), (1.1, 1.3, 1.6), I['loco'])
+    mb.cyl((lx - 1.1, ly, 2.2), .18, .8, I['black'], 12); mb.cyl((lx - 1.1, ly, 2.65), .28, .12, I['black'], 12)
+    mb.cyl((lx - 1.55, ly, 1.4), .45, .05, I['gold2'], 20, rot=(0, math.pi / 2, 0))
+    for dx in (-1.0, -.1, .8, 1.7):
+        mb.cyl((lx + dx, ly - .62, .5), .42, .1, I['red'], 18, rot=(math.pi / 2, 0, 0))
+    mb.box((lx - 1.6, ly, .5), (.3, 1.4, .3), I['red'])
+    mb.box((-5, 7.5, 1.6), (4, 2, 3.2), I['brk']); mb.box((-5, 6.45, 1.2), (.9, .05, 1.3), I['shopwin']); mb.box((-5, 7.5, 3.4), (4.4, 2.4, .25), I['oldwood'])
+    for x in (2.0, 6.5, -8):
+        mb.cyl((x, 9, .7), .1, 1.4, I['bark'], 8); G.crown(mb, (x, 9, 2.0), 1.0, I['leaf'], n=26, seed=int(abs(x) * 3))
+    S.place(sc, mb.mesh(), (0, 0, 0), kind='rail')
+    info.update(signal=(sx, sy, 3.7), loco=(lx, ly, 1.4), track=(0, 4.0, .1))
+
+
+def build_detroit(sc, M_, info):
+    mb, I = kit('detroit', M_, ['road', 'kerb', 'pave', 'brk', 'brk2', 'pole', 'red_on', 'grn_on', 'yel_on', 'lamp_off', 'carblk', 'tyre', 'shopwin', 'black', 'white', 'gold2', 'oldwood', 'awning'])
+    mb.box((0, 2.5, -.05), (30, 7, .1), I['road']); mb.box((0, 6.3, .07), (30, .3, .14), I['kerb']); mb.box((0, 7.6, .06), (30, 2.6, .12), I['pave'])
+    for k, x in enumerate((-6, -3, 0, 3, 6)):
+        hgt = 7 + 2 * (k % 2)
+        mb.box((x, 9.6, hgt / 2), (3.0, 1.0, hgt), I['brk' if k % 2 else 'brk2'])
+        for r in range(3):
+            for j in range(3):
+                mb.box((x - .9 + j * .9, 9.08, 2.2 + r * 2.0), (.55, .05, 1.0), I['shopwin'])
+        mb.box((x, 8.8, 1.3), (2.4, .5, .08), I['awning'], rx=-.3)
+    tx, ty = -1.0, 3.9                                                                   # the 4-way tower signal (red / yellow / green on each face)
+    mb.box((tx, ty, .5), (.9, .9, 1.0), I['white']); mb.box((tx, ty, 2.2), (.35, .35, 2.4), I['pole'])
+    for face in (-1,):
+        lamp3(mb, I, tx, ty - .12, 3.9, 'yellow', face=-1, s=1.3)
+    mb.box((tx, ty + .25, 3.9), (.3, .3, 1.3), I['pole']); mb.box((tx, ty, 4.8), (.7, .7, .1), I['gold2']); mb.cyl((tx, ty, 5.0), .3, .3, I['pole'], 12, r2=.05)
+    for k in range(6):
+        mb.box((-8 + k * 3.2, 6.0, 3.5), (.12, .12, 7.0), I['oldwood'])
+    mb.rod((-8, 6.0, 6.5), (8, 6.0, 6.3), .015, I['black'])
+    car(mb, I, 2.6, 4.2, 'carblk', 0); mb.box((3.5, 4.2, .9), (.15, .9, .2), I['gold2'])
+    S.place(sc, mb.mesh(), (0, 0, 0), kind='detroit')
+    info.update(tower=(tx, ty, 3.9), car=(2.6, 4.2, .8))
