@@ -1,0 +1,26 @@
+{
+ "car": {
+  "file": "/home/user/bmw_build/world/sprites/car.png",
+  "w": 1080,
+  "h": 570,
+  "ppm": 300.0,
+  "gx": 0.4999997019767761,
+  "gy": 0.8582746833562851
+ },
+ "moto": {
+  "file": "/home/user/bmw_build/world/sprites/moto.png",
+  "w": 780,
+  "h": 420,
+  "ppm": 300.0,
+  "gx": 0.5,
+  "gy": 0.8901016786694527
+ },
+ "plane": {
+  "file": "/home/user/bmw_build/world/sprites/plane.png",
+  "w": 1687,
+  "h": 810,
+  "ppm": 135.0,
+  "gx": 0.5941401124000549,
+  "gy": 0.6788890361785889
+ }
+}
