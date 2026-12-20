@@ -46,15 +46,15 @@ def scene_spec(sid):
     BD = ((0, -2.2, 1.5), (0, 6.0, 1.8), 20, 4.8, F)
     P3 = ['fence', 'plane', 'plane2', 'sky', 'skyL', 'skyR', 'sacks', 'truck', 'gate', 'ground']
     S_ = {
-        1: dict(set='fence', preset='golden', sky='gold', key=(.6, -.4, .35), cam=((0, -2.3, .9), (0, 8.0, 2.3), 19, 5.2, F), chars=C3(1, (-.95, 3.0), (.15, 2.8), (1.15, 3.2)), pts=P3),
-        2: dict(set='street', preset='storm', sky='grey', key=(-.5, -.6, .7), cam=((.1, -2.0, 1.3), (.1, 8.0, 1.6), 20, 5.0, F), chars=C3(2, (1.0, 4.6), (-.15, 3.0), (-1.15, 3.3)), pts=['barrier', 'sign', 'booth', 'cart', 'rubble', 'sky', 'street']),
-        3: dict(set='fence', preset='day', key=(-.5, -.6, .7), cam=((-.1, -2.4, 1.9), (-.1, 9.0, 1.3), 20, 5.4, F), chars=C3(3, (-1.1, 3.4), (.15, 3.0), (1.2, 3.4)), pts=P3),
+        1: dict(set='fence', preset='golden', sky='gold', key=(.6, -.4, .35), cam=((0, -2.3, .9), (0, 8.0, 2.75), 19, 5.2, F), chars=C3(1, (-.95, 3.0), (.15, 2.8), (1.15, 3.2)), pts=P3),
+        2: dict(set='street', preset='storm', sky='grey', key=(-.5, -.6, .7), cam=((.1, -2.0, 1.3), (.1, 8.0, 2.05), 20, 5.0, F), chars=C3(2, (1.0, 4.6), (-.15, 3.0), (-1.15, 3.3)), pts=['barrier', 'sign', 'booth', 'cart', 'rubble', 'sky', 'street']),
+        3: dict(set='fence', preset='day', key=(-.5, -.6, .7), cam=((-.1, -2.4, 1.9), (-.1, 9.0, 1.75), 20, 5.4, F), chars=C3(3, (-1.1, 3.4), (.15, 3.0), (1.2, 3.4)), pts=P3),
         4: dict(set='fence', preset='day', key=(-.5, -.6, .7), cam=((.4, .4, 1.25), (.4, 8.0, 1.55), 22, 2.9, F), chars=C(4, (1.0, 3.6), (-.1, 3.2)), pts=P3),
-        5: dict(set='fence', preset='golden', sky='dusk', key=(.6, -.5, .4), cam=((.1, -2.0, 1.05), (.1, 8.0, 1.7), 20, 5.0, F), chars=C3(5, (-1.0, 3.4), (.3, 3.0), (1.3, 3.5)), pts=P3),
-        6: dict(set='fence', preset='golden', sky='gold', key=(.6, -.5, .4), cam=((-.1, -2.2, .75), (0, 8.0, 2.2), 19, 5.2, F), chars=C3(6, (-1.05, 3.0), (.25, 3.1), (1.3, 3.5)), pts=P3),
+        5: dict(set='fence', preset='golden', sky='dusk', key=(.6, -.5, .4), cam=((.1, -2.0, 1.05), (.1, 8.0, 2.15), 20, 5.0, F), chars=C3(5, (-1.0, 3.4), (.3, 3.0), (1.3, 3.5)), pts=P3),
+        6: dict(set='fence', preset='golden', sky='gold', key=(.6, -.5, .4), cam=((-.1, -2.2, .75), (0, 8.0, 2.65), 19, 5.2, F), chars=C3(6, (-1.05, 3.0), (.25, 3.1), (1.3, 3.5)), pts=P3),
         7: dict(set='fence', preset='day', key=(-.5, -.6, .7), cam=((0, -2.6, 2.9), (0, 9.0, .9), 20, 6.0, F), chars=C3(7, (-1.2, 3.6), (0, 3.0), (1.2, 3.3)), pts=P3),
-        8: dict(set='street', open=True, preset='morning', key=(-.5, -.6, .7), cam=((0, -2.2, 1.0), (0, 8.0, 2.0), 19, 5.2, F), chars=C3(8, (-1.0, 3.4), (.3, 3.0), (1.3, 3.5)), pts=['barrier', 'sign', 'booth', 'cart', 'rubble', 'sky', 'street']),
-        9: dict(set='fence', fest=True, preset='day', key=(-.5, -.6, .7), cam=((0, -2.4, 1.2), (0, 8.0, 2.0), 20, 5.3, F), chars=C3(9, (-1.15, 3.3), (.15, 2.9), (1.2, 3.4)), pts=P3),
+        8: dict(set='street', open=True, preset='morning', key=(-.5, -.6, .7), cam=((0, -2.2, 1.0), (0, 8.0, 2.45), 19, 5.2, F), chars=C3(8, (-1.0, 3.4), (.3, 3.0), (1.3, 3.5)), pts=['barrier', 'sign', 'booth', 'cart', 'rubble', 'sky', 'street']),
+        9: dict(set='fence', fest=True, preset='day', key=(-.5, -.6, .7), cam=((0, -2.4, 1.2), (0, 8.0, 2.45), 20, 5.3, F), chars=C3(9, (-1.15, 3.3), (.15, 2.9), (1.2, 3.4)), pts=P3),
     }
     return S_[sid]
 

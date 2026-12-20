@@ -2,7 +2,8 @@
   fence   - Tempelhof airfield fence: chain-link + barbed wire, grass verge, apron + runway, C-54 cargo planes (parked, taxiing, landing), flour sacks + truck,
             terminal building, bombed-out apartment blocks + rubble on the horizon   (1, 3, 4, 5, 6, 7, 8);  FEST[0] = airshow variant (9)
   street  - ruined Berlin street: cobbles, bombed facades, rubble, tram rails, a striped roadblock + sentry box; OPEN[0] lifts the barrier   (2)"""
-import math, random, sys, os
+import math
+import rick_detail as RD, random, sys, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import dn_world as DW
@@ -55,6 +56,7 @@ def mats():
         alu=G.solid((196, 200, 206), rough=.28, metal=.85, vary=.05, name='m_alu'), conc=G.tiles((178, 174, 166), (168, 164, 156), size=3.0, grout=(120, 118, 112), rough=.85, plane='floor', name='m_conc'),
         cobble=G.tiles((120, 112, 104), (104, 98, 92), size=.18, grout=(70, 66, 62), rough=.9, plane='floor', name='m_cobble'), ruin=G.bricks((150, 96, 76), (128, 82, 66), mortar=(190, 176, 160), name='m_ruin'),
         plaster=G.solid((196, 184, 160), rough=.9, vary=.18, micro=.6, name='m_plaster'), rubble=G.solid((150, 136, 120), rough=.95, vary=.25, micro=.7, name='m_rubble'), lime=G.solid((214, 204, 180), rough=.8, vary=.08, name='m_lime'),
+        mowed=G.tiles((128, 176, 74), (106, 152, 62), size=1.6, grout=(118, 166, 70), rough=.9, plane='floor', coat=0, name='m_mowed'),
         sack=G.fabric((226, 216, 190), 'm_sack', 70), olive=G.solid((96, 104, 66), rough=.7, vary=.1, name='m_olive'), boatW=G.planks((236, 234, 226), (226, 224, 214), width=.12, length=4, rough=.5, plane='wall', name='m_boatW'),
         raftO=G.solid((214, 120, 50), rough=.6, name='m_raftO'), lampY=M.emissive_lamp(color=(255, 220, 150), strength=6.0), lampR=M.emissive_lamp(color=(255, 70, 50), strength=4.0),
         book1=G.solid((150, 40, 40), rough=.7, name='m_b1'), book2=G.solid((40, 80, 140), rough=.7, name='m_b2'), book3=G.solid((50, 110, 60), rough=.7, name='m_b3'), book4=G.solid((210, 170, 60), rough=.7, name='m_b4'),
@@ -78,7 +80,7 @@ KEYS = ['dirt', 'grassY', 'barnR', 'trimW', 'clapW', 'roofG', 'shingle', 'rail',
         'lino', 'wallK', 'enamel', 'chrome', 'mint', 'oilcl', 'curtain', 'straw', 'crate', 'tileW', 'tileF', 'bench', 'chalk', 'chalkW', 'liquidG', 'liquidB', 'towel', 'brickS', 'brickY',
         'awnR', 'awnG', 'tentS', 'asphalt', 'walk', 'balR', 'balY', 'balB', 'flagY', 'flagR', 'flagB', 'bannerW', 'inkR', 'inkK', 'bulb', 'featherW', 'combR', 'white', 'black', 'rope',
         'sea', 'foam', 'hullG', 'hullD', 'deckS', 'deckF', 'paintW', 'paintY', 'ringR', 'bisK', 'smoke', 'smokeL', 'fireO', 'skyDusk', 'skyGrey', 'wallR', 'parq', 'gilt', 'canvasB', 'canvasS',
-        'wallH', 'carpetR', 'stoneF', 'armG', 'armR', 'velvet', 'cran', 'skyGold', 'olive', 'boatW', 'raftO', 'lampY', 'lampR', 'book1', 'book2', 'book3', 'book4', 'rugP', 'plant', 'posterB', 'wheelW', 'alu', 'conc', 'cobble', 'ruin', 'plaster', 'rubble', 'lime', 'sack', 'skyG2', 'skyG3', 'skyD2', 'skyD3', 'skyB2', 'skyB3', 'skyY2'] + ['sk_%s%d' % (v, i) for v in ('day', 'dusk', 'grey', 'gold') for i in range(8)]
+        'wallH', 'carpetR', 'stoneF', 'armG', 'armR', 'velvet', 'cran', 'skyGold', 'olive', 'boatW', 'raftO', 'lampY', 'lampR', 'book1', 'book2', 'book3', 'book4', 'rugP', 'plant', 'posterB', 'wheelW', 'alu', 'conc', 'cobble', 'ruin', 'plaster', 'rubble', 'lime', 'sack', 'mowed', 'skyG2', 'skyG3', 'skyD2', 'skyD3', 'skyB2', 'skyB3', 'skyY2'] + ['sk_%s%d' % (v, i) for v in ('day', 'dusk', 'grey', 'gold') for i in range(8)]
 
 
 def tree(mb, I, x, y, h=6.0, r=2.2, seed=1):
@@ -235,7 +237,7 @@ def flour_sacks(mb, I, x, y, n=9, rz=0.0):
 def build_fence(sc, M_, info):
     mb, I = kit('fence', M_, KEYS + ['iron', 'brass', 'glass', 'teak'])
     fest = FEST[0]
-    mb.box((0, 2.5, -.05), (40, 6, .1), I['grassY' if fest else 'dirt'])
+    mb.box((0, 2.5, -.05), (40, 6, .1), I['mowed' if fest else 'dirt'])
     rr = random.Random(4)
     for k in range(70):                                                                    # grass tufts + stones + litter
         x, y = rr.uniform(-6, 6), rr.uniform(-1, 5)
@@ -269,6 +271,39 @@ def build_fence(sc, M_, info):
         bunting(mb, I, (-9, FY + .5, 3.2), (0, FY + .5, 3.0), n=18, sag=.6); bunting(mb, I, (0, FY + .5, 3.0), (9, FY + .5, 3.2), n=18, sag=.6)
         for k, (x, y) in enumerate(((-7, 12), (7.5, 11), (-11, 16))):
             mb.box((x, y, 1.2), (3, 3, 2.4), I['tentS'] if k % 2 else I['awnR']); mb.cyl((x, y, 2.9), 2.2, 1.0, I['paintW'], 4, r2=.05, rot=(0, 0, .78))
+    warm = SKY[0] in ('gold', 'dusk') or fest
+    if not fest:                                                                           # Rick detail: posters on the fence, a newsstand, a lamp, litter
+        for k, (px, args) in enumerate(((-2.2, ('AIRLIFT', 'BERLIN 1948', (40, 90, 170), (255, 214, 60), 'plane', 1)), (1.7, ('CARE', 'FOOD FOR BERLIN', (200, 60, 50), (255, 236, 190), 'bread', 2)),
+                                        (3.4, ('FREEDOM', 'WEST BERLIN', (60, 130, 80), (255, 236, 120), 'star', 3)))):
+            RD.decal(sc, RD.poster(*args), (px, FY - .07, 1.25 + .06 * (k % 2)), .62, .86, '-y', tilt=.04 * (k - 1), name='Poster')
+        kx, ky = -2.9, 3.6                                                                 # newsstand kiosk
+        mb.box((kx, ky, .9), (1.3, 1.0, 1.8), I['crate']); mb.box((kx, ky - .1, 1.95), (1.6, 1.3, .1), I['awnR'], rx=-.15)
+        mb.box((kx + .05, ky - .52, .95), (1.1, .06, .7), I['darkW']); mb.box((kx + .05, ky - .6, .62), (1.2, .25, .06), I['crate'])
+        RD.decal(sc, RD.sign('ZEITUNGEN', (36, 60, 120), (255, 230, 150)), (kx, ky - .66, 2.1), 1.5, .38, '-y', name='Sign')
+        for j in range(4):
+            RD.decal(sc, RD.newspaper(j, head=('BLOCKADE!', 'AIRLIFT!', 'NO COAL', 'CANDY?')[j]), (kx - .4 + j * .27, ky - .62, .68), .24, .32, '-y', tilt=.12 * (j % 2 - .5), name='News')
+        RD.decal(sc, RD.poster('KINO', 'TONIGHT', (230, 190, 60), (180, 40, 40), 'face', 4), (kx + .66, ky, 1.1), .5, .7, '+x', name='Poster')
+        RD.street_lamp(mb, I, sc, 2.5, 4.4, 3.3, .45, -1, 90 if warm else 0, lit=warm)
+        RD.column(mb, I, sc, -1.75, 4.75, seed=1)
+        for k, px in enumerate((-.55, .55, 1.25)):                                        # more posters right behind the cast, at head height
+            P = RD.POSTERS[(k + 2) % 6]; RD.decal(sc, RD.poster(*P, seed=20 + k), (px, FY - .07, 1.35 + .08 * (k % 2)), .55, .76, '-y', tilt=.05 * (k - 1), name='Poster')
+        mb.box((0, 4.75, .02), (40, 1.1, .05), I['cobble']); mb.box((0, 4.18, .05), (40, .12, .1), I['walk'])   # cobbled strip along the fence
+        RD.decal(sc, RD.ground_marks(1), (.2, 2.2, .008), 4.2, 4.2, 'up', alpha=True, tilt=.15, name='Marks')
+        RD.foreground(mb, I, 'crates', -2.0, .9, .3); RD.foreground(mb, I, 'drum', 1.95, 1.0); RD.foreground(mb, I, 'sacks', 1.4, 1.6, -.2)
+        mb.box((2.0, 4.1, .25), (.5, .5, .5), I['crate']); mb.box((2.05, 4.1, .62), (.4, .4, .24), I['crate'], rz=.3); mb.cyl((2.6, 3.9, .35), .26, .7, I['olive'], 14)
+        RD.litter(mb, I, sc, -2.4, 2.4, .4, 4.8, n=16, seed=5)
+    else:
+        RD.string_bulbs(mb, I, sc, (-6, FY + .4, 3.0), (6, FY + .4, 3.0), n=26, sag=.5, lights=4, energy=10)
+        RD.decal(sc, RD.sign('TEMPELHOF AIRSHOW', (40, 90, 170), (255, 236, 150)), (0, FY + .3, 2.15), 2.6, .62, '-y', name='Sign')
+        for k, (px, args) in enumerate(((-3.0, ('CANDY DROP', 'TODAY 3 PM', (200, 60, 50), (255, 236, 190), 'plane', 6)), (3.0, ('THANK YOU', 'UNCLE WIGGLY', (240, 190, 70), (200, 50, 50), 'heart', 7)))):
+            RD.decal(sc, RD.poster(*args), (px, FY - .05, .9), .55, .76, '-y', name='Poster')
+        RD.litter(mb, I, sc, -2.4, 2.4, .4, 4.8, n=6, seed=8, news_head='AIRSHOW')
+        RD.column(mb, I, sc, -2.3, 4.6, seed=3)
+        for k, (x, y, c) in enumerate(((-2.0, 1.0, 'tentS'), (2.1, 1.2, 'awnG'))):           # picnic stalls in the foreground
+            mb.box((x, y, .45), (.9, .6, .9), I['crate']); mb.box((x, y - .1, 1.25), (1.1, .8, .06), I[c], rx=-.2)
+            for j in range(4):
+                mb.cyl((x - .3 + j * .2, y - .2, .95), .05, .12, I[('balR', 'balY', 'balB', 'flagR')[j]], 10)
+        RD.foreground(mb, I, 'bike', 1.55, 2.0, .2)
     c54(mb, I, -4.5, 17.0, 0, 2.5, .62)                                                       # parked, nose toward camera
     c54(mb, I, -9, 48, 16, -1.35, .62, gear=False); c54(mb, I, 16, 80, 26, -1.5, .62, gear=False)   # airlift planes overhead
     if not fest:
@@ -307,7 +342,12 @@ def build_street(sc, M_, info):
             for wy in range(4):
                 for wz in range(int((h - 2) / 3)):
                     yy = y0 + 1.0 + wy * 2.0; zz = 3.6 + wz * 3.0
-                    mb.box((fx, yy, zz), (.06, .9, 1.4), I['darkW' if (wy + wz + k) % 3 else 'inkK']); mb.box((fx - s_ * .04, yy, zz - .78), (.14, 1.1, .1), I['lime'])
+                    sd = (k * 7 + wy * 3 + wz * 5 + (s_ > 0)) % 5
+                    if sd < 2 and y0 < 30:
+                        RD.decal(sc, RD.window(sd * 10 + wy + wz, True), (fx - s_ * .04, yy, zz), .9, 1.4, '+x' if s_ < 0 else '-x', emit=2.2, name='WinLit')
+                    else:
+                        mb.box((fx, yy, zz), (.06, .9, 1.4), I['darkW' if (wy + wz + k) % 3 else 'inkK'])
+                    mb.box((fx - s_ * .04, yy, zz - .78), (.14, 1.1, .1), I['lime'])
                     if (wy + wz) % 4 == 1:
                         mb.box((fx - s_ * .05, yy - .5, zz), (.05, .1, 1.5), I['teak2']); mb.box((fx - s_ * .05, yy + .5, zz), (.05, .1, 1.5), I['teak2'])
             mb.box((fx - s_ * .06, y0 + 4, 1.4), (.1, 7.6, 2.8), I['lime']); mb.box((fx - s_ * .09, y0 + 4, 1.2), (.06, 2.6, 1.8), I['teak2'])
@@ -340,6 +380,27 @@ def build_street(sc, M_, info):
     mb.box((-3.2, 1.2, .25), (.5, .5, .5), I['crate']); mb.cyl((-3.2, 1.2, .55), .25, .1, I['straw'], 16)
     if OPEN[0]:
         bunting(mb, I, (-6, 10, 5.0), (6, 10, 5.0), n=22, sag=1.0)
+        RD.string_bulbs(mb, I, sc, (-6, 14, 4.6), (6, 14, 4.6), n=20, sag=.8, lights=3, energy=14)
+    RD.decal(sc, RD.sign('BÄCKEREI', (170, 40, 40), (255, 236, 190)), (-3.82, 2.2, 3.47), 2.4, .5, '+x', name='Sign')
+    RD.decal(sc, RD.sign('MILCH', (40, 110, 160), (255, 246, 210)), (5.86, 3.4, 3.2), 1.8, .45, '-x', name='Sign')
+    for k, (px, py, f, args) in enumerate(((-5.86, 5.2, '+x', ('BROT?', 'NEIN', (230, 190, 60), (180, 40, 40), 'bread', 11)), (-5.86, 6.1, '+x', ('BERLIN', 'BLEIBT FREI', (40, 90, 170), (255, 214, 60), 'star', 12)),
+                                        (5.86, 4.6, '-x', ('ACHTUNG', 'SECTOR', (200, 60, 50), (255, 236, 190), 'face', 13)))):
+        RD.decal(sc, RD.poster(*args), (px, py, 1.5), .6, .84, f, tilt=.05 * (k - 1), name='Poster')
+    RD.decal(sc, RD.window(77, True), (-3.86, 2.2, 1.2), 2.1, 1.5, '+x', emit=1.2, name='ShopLit')
+    for s_ in (-1, 1):
+        RD.street_lamp(mb, I, sc, s_ * 4.3, 3.4 + (s_ > 0) * 3, 3.8, .5, -s_, 90)
+    for k in range(9):                                                                     # laundry across the street
+        c = ('flagR', 'flagY', 'flagB', 'paintW', 'awnG')[k % 5]; x = -3.4 + k * .8
+        mb.box((x, 9.0, 5.1 - .25 * math.sin(math.pi * (k + .5) / 9) - .25), (.42, .03, .5 + .1 * (k % 3)), I[c])
+    mb.rod((-5.9, 9.0, 5.3), (0, 9.0, 4.95), .012, I['rope']); mb.rod((0, 9.0, 4.95), (5.9, 9.0, 5.3), .012, I['rope'])
+    RD.decal(sc, RD.chalk(), (1.2, 2.2, .012), 1.0, 1.5, 'up', alpha=True, tilt=.2, name='Chalk')
+    RD.litter(mb, I, sc, -2.8, 2.8, .4, 5.4, n=16, seed=9)
+    RD.decal(sc, RD.ground_marks(4, puddle=True), (-.4, 2.0, .01), 3.0, 3.0, 'up', alpha=True, tilt=-.3, name='Marks')
+    RD.column(mb, I, sc, -2.6, 5.2, seed=2)
+    for k, px in enumerate((-.9, .6)):                                                     # posters on the roadblock hut + sandbag wall
+        RD.decal(sc, RD.poster(*RD.POSTERS[(k + 3) % 6], seed=30 + k), (px, by_ + .88, .55), .45, .6, '-y', tilt=.06 * (k - .5), name='Poster')
+    RD.decal(sc, RD.poster('STOP!', 'KONTROLLE', (200, 50, 40), (255, 240, 200), 'star', 33), (3.6, by_ - .02, 1.6), .55, .75, '-y', name='Poster')
+    RD.foreground(mb, I, 'bike', -2.2, .9, -.2); RD.foreground(mb, I, 'milk', 1.7, 1.0); RD.foreground(mb, I, 'crates', 2.6, 1.8, .4)
     sky_box(mb, I)
     S.place(sc, mb.mesh(), (0, 0, 0), kind='street')
     info.update(barrier=(0, by_, 1.0), sign=(-1.5, by_ + .3, 2.4), booth=(3.6, by_, 1.5), cart=(2.8, 2.6, .6), bakery=(-3.6, 1.6, .6), basket=(-3.2, 1.2, .6), rubble=(-3.0, 4.0, .4), sky=(0, 30, 10), street=(0, 14, 0))

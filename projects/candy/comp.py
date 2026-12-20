@@ -67,6 +67,17 @@ def ink_layer(oid, dep, sky, size=(CW, CH)):
     return np.clip(m * 1.8, 0, .9)
 
 
+def glow(a, solid):
+    """Rick lamp glow: warm, bright, non-sky pixels (bulbs, lit windows, lanterns) bloom softly into the plate"""
+    f = a / 255; lum = f @ np.array([.2126, .7152, .0722], np.float32); warm = f[..., 0] - f[..., 2]
+    m = np.clip((lum - .72) / .2, 0, 1) * np.clip((warm + .02) / .2, 0, 1) * solid
+    if m.max() <= 0:
+        return a
+    src = f * m[..., None]
+    b = cv2.GaussianBlur(src, (0, 0), CW / 90) * .9 + cv2.GaussianBlur(src, (0, 0), CW / 25) * .6
+    return (1 - (1 - f) * (1 - np.clip(b, 0, 1))) * 255
+
+
 def _load(path, depth_path):
     plate = Image.open(path).convert('RGB').resize((CW, CH), Image.LANCZOS)
     r = read_depth(depth_path)
@@ -76,7 +87,8 @@ def _load(path, depth_path):
     gm = cv2.GaussianBlur(np.abs(cv2.Laplacian(g, cv2.CV_32F, ksize=3)), (0, 0), 3)
     ink = ink * np.clip((gm - 1.5) / 8, 0.15, 1)
     a = np.asarray(plate).astype(np.float32); a = a * (1 - ink[..., None]) + np.array(INK, np.float32) * ink[..., None]
-    plate = Image.fromarray(a.astype(np.uint8))
+    a = glow(a, ~cv2.resize(r[2].astype(np.uint8), (CW, CH), interpolation=cv2.INTER_NEAREST).astype(bool))
+    plate = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
     dep = dep.copy(); dep[sky] = 1e4
     dep = cv2.resize(dep, (CW, CH), interpolation=cv2.INTER_NEAREST)
     sky = cv2.resize(sky.astype(np.uint8), (CW, CH), interpolation=cv2.INTER_NEAREST) > 0
