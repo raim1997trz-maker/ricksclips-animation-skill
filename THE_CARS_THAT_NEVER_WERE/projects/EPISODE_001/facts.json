@@ -1,0 +1,830 @@
+{
+ "topic": "The mid-engine Corvette: XP-882 to Aerovette",
+ "slug": "corvette-aerovette",
+ "vehicle_status": {
+  "XP-882 (1969)": "Running prototype. Two cars completed spring 1969. Not a production car.",
+  "XP-895 (1972)": "Prototype. One steel-bodied and one aluminum-bodied car.",
+  "XP-897 GT Two-Rotor (1973)": "Concept car on a modified Porsche 914 chassis.",
+  "Four-Rotor / Aerovette (1973 / 1976)": "Concept car built on an XP-882 chassis. Reported as approved for 1980 production, then cancelled.",
+  "Corvette Indy (1986) / CERV III (1990)": "Concept / engineering research vehicle.",
+  "2020 Corvette Stingray (C8)": "Production car."
+ },
+ "sources": {
+  "LUD": {
+   "title": "Corvette XP-882: The best mid-engined 'Vette yet (Karl Ludvigsen), Revs Institute",
+   "url": "https://automedia.revsinstitute.org/corvette-xp-882",
+   "published": "2023-02-09",
+   "kind": "automotive historian / museum"
+  },
+  "MT882": {
+   "title": "The 1970 XP-882 Mid-Engine Corvette Prototype (K. Scott Teeters), MotorTrend",
+   "url": "https://www.motortrend.com/news/1970-xp-882-concept-mid-engine-chevrolet-corvette-history",
+   "published": "2019-07-16",
+   "kind": "press"
+  },
+  "MT4R": {
+   "title": "The Four-Rotor Corvette Prototype (K. Scott Teeters), MotorTrend",
+   "url": "https://www.motortrend.com/news/1973-four-rotor-corvette-prototype-mid-engine-chevrolet-corvette-history",
+   "published": "2019-07-16",
+   "kind": "press"
+  },
+  "MT895": {
+   "title": "1973 XP-895 Reynolds Aluminum Corvette Prototype (Scott Teeters), MotorTrend",
+   "url": "https://www.motortrend.com/features/1508-1973-xp-895-reynolds-aluminum-corvette-prototype",
+   "published": "2015-08-04",
+   "kind": "press"
+  },
+  "MTTL": {
+   "title": "Chevrolet Corvette Timeline 1956-1992, Motor Trend Classic",
+   "url": "https://www.motortrend.com/news/c12-0511-corvette-timeline",
+   "published": "2006-05-16",
+   "kind": "press"
+  },
+  "MTAERO": {
+   "title": "The 1976 Chevrolet Aerovette Was Supposed To Be the C4, Automobile Magazine",
+   "url": "https://www.motortrend.com/vehicle-genres/1976-chevrolet-aerovette-concept-mid-engine-chevrolet-corvette-history",
+   "published": "2019-07-16",
+   "kind": "press"
+  },
+  "MTC3": {
+   "title": "The CERV III Corvette Prototype, Automobile Magazine",
+   "url": "https://www.motortrend.com/news/1990-cerv-iii-corvette-prototype-mid-engine-chevrolet-corvette-history",
+   "published": "2019-07-16",
+   "kind": "press"
+  },
+  "SAE": {
+   "title": "A brief history of Chevrolet Corvette concepts (Don Sherman), SAE International",
+   "url": "https://www.sae.org/articles/a-brief-history-chevrolet-corvette-concepts-sae-ma-03524",
+   "published": "2019-05-24",
+   "kind": "engineering society"
+  },
+  "SAE20": {
+   "title": "Engineering the 2020 Chevrolet Corvette, SAE International",
+   "url": "https://www.sae.org/articles/engineering-2020-chevrolet-corvette-sae-ma-03643",
+   "published": "2019-07-22",
+   "kind": "engineering society"
+  },
+  "HAG60": {
+   "title": "The mid-engine Corvette is 60 years in the making (Don Sherman), Hagerty",
+   "url": "https://www.hagerty.com/media/automotive-history/sixty-years-in-the-making/",
+   "published": "2018-01-30",
+   "kind": "press"
+  },
+  "HAG52": {
+   "title": "Chevrolet took 52 years to make the Corvette mid-engine, Hagerty",
+   "url": "https://www.hagerty.com/media/automotive-history/chevrolet-took-52-years-to-put-make-the-corvette-mid-engine",
+   "published": "2023-03-29",
+   "kind": "press"
+  },
+  "GMH": {
+   "title": "1973 Chevy Aerovette, GM Heritage",
+   "url": "https://www.gm.com/heritage/collection/chevrolet/1973-chevrolet-aerovette",
+   "published": "2022-01-03",
+   "kind": "manufacturer"
+  },
+  "GMR": {
+   "title": "Retro Rides: The 1976 Chevy Aerovette, GM News",
+   "url": "https://news.gm.com/home.detail.html/Pages/topic/us/en/2025/aug/0818-Retro-Rides-1976-Chevy-Aerovette-GMs-experiments-rotary-engines.html",
+   "published": "2025-08-18",
+   "kind": "manufacturer"
+  },
+  "GMREY": {
+   "title": "1972 Chevy Reynolds Aluminum Corvette, GM Heritage",
+   "url": "https://www.gm.com/heritage/collection/chevrolet/1972-chevrolet-reynolds-aluminum-corvette",
+   "published": "2022-01-03",
+   "kind": "manufacturer"
+  },
+  "GMMID": {
+   "title": "The inevitable marriage of the mid-engine V-8 and the Corvette, GM News",
+   "url": "https://news.gm.com/home.detail.html/Pages/topic/us/en/2025/oct/1024-inevitablemarriagemid-engineV-8-Corvette.html",
+   "published": "2025-10-24",
+   "kind": "manufacturer"
+  },
+  "GMC8": {
+   "title": "Chevrolet Introduces First-Ever Mid-Engine Corvette, GM Canada",
+   "url": "https://news.gm.ca/en/home.detail.html/Pages/news/ca/en/2019/Jul/0718-corvette.html",
+   "published": "2019-07-18",
+   "kind": "manufacturer"
+  },
+  "C8PACK": {
+   "title": "2020 Corvette information packs (Chevrolet), via CorvetteBlogger",
+   "url": "https://www.corvetteblogger.com/docs/2020corvettepacks.pdf",
+   "published": "2019-08-08",
+   "kind": "manufacturer document, mirrored"
+  },
+  "NYT70": {
+   "title": "G. M. Gets Wankel-Engine Right, The New York Times",
+   "url": "https://www.nytimes.com/1970/11/03/archives/g-m-gets-wankelengine-right-50million-deal-set-dividend-by-car.html",
+   "published": "1970-11-03",
+   "kind": "contemporary newspaper"
+  },
+  "NYT73": {
+   "title": "Hunt Continues for Less-Polluting Car Engines, The New York Times",
+   "url": "https://www.nytimes.com/1973/09/22/archives/hunt-continues-for-lesspolluting-car-engines-big-car-makers-seek.html",
+   "published": "1973-09-22",
+   "kind": "contemporary newspaper"
+  },
+  "NYT74": {
+   "title": "G.M. Delays Plan on Rotary Engine, The New York Times",
+   "url": "https://www.nytimes.com/1974/09/25/archives/gm-delays-plan-on-rotary-engine-putting-off-of-debut-tied-to.html",
+   "published": "1974-09-25",
+   "kind": "contemporary newspaper"
+  },
+  "NYT77": {
+   "title": "G.M. Rules Out Plans For Rotary Engine Use, The New York Times",
+   "url": "https://www.nytimes.com/1977/04/13/archives/gm-rules-out-plans-for-rotary-engine-use-drops-work-on-research.html",
+   "published": "1977-04-13",
+   "kind": "contemporary newspaper"
+  },
+  "MC": {
+   "title": "The Wankel Experiment: Edward Cole's Vision for GM, MotorCities National Heritage Area",
+   "url": "https://motorcities.org/story-of-the-week/2026/the-wankel-experiment-edward-cole-s-vision-for-gm",
+   "published": "2026-02-12",
+   "kind": "heritage organization"
+  },
+  "C70": {
+   "title": "Corvette 70 Years: The One and Only (book excerpt)",
+   "url": "https://porschecarshistory.com/wp-content/old/biblio5/81/Corvette%2070%20Years%20The%20One%20and%20Only.pdf",
+   "published": "2022",
+   "kind": "book"
+  },
+  "CM131": {
+   "title": "Two-Rotor Trendsetter, Corvette Magazine issue 131",
+   "url": "https://www.corvette-mag.com/issues/131/articles/two-rotor-trendsetter",
+   "published": null,
+   "kind": "press"
+  },
+  "CM98": {
+   "title": "From Indy to Zora, Corvette Magazine issue 98",
+   "url": "https://www.corvette-mag.com/issues/98/articles/from-indy-to-zora",
+   "published": "2015-05-07",
+   "kind": "press, quoting McLellan's book"
+  },
+  "CS77": {
+   "title": "1977 Corvette Aerovette Concept Car Guide, CorvSport",
+   "url": "https://www.corvsport.com/1977-aero-vette-concept",
+   "published": "2021-09-14",
+   "kind": "enthusiast reference"
+  },
+  "CS73": {
+   "title": "1973 Corvette Four-Rotor XP-882 Concept Guide, CorvSport",
+   "url": "https://www.corvsport.com/1973-corvette-xp-882-four-rotor",
+   "published": "2022-02-14",
+   "kind": "enthusiast reference"
+  },
+  "CS77R": {
+   "title": "1977 Chevrolet Corvette Research Center, CorvSport",
+   "url": "https://www.corvsport.com/corvette-models/corvette-generations/c3-corvette-hub/1977-corvette-research",
+   "published": "2021-05-03",
+   "kind": "enthusiast reference"
+  },
+  "CST": {
+   "title": "1977 Corvette specs and options, CorvetteStory",
+   "url": "https://corvettestory.com/specs/1977-Corvette-specs-options.php",
+   "published": null,
+   "kind": "enthusiast reference"
+  },
+  "WIKI": {
+   "title": "Chevrolet Aerovette, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chevrolet_Aerovette",
+   "published": null,
+   "kind": "encyclopedia (starting point only)"
+  },
+  "WIKIZ": {
+   "title": "Zora Arkus-Duntov, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Zora_Arkus-Duntov",
+   "published": null,
+   "kind": "encyclopedia (starting point only)"
+  },
+  "NCMZ": {
+   "title": "Zora Arkus-Duntov, National Corvette Museum",
+   "url": "https://www.corvettemuseum.org/zora-arkus-duntov",
+   "published": "1998-09-01",
+   "kind": "museum"
+  },
+  "NCMT": {
+   "title": "The Turning Point, National Corvette Museum",
+   "url": "https://www.corvettemuseum.org/the-turning-point/",
+   "published": "2022-04-21",
+   "kind": "museum"
+  },
+  "NCMA": {
+   "title": "1968 Astro II and Engineering Blueprint, National Corvette Museum",
+   "url": "https://www.corvettemuseum.org/1968-astro-ii-and-engineering-blueprint",
+   "published": "2025-01-13",
+   "kind": "museum"
+  },
+  "NCM70": {
+   "title": "1970 Corvette Specs, National Corvette Museum",
+   "url": "https://www.corvettemuseum.org/1970-corvette-specs",
+   "published": "2017-10-23",
+   "kind": "museum"
+  },
+  "C370": {
+   "title": "1970 Corvette Specifications (from the factory manual), corvette-c3.com",
+   "url": "https://corvette-c3.com/specs-1970.htm",
+   "published": null,
+   "kind": "enthusiast reference citing factory document"
+  },
+  "CDZ": {
+   "title": "The Mid-Engined Corvette Wouldn't Exist without Zora Arkus-Duntov, Car and Driver",
+   "url": "https://www.caranddriver.com/features/a28437472/mid-engined-corvette-zora-arkus-duntov",
+   "published": "2019-07-18",
+   "kind": "press"
+  },
+  "CD10": {
+   "title": "These 10 Cars Led to the C8 Mid-Engined Chevrolet Corvette, Car and Driver",
+   "url": "https://www.caranddriver.com/features/g15087464/these-10-cars-led-to-the-c8-mid-engined-chevrolet-corvette",
+   "published": "2017-02-17",
+   "kind": "press"
+  },
+  "REVSS": {
+   "title": "Duntov's Stealth Fighters - Part 1, Revs Institute",
+   "url": "https://museum.revsinstitute.org/news/duntovs-stealth-fighters-part-1",
+   "published": "2018-04-07",
+   "kind": "museum"
+  },
+  "RMS": {
+   "title": "1957 Chevrolet Corvette SS Project XP-64, RM Sotheby's",
+   "url": "https://rmsothebys.com/auctions/mi25/lots/r0007-1957-chevrolet-corvette-ss-project-xp64",
+   "published": "2024-10-10",
+   "kind": "auction house"
+  },
+  "HEM819": {
+   "title": "Was Chevy's Rear-Engine XP-819 a Corvette Contender?, Hemmings",
+   "url": "https://www.hemmings.com/stories/was-chevys-rear-engine-xp-819-really-a-contender-for-the-corvette-badge-or-was-it-something-else-entirely/",
+   "published": "2020-05-13",
+   "kind": "press"
+  },
+  "FED": {
+   "title": "Oil Shock of 1973-74, Federal Reserve History",
+   "url": "https://www.federalreservehistory.org/essays/oil-shock-of-1973-74",
+   "published": "2024-11-11",
+   "kind": "government"
+  },
+  "DOE": {
+   "title": "October, 1973: The First Energy Crisis, U.S. Department of Energy",
+   "url": "https://www.energy.gov/management/october-1973-first-energy-crisis",
+   "published": null,
+   "kind": "government"
+  },
+  "DET": {
+   "title": "Revealed: Chevrolet takes the wraps off mid-engine Corvette C8, The Detroit News",
+   "url": "https://www.detroitnews.com/story/business/autos/general-motors/2019/07/18/new-mid-engine-corvette-c-8-premieres/1750088001",
+   "published": "2019-07-18",
+   "kind": "press"
+  },
+  "CNBC": {
+   "title": "Chevy reveals new 2020 Corvette Stingray, CNBC",
+   "url": "https://www.cnbc.com/2019/07/18/the-new-2020-c8-corvette-stingray-guns-for-ferrari-with-first-mid-engine-design.html",
+   "published": "2019-07-18",
+   "kind": "press"
+  },
+  "NYT12": {
+   "title": "Champion of Corvette, Feted in the Land He Left, The New York Times",
+   "url": "http://www.nytimes.com/2012/06/24/automobiles/champion-of-corvette-feted-in-the-land-he-left.html",
+   "published": "2012-06-24",
+   "kind": "press"
+  }
+ },
+ "facts": [
+  {
+   "id": "F01",
+   "fact": "XP-882 appeared unannounced as 'Corvette Prototype' at the New York auto show on April 2, 1970, in metallic silver.",
+   "event_date": "1970-04-02",
+   "sources": [
+    "LUD",
+    "MT882",
+    "HAG60"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F02",
+   "fact": "XP-882 height 42.5 in, length 174.5 in, wheelbase 95.5 in, width 75 in, 44/56 weight distribution.",
+   "event_date": "1969",
+   "sources": [
+    "LUD",
+    "MT882"
+   ],
+   "confidence": "high",
+   "note": "MotorTrend confirms the wheelbase and length as differences from the 1970 car."
+  },
+  {
+   "id": "F03",
+   "fact": "XP-882 weight: about 3,000 lb curb (Ludvigsen) or 2,595 lb (MotorTrend).",
+   "event_date": "1969",
+   "sources": [
+    "LUD",
+    "MT882"
+   ],
+   "confidence": "medium",
+   "note": "Sources conflict. Script gives the range."
+  },
+  {
+   "id": "F04",
+   "fact": "GM's Engineering Policy Group approved XP-882 in September 1970 for the 1974 model year.",
+   "event_date": "1970-09",
+   "sources": [
+    "LUD"
+   ],
+   "confidence": "medium",
+   "note": "Single source, the leading Corvette historian. Script attributes it by name."
+  },
+  {
+   "id": "F05",
+   "fact": "The Aerovette was approved for production for the 1980 model year in 1977, then cancelled.",
+   "event_date": "1977",
+   "sources": [
+    "CS77",
+    "MTTL",
+    "MTAERO",
+    "WIKI"
+   ],
+   "confidence": "medium",
+   "note": "Widely repeated in press; no primary GM document located. Script attributes to published histories."
+  },
+  {
+   "id": "F06",
+   "fact": "Duntov was born in Brussels on Dec 25, 1909, raised in Russia, educated in Berlin.",
+   "event_date": "1909-12-25",
+   "sources": [
+    "WIKIZ",
+    "NCMZ"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F07",
+   "fact": "Duntov saw the Corvette at the January 1953 Motorama, wrote to Chevrolet, and started there on May 1, 1953.",
+   "event_date": "1953",
+   "sources": [
+    "CDZ",
+    "NCMT",
+    "WIKIZ"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F08",
+   "fact": "The Corvette SS retired from the 1957 Sebring 12 Hours after 23 laps; failed rear-suspension bushing; severe cockpit heat.",
+   "event_date": "1957-03-23",
+   "sources": [
+    "REVSS",
+    "RMS",
+    "HAG60"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F09",
+   "fact": "Duntov said Sebring is where he concluded the heat source must be behind the driver.",
+   "event_date": "1957",
+   "sources": [
+    "HAG60",
+    "SAE"
+   ],
+   "confidence": "high",
+   "note": "Both articles are by Don Sherman, who interviewed Duntov."
+  },
+  {
+   "id": "F10",
+   "fact": "A mid-engine second-generation Corvette was studied around a planned 1960 transaxle; the transaxle was cancelled.",
+   "event_date": "c. 1958-60",
+   "sources": [
+    "SAE",
+    "HAG60",
+    "CDZ"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "F11",
+   "fact": "CERV I (1960) was a mid-engine single-seater that topped 200 mph at Milford.",
+   "event_date": "1960",
+   "sources": [
+    "SAE",
+    "HAG60",
+    "GMMID"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F12",
+   "fact": "CERV II (1963-64) had all-wheel drive with two transmissions / torque converters and reached over 210 mph in tests.",
+   "event_date": "1964",
+   "sources": [
+    "SAE",
+    "HAG60",
+    "GMMID"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F13",
+   "fact": "XP-819 put its V8 behind the rear axle; about 70 percent of weight on the rear wheels.",
+   "event_date": "1964-65",
+   "sources": [
+    "HEM819",
+    "MTTL"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F14",
+   "fact": "Astro II (XP-880), 1968, mid-mounted 427 V8, Tempest-type transaxle too weak for production.",
+   "event_date": "1968",
+   "sources": [
+    "NCMA",
+    "MTTL",
+    "HAG60"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F15",
+   "fact": "XP-882 used a transverse V8 with Oldsmobile Toronado transmission parts, bevel gears and a shaft through a tube in the oil pan; patent applied for January 1969, granted May 1971.",
+   "event_date": "1969",
+   "sources": [
+    "LUD",
+    "MT882",
+    "CDZ"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F16",
+   "fact": "Two XP-882s were completed in spring 1969.",
+   "event_date": "1969",
+   "sources": [
+    "LUD",
+    "MT882"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F17",
+   "fact": "DeLorean halted XP-882 in August 1969 and asked for a Corvette on the Camaro chassis; staff refused.",
+   "event_date": "1969-08",
+   "sources": [
+    "MT882",
+    "LUD"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F18",
+   "fact": "Sales chief Joe Pike opposed XP-882: cost, space, no convertible, service access, automatic only at first.",
+   "event_date": "1969",
+   "sources": [
+    "LUD"
+   ],
+   "confidence": "medium",
+   "note": "Hagerty reports the same sales-department objections via McLellan."
+  },
+  {
+   "id": "F19",
+   "fact": "McLellan on the controversy: 'Never have I seen such a heated or polarized controversy within GM.'",
+   "event_date": null,
+   "sources": [
+    "LUD"
+   ],
+   "confidence": "high",
+   "note": "Direct quote as printed by Ludvigsen."
+  },
+  {
+   "id": "F20",
+   "fact": "Ford-backed De Tomaso Pantera and AMC AMX/3 were set for the same 1970 New York show; Mercedes C111 shown too.",
+   "event_date": "1970-04",
+   "sources": [
+    "LUD",
+    "HAG60",
+    "MT882"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F21",
+   "fact": "Road & Track: 'We'll stake our reputation on this being the Corvette of the future.'",
+   "event_date": "1970",
+   "sources": [
+    "SAE",
+    "HAG60"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F22",
+   "fact": "Motor Trend's Eric Dahlquist compared the reveal to a dogfight.",
+   "event_date": "1970-06",
+   "sources": [
+    "LUD",
+    "HAG52"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F23",
+   "fact": "GM agreed in November 1970 to pay $50 million for Wankel rotary rights.",
+   "event_date": "1970-11",
+   "sources": [
+    "NYT70",
+    "MC",
+    "C70"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F24",
+   "fact": "A restyled steel XP-895 weighed about 3,500 lb; Reynolds built an aluminum copy contracted March 1972; savings reported at 400-500 lb; cost killed it.",
+   "event_date": "1972",
+   "sources": [
+    "MT895",
+    "MTTL",
+    "CD10",
+    "SAE",
+    "GMREY"
+   ],
+   "confidence": "high",
+   "note": "Weight saving differs by source; script gives the range."
+  },
+  {
+   "id": "F25",
+   "fact": "GM planned to launch the rotary in the 1975 Vega; volume target raised from 100,000 to 165,000.",
+   "event_date": "1973-09",
+   "sources": [
+    "NYT73",
+    "MC"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F26",
+   "fact": "Duntov did not want the Wankel in the Corvette; Cole backed the mid-engine car only with a rotary.",
+   "event_date": "1972",
+   "sources": [
+    "MT4R"
+   ],
+   "confidence": "medium",
+   "note": "Script attributes to MotorTrend's account."
+  },
+  {
+   "id": "F27",
+   "fact": "Gib Hufstader joined two two-rotor engines into a 585 cu in four-rotor; output quoted at 350-370 hp, elsewhere 420.",
+   "event_date": "1972",
+   "sources": [
+    "MT4R",
+    "C70",
+    "CS73",
+    "WIKI"
+   ],
+   "confidence": "medium",
+   "note": "Power figures conflict. Script gives both."
+  },
+  {
+   "id": "F28",
+   "fact": "Cole and Duntov drove the bodyless four-rotor chassis at the Tech Center in July 1972; 148 mph is described as legend.",
+   "event_date": "1972-07",
+   "sources": [
+    "MT4R"
+   ],
+   "confidence": "low",
+   "note": "Script explicitly calls it a legend."
+  },
+  {
+   "id": "F29",
+   "fact": "Four-Rotor debuted at the Paris salon in October 1973; styling by Hank Haga and Jerry Palmer under Bill Mitchell.",
+   "event_date": "1973-10",
+   "sources": [
+    "C70",
+    "MT4R",
+    "CS73",
+    "HAG60"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F30",
+   "fact": "Four-Rotor: Cd 0.325, 72-degree windshield, bifold gullwing doors, digital instruments.",
+   "event_date": "1973",
+   "sources": [
+    "MT4R",
+    "MTTL",
+    "HAG60",
+    "GMH"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F31",
+   "fact": "Two-Rotor XP-897 GT: Porsche 914-based chassis, Pininfarina-built body, about 180 hp, shown at Frankfurt 1973.",
+   "event_date": "1973-09",
+   "sources": [
+    "CM131",
+    "HAG60",
+    "SAE"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F32",
+   "fact": "Arab oil embargo declared October 17, 1973; crude went from $2.90 to $11.65 a barrel by January 1974.",
+   "event_date": "1973-10-17",
+   "sources": [
+    "DOE",
+    "FED"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F33",
+   "fact": "On Sept 24, 1974 GM indefinitely delayed the rotary, citing emissions versus fuel economy; in April 1977 it dropped the work.",
+   "event_date": "1974-09-24",
+   "sources": [
+    "NYT74",
+    "NYT77",
+    "MC"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F34",
+   "fact": "Duntov retired at the turn of 1974-75; McLellan succeeded him; Duntov urged him to do the mid-engine Corvette.",
+   "event_date": "1975-01",
+   "sources": [
+    "MT895",
+    "HAG60",
+    "SAE"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F35",
+   "fact": "In 1976 Mitchell had the rotary replaced with a 400 cu in small-block and renamed the car Aerovette.",
+   "event_date": "1976",
+   "sources": [
+    "GMR",
+    "GMH",
+    "MTTL"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F36",
+   "fact": "Production Aerovette plan: 350 V8, gullwing doors, $15,000-18,000.",
+   "event_date": "1977",
+   "sources": [
+    "MTTL",
+    "WIKI"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "F37",
+   "fact": "1977 Corvette: base price about $8,648, record 49,213 built; 53,807 in 1979.",
+   "event_date": "1977",
+   "sources": [
+    "CS77R",
+    "CST",
+    "C70"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F38",
+   "fact": "McLellan and Chevrolet management favored a front-engine car; he was instructed not to support mid-engine proposals.",
+   "event_date": "1979",
+   "sources": [
+    "CM98",
+    "HAG60",
+    "HAG52"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F39",
+   "fact": "The fourth-generation Corvette arrived for 1984 with a front engine.",
+   "event_date": "1984",
+   "sources": [
+    "CS77",
+    "HAG60"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F40",
+   "fact": "Two-Rotor was saved from crushing in England by Tom Falconer around 1983 and later got a Mazda rotary.",
+   "event_date": "1983",
+   "sources": [
+    "CM131",
+    "WIKI"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F41",
+   "fact": "Corvette Indy (1986) and CERV III (1990): Lotus-built, all-wheel drive, four-wheel steering, active suspension; CERV III 650 hp.",
+   "event_date": "1986-1990",
+   "sources": [
+    "HAG60",
+    "MTC3",
+    "SAE"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F42",
+   "fact": "Duntov died April 21, 1996; his ashes rest at the National Corvette Museum.",
+   "event_date": "1996-04-21",
+   "sources": [
+    "WIKIZ",
+    "SAE"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F43",
+   "fact": "In October 2008 Bob Lutz told the team: 'The patient is dead.' GM filed for Chapter 11 on June 1, 2009.",
+   "event_date": "2008-10",
+   "sources": [
+    "SAE"
+   ],
+   "confidence": "medium",
+   "note": "Direct quote from SAE's interviews; the bankruptcy date is a matter of public record."
+  },
+  {
+   "id": "F44",
+   "fact": "The mid-engine 2020 Corvette was revealed July 18, 2019, 495 hp, starting under $60,000; internally nicknamed ZERV.",
+   "event_date": "2019-07-18",
+   "sources": [
+    "DET",
+    "CNBC",
+    "GMC8",
+    "SAE20",
+    "C8PACK"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F45",
+   "fact": "1970 Corvette: 182.5 in long, 98 in wheelbase, about 47.8 in tall, about 3,210-3,285 lb.",
+   "event_date": "1970",
+   "sources": [
+    "NCM70",
+    "C370"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F46",
+   "fact": "One XP-882 chassis became the Four-Rotor; the other became the XP-895.",
+   "event_date": "1972",
+   "sources": [
+    "MT882",
+    "CS73"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "F47",
+   "fact": "Duntov called the four-rotor body the best Bill Mitchell ever designed, and named the car a favorite.",
+   "event_date": null,
+   "sources": [
+    "C70",
+    "HAG60",
+    "MT4R"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F48",
+   "fact": "Palmer on making the Four-Rotor producible: 'Death by a thousand cuts.' McLellan: 'Showing the Aerovette was a sign of what wouldn't be produced.'",
+   "event_date": null,
+   "sources": [
+    "MT4R"
+   ],
+   "confidence": "high",
+   "note": "Direct quotes as printed."
+  },
+  {
+   "id": "F49",
+   "fact": "The Aerovette survives in GM's heritage collection.",
+   "event_date": null,
+   "sources": [
+    "GMH",
+    "GMR"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "F50",
+   "fact": "McLellan's review in 1979 found XP-895 cramped, with trunk room for two gym bags.",
+   "event_date": "1979",
+   "sources": [
+    "MT895"
+   ],
+   "confidence": "medium",
+   "note": "Single source, reporting McLellan's own recollection."
+  }
+ ]
+}

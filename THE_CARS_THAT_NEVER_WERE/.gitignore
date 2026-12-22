@@ -1,0 +1,10 @@
+assets/models/
+assets/images/
+assets/videos/
+voiceovers/
+projects/*/render/
+final_videos/*/final_video.mp4
+final_videos/*/voiceover.wav
+logs/*
+!logs/.gitkeep
+__pycache__/

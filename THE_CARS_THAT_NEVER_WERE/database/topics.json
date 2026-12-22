@@ -1,0 +1,16 @@
+[
+ {"slug": "corvette-aerovette", "title": "The mid-engine Corvette: XP-882 to Aerovette", "maker": "Chevrolet", "score": 98, "angle": "Approved twice, killed every time"},
+ {"slug": "chrysler-me-four-twelve", "title": "Chrysler ME Four-Twelve", "maker": "Chrysler", "score": 95, "angle": "An 850 hp carbon supercar built in about a year, then dropped"},
+ {"slug": "cadillac-sixteen", "title": "Cadillac Sixteen", "maker": "Cadillac", "score": 94, "angle": "A running V16 flagship that GM came close to believing in"},
+ {"slug": "ford-gt90", "title": "Ford GT90", "maker": "Ford", "score": 92, "angle": "Quad-turbo V12 concept built in secret in months"},
+ {"slug": "nissan-mid4", "title": "Nissan MID4", "maker": "Nissan", "score": 88, "angle": "The mid-engine all-wheel-drive Nissan that came before the NSX"},
+ {"slug": "dodge-tomahawk-copperhead", "title": "Dodge Copperhead", "maker": "Dodge", "score": 80, "angle": "The affordable little Viper that was nearly approved"},
+ {"slug": "bmw-m8-prototype", "title": "The secret BMW M8 of 1990", "maker": "BMW", "score": 90, "angle": "BMW M hid the only prototype for about twenty years"},
+ {"slug": "mercedes-c111", "title": "Mercedes-Benz C111", "maker": "Mercedes-Benz", "score": 91, "angle": "Buyers sent blank cheques; Mercedes said no"},
+ {"slug": "porsche-989", "title": "Porsche 989", "maker": "Porsche", "score": 86, "angle": "The four-door Porsche cancelled years before the Panamera"},
+ {"slug": "toyota-222d", "title": "Toyota MR2 222D", "maker": "Toyota", "score": 84, "angle": "A Group S rally car for a class that never raced"},
+ {"slug": "honda-hsc", "title": "Honda HSC and the lost NSX", "maker": "Honda", "score": 82, "angle": "The NSX successors cancelled before the hybrid"},
+ {"slug": "amc-amx3", "title": "AMC AMX/3", "maker": "AMC", "score": 89, "angle": "The smallest Detroit company built a mid-engine supercar"},
+ {"slug": "chrysler-turbine", "title": "Chrysler Turbine Car", "maker": "Chrysler", "score": 93, "angle": "Families drove jet-engined cars, then most were destroyed"},
+ {"slug": "ford-shelby-cobra-concept", "title": "Ford Shelby Cobra Concept (Daisy)", "maker": "Ford", "score": 83, "angle": "The modern Cobra with a V10 that got one driver excited"}
+]

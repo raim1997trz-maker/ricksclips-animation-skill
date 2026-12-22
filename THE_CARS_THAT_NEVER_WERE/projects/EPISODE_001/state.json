@@ -1,0 +1,27 @@
+{
+ "topic": {
+  "sig": "bf21a9e8fbc5",
+  "at": "2026-12-22 21:14",
+  "seconds": 0
+ },
+ "research": {
+  "sig": "bf21a9e8fbc5",
+  "at": "2026-12-22 21:14",
+  "seconds": 0
+ },
+ "script": {
+  "sig": "bf21a9e8fbc5",
+  "at": "2026-12-22 21:14",
+  "seconds": 0
+ },
+ "fact_check": {
+  "sig": "89ce75bcbd77",
+  "at": "2026-12-22 21:14",
+  "seconds": 0
+ },
+ "script_gate": {
+  "sig": "404bb3973f7e",
+  "at": "2026-12-22 21:14",
+  "seconds": 0
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "channel": "THE CARS THAT NEVER WERE",
+  "video": {"width": 1920, "height": 1080, "fps": 30, "crf": 21, "preset": "fast", "workers": 0, "burn_subtitles": true, "crossfade": 0.55},
+  "script": {"min_words": 2800, "max_words": 3900},
+  "duration": {"min_s": 1200, "max_s": 1800},
+  "voice": {"engine": "kokoro", "voice": "am_michael", "speed": 0.94, "lang": "en-us", "gap_sentence": 0.34, "gap_paragraph": 0.85, "gap_chapter": 1.0, "chapter_card": 4.2, "title_card": 6.0, "lead_in": 1.2, "credits": 24},
+  "audio": {"rate": 48000, "voice_lufs": -15.5, "music_under_voice_db": -21, "music_open_db": -11, "master_lufs": -14.0, "true_peak_db": -1.5},
+  "models": {
+    "kokoro_onnx": {"file": "kokoro-v1.0.onnx", "urls": ["https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/onnx/model.onnx"]},
+    "kokoro_voices_repo": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/voices/",
+    "matting": {"file": "isnet.onnx", "urls": ["https://huggingface.co/onnx-community/ISNet-ONNX/resolve/main/onnx/model.onnx"]},
+    "whisper": "base.en"
+  },
+  "allowed_licenses": ["cc0", "public domain", "pd", "cc by 1.0", "cc by 2.0", "cc by 2.5", "cc by 3.0", "cc by 4.0", "cc by-sa 1.0", "cc by-sa 2.0", "cc by-sa 2.5", "cc by-sa 3.0", "cc by-sa 4.0", "attribution", "no restrictions"],
+  "llm": {"command": ["claude", "-p", "--permission-mode", "acceptEdits"], "enabled": true}
+}
