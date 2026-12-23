@@ -8,3 +8,4 @@ final_videos/*/voiceover.wav
 logs/*
 !logs/.gitkeep
 __pycache__/
+assets/archive/

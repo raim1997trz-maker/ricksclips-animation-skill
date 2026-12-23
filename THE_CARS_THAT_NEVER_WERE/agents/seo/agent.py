@@ -26,7 +26,7 @@ def run(ep):
         top += f["sources"]
     top = sorted(set(top), key=lambda s: -top.count(s))[:12]
     d = [M["description"], "", "CHAPTERS", ch, "", "MAIN SOURCES"] + [f"{F['sources'][s]['title']}: {F['sources'][s]['url']}" for s in top]
-    d += ["", "HOW THIS WAS MADE", "Researched and edited with automated tools. The narration is a synthetic voice. Diagrams and silhouettes are our own illustrations; photographs are real and labeled on screen.", "", "PHOTO CREDITS (Wikimedia Commons)"]
+    d += ["", "HOW THIS WAS MADE", "Researched and edited with automated tools. The narration is a synthetic voice. Diagrams and silhouettes are our own illustrations; photographs and film clips are real and labeled on screen.", "", "PHOTO AND FILM CREDITS (Wikimedia Commons, archive.org)"]
     tail = ["", " ".join(M["hashtags"])]
     body, room = d, 4900 - len("\n".join(d + tail))
     for c in cred:

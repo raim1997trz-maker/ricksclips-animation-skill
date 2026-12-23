@@ -144,7 +144,7 @@
    "kind": "photo",
    "start": 91.78999999999999,
    "end": 97.43666666666667,
-   "asset": "Chevrolet_Corvette_Cabriolet_C1_1953_55317083649.jpg",
+   "asset": "film_motorama_crowd.mp4",
    "move": "out_l",
    "use": 0
   },
@@ -152,17 +152,17 @@
    "kind": "photo",
    "start": 97.43666666666667,
    "end": 103.08333333333333,
-   "asset": "1953_Chevrolet_C1_Corvette_Roadster_14506670773.jpg",
+   "asset": "film_motorama_red.mp4",
    "move": "in",
-   "use": 0.5
+   "use": 0
   },
   {
    "kind": "photo",
    "start": 103.08333333333333,
    "end": 108.73,
-   "asset": "1953_Corvette_and_2013_60th_Anniversary_Corvette_6871662501.jpg",
+   "asset": "Chevrolet_Corvette_Cabriolet_C1_1953_55317083649.jpg",
    "move": "right",
-   "use": 0.5
+   "use": 0
   },
   {
    "kind": "gfx",
@@ -367,7 +367,7 @@
    "kind": "photo",
    "start": 238.89999999999995,
    "end": 245.18666666666664,
-   "asset": "Chevrolet_Corvair_42161860435.jpg",
+   "asset": "film_corvr_a.mp4",
    "move": "in_r",
    "use": 0
   },
@@ -375,7 +375,7 @@
    "kind": "photo",
    "start": 245.18666666666664,
    "end": 250.35999999999999,
-   "asset": "Corvairs_1143626691.jpg",
+   "asset": "film_corvr_b.mp4",
    "move": "down",
    "use": 0
   },
@@ -383,7 +383,7 @@
    "kind": "photo",
    "start": 250.35999999999999,
    "end": 257.76,
-   "asset": "1960_s_Corvair_9343267867.jpg",
+   "asset": "film_corvr_c.mp4",
    "move": "out_l",
    "use": 0
   },
@@ -397,7 +397,7 @@
    },
    "start": 257.76,
    "end": 267.36,
-   "asset": "General_Motors_Technical_Center_Warren_Michigan_1945_1946_56_Dome_0006.jpg"
+   "asset": "Chevrolet_Corvair_42161860435.jpg"
   },
   {
    "kind": "photo",
@@ -952,17 +952,17 @@
    "kind": "photo",
    "start": 666.34,
    "end": 671.2900000000001,
-   "asset": "GM_Heritage_Center_053_Cars_Corvette_Concept.jpg",
+   "asset": "doc_064.jpg",
    "move": "out",
-   "use": 0.5
+   "use": 0
   },
   {
    "kind": "photo",
    "start": 671.2900000000001,
    "end": 676.24,
-   "asset": "Chevrolet_Corvette_Aerovette_XP_882_1973_52339134934.jpg",
+   "asset": "GM_Heritage_Center_053_Cars_Corvette_Concept.jpg",
    "move": "left",
-   "use": 1
+   "use": 0.5
   },
   {
    "kind": "photo",
@@ -982,7 +982,7 @@
    },
    "start": 678.81,
    "end": 685.06,
-   "asset": "1973_Corvette_Stingray_1218686062.jpg"
+   "asset": "Chevrolet_Corvette_Aerovette_XP_882_1973_52339134934.jpg"
   },
   {
    "kind": "photo",
@@ -1004,7 +1004,7 @@
    "kind": "photo",
    "start": 695.73,
    "end": 697.25,
-   "asset": "General_Motors_Technical_Center_Mound_Entrance.jpg",
+   "asset": "General_Motors_Technical_Center_Warren_Michigan_1945_1946_56_Dome_0006.jpg",
    "move": "in_r",
    "use": 0
   },
@@ -1018,13 +1018,13 @@
    },
    "start": 697.25,
    "end": 712.08,
-   "asset": "GM_Heritage_Center_073_Cars_View.jpg"
+   "asset": "General_Motors_Technical_Center_Mound_Entrance.jpg"
   },
   {
    "kind": "photo",
    "start": 712.08,
    "end": 718.12,
-   "asset": "General_Motors_Technical_Center_Aerial_51146060916.jpg",
+   "asset": "GM_Heritage_Center_073_Cars_View.jpg",
    "move": "down",
    "use": 0
   },
@@ -1088,7 +1088,7 @@
    "kind": "photo",
    "start": 780.6700000000001,
    "end": 789.33,
-   "asset": "1971_1973_Vegas.jpg",
+   "asset": "film_firebird.mp4",
    "move": "out",
    "use": 0
   },
@@ -1102,7 +1102,7 @@
    },
    "start": 789.33,
    "end": 804.84,
-   "asset": "71_Chevrolet_Vega_Auto_classique.jpg"
+   "asset": "1971_1973_Vegas.jpg"
   },
   {
    "kind": "photo",
@@ -1161,9 +1161,9 @@
    "kind": "photo",
    "start": 838.5300000000001,
    "end": 844.7420000000001,
-   "asset": "1973_Aerovette_32379982731.jpg",
+   "asset": "Chevrolet_Corvette_Aerovette_XP_882_1973_52339134934.jpg",
    "move": "up",
-   "use": 2.0
+   "use": 1.5
   },
   {
    "kind": "photo",
@@ -1177,25 +1177,25 @@
    "kind": "photo",
    "start": 850.9540000000001,
    "end": 856.32,
-   "asset": "Chevrolet_mid_engine_Corvette_concept_31649239105.jpg",
+   "asset": "1973_Aerovette_32379982731.jpg",
    "move": "in_r",
-   "use": 2
+   "use": 2.0
   },
   {
    "kind": "photo",
    "start": 856.32,
    "end": 863.22,
-   "asset": "GM_Heritage_Center_053_Cars_Corvette_Concept.jpg",
+   "asset": "Chevrolet_mid_engine_Corvette_concept_31649239105.jpg",
    "move": "down",
-   "use": 1.5
+   "use": 2
   },
   {
    "kind": "photo",
    "start": 863.22,
    "end": 869.59,
-   "asset": "Chevrolet_Corvette_Aerovette_XP_882_1973_52339134934.jpg",
+   "asset": "GM_Heritage_Center_053_Cars_Corvette_Concept.jpg",
    "move": "out_l",
-   "use": 2
+   "use": 1.5
   },
   {
    "kind": "photo",
@@ -1226,7 +1226,7 @@
    "kind": "photo",
    "start": 900.76,
    "end": 907.08,
-   "asset": "General_Motors_Technical_Center_Marker.jpg",
+   "asset": "General_Motors_Technical_Center_Aerial_51146060916.jpg",
    "move": "out",
    "use": 0
   },
@@ -1234,9 +1234,9 @@
    "kind": "photo",
    "start": 907.08,
    "end": 913.4000000000001,
-   "asset": "General_Motors_Technical_Center_Warren_Michigan_1945_1946_56_Dome_0006.jpg",
+   "asset": "General_Motors_Technical_Center_Marker.jpg",
    "move": "left",
-   "use": 0.5
+   "use": 0
   },
   {
    "kind": "photo",
@@ -1244,13 +1244,13 @@
    "end": 919.75,
    "asset": "General_Motors_Technical_Center_Mound_Entrance.jpg",
    "move": "in_l",
-   "use": 1
+   "use": 0.5
   },
   {
    "kind": "photo",
    "start": 919.75,
    "end": 926.0400000000001,
-   "asset": "General_Motors_Technical_Center_Aerial_51146060916.jpg",
+   "asset": "General_Motors_Technical_Center_Warren_Michigan_1945_1946_56_Dome_0006.jpg",
    "move": "up",
    "use": 1
   },
@@ -1309,17 +1309,17 @@
    "kind": "photo",
    "start": 961.21,
    "end": 967.86,
-   "asset": "1973_Aerovette_32379982731.jpg",
+   "asset": "Chevrolet_Corvette_Aerovette_XP_882_1973_52339134934.jpg",
    "move": "right",
-   "use": 3.0
+   "use": 2.5
   },
   {
    "kind": "photo",
    "start": 967.86,
    "end": 975.3000000000001,
-   "asset": "Chevrolet_mid_engine_Corvette_concept_31649239105.jpg",
+   "asset": "1973_Aerovette_32379982731.jpg",
    "move": "out",
-   "use": 3
+   "use": 3.0
   },
   {
    "kind": "photo",
@@ -1333,17 +1333,17 @@
    "kind": "photo",
    "start": 981.8866666666667,
    "end": 988.4733333333334,
-   "asset": "GM_Heritage_Center_053_Cars_Corvette_Concept.jpg",
+   "asset": "Chevrolet_mid_engine_Corvette_concept_31649239105.jpg",
    "move": "in_l",
-   "use": 2.5
+   "use": 3
   },
   {
    "kind": "photo",
    "start": 988.4733333333334,
    "end": 995.06,
-   "asset": "Chevrolet_Corvette_Aerovette_XP_882_1973_52339134934.jpg",
+   "asset": "GM_Heritage_Center_053_Cars_Corvette_Concept.jpg",
    "move": "up",
-   "use": 3
+   "use": 2.5
   },
   {
    "kind": "gfx",
@@ -1438,25 +1438,25 @@
    "kind": "photo",
    "start": 1035.8300000000002,
    "end": 1042.475,
-   "asset": "1973_Aerovette_32379982731.jpg",
+   "asset": "Chevrolet_Corvette_Aerovette_XP_882_1973_52339134934.jpg",
    "move": "in",
-   "use": 4.0
+   "use": 3.5
   },
   {
    "kind": "photo",
    "start": 1042.475,
    "end": 1048.3575,
-   "asset": "Chevrolet_mid_engine_Corvette_concept_31649239105.jpg",
+   "asset": "1973_Aerovette_32379982731.jpg",
    "move": "right",
-   "use": 4
+   "use": 4.0
   },
   {
    "kind": "photo",
    "start": 1048.3575,
    "end": 1054.24,
-   "asset": "GM_Heritage_Center_053_Cars_Corvette_Concept.jpg",
+   "asset": "Chevrolet_mid_engine_Corvette_concept_31649239105.jpg",
    "move": "out",
-   "use": 3.5
+   "use": 4
   },
   {
    "kind": "gfx",
@@ -1467,13 +1467,13 @@
    },
    "start": 1054.24,
    "end": 1058.7899999999995,
-   "asset": "1971_Chevrolet_Vega_Panel.jpg"
+   "asset": "71_Chevrolet_Vega_Auto_classique.jpg"
   },
   {
    "kind": "photo",
    "start": 1058.7899999999995,
    "end": 1065.8000000000002,
-   "asset": "1973_Chevy_Vega_GT_Millionth_Vega.jpg",
+   "asset": "doc_004.jpg",
    "move": "left",
    "use": 0
   },
@@ -1487,18 +1487,34 @@
   {
    "kind": "photo",
    "start": 1073.91,
-   "end": 1082.57,
-   "asset": "Chater_mark_RE.jpg",
+   "end": 1076.0,
+   "asset": "doc_019.jpg",
    "move": "in_l",
-   "use": 0.5
+   "use": 0
+  },
+  {
+   "kind": "photo",
+   "start": 1076.0,
+   "end": 1078.43,
+   "asset": "doc_010.jpg",
+   "move": "up",
+   "use": 0
+  },
+  {
+   "kind": "photo",
+   "start": 1078.43,
+   "end": 1082.57,
+   "asset": "doc_027.jpg",
+   "move": "out_r",
+   "use": 0
   },
   {
    "kind": "photo",
    "start": 1082.57,
    "end": 1085.3200000000002,
-   "asset": "CURTISS_WRIGHT_ROTARY_ENGINES_NARA_17473649.jpg",
-   "move": "up",
-   "use": 1
+   "asset": "doc_026.jpg",
+   "move": "in_r",
+   "use": 0
   },
   {
    "kind": "gfx",
@@ -1513,10 +1529,18 @@
   {
    "kind": "photo",
    "start": 1096.14,
+   "end": 1101.1000000000001,
+   "asset": "doc_063.jpg",
+   "move": "down",
+   "use": 0
+  },
+  {
+   "kind": "photo",
+   "start": 1101.1000000000001,
    "end": 1104.19,
-   "asset": "71_Chevrolet_Vega_Auto_classique.jpg",
-   "move": "out_r",
-   "use": 0.5
+   "asset": "doc_062.jpg",
+   "move": "out_l",
+   "use": 0
   },
   {
    "kind": "gfx",
@@ -1535,7 +1559,7 @@
    "start": 1112.7600000000002,
    "end": 1117.15,
    "asset": "Ypsilanti_Automotive_Heritage_Museum_May_2015_062_GM_rotary_engine.jpg",
-   "move": "in_r",
+   "move": "in",
    "use": 2
   },
   {
@@ -1555,15 +1579,15 @@
    "start": 1126.1100000000001,
    "end": 1133.1550000000002,
    "asset": "Ardun_powered_Allard_5067308810.jpg",
-   "move": "down",
+   "move": "right",
    "use": 1
   },
   {
    "kind": "photo",
    "start": 1133.1550000000002,
    "end": 1140.2,
-   "asset": "70_Chevrolet_Corvette_C3_Stingray_Rigaud.jpg",
-   "move": "out_l",
+   "asset": "1973_Corvette_Stingray_1218686062.jpg",
+   "move": "out",
    "use": 1
   },
   {
@@ -1576,7 +1600,7 @@
    },
    "start": 1140.2,
    "end": 1148.1000000000001,
-   "asset": "77_Chevrolet_Corvette_Cruisin_At_The_Boardwalk_13.jpg"
+   "asset": "70_Chevrolet_Corvette_C3_Stingray_Rigaud.jpg"
   },
   {
    "kind": "gfx",
@@ -1594,7 +1618,7 @@
    "start": 1151.89,
    "end": 1157.222,
    "asset": "Dsc00938_3280701816.jpg",
-   "move": "in",
+   "move": "left",
    "use": 1
   },
   {
@@ -1602,7 +1626,7 @@
    "start": 1157.222,
    "end": 1163.5300000000002,
    "asset": "Dsc00944_3280693754.jpg",
-   "move": "right",
+   "move": "in_l",
    "use": 1.5
   },
   {
@@ -1610,7 +1634,7 @@
    "start": 1163.5300000000002,
    "end": 1168.1000000000001,
    "asset": "1963_C_2_Corvette_split_window_engine_01.jpg",
-   "move": "out",
+   "move": "up",
    "use": 1
   },
   {
@@ -1618,7 +1642,7 @@
    "start": 1168.1000000000001,
    "end": 1173.7800000000002,
    "asset": "Classic_Days_Berlin_2019_Corvette_1958_C1_Small_Block_V8.jpg",
-   "move": "left",
+   "move": "out_r",
    "use": 1
   },
   {
@@ -1626,7 +1650,7 @@
    "start": 1173.7800000000002,
    "end": 1178.55,
    "asset": "Chevrolet_Corvette_1963_327ci_Engine_Lake_Mirror_Cassic_16Oct2010_1469.jpg",
-   "move": "in_l",
+   "move": "in_r",
    "use": 1
   },
   {
@@ -1673,7 +1697,7 @@
    "start": 1202.65,
    "end": 1207.8400000000001,
    "asset": "1984_Chevrolet_Corvette_C4_Coupe_5_8_Rear.jpg",
-   "move": "up",
+   "move": "down",
    "use": 0
   },
   {
@@ -1681,7 +1705,7 @@
    "start": 1207.8400000000001,
    "end": 1212.1100000000001,
    "asset": "84_Chevrolet_Corvette_8761158823.jpg",
-   "move": "out_r",
+   "move": "out_l",
    "use": 0
   },
   {
@@ -1689,7 +1713,7 @@
    "start": 1212.1100000000001,
    "end": 1218.0,
    "asset": "84_Chevrolet_Corvette_Auto_classique_Laval_11.jpg",
-   "move": "in_r",
+   "move": "in",
    "use": 0
   },
   {
@@ -1722,15 +1746,15 @@
    "start": 1230.5300000000002,
    "end": 1237.8400000000001,
    "asset": "1971_Chevrolet_Vega_Panel.jpg",
-   "move": "down",
-   "use": 0.5
+   "move": "right",
+   "use": 0
   },
   {
    "kind": "photo",
    "start": 1237.8400000000001,
    "end": 1240.65,
    "asset": "1_20_2007_1_39_51_PM_0067_Flickr_Clemson.jpg",
-   "move": "out_l",
+   "move": "out",
    "use": 0
   },
   {
@@ -1751,32 +1775,32 @@
    "kind": "photo",
    "start": 1259.1100000000001,
    "end": 1263.3100000000002,
-   "asset": "1984_Chevrolet_Corvette_in_Light_Blue_Metallic_rear_left_03_28_2026.jpg",
-   "move": "in",
-   "use": 0.5
+   "asset": "77_Chevrolet_Corvette_Cruisin_At_The_Boardwalk_13.jpg",
+   "move": "left",
+   "use": 1
   },
   {
    "kind": "photo",
    "start": 1263.3100000000002,
    "end": 1269.882,
-   "asset": "Chevrolet_Corvette_32890437456.jpg",
-   "move": "right",
-   "use": 1
+   "asset": "1984_Chevrolet_Corvette_in_Light_Blue_Metallic_rear_left_03_28_2026.jpg",
+   "move": "in_l",
+   "use": 0.5
   },
   {
    "kind": "photo",
    "start": 1269.882,
    "end": 1275.2680000000003,
-   "asset": "1973_Corvette_Stingray_1218686062.jpg",
-   "move": "out",
-   "use": 1.5
+   "asset": "Chevrolet_Corvette_32890437456.jpg",
+   "move": "up",
+   "use": 1
   },
   {
    "kind": "photo",
    "start": 1275.2680000000003,
    "end": 1280.6540000000002,
-   "asset": "77_Chevrolet_Corvette_Cruisin_At_The_Boardwalk_13.jpg",
-   "move": "left",
+   "asset": "70_Chevrolet_Corvette_C3_Stingray_Rigaud.jpg",
+   "move": "out_r",
    "use": 1.5
   },
   {
@@ -1784,7 +1808,7 @@
    "start": 1280.6540000000002,
    "end": 1286.0400000000002,
    "asset": "1973_Chevrolet_Corvette_C3_Coupe.jpg",
-   "move": "in_l",
+   "move": "in_r",
    "use": 1.5
   },
   {
@@ -1804,7 +1828,7 @@
    "start": 1290.99,
    "end": 1295.94,
    "asset": "GM_Heritage_Center_052_Cars_Corvette_Concept.jpg",
-   "move": "up",
+   "move": "down",
    "use": 1
   },
   {
@@ -1812,7 +1836,7 @@
    "start": 1295.94,
    "end": 1302.66,
    "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337876242.jpg",
-   "move": "out_r",
+   "move": "out_l",
    "use": 1.5
   },
   {
@@ -1820,7 +1844,7 @@
    "start": 1302.66,
    "end": 1307.8000000000002,
    "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337875247.jpg",
-   "move": "in_r",
+   "move": "in",
    "use": 2
   },
   {
@@ -1828,7 +1852,7 @@
    "start": 1307.8000000000002,
    "end": 1314.21,
    "asset": "1972_Chevrolet_XP_895_9200693160.jpg",
-   "move": "down",
+   "move": "right",
    "use": 2
   },
   {
@@ -1841,7 +1865,7 @@
    },
    "start": 1314.21,
    "end": 1320.3,
-   "asset": "Chevrolet_Corvette_Aerovette_XP_882_1973_52339134934.jpg"
+   "asset": "GM_Heritage_Center_053_Cars_Corvette_Concept.jpg"
   },
   {
    "kind": "gfx",
@@ -1852,14 +1876,14 @@
    },
    "start": 1320.3,
    "end": 1328.39,
-   "asset": "General_Motors_Technical_Center_Marker.jpg"
+   "asset": "General_Motors_Technical_Center_Aerial_51146060916.jpg"
   },
   {
    "kind": "photo",
    "start": 1328.39,
    "end": 1331.57,
    "asset": "1984_Chevrolet_Corvette_C4_Coupe_5_8_Rear.jpg",
-   "move": "out_l",
+   "move": "out",
    "use": 1
   },
   {
@@ -1878,7 +1902,7 @@
    "start": 1336.12,
    "end": 1341.6,
    "asset": "National_Corvette_Museum_49421067357.jpg",
-   "move": "in",
+   "move": "left",
    "use": 0
   },
   {
@@ -1886,7 +1910,7 @@
    "start": 1341.6,
    "end": 1348.0700000000002,
    "asset": "National_Corvette_Museum_49421067107.jpg",
-   "move": "right",
+   "move": "in_l",
    "use": 0.5
   },
   {
@@ -1894,7 +1918,7 @@
    "start": 1348.0700000000002,
    "end": 1352.56,
    "asset": "National_Corvette_Museum_49421067357.jpg",
-   "move": "out",
+   "move": "up",
    "use": 1
   },
   {
@@ -1902,31 +1926,31 @@
    "start": 1352.56,
    "end": 1356.99,
    "asset": "National_Corvette_Museum_49421067107.jpg",
-   "move": "left",
+   "move": "out_r",
    "use": 1.5
   },
   {
    "kind": "photo",
    "start": 1356.99,
    "end": 1363.52,
-   "asset": "1974_1976_Suzuki_RE5_Rotary_engine_photo1.jpg",
-   "move": "in_l",
-   "use": 1
+   "asset": "Chater_mark_RE.jpg",
+   "move": "in_r",
+   "use": 0.5
   },
   {
    "kind": "photo",
    "start": 1363.52,
    "end": 1369.3166666666666,
-   "asset": "GM_Heritage_Center_073_Cars_View.jpg",
-   "move": "up",
-   "use": 1.0
+   "asset": "GM_Heritage_Center_133_Automobilia_Zora_Arkus_Duntov.jpg",
+   "move": "down",
+   "use": 1.5
   },
   {
    "kind": "photo",
    "start": 1369.3166666666666,
    "end": 1375.1133333333335,
-   "asset": "GM_Heritage_Center_133_Automobilia_Zora_Arkus_Duntov.jpg",
-   "move": "out_r",
+   "asset": "GM_Heritage_Center_073_Cars_View.jpg",
+   "move": "out_l",
    "use": 1.5
   },
   {
@@ -1934,7 +1958,7 @@
    "start": 1375.1133333333335,
    "end": 1380.91,
    "asset": "Aerovette.jpg",
-   "move": "in_r",
+   "move": "in",
    "use": 4
   },
   {
@@ -1942,7 +1966,7 @@
    "start": 1380.91,
    "end": 1387.41,
    "asset": "Chevrolet_Corvette_Indy_Concept_Car_1986_52339259465.jpg",
-   "move": "down",
+   "move": "right",
    "use": 0
   },
   {
@@ -1950,7 +1974,7 @@
    "start": 1387.41,
    "end": 1393.91,
    "asset": "Chevrolet_Corvette_Indy_Concept_Car_1986_52338833471.jpg",
-   "move": "out_l",
+   "move": "out",
    "use": 0
   },
   {
@@ -1958,7 +1982,7 @@
    "start": 1393.91,
    "end": 1400.38,
    "asset": "Chevrolet_Corvette_Engineering_Research_Vehicle_III_1990_52338834416.jpg",
-   "move": "in",
+   "move": "left",
    "use": 0
   },
   {
@@ -1966,7 +1990,7 @@
    "start": 1400.38,
    "end": 1406.91,
    "asset": "Chevrolet_Corvette_Engineering_Research_Vehicle_III_1990_52338833616.jpg",
-   "move": "right",
+   "move": "in_l",
    "use": 0
   },
   {
@@ -1974,63 +1998,63 @@
    "start": 1406.91,
    "end": 1412.65,
    "asset": "00_Chevrolet_Corvette_Auto_classique_Salaberry_De_Valleyfield_11.jpg",
-   "move": "out",
+   "move": "up",
    "use": 0
   },
   {
    "kind": "photo",
    "start": 1412.65,
    "end": 1417.9650000000001,
-   "asset": "National_Corvette_Museum_49421067357.jpg",
-   "move": "left",
-   "use": 2
+   "asset": "GM_Heritage_Center_133_Automobilia_Zora_Arkus_Duntov.jpg",
+   "move": "out_r",
+   "use": 2.5
   },
   {
    "kind": "photo",
    "start": 1417.9650000000001,
    "end": 1422.6000000000001,
-   "asset": "GM_Heritage_Center_133_Automobilia_Zora_Arkus_Duntov.jpg",
-   "move": "in_l",
-   "use": 2.5
+   "asset": "National_Corvette_Museum_49421067357.jpg",
+   "move": "in_r",
+   "use": 2
   },
   {
    "kind": "photo",
    "start": 1422.6000000000001,
    "end": 1429.02,
    "asset": "1948_Allard_K1_Touring_24584554466.jpg",
-   "move": "up",
+   "move": "down",
    "use": 2
   },
   {
    "kind": "photo",
    "start": 1429.02,
    "end": 1435.145,
-   "asset": "General_Motors_Technical_Center_Warren_Michigan_1945_1946_56_Dome_0006.jpg",
-   "move": "out_r",
-   "use": 1.5
+   "asset": "General_Motors_Technical_Center_Marker.jpg",
+   "move": "out_l",
+   "use": 1
   },
   {
    "kind": "photo",
    "start": 1435.145,
    "end": 1440.7700000000002,
-   "asset": "General_Motors_Technical_Center_Marker.jpg",
-   "move": "in_r",
+   "asset": "General_Motors_Technical_Center_Mound_Entrance.jpg",
+   "move": "in",
    "use": 1.5
   },
   {
    "kind": "photo",
    "start": 1440.7700000000002,
    "end": 1446.43,
-   "asset": "84_Chevrolet_Corvette_8761158823.jpg",
-   "move": "down",
-   "use": 1
+   "asset": "General_Motors_Technical_Center_Aerial_51146060916.jpg",
+   "move": "right",
+   "use": 1.5
   },
   {
    "kind": "photo",
    "start": 1446.43,
    "end": 1453.5200000000002,
-   "asset": "84_Chevrolet_Corvette_Auto_classique_Laval_11.jpg",
-   "move": "out_l",
+   "asset": "84_Chevrolet_Corvette_8761158823.jpg",
+   "move": "out",
    "use": 1
   },
   {
@@ -2043,14 +2067,14 @@
    },
    "start": 1453.5200000000002,
    "end": 1455.3200000000002,
-   "asset": "General_Motors_Technical_Center_Mound_Entrance.jpg"
+   "asset": "84_Chevrolet_Corvette_Auto_classique_Laval_11.jpg"
   },
   {
    "kind": "photo",
    "start": 1455.3200000000002,
    "end": 1460.73,
-   "asset": "General_Motors_Technical_Center_Aerial_51146060916.jpg",
-   "move": "in",
+   "asset": "General_Motors_Technical_Center_Warren_Michigan_1945_1946_56_Dome_0006.jpg",
+   "move": "left",
    "use": 2
   },
   {
@@ -2080,7 +2104,7 @@
    "start": 1467.95,
    "end": 1474.1533333333334,
    "asset": "2020_Chevrolet_Corvette_Stingray.jpg",
-   "move": "right",
+   "move": "in_l",
    "use": 0
   },
   {
@@ -2088,7 +2112,7 @@
    "start": 1474.1533333333334,
    "end": 1479.14,
    "asset": "Chevrolet_Corvette_C8_at_the_2026_Adelaide_Motorsport_Festival_028A683.jpg",
-   "move": "out",
+   "move": "up",
    "use": 0
   },
   {
@@ -2096,7 +2120,7 @@
    "start": 1479.14,
    "end": 1486.56,
    "asset": "2021_Chevrolet_Corvette_Stingray_rear_right_08_30_2026.jpg",
-   "move": "left",
+   "move": "out_r",
    "use": 0
   },
   {
@@ -2104,7 +2128,7 @@
    "start": 1486.56,
    "end": 1492.8633333333332,
    "asset": "2020_Chevrolet_Corvette_C8_front_view.jpg",
-   "move": "in_l",
+   "move": "in_r",
    "use": 0
   },
   {
@@ -2112,7 +2136,7 @@
    "start": 1492.8633333333332,
    "end": 1498.3700000000001,
    "asset": "2022_Chevrolet_Corvette_Tallahassee_Automobile_Museum.jpg",
-   "move": "up",
+   "move": "down",
    "use": 0
   },
   {
@@ -2120,7 +2144,7 @@
    "start": 1498.3700000000001,
    "end": 1505.47,
    "asset": "Chevrolet_Corvette_C8_rear_view.jpg",
-   "move": "out_r",
+   "move": "out_l",
    "use": 0
   },
   {
@@ -2128,7 +2152,7 @@
    "start": 1505.47,
    "end": 1508.41,
    "asset": "2025_Cleveland_Auto_Show_54382789832.jpg",
-   "move": "in_r",
+   "move": "in",
    "use": 1
   },
   {
@@ -2174,7 +2198,7 @@
    "start": 1525.25,
    "end": 1529.88,
    "asset": "Black_Chevrolet_Corvette_C8.jpg",
-   "move": "down",
+   "move": "right",
    "use": 0.5
   },
   {
@@ -2182,7 +2206,7 @@
    "start": 1529.88,
    "end": 1533.99,
    "asset": "Chevrolet_Corvette_C8_1.jpg",
-   "move": "out_l",
+   "move": "out",
    "use": 0.5
   },
   {
@@ -2190,7 +2214,7 @@
    "start": 1533.99,
    "end": 1539.954,
    "asset": "1973_De_Tomaso_Pantera_1.jpg",
-   "move": "in",
+   "move": "left",
    "use": 1
   },
   {
@@ -2198,64 +2222,64 @@
    "start": 1539.954,
    "end": 1545.918,
    "asset": "1974_De_Tomaso_Pantera_BS_J25.jpg",
-   "move": "right",
+   "move": "in_l",
    "use": 1
   },
   {
    "kind": "photo",
    "start": 1545.918,
    "end": 1551.882,
-   "asset": "1974_De_Tomaso_Pantera_14.jpg",
-   "move": "out",
-   "use": 1
+   "asset": "doc_015.jpg",
+   "move": "up",
+   "use": 0
   },
   {
    "kind": "photo",
    "start": 1551.882,
    "end": 1557.38,
-   "asset": "De_Tomaso_Pantera_1971_52860314190.jpg",
-   "move": "left",
+   "asset": "1974_De_Tomaso_Pantera_14.jpg",
+   "move": "out_r",
    "use": 1
   },
   {
    "kind": "photo",
    "start": 1557.38,
    "end": 1563.81,
-   "asset": "1971_De_Tomaso_Pantera_50955237527.jpg",
-   "move": "in_l",
-   "use": 1.5
+   "asset": "De_Tomaso_Pantera_1971_52860314190.jpg",
+   "move": "in_r",
+   "use": 1
   },
   {
    "kind": "photo",
    "start": 1563.81,
    "end": 1568.8000000000002,
-   "asset": "Chevrolet_Corvette_Aerovette_XP_882_1973_52339134934.jpg",
-   "move": "up",
-   "use": 4.5
+   "asset": "GM_Heritage_Center_053_Cars_Corvette_Concept.jpg",
+   "move": "down",
+   "use": 4.0
   },
   {
    "kind": "photo",
    "start": 1568.8000000000002,
    "end": 1573.8500000000001,
-   "asset": "1973_Aerovette_32379982731.jpg",
-   "move": "out_r",
-   "use": 5.0
+   "asset": "Chevrolet_Corvette_Aerovette_XP_882_1973_52339134934.jpg",
+   "move": "out_l",
+   "use": 4.5
   },
   {
    "kind": "photo",
    "start": 1573.8500000000001,
    "end": 1580.0475000000001,
-   "asset": "Chevrolet_mid_engine_Corvette_concept_31649239105.jpg",
-   "move": "in_r",
-   "use": 5
+   "asset": "1973_Aerovette_32379982731.jpg",
+   "move": "in",
+   "use": 5.0
   },
   {
    "kind": "photo",
    "start": 1580.0475000000001,
    "end": 1585.46,
-   "asset": "GM_Heritage_Center_053_Cars_Corvette_Concept.jpg",
-   "move": "down",
-   "use": 4.5
+   "asset": "Chevrolet_mid_engine_Corvette_concept_31649239105.jpg",
+   "move": "right",
+   "use": 5
   },
   {
    "kind": "gfx",
@@ -2394,7 +2418,7 @@
       4290359970
      ],
      [
-      "PHOTOGRAPHS",
+      "PHOTOGRAPHS AND FILM",
       "head",
       36,
       4293436221
@@ -2526,7 +2550,7 @@
       4290359970
      ],
      [
-      "Don O'Brien from Piketon, Ohio, United States  /  CC BY 2.0",
+      "David Falconer, EPA Documerica  /  Public domain",
       "body",
       22,
       4290359970
@@ -2574,19 +2598,25 @@
       4290359970
      ],
      [
+      "Jam Handy Organization for Chevrolet  /  Public domain",
+      "body",
+      22,
+      4290359970
+     ],
+     [
       "Joe Mabel  /  CC BY-SA 4.0",
       "body",
       22,
       4290359970
      ],
      [
-      "Joe Ross from Lansing, Michigan  /  CC BY-SA 2.0",
+      "Kieran White from Manchester, England  /  CC BY 2.0",
       "body",
       22,
       4290359970
      ],
      [
-      "Kieran White from Manchester, England  /  CC BY 2.0",
+      "MPO Productions for General Motors  /  Public domain",
       "body",
       22,
       4290359970
@@ -2736,6 +2766,12 @@
       4290359970
      ],
      [
+      "Tom Hubbard, EPA Documerica  /  Public domain",
+      "body",
+      22,
+      4290359970
+     ],
+     [
       "Unknown author Unknown author or not provided  /  Public domain",
       "body",
       22,
@@ -2761,6 +2797,12 @@
      ],
      [
       "Vegavairbob/Robert Spinello  /  CC BY-SA 3.0",
+      "body",
+      22,
+      4290359970
+     ],
+     [
+      "Wil Blanche, EPA Documerica  /  Public domain",
       "body",
       22,
       4290359970

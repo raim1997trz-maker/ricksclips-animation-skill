@@ -4,6 +4,7 @@ Input  projects/<EP>/visuals.json : {tag: {"label", "categories": [...], "pick":
 Output projects/<EP>/assets.json and ASSET_LICENSE_REPORT.md. Anything without a clear free licence is dropped."""
 import hashlib, html, re, subprocess, sys, time, urllib.parse, urllib.error, urllib.request, json
 import cv2
+from agents.visual_research import archive
 from agents.common import CFG, ROOT, UA, download, ep_dir, load, log, out_dir, save
 
 API = "https://commons.wikimedia.org/w/api.php?"
@@ -221,6 +222,7 @@ def run(ep):
     save(d / "assets.json", assets)
     if rejected or not (d / "assets_rejected.json").exists():
         save(d / "assets_rejected.json", rejected)
+    archive.run(ep)
     if (d / "curate.py").exists():                        # the editor's decisions survive every new download
         subprocess.run([sys.executable, str(d / "curate.py")], check=True)
     report(ep)
@@ -240,13 +242,13 @@ def report(ep):
     A = load(d / "assets.json", {})
     used = {s.get("asset") for s in load(d / "shots.json", {"shots": []})["shots"]} | set(load(d / "thumb_assets.json", []))
     rows = [(n, a) for n, a in sorted(A.items()) if (not used or used == {None} or n in used) and not a.get("rejected")]
-    o = [f"# Asset licence report: {ep}", "", f"{len(rows)} photographs used. Licence data read from the Wikimedia Commons API at download time; the Commons page is the record.",
-         "", "Changes made to every photograph: resized, colour-graded, cropped and animated.", "",
+    o = [f"# Asset licence report: {ep}", "", f"{len(rows)} photographs and film clips used. Licence data read from Wikimedia Commons or archive.org at download time; the linked page is the record.",
+         "", "Changes made to every photograph: resized, colour-graded, cropped and animated. Archive slides: slide mount trimmed, colour fade reduced.", "",
          "| File | Source | Author | Licence | Terms | Attribution required |", "|---|---|---|---|---|---|"]
     for n, a in rows:
         t, y = terms(a["license"])
         lic = f"[{a['license']}]({a['license_url']})" if a["license_url"] else a["license"]
-        o.append(f"| {n} | [Commons]({a['page']}) | {a['author'].replace('|','/')[:90]} | {lic} | {t} | {y} |")
+        o.append(f"| {n} | [{'archive.org' if 'archive.org' in a['page'] else 'Commons'}]({a['page']}) | {a['author'].replace('|','/')[:90]} | {lic} | {t} | {y} |")
     o += ["", "## Other assets", "", "| Asset | Origin | Licence |", "|---|---|---|",
           "| Music and sound effects | Synthesized by agents/video_editor/music.py | Original work, no third-party samples |",
           "| Infographics, schematics, silhouettes | Drawn by agents/video_editor/graphics.py | Original work |",

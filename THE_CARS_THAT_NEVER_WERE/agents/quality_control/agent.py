@@ -51,7 +51,7 @@ def run(ep):
         if x["kind"] == "photo":
             use[x["asset"]] = use.get(x["asset"], 0) + 1
     top = max(use, key=use.get); chk("No photo overused", use[top] <= 6, f"most used: {top} x{use[top]}; {len(use)} different photographs")
-    bad = [n for n in use if cv2.imread(str(ROOT / "assets/images" / ep / n)) is None]
+    bad = [n for n in use if not cv2.VideoCapture(str(ROOT / "assets/images" / ep / n)).read()[0]]
     chk("All photographs readable", not bad, bad or "ok")
     from agents.visual_research.agent import free
     nf = [n for n in {x.get("asset") for x in S} - {None} if not free({**A[n], "nonfree": ""}) or not A[n]["page"]]

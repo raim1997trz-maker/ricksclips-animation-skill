@@ -31,6 +31,8 @@ def plan(ep):
     def pick(tags, t, first=False, now=()):
         best, bs = None, 1e9
         for n, a in A.items():
+            if a.get("clip") or a.get("pins"):      # reserved for its own sentence
+                continue
             rank = min((tags.index(x) for x in a["tags"] if x in tags), default=0 if set(a["tags"]) & set(now) else None)
             if rank is None:
                 continue
@@ -40,8 +42,19 @@ def plan(ep):
                 best, bs = n, sc
         return best
 
+    pins = [(re.compile(p), n) for n, a in A.items() for p in a.get("pins", [])]
+
+    def pinned(t0, t1):
+        """An asset reserved for one exact sentence: shown once, while that sentence is heard."""
+        for s in sorted(tm["sentences"], key=lambda x: max(x["start"], t0) - min(x["end"], t1)):
+            if min(s["end"], t1) - max(s["start"], t0) < .8:
+                break
+            for r, n in pins:
+                if n not in uses and r.search(s["text"]):
+                    return n
+
     def photo(t0, t1, tags, first=False):
-        n = pick(tags, t0, first, spoken(t0, t1)) or pick(sorted({x for a in A.values() for x in a["tags"]}), t0)
+        n = pinned(t0, t1) or pick(tags, t0, first, spoken(t0, t1)) or pick(sorted({x for a in A.values() for x in a["tags"]}), t0)
         sh = {"kind": "photo", "start": t0, "end": t1, "asset": n, "move": MOVES[mv[0] % len(MOVES)], "use": uses.get(n, 0)}
         mv[0] += 1; uses[n] = uses.get(n, 0) + 1; last[n] = t0
         shots.append(sh)
@@ -60,6 +73,9 @@ def plan(ep):
             near = min(bounds, key=lambda b: abs(b - c), default=None)
             if near is not None and abs(near - c) < 1.3:
                 cuts[i] = near
+        own = [s["start"] - .12 for s in tm["sentences"] if s["start"] >= t0 - .2 and s["end"] <= t1 + .5 and any(n not in uses and r.search(s["text"]) for r, n in pins)]
+        if len(own) > n:                                   # quick montage: one picture per sentence
+            cuts = [x for x in own if x > t0 + .5]
         e = [t0] + sorted(set(cuts)) + [t1]
         for i, (a, b) in enumerate(zip(e, e[1:])):
             if b - a > .05:
@@ -114,7 +130,7 @@ def credits(ep, A, used):
             cnt[s] = cnt.get(s, 0) + 1
     for s in sorted(cnt, key=cnt.get, reverse=True)[:14]:
         L.append((facts["sources"][s]["title"], "body", 24, D))
-    L += [("", "body", 24, D), ("PHOTOGRAPHS", "head", 36, AM)]
+    L += [("", "body", 24, D), ("PHOTOGRAPHS AND FILM", "head", 36, AM)]
     by = {}
     for n in sorted(x for x in used if x):
         a = A[n]; by.setdefault((a["author"][:60], a["license"]), 0); by[(a["author"][:60], a["license"])] += 1
@@ -144,7 +160,7 @@ def image(ep, name, kind="full"):
         return _img[key]
     if len(_img) > 14:
         _img.pop(next(iter(_img)))
-    im = grade(cv2.imread(str(ROOT / "assets/images" / ep / name), cv2.IMREAD_COLOR))
+    im = grade(cv2.VideoCapture(str(ROOT / "assets/images" / ep / name)).read()[1] if name.endswith(".mp4") else cv2.imread(str(ROOT / "assets/images" / ep / name), cv2.IMREAD_COLOR))
     if kind == "blur":
         h, w = im.shape[:2]; k = max(480 / w, 270 / h)
         im = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
@@ -152,6 +168,28 @@ def image(ep, name, kind="full"):
         im = cv2.GaussianBlur(im[y:y + 270, x:x + 480], (0, 0), 9)
     _img[key] = cv2.cvtColor(im, cv2.COLOR_BGR2RGBA)
     return _img[key]
+
+
+_clip = {}
+
+
+def clip_frame(ep, name, t, dur):
+    """One graded frame of an archive film clip; short clips are slowed down to fill the shot."""
+    c = _clip.get(name)
+    if not c:
+        if len(_clip) > 2:
+            _clip.pop(next(iter(_clip)))
+        v = cv2.VideoCapture(str(ROOT / "assets/images" / ep / name))
+        c = _clip[name] = {"v": v, "n": int(v.get(cv2.CAP_PROP_FRAME_COUNT)), "at": -1, "im": None}
+    i = int(g.clamp(t * min(1, (c["n"] / FPS) / dur) * FPS, 0, c["n"] - 1))
+    if i != c["at"]:
+        if i != c["at"] + 1:
+            c["v"].set(cv2.CAP_PROP_POS_FRAMES, i)
+        ok, im = c["v"].read()
+        if ok:
+            c["im"] = cv2.cvtColor(grade(im), cv2.COLOR_BGR2RGBA)
+        c["at"] = i
+    return c["im"]
 
 
 _mask = {}
@@ -188,14 +226,14 @@ def place(b, im, x, y, s):
 
 def draw_photo(b, ep, sh, A, t, dim=None):
     a = A[sh["asset"]]
-    im = image(ep, sh["asset"])
-    ih, iw = im.shape[:2]
     dur = sh["end"] - sh["start"] + XF
+    im = clip_frame(ep, sh["asset"], t, dur) if a.get("clip") else image(ep, sh["asset"])
+    ih, iw = im.shape[:2]
     u = g.clamp(t / dur)
     u = u * .8 + g.sm(u) * .2
     m = sh.get("move", "in")
     fx, fy = a.get("focus", [.5, .52])
-    contain = (iw / ih < 1.18 or a.get("fit") == "contain") and not dim
+    contain = (iw / ih < 1.18 or a.get("fit") == "contain" or a.get("clip")) and not dim
     rate = .013 * dur
     z = {"i": 1.03 + rate * u, "o": 1.03 + rate * (1 - u)}.get(m[0], 1.03 + rate * .6)
     side = {"l": 1, "r": -1}.get(m[-1] if "_" in m else m[0], 0)
@@ -203,9 +241,9 @@ def draw_photo(b, ep, sh, A, t, dim=None):
         bg = image(ep, sh["asset"], "blur")
         place(b, bg, -60 + 40 * u, -34, (W + 80) / bg.shape[1])
         cv2.multiply(b.a, mask("stamp"), dst=b.a, scale=1 / 255)
-        s = min(1500 / iw, 800 / ih) * z * .97
+        s = min(1500 / iw, 770 / ih) * z * .97
         w, h = iw * s, ih * s
-        x, y = W / 2 - w / 2 + side * 40 * (u - .5), 492 - h / 2
+        x, y = W / 2 - w / 2 + side * 40 * (u - .5), 512 - h / 2
         r = skia.Rect.MakeXYWH(x, y, w, h)
         b.c.drawRect(r.makeOffset(0, 14), g.paint(0xFF000000, .65, blur=26))
         x0, y0, x1, y1 = max(0, int(x)), max(0, int(y)), min(W, int(x + w) + 1), min(H, int(y + h) + 1)

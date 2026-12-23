@@ -2810,5 +2810,327 @@
   "label": "GM Technical Center, Warren, Michigan",
   "rejected": false,
   "quality": 0
+ },
+ "film_motorama_crowd.mp4": {
+  "title": "File:Design for Dreaming",
+  "page": "https://archive.org/details/Designfo1956",
+  "url": "https://archive.org/download/Designfo1956/Designfo1956.mp4",
+  "license": "Public domain",
+  "license_url": "http://creativecommons.org/licenses/publicdomain/",
+  "author": "MPO Productions for General Motors",
+  "date": "1956",
+  "desc": "Design for Dreaming",
+  "w": 1280,
+  "h": 950,
+  "tags": [],
+  "label": "GM Motorama, 1956 (film: Design for Dreaming)",
+  "pins": [
+   "^In the crowd was an engineer"
+  ],
+  "rejected": false,
+  "clip": 1,
+  "quality": 0
+ },
+ "film_motorama_red.mp4": {
+  "title": "File:Design for Dreaming",
+  "page": "https://archive.org/details/Designfo1956",
+  "url": "https://archive.org/download/Designfo1956/Designfo1956.mp4",
+  "license": "Public domain",
+  "license_url": "http://creativecommons.org/licenses/publicdomain/",
+  "author": "MPO Productions for General Motors",
+  "date": "1956",
+  "desc": "Design for Dreaming",
+  "w": 1280,
+  "h": 950,
+  "tags": [],
+  "label": "Chevrolet Corvette, GM Motorama, 1956",
+  "pins": [
+   "^The first was that it was one of the most beautiful"
+  ],
+  "rejected": false,
+  "clip": 1,
+  "quality": 0
+ },
+ "film_firebird.mp4": {
+  "title": "File:Design for Dreaming",
+  "page": "https://archive.org/details/Designfo1956",
+  "url": "https://archive.org/download/Designfo1956/Designfo1956.mp4",
+  "license": "Public domain",
+  "license_url": "http://creativecommons.org/licenses/publicdomain/",
+  "author": "MPO Productions for General Motors",
+  "date": "1956",
+  "desc": "Design for Dreaming",
+  "w": 1280,
+  "h": 950,
+  "tags": [],
+  "label": "GM Firebird II turbine show car, 1956",
+  "pins": [
+   "^But what better way to advertise the engine of the future"
+  ],
+  "rejected": false,
+  "clip": 1,
+  "quality": 0
+ },
+ "film_corvr_a.mp4": {
+  "title": "File:Corvair in Action, The",
+  "page": "https://archive.org/details/Corvairi1960",
+  "url": "https://archive.org/download/Corvairi1960/Corvairi1960.mp4",
+  "license": "Public domain",
+  "license_url": "http://creativecommons.org/licenses/publicdomain/",
+  "author": "Jam Handy Organization for Chevrolet",
+  "date": "1960",
+  "desc": "Corvair in Action, The",
+  "w": 1280,
+  "h": 950,
+  "tags": [],
+  "label": "Chevrolet Corvair, 1960 (film: The Corvair in Action)",
+  "pins": [
+   "^His first real chance"
+  ],
+  "rejected": false,
+  "clip": 1,
+  "quality": 0
+ },
+ "film_corvr_b.mp4": {
+  "title": "File:Corvair in Action, The",
+  "page": "https://archive.org/details/Corvairi1960",
+  "url": "https://archive.org/download/Corvairi1960/Corvairi1960.mp4",
+  "license": "Public domain",
+  "license_url": "http://creativecommons.org/licenses/publicdomain/",
+  "author": "Jam Handy Organization for Chevrolet",
+  "date": "1960",
+  "desc": "Corvair in Action, The",
+  "w": 1280,
+  "h": 950,
+  "tags": [],
+  "label": "Chevrolet Corvair, 1960 (film: The Corvair in Action)",
+  "pins": [
+   "^At the end of the 1950s, General Motors"
+  ],
+  "rejected": false,
+  "clip": 1,
+  "quality": 0
+ },
+ "film_corvr_c.mp4": {
+  "title": "File:Corvair in Action, The",
+  "page": "https://archive.org/details/Corvairi1960",
+  "url": "https://archive.org/download/Corvairi1960/Corvairi1960.mp4",
+  "license": "Public domain",
+  "license_url": "http://creativecommons.org/licenses/publicdomain/",
+  "author": "Jam Handy Organization for Chevrolet",
+  "date": "1960",
+  "desc": "Corvair in Action, The",
+  "w": 1280,
+  "h": 950,
+  "tags": [],
+  "label": "Chevrolet Corvair, 1960 (film: The Corvair in Action)",
+  "pins": [
+   "^Duntov realized that the same unit"
+  ],
+  "rejected": false,
+  "clip": 1,
+  "quality": 0
+ },
+ "doc_004.jpg": {
+  "title": "File:Oregon coast, October 1973 (Documerica)",
+  "page": "https://archive.org/details/documerica_photos",
+  "url": "https://archive.org/download/documerica_photos/DOCUMERICA.zip",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "author": "David Falconer, EPA Documerica",
+  "date": "1973-10",
+  "desc": "David Falconer/no-gas-signs-were-a-common-sight-in-oregon-during-the-fall-of-1973-this-station-on-the-coast-was-open-for-any-business-other-than-selling-gasoline-many-stations-closed-earlier-opened-later-and-shut-down-on-the-weekends-101973_4271719335_o.jpg",
+  "w": 2200,
+  "h": 1473,
+  "tags": [
+   "gas_crisis"
+  ],
+  "label": "Oregon coast, October 1973",
+  "pins": [
+   "^On October seventeenth, 1973"
+  ],
+  "rejected": false,
+  "quality": 0
+ },
+ "doc_019.jpg": {
+  "title": "File:Lincoln City, Oregon, October 1973 (Documerica)",
+  "page": "https://archive.org/details/documerica_photos",
+  "url": "https://archive.org/download/documerica_photos/DOCUMERICA.zip",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "author": "David Falconer, EPA Documerica",
+  "date": "1973-10",
+  "desc": "David Falconer/no-gas-signs-were-a-common-sight-in-oregon-during-the-fall-of-1973-such-as-at-this-station-in-lincoln-city-along-the-coast-many-stations-closed-earlier-opened-later-and-shut-down-on-the-weekends-101973_4271720183_o.jpg",
+  "w": 2200,
+  "h": 1480,
+  "tags": [
+   "gas_crisis"
+  ],
+  "label": "Lincoln City, Oregon, October 1973",
+  "pins": [
+   "^Gas stations ran dry"
+  ],
+  "rejected": false,
+  "quality": 0
+ },
+ "doc_010.jpg": {
+  "title": "File:Portland, Oregon, December 1973 (Documerica)",
+  "page": "https://archive.org/details/documerica_photos",
+  "url": "https://archive.org/download/documerica_photos/DOCUMERICA.zip",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "author": "David Falconer, EPA Documerica",
+  "date": "1973-12",
+  "desc": "David Falconer/after-hours-in-a-gasoline-line-a-driver-could-arrive-at-the-pumps-and-find-out-that-the-car-ahead-of-him-was-the-last-to-get-fuel-so-many-stations-such-as-this-one-in-portland-began-using-a-sorry-sign-on-the-last-car-to-get-gas-121973_427249.jpg",
+  "w": 2200,
+  "h": 1479,
+  "tags": [
+   "gas_crisis"
+  ],
+  "label": "Portland, Oregon, December 1973",
+  "pins": [
+   "^Drivers sat in line"
+  ],
+  "rejected": false,
+  "quality": 0
+ },
+ "doc_027.jpg": {
+  "title": "File:Two gallons per customer: Portland, December 1973 (Documerica)",
+  "page": "https://archive.org/details/documerica_photos",
+  "url": "https://archive.org/download/documerica_photos/DOCUMERICA.zip",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "author": "David Falconer, EPA Documerica",
+  "date": "1973-12",
+  "desc": "David Falconer/a-police-officer-in-portland-controlled-traffic-at-a-gasoline-station-that-was-limiting-its-sales-to-only-two-gallons-per-customer-in-december-1973-121973_4272499506_o.jpg",
+  "w": 2200,
+  "h": 1484,
+  "tags": [
+   "gas_crisis"
+  ],
+  "label": "Two gallons per customer: Portland, December 1973",
+  "pins": [
+   "^And the rotary engine, for all"
+  ],
+  "rejected": false,
+  "quality": 0
+ },
+ "doc_020.jpg": {
+  "title": "File:Tigard, Oregon, January 1974 (Documerica)",
+  "page": "https://archive.org/details/documerica_photos",
+  "url": "https://archive.org/download/documerica_photos/DOCUMERICA.zip",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "author": "David Falconer, EPA Documerica",
+  "date": "1974-01",
+  "desc": "David Falconer/during-the-fuel-crisis-before-gasoline-sales-were-regulated-by-the-state-a-dealer-in-tigard-pumped-gas-only-to-his-regular-customers-the-driver-in-this-picture-was-refused-service-011974_4272502608_o.jpg",
+  "w": 2200,
+  "h": 1475,
+  "tags": [
+   "gas_crisis"
+  ],
+  "label": "Tigard, Oregon, January 1974",
+  "pins": [],
+  "rejected": false,
+  "quality": 0
+ },
+ "doc_063.jpg": {
+  "title": "File:EPA emissions test: Chevrolet engine, September 1973 (Documerica)",
+  "page": "https://archive.org/details/documerica_photos",
+  "url": "https://archive.org/download/documerica_photos/DOCUMERICA.zip",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "author": "Tom Hubbard, EPA Documerica",
+  "date": "1973-09",
+  "desc": "Tom Hubbard/emission-test-at-the-national-environmental-research-center-of-epa-the-chevrolet-engine-red-with-chevrolets-pelletized-catalytic-converter-flat-aluminum-lower-center-ford-motor-at-upper-left-091973_3887104247_o.jpg",
+  "w": 2200,
+  "h": 1458,
+  "tags": [],
+  "label": "EPA emissions test: Chevrolet engine, September 1973",
+  "pins": [
+   "^The engineers could clean up"
+  ],
+  "rejected": false,
+  "quality": 0
+ },
+ "doc_062.jpg": {
+  "title": "File:EPA emissions test: Ford engine, September 1973 (Documerica)",
+  "page": "https://archive.org/details/documerica_photos",
+  "url": "https://archive.org/download/documerica_photos/DOCUMERICA.zip",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "author": "Tom Hubbard, EPA Documerica",
+  "date": "1973-09",
+  "desc": "Tom Hubbard/emission-test-at-the-national-environmental-research-center-of-epa-the-ford-engine-blue-with-fords-monolith-honeycombed-catalytic-converter-brass-colored-chevrolet-engine-at-upper-right-091973_3887104189_o.jpg",
+  "w": 2200,
+  "h": 1464,
+  "tags": [],
+  "label": "EPA emissions test: Ford engine, September 1973",
+  "pins": [
+   "^What they could not do was both"
+  ],
+  "rejected": false,
+  "quality": 0
+ },
+ "doc_015.jpg": {
+  "title": "File:Closed gas station, Oregon, April 1974 (Documerica)",
+  "page": "https://archive.org/details/documerica_photos",
+  "url": "https://archive.org/download/documerica_photos/DOCUMERICA.zip",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "author": "David Falconer, EPA Documerica",
+  "date": "1974-04",
+  "desc": "David Falconer/independent-dealers-and-major-oil-company-dealers-began-to-close-some-stations-permanently-during-the-gasoline-shortage-in-the-winter-of-1973-74-a-scene-such-as-this-became-more-common-as-shortages-affected-the-economy-from-various-angles-04.jpg",
+  "w": 2200,
+  "h": 1613,
+  "tags": [
+   "gas_crisis"
+  ],
+  "label": "Closed gas station, Oregon, April 1974",
+  "pins": [
+   "^Or maybe a complicated, expensive"
+  ],
+  "rejected": false,
+  "quality": 0
+ },
+ "doc_064.jpg": {
+  "title": "File:Canal Street, New York City, May 1973 (Documerica)",
+  "page": "https://archive.org/details/documerica_photos",
+  "url": "https://archive.org/download/documerica_photos/DOCUMERICA.zip",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "author": "Wil Blanche, EPA Documerica",
+  "date": "1973-05",
+  "desc": "Wil Blanche/holland-tunnel-traffic-is-lined-up-on-canal-street-051973_3953393698_o.jpg",
+  "w": 2200,
+  "h": 1464,
+  "tags": [],
+  "label": "Canal Street, New York City, May 1973",
+  "pins": [
+   "^Right up to the last day"
+  ],
+  "rejected": false,
+  "quality": 0
+ },
+ "doc_026.jpg": {
+  "title": "File:Odd-even rationing, Oregon, February 1974 (Documerica)",
+  "page": "https://archive.org/details/documerica_photos",
+  "url": "https://archive.org/download/documerica_photos/DOCUMERICA.zip",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "author": "David Falconer, EPA Documerica",
+  "date": "1974-02",
+  "desc": "David Falconer/the-state-of-oregon-was-the-first-to-go-to-a-system-of-odd-and-even-numbers-during-the-gasoline-crisis-in-the-fall-and-winter-of-1973-7021974_4271783399_o.jpg",
+  "w": 2200,
+  "h": 1474,
+  "tags": [
+   "gas_crisis"
+  ],
+  "label": "Odd-even rationing, Oregon, February 1974",
+  "pins": [
+   "^Duntov had been right about the physics"
+  ],
+  "rejected": false,
+  "quality": 0
  }
 }
