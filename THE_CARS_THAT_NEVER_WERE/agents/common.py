@@ -38,7 +38,7 @@ def save(path, obj):
     os.replace(tmp, path)
 
 
-UA = "CarsThatNeverWere/1.0 (automated documentary asset fetcher; python-urllib)"
+UA = "CarsThatNeverWereBot/1.1" + (f" ({os.environ['CTNW_CONTACT']})" if os.environ.get("CTNW_CONTACT") else "")   # Wikimedia's bot policy asks for the operator's contact (e-mail or site)
 
 
 def download(url, dest, tries=4):

@@ -23,5 +23,55 @@
   "sig": "404bb3973f7e",
   "at": "2026-12-22 21:14",
   "seconds": 0
+ },
+ "visual_plan": {
+  "sig": "bf21a9e8fbc5",
+  "at": "2026-12-23 03:53",
+  "seconds": 0
+ },
+ "visuals": {
+  "sig": "0b5c5ef10dc4",
+  "at": "2026-12-23 03:53",
+  "seconds": 0
+ },
+ "voiceover": {
+  "sig": "a1e430de0673",
+  "at": "2026-12-23 03:54",
+  "seconds": 56
+ },
+ "shots": {
+  "sig": "3fb0a2429607",
+  "at": "2026-12-23 03:54",
+  "seconds": 0
+ },
+ "edit": {
+  "sig": "7ea8c79c8997",
+  "at": "2026-12-23 04:19",
+  "seconds": 1526
+ },
+ "thumbnail": {
+  "sig": "c13b6b13b477",
+  "at": "2026-12-23 04:19",
+  "seconds": 4
+ },
+ "seo": {
+  "sig": "203c2fd7f7e2",
+  "at": "2026-12-23 04:19",
+  "seconds": 0
+ },
+ "licences": {
+  "sig": "8623021cf1c2",
+  "at": "2026-12-23 04:19",
+  "seconds": 0
+ },
+ "qc": {
+  "sig": "c959b0c5a2a9",
+  "at": "2026-12-23 04:26",
+  "seconds": 396
+ },
+ "publish": {
+  "sig": "bf21a9e8fbc5",
+  "at": "2026-12-23 04:26",
+  "seconds": 0
  }
 }

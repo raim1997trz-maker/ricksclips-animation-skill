@@ -11,9 +11,15 @@
   "w": 4993,
   "h": 2942,
   "tags": [
-   "aerovette"
+   "aerovette",
+   "xp882",
+   "nyc",
+   "paris",
+   "aerovette_side"
   ],
-  "label": "Four-Rotor / Aerovette concept"
+  "label": "Four-Rotor Corvette (Aerovette), 1973",
+  "rejected": false,
+  "quality": 3
  },
  "Aerovette.jpg": {
   "title": "File:Aerovette.jpg",
@@ -27,9 +33,13 @@
   "w": 2560,
   "h": 1920,
   "tags": [
-   "aerovette"
+   "aerovette",
+   "aerovette_doors",
+   "aerovette_interior"
   ],
-  "label": "Four-Rotor / Aerovette concept"
+  "label": "Aerovette: folding gullwing doors",
+  "rejected": false,
+  "quality": 2
  },
  "Chevrolet_Corvette_Aerovette_XP_882_1973_52339134934.jpg": {
   "title": "File:Chevrolet Corvette Aerovette XP-882 (1973) (52339134934).jpg",
@@ -43,9 +53,15 @@
   "w": 6000,
   "h": 3199,
   "tags": [
-   "aerovette"
+   "aerovette",
+   "xp882",
+   "nyc",
+   "paris",
+   "aerovette_side"
   ],
-  "label": "Four-Rotor / Aerovette concept"
+  "label": "Four-Rotor Corvette (Aerovette), 1973",
+  "rejected": false,
+  "quality": 2
  },
  "Chevrolet_mid_engine_Corvette_concept_31649239105.jpg": {
   "title": "File:Chevrolet mid-engine Corvette concept (31649239105).jpg",
@@ -59,9 +75,15 @@
   "w": 3648,
   "h": 2736,
   "tags": [
-   "aerovette"
+   "aerovette",
+   "xp882",
+   "nyc",
+   "paris",
+   "aerovette_side"
   ],
-  "label": "Four-Rotor / Aerovette concept"
+  "label": "Four-Rotor Corvette (Aerovette), 1973",
+  "rejected": false,
+  "quality": 3
  },
  "GM_Heritage_Center_052_Cars_Corvette_Concept.jpg": {
   "title": "File:GM Heritage Center - 052 - Cars - Corvette Concept.jpg",
@@ -75,9 +97,13 @@
   "w": 1600,
   "h": 984,
   "tags": [
-   "aerovette"
+   "xp895",
+   "xp882",
+   "aluminum"
   ],
-  "label": "Four-Rotor / Aerovette concept"
+  "label": "XP-895, built on an XP-882 chassis",
+  "rejected": false,
+  "quality": 0
  },
  "GM_Heritage_Center_053_Cars_Corvette_Concept.jpg": {
   "title": "File:GM Heritage Center - 053 - Cars - Corvette Concept.jpg",
@@ -91,9 +117,15 @@
   "w": 1514,
   "h": 903,
   "tags": [
-   "aerovette"
+   "aerovette",
+   "xp882",
+   "nyc",
+   "paris",
+   "aerovette_side"
   ],
-  "label": "Four-Rotor / Aerovette concept"
+  "label": "Four-Rotor Corvette (Aerovette), 1973",
+  "rejected": false,
+  "quality": 0
  },
  "GM_Heritage_Center_073_Cars_View.jpg": {
   "title": "File:GM Heritage Center - 073 - Cars - View.jpg",
@@ -107,9 +139,12 @@
   "w": 1449,
   "h": 710,
   "tags": [
-   "aerovette"
+   "museum",
+   "gm_hq"
   ],
-  "label": "Four-Rotor / Aerovette concept"
+  "label": "GM Heritage Center, Michigan",
+  "rejected": false,
+  "quality": 0
  },
  "National_Corvette_Museum_49421067107.jpg": {
   "title": "File:National Corvette Museum (49421067107).jpg",
@@ -123,9 +158,13 @@
   "w": 5184,
   "h": 3888,
   "tags": [
-   "aerovette"
+   "xp897",
+   "museum",
+   "vauxhall"
   ],
-  "label": "Four-Rotor / Aerovette concept"
+  "label": "XP-897 GT Two-Rotor, National Corvette Museum",
+  "rejected": false,
+  "quality": 0
  },
  "National_Corvette_Museum_49421067357.jpg": {
   "title": "File:National Corvette Museum (49421067357).jpg",
@@ -139,9 +178,13 @@
   "w": 5184,
   "h": 3888,
   "tags": [
-   "aerovette"
+   "xp897",
+   "museum",
+   "vauxhall"
   ],
-  "label": "Four-Rotor / Aerovette concept"
+  "label": "XP-897 GT Two-Rotor, National Corvette Museum",
+  "rejected": false,
+  "quality": 0
  },
  "1972_Chevrolet_XP_895_9200693160.jpg": {
   "title": "File:1972 Chevrolet XP-895 (9200693160).jpg",
@@ -155,9 +198,13 @@
   "w": 3635,
   "h": 2419,
   "tags": [
-   "xp895"
+   "xp895",
+   "xp882",
+   "aluminum"
   ],
-  "label": "XP-895 Reynolds aluminum Corvette"
+  "label": "XP-895, built on an XP-882 chassis",
+  "rejected": false,
+  "quality": 2
  },
  "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337875247.jpg": {
   "title": "File:Chevrolet Corvette 'Reynolds Aluminum' XP-895 (1972) (52337875247).jpg",
@@ -171,9 +218,13 @@
   "w": 5002,
   "h": 3157,
   "tags": [
-   "xp895"
+   "xp895",
+   "xp882",
+   "aluminum"
   ],
-  "label": "XP-895 Reynolds aluminum Corvette"
+  "label": "XP-895, built on an XP-882 chassis",
+  "rejected": false,
+  "quality": 2
  },
  "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337876242.jpg": {
   "title": "File:Chevrolet Corvette 'Reynolds Aluminum' XP-895 (1972) (52337876242).jpg",
@@ -187,9 +238,13 @@
   "w": 6000,
   "h": 4000,
   "tags": [
-   "xp895"
+   "xp895",
+   "xp882",
+   "aluminum"
   ],
-  "label": "XP-895 Reynolds aluminum Corvette"
+  "label": "XP-895, built on an XP-882 chassis",
+  "rejected": false,
+  "quality": 2
  },
  "Chevrolet_Corvette_Astro_II_XP_880_1968_52337875617.jpg": {
   "title": "File:Chevrolet Corvette Astro II XP-880 (1968) (52337875617).jpg",
@@ -203,9 +258,12 @@
   "w": 5703,
   "h": 3801,
   "tags": [
-   "astro2"
+   "astro2",
+   "xp819"
   ],
-  "label": "Astro II (XP-880), 1968"
+  "label": "Astro II (XP-880), 1968",
+  "rejected": false,
+  "quality": 0
  },
  "1960_General_Motors_CERV_I.jpg": {
   "title": "File:1960 General Motors CERV I.jpg",
@@ -221,7 +279,9 @@
   "tags": [
    "cerv1"
   ],
-  "label": "CERV I, 1960"
+  "label": "CERV I, 1960",
+  "rejected": false,
+  "quality": 0
  },
  "Cerv039.jpg": {
   "title": "File:Cerv039.jpg",
@@ -237,7 +297,9 @@
   "tags": [
    "cerv1"
   ],
-  "label": "CERV I, 1960"
+  "label": "CERV I, 1960",
+  "rejected": false,
+  "quality": 0
  },
  "CERV2.jpg": {
   "title": "File:CERV2.jpg",
@@ -253,7 +315,9 @@
   "tags": [
    "cerv2"
   ],
-  "label": "CERV II, 1964"
+  "label": "CERV II, 1964",
+  "rejected": false,
+  "quality": 0
  },
  "Chevrolet_Corvette_Engineering_Research_Vehicle_III_1990_52337875442.jpg": {
   "title": "File:Chevrolet Corvette Engineering Research Vehicle III (1990) (52337875442).jpg",
@@ -269,7 +333,9 @@
   "tags": [
    "cerv3"
   ],
-  "label": "CERV III, 1990"
+  "label": "CERV III, 1990",
+  "rejected": false,
+  "quality": 0
  },
  "Chevrolet_Corvette_Engineering_Research_Vehicle_III_1990_52338833616.jpg": {
   "title": "File:Chevrolet Corvette Engineering Research Vehicle III (1990) (52338833616).jpg",
@@ -285,7 +351,9 @@
   "tags": [
    "cerv3"
   ],
-  "label": "CERV III, 1990"
+  "label": "CERV III, 1990",
+  "rejected": false,
+  "quality": 0
  },
  "Chevrolet_Corvette_Engineering_Research_Vehicle_III_1990_52338834416.jpg": {
   "title": "File:Chevrolet Corvette Engineering Research Vehicle III (1990) (52338834416).jpg",
@@ -301,7 +369,9 @@
   "tags": [
    "cerv3"
   ],
-  "label": "CERV III, 1990"
+  "label": "CERV III, 1990",
+  "rejected": false,
+  "quality": 0
  },
  "Chevrolet_Corvette_Engineering_Research_Vehicle_III_1990_52339259505.jpg": {
   "title": "File:Chevrolet Corvette Engineering Research Vehicle III (1990) (52339259505).jpg",
@@ -317,7 +387,9 @@
   "tags": [
    "cerv3"
   ],
-  "label": "CERV III, 1990"
+  "label": "CERV III, 1990",
+  "rejected": false,
+  "quality": 0
  },
  "1986_Corvette_Indy_9197892621.jpg": {
   "title": "File:1986 Corvette Indy (9197892621).jpg",
@@ -333,7 +405,9 @@
   "tags": [
    "corvette_indy"
   ],
-  "label": "Corvette Indy concept, 1986"
+  "label": "Corvette Indy concept, 1986",
+  "rejected": false,
+  "quality": 0
  },
  "Chevrolet_Corvette_Indy_Concept_Car_1986_52338833471.jpg": {
   "title": "File:Chevrolet Corvette Indy Concept Car (1986) (52338833471).jpg",
@@ -349,7 +423,9 @@
   "tags": [
    "corvette_indy"
   ],
-  "label": "Corvette Indy concept, 1986"
+  "label": "Corvette Indy concept, 1986",
+  "rejected": false,
+  "quality": 0
  },
  "Chevrolet_Corvette_Indy_Concept_Car_1986_52339134754.jpg": {
   "title": "File:Chevrolet Corvette Indy Concept Car (1986) (52339134754).jpg",
@@ -365,7 +441,9 @@
   "tags": [
    "corvette_indy"
   ],
-  "label": "Corvette Indy concept, 1986"
+  "label": "Corvette Indy concept, 1986",
+  "rejected": false,
+  "quality": 0
  },
  "Chevrolet_Corvette_Indy_Concept_Car_1986_52339259465.jpg": {
   "title": "File:Chevrolet Corvette Indy Concept Car (1986) (52339259465).jpg",
@@ -381,7 +459,9 @@
   "tags": [
    "corvette_indy"
   ],
-  "label": "Corvette Indy concept, 1986"
+  "label": "Corvette Indy concept, 1986",
+  "rejected": false,
+  "quality": 0
  },
  "Chevrolet_Corvette_SS_at_Indy.jpg": {
   "title": "File:Chevrolet Corvette SS at Indy.jpg",
@@ -395,9 +475,12 @@
   "w": 1454,
   "h": 1126,
   "tags": [
-   "corvette_ss"
+   "corvette_ss",
+   "sebring"
   ],
-  "label": "Corvette SS, 1957"
+  "label": "Corvette SS, 1957",
+  "rejected": false,
+  "quality": 0
  },
  "Chevrolet_Corvette_SS_XP_64_1957_52338833241.jpg": {
   "title": "File:Chevrolet Corvette SS XP-64 (1957) (52338833241).jpg",
@@ -411,9 +494,12 @@
   "w": 5672,
   "h": 2872,
   "tags": [
-   "corvette_ss"
+   "corvette_ss",
+   "sebring"
   ],
-  "label": "Corvette SS, 1957"
+  "label": "Corvette SS, 1957",
+  "rejected": false,
+  "quality": 0
  },
  "Chevrolet_Corvette_SS_XP_64_1957_cropped.jpg": {
   "title": "File:Chevrolet Corvette SS XP-64 (1957) (cropped).jpg",
@@ -427,9 +513,12 @@
   "w": 4563,
   "h": 2746,
   "tags": [
-   "corvette_ss"
+   "corvette_ss",
+   "sebring"
   ],
-  "label": "Corvette SS, 1957"
+  "label": "Corvette SS, 1957",
+  "rejected": false,
+  "quality": 0
  },
  "Chevrolet_Corvette_SS_XP_64_1957.jpg": {
   "title": "File:Chevrolet Corvette SS XP-64 (1957).jpg",
@@ -443,9 +532,12 @@
   "w": 6000,
   "h": 3202,
   "tags": [
-   "corvette_ss"
+   "corvette_ss",
+   "sebring"
   ],
-  "label": "Corvette SS, 1957"
+  "label": "Corvette SS, 1957",
+  "rejected": true,
+  "quality": 0
  },
  "Original_Corvette_SS.jpg": {
   "title": "File:Original Corvette SS.JPG",
@@ -459,9 +551,12 @@
   "w": 1600,
   "h": 1200,
   "tags": [
-   "corvette_ss"
+   "corvette_ss",
+   "sebring"
   ],
-  "label": "Corvette SS, 1957"
+  "label": "Corvette SS, 1957",
+  "rejected": false,
+  "quality": 0
  },
  "1948_Allard_K1_Touring_24584554466.jpg": {
   "title": "File:1948 Allard K1 Touring (24584554466).jpg",
@@ -477,7 +572,9 @@
   "tags": [
    "duntov"
   ],
-  "label": "Zora Arkus-Duntov"
+  "label": "Allard K1, 1948",
+  "rejected": false,
+  "quality": 0
  },
  "1951_Allard_J2_Roadster_23256395389.jpg": {
   "title": "File:1951 Allard J2 Roadster (23256395389).jpg",
@@ -493,7 +590,9 @@
   "tags": [
    "duntov"
   ],
-  "label": "Zora Arkus-Duntov"
+  "label": "Allard J2, 1951",
+  "rejected": false,
+  "quality": 0
  },
  "1951_Allard_J2_Roadster_31310349055.jpg": {
   "title": "File:1951 Allard J2 Roadster (31310349055).jpg",
@@ -509,7 +608,9 @@
   "tags": [
    "duntov"
   ],
-  "label": "Zora Arkus-Duntov"
+  "label": "Allard J2, 1951",
+  "rejected": false,
+  "quality": 0
  },
  "Ardun_powered_Allard_5067308810.jpg": {
   "title": "File:Ardun powered Allard (5067308810).jpg",
@@ -525,7 +626,9 @@
   "tags": [
    "duntov"
   ],
-  "label": "Zora Arkus-Duntov"
+  "label": "Ford V8 with Duntov's Ardun cylinder heads",
+  "rejected": false,
+  "quality": 0
  },
  "GM_Heritage_Center_133_Automobilia_Zora_Arkus_Duntov.jpg": {
   "title": "File:GM Heritage Center - 133 - Automobilia - Zora Arkus Duntov.jpg",
@@ -539,9 +642,12 @@
   "w": 1600,
   "h": 819,
   "tags": [
-   "duntov"
+   "duntov",
+   "museum"
   ],
-  "label": "Zora Arkus-Duntov"
+  "label": "Zora Arkus-Duntov display, GM Heritage Center",
+  "rejected": false,
+  "quality": 0
  },
  "Zora_Arkus_Duntov_Letter_to_Ed_Cortopassi_1958_Glass_Slipper.jpg": {
   "title": "File:Zora Arkus-Duntov Letter to Ed Cortopassi 1958 Glass Slipper.jpg",
@@ -557,7 +663,9 @@
   "tags": [
    "duntov"
   ],
-  "label": "Zora Arkus-Duntov"
+  "label": "Zora Arkus-Duntov",
+  "rejected": true,
+  "quality": 0
  },
  "1965_Mako_Shark_3000px.jpg": {
   "title": "File:1965 Mako Shark 3000px.png",
@@ -573,7 +681,9 @@
   "tags": [
    "mitchell"
   ],
-  "label": "Mako Shark II, a Bill Mitchell design"
+  "label": "Mako Shark II show car, 1965",
+  "rejected": false,
+  "quality": 0
  },
  "GM_Heritage_Center_088_Corvette_Mako_Shark_I_and_II.jpg": {
   "title": "File:GM Heritage Center - 088 - Corvette - Mako Shark I and II.jpg",
@@ -587,9 +697,12 @@
   "w": 1000,
   "h": 762,
   "tags": [
-   "mitchell"
+   "mitchell",
+   "gm_tech"
   ],
-  "label": "Mako Shark II, a Bill Mitchell design"
+  "label": "Mako Shark I and II, designed under Bill Mitchell",
+  "rejected": false,
+  "quality": 0
  },
  "Chevrolet_Corvette_Manta_Ray_XP_830_1969_52338834341.jpg": {
   "title": "File:Chevrolet Corvette Manta Ray XP-830 (1969) (52338834341).jpg",
@@ -605,7 +718,9 @@
   "tags": [
    "mitchell"
   ],
-  "label": "Mako Shark II, a Bill Mitchell design"
+  "label": "Manta Ray show car, 1969",
+  "rejected": false,
+  "quality": 0
  },
  "Dsc00938_3280701816.jpg": {
   "title": "File:Dsc00938 (3280701816).jpg",
@@ -621,7 +736,9 @@
   "tags": [
    "mitchell"
   ],
-  "label": "Mako Shark II, a Bill Mitchell design"
+  "label": "Manta Ray show car, 1969",
+  "rejected": false,
+  "quality": -2
  },
  "Dsc00944_3280693754.jpg": {
   "title": "File:Dsc00944 (3280693754).jpg",
@@ -637,7 +754,9 @@
   "tags": [
    "mitchell"
   ],
-  "label": "Mako Shark II, a Bill Mitchell design"
+  "label": "Manta Ray show car, 1969",
+  "rejected": false,
+  "quality": -2
  },
  "Manta_Ray_cropped.jpg": {
   "title": "File:Manta Ray (cropped).jpg",
@@ -653,7 +772,9 @@
   "tags": [
    "mitchell"
   ],
-  "label": "Mako Shark II, a Bill Mitchell design"
+  "label": "Manta Ray show car, 1969",
+  "rejected": false,
+  "quality": 0
  },
  "John_DeLorean.jpg": {
   "title": "File:John DeLorean.jpg",
@@ -669,7 +790,9 @@
   "tags": [
    "delorean"
   ],
-  "label": "John Z. DeLorean"
+  "label": "John Z. DeLorean",
+  "rejected": false,
+  "quality": 0
  },
  "Ypsilanti_Automotive_Heritage_Museum_May_2015_062_GM_rotary_engine.jpg": {
   "title": "File:Ypsilanti Automotive Heritage Museum May 2015 062 (GM rotary engine).jpg",
@@ -683,9 +806,13 @@
   "w": 6000,
   "h": 4000,
   "tags": [
-   "cole"
+   "cole",
+   "wankel",
+   "gm_rotary"
   ],
-  "label": "Ed Cole, GM president"
+  "label": "GM rotary engine, Ypsilanti Automotive Heritage Museum",
+  "rejected": false,
+  "quality": 0
  },
  "1953_Chevrolet_C1_Corvette_Roadster_14506670773.jpg": {
   "title": "File:1953 Chevrolet C1 Corvette Roadster (14506670773).jpg",
@@ -699,9 +826,12 @@
   "w": 5184,
   "h": 3456,
   "tags": [
-   "corvette_c1"
+   "corvette_c1",
+   "motorama"
   ],
-  "label": "Chevrolet Corvette, first generation"
+  "label": "Chevrolet Corvette, 1953",
+  "rejected": false,
+  "quality": 0
  },
  "1953_Chevrolet_Corvette_Tallahassee_Automobile_Museum.jpg": {
   "title": "File:1953 Chevrolet Corvette, Tallahassee Automobile Museum.jpg",
@@ -715,9 +845,12 @@
   "w": 5184,
   "h": 3456,
   "tags": [
-   "corvette_c1"
+   "corvette_c1",
+   "motorama"
   ],
-  "label": "Chevrolet Corvette, first generation"
+  "label": "Chevrolet Corvette, 1953",
+  "rejected": false,
+  "quality": 0
  },
  "1953_Corvette_and_2013_60th_Anniversary_Corvette_6871662501.jpg": {
   "title": "File:1953 Corvette and 2013 60th Anniversary Corvette (6871662501).jpg",
@@ -731,9 +864,12 @@
   "w": 2896,
   "h": 1944,
   "tags": [
-   "corvette_c1"
+   "corvette_c1",
+   "motorama"
   ],
-  "label": "Chevrolet Corvette, first generation"
+  "label": "Chevrolet Corvette, 1953",
+  "rejected": false,
+  "quality": 0
  },
  "Chevrolet_Corvette_Cabriolet_C1_1953_55317083649.jpg": {
   "title": "File:Chevrolet Corvette Cabriolet (C1, 1953) (55317083649).jpg",
@@ -747,9 +883,12 @@
   "w": 6000,
   "h": 4000,
   "tags": [
-   "corvette_c1"
+   "corvette_c1",
+   "motorama"
   ],
-  "label": "Chevrolet Corvette, first generation"
+  "label": "Chevrolet Corvette, 1953",
+  "rejected": false,
+  "quality": 0
  },
  "Corvette_1953_serial_number.jpg": {
   "title": "File:Corvette 1953 serial number.JPG",
@@ -763,9 +902,12 @@
   "w": 3072,
   "h": 2304,
   "tags": [
-   "corvette_c1"
+   "corvette_c1",
+   "motorama"
   ],
-  "label": "Chevrolet Corvette, first generation"
+  "label": "Chevrolet Corvette, 1953",
+  "rejected": true,
+  "quality": 0
  },
  "63_Chevrolet_Corvette_Auto_classique_Salaberry_De_Valleyfield_11.jpg": {
   "title": "File:'63 Chevrolet Corvette (Auto classique Salaberry-De-Valleyfield '11).JPG",
@@ -781,7 +923,9 @@
   "tags": [
    "corvette_c2"
   ],
-  "label": "Corvette Sting Ray, second generation"
+  "label": "Corvette Sting Ray, 1963",
+  "rejected": false,
+  "quality": 0
  },
  "1963_Chevrolet_Corvette_C2_Stingray_Convertible_5_3.jpg": {
   "title": "File:1963 Chevrolet Corvette (C2) Stingray Convertible 5.3.jpg",
@@ -797,7 +941,9 @@
   "tags": [
    "corvette_c2"
   ],
-  "label": "Corvette Sting Ray, second generation"
+  "label": "Corvette Sting Ray, 1963",
+  "rejected": false,
+  "quality": 0
  },
  "1963_Chevrolet_Corvette_Split_Window_Coupe_01.jpg": {
   "title": "File:1963 Chevrolet Corvette Split-Window Coupe - 01.jpg",
@@ -813,7 +959,9 @@
   "tags": [
    "corvette_c2"
   ],
-  "label": "Corvette Sting Ray, second generation"
+  "label": "Corvette Sting Ray, 1963",
+  "rejected": false,
+  "quality": 0
  },
  "1963_Chevrolet_Corvette_Stingray_C2_front.jpg": {
   "title": "File:1963 Chevrolet Corvette Stingray (C2) front.JPG",
@@ -829,7 +977,9 @@
   "tags": [
    "corvette_c2"
   ],
-  "label": "Corvette Sting Ray, second generation"
+  "label": "Corvette Sting Ray, 1963",
+  "rejected": false,
+  "quality": 0
  },
  "70_Chevrolet_Corvette_C3_Stingray_Rigaud.jpg": {
   "title": "File:'70 Chevrolet Corvette C3 Stingray (Rigaud).JPG",
@@ -845,7 +995,9 @@
   "tags": [
    "corvette_c3"
   ],
-  "label": "Production Corvette, third generation"
+  "label": "Production Corvette, 1970",
+  "rejected": false,
+  "quality": 0
  },
  "1970_Chevrolet_Corvette_Convertible_53941390535.jpg": {
   "title": "File:1970 Chevrolet Corvette Convertible (53941390535).jpg",
@@ -861,7 +1013,9 @@
   "tags": [
    "corvette_c3"
   ],
-  "label": "Production Corvette, third generation"
+  "label": "Production Corvette, 1970",
+  "rejected": false,
+  "quality": 0
  },
  "2022_Downtown_West_Allis_Classic_Car_Show_103_1970_Chevrolet_Corvette.jpg": {
   "title": "File:2022 Downtown West Allis Classic Car Show 103 (1970 Chevrolet Corvette).jpg",
@@ -877,7 +1031,9 @@
   "tags": [
    "corvette_c3"
   ],
-  "label": "Production Corvette, third generation"
+  "label": "Production Corvette, third generation",
+  "rejected": true,
+  "quality": 0
  },
  "Chevrolet_Corvette_C3_8041033044.jpg": {
   "title": "File:Chevrolet Corvette C3 (8041033044).jpg",
@@ -893,7 +1049,9 @@
   "tags": [
    "corvette_c3"
   ],
-  "label": "Production Corvette, third generation"
+  "label": "Production Corvette, third generation",
+  "rejected": false,
+  "quality": 0
  },
  "MISQUAMICUT_STATE_BEACH_NARA_547495.jpg": {
   "title": "File:MISQUAMICUT STATE BEACH - NARA - 547495.jpg",
@@ -907,9 +1065,13 @@
   "w": 2025,
   "h": 3000,
   "tags": [
-   "corvette_c3"
+   "corvette_c3",
+   "gas_crisis",
+   "dealership"
   ],
-  "label": "Production Corvette, third generation"
+  "label": "Rhode Island beach parking lot, 1970s (EPA Documerica)",
+  "rejected": false,
+  "quality": -2
  },
  "73_Chevrolet_Corvette_Les_chauds_vendredis_10.jpg": {
   "title": "File:'73 Chevrolet Corvette (Les chauds vendredis '10).jpg",
@@ -925,7 +1087,9 @@
   "tags": [
    "corvette_c3"
   ],
-  "label": "Production Corvette, third generation"
+  "label": "Production Corvette, third generation",
+  "rejected": true,
+  "quality": 0
  },
  "1973_Chevrolet_Corvette_C3_Coupe.jpg": {
   "title": "File:1973 Chevrolet Corvette C3 Coupe.jpg",
@@ -939,9 +1103,12 @@
   "w": 3456,
   "h": 2592,
   "tags": [
-   "corvette_c3"
+   "corvette_c3",
+   "dealership"
   ],
-  "label": "Production Corvette, third generation"
+  "label": "Production Corvette, 1973",
+  "rejected": false,
+  "quality": 0
  },
  "1973_Corvette_Stingray_1218686062.jpg": {
   "title": "File:1973 Corvette Stingray (1218686062).jpg",
@@ -955,9 +1122,12 @@
   "w": 2272,
   "h": 1704,
   "tags": [
-   "corvette_c3"
+   "corvette_c3",
+   "dealership"
   ],
-  "label": "Production Corvette, third generation"
+  "label": "Production Corvette, 1973",
+  "rejected": false,
+  "quality": 0
  },
  "Chevrolet_Corvette_32890437456.jpg": {
   "title": "File:Chevrolet Corvette (32890437456).jpg",
@@ -973,7 +1143,13 @@
   "tags": [
    "corvette_c3"
   ],
-  "label": "Production Corvette, third generation"
+  "label": "Production Corvette, third generation",
+  "rejected": false,
+  "quality": -2,
+  "focus": [
+   0.75,
+   0.7
+  ]
  },
  "Chevrolet_Corvette_Stingray_C3_1973_7827116456.jpg": {
   "title": "File:Chevrolet Corvette Stingray C3 (1973) - 7827116456.jpg",
@@ -987,9 +1163,12 @@
   "w": 1024,
   "h": 683,
   "tags": [
-   "corvette_c3"
+   "corvette_c3",
+   "dealership"
   ],
-  "label": "Production Corvette, third generation"
+  "label": "Production Corvette, 1973",
+  "rejected": false,
+  "quality": 0
  },
  "77_Chevrolet_Corvette_Cruisin_At_The_Boardwalk_13.jpg": {
   "title": "File:'77 Chevrolet Corvette (Cruisin' At The Boardwalk '13).JPG",
@@ -1003,9 +1182,13 @@
   "w": 2989,
   "h": 1759,
   "tags": [
-   "corvette_c3"
+   "corvette_c3",
+   "dealership",
+   "factory"
   ],
-  "label": "Production Corvette, third generation"
+  "label": "Production Corvette, 1977",
+  "rejected": false,
+  "quality": 0
  },
  "84_Chevrolet_Corvette_Auto_classique_Laval_11.jpg": {
   "title": "File:'84 Chevrolet Corvette (Auto classique Laval '11).JPG",
@@ -1019,9 +1202,12 @@
   "w": 1290,
   "h": 866,
   "tags": [
-   "corvette_c4"
+   "corvette_c4",
+   "factory"
   ],
-  "label": "Corvette, fourth generation"
+  "label": "Corvette, fourth generation",
+  "rejected": false,
+  "quality": 0
  },
  "1984_Chevrolet_Corvette_C4_Coupe_5_8_Rear.jpg": {
   "title": "File:1984 Chevrolet Corvette C4 Coupe 5.8 Rear.jpg",
@@ -1035,9 +1221,12 @@
   "w": 4368,
   "h": 2235,
   "tags": [
-   "corvette_c4"
+   "corvette_c4",
+   "factory"
   ],
-  "label": "Corvette, fourth generation"
+  "label": "Corvette, fourth generation",
+  "rejected": false,
+  "quality": 0
  },
  "1984_Chevrolet_Corvette_in_Light_Blue_Metallic_rear_left_03_28_2026.jpg": {
   "title": "File:1984 Chevrolet Corvette in Light Blue Metallic, rear left, 03-28-2026.jpg",
@@ -1051,9 +1240,12 @@
   "w": 3651,
   "h": 2151,
   "tags": [
-   "corvette_c4"
+   "corvette_c4",
+   "factory"
   ],
-  "label": "Corvette, fourth generation"
+  "label": "Corvette, fourth generation",
+  "rejected": false,
+  "quality": 0
  },
  "84_Chevrolet_Corvette_8761158823.jpg": {
   "title": "File:84 Chevrolet Corvette (8761158823).jpg",
@@ -1067,9 +1259,12 @@
   "w": 4592,
   "h": 3056,
   "tags": [
-   "corvette_c4"
+   "corvette_c4",
+   "factory"
   ],
-  "label": "Corvette, fourth generation"
+  "label": "Corvette, fourth generation",
+  "rejected": false,
+  "quality": 0
  },
  "00_Chevrolet_Corvette_Auto_classique_Salaberry_De_Valleyfield_11.jpg": {
   "title": "File:'00 Chevrolet Corvette (Auto classique Salaberry De Valleyfield '11).JPG",
@@ -1083,9 +1278,12 @@
   "w": 1329,
   "h": 1033,
   "tags": [
-   "corvette_c5"
+   "corvette_c5",
+   "corvette_c6"
   ],
-  "label": "Corvette, fifth generation"
+  "label": "Corvette, fifth generation",
+  "rejected": false,
+  "quality": -2
  },
  "2000_Corvette_02032008049_2239348421.jpg": {
   "title": "File:2000 Corvette 02032008049 (2239348421).jpg",
@@ -1101,7 +1299,9 @@
   "tags": [
    "corvette_c5"
   ],
-  "label": "Corvette, fifth generation"
+  "label": "Corvette, fifth generation",
+  "rejected": true,
+  "quality": 0
  },
  "C5_with_ersatz_extra_scoop_to_increase_air_flow_to_radiator_2017_07_27.jpg": {
   "title": "File:C5 with ersatz extra scoop to increase air flow to radiator 2017-07-27.jpg",
@@ -1117,7 +1317,9 @@
   "tags": [
    "corvette_c5"
   ],
-  "label": "Corvette, fifth generation"
+  "label": "Corvette, fifth generation",
+  "rejected": true,
+  "quality": 0
  },
  "2020_Chevrolet_Corvette_C8_front_view.jpg": {
   "title": "File:2020 Chevrolet Corvette (C8) front view.jpg",
@@ -1133,7 +1335,9 @@
   "tags": [
    "corvette_c8"
   ],
-  "label": "2020 Corvette Stingray"
+  "label": "Mid-engine Corvette, eighth generation",
+  "rejected": false,
+  "quality": 0
  },
  "2020_Chevrolet_Corvette_Stingray.jpg": {
   "title": "File:2020 Chevrolet Corvette Stingray.jpg",
@@ -1149,7 +1353,9 @@
   "tags": [
    "corvette_c8"
   ],
-  "label": "2020 Corvette Stingray"
+  "label": "Mid-engine Corvette, eighth generation",
+  "rejected": false,
+  "quality": 0
  },
  "2021_Chevrolet_Corvette_Stingray_rear_right_08_30_2026.jpg": {
   "title": "File:2021 Chevrolet Corvette Stingray, rear right, 08-30-2026.jpg",
@@ -1165,7 +1371,9 @@
   "tags": [
    "corvette_c8"
   ],
-  "label": "2020 Corvette Stingray"
+  "label": "Mid-engine Corvette, eighth generation",
+  "rejected": false,
+  "quality": 0
  },
  "2022_Chevrolet_Corvette_Tallahassee_Automobile_Museum.jpg": {
   "title": "File:2022 Chevrolet Corvette, Tallahassee Automobile Museum.jpg",
@@ -1181,7 +1389,9 @@
   "tags": [
    "corvette_c8"
   ],
-  "label": "2020 Corvette Stingray"
+  "label": "Mid-engine Corvette, eighth generation",
+  "rejected": false,
+  "quality": 0
  },
  "2023_Cleveland_Auto_Show_52789795411.jpg": {
   "title": "File:2023 Cleveland Auto Show (52789795411).jpg",
@@ -1197,7 +1407,9 @@
   "tags": [
    "corvette_c8"
   ],
-  "label": "2020 Corvette Stingray"
+  "label": "Mid-engine Corvette, eighth generation",
+  "rejected": true,
+  "quality": 0
  },
  "2025_Cleveland_Auto_Show_54382789832.jpg": {
   "title": "File:2025 Cleveland Auto Show (54382789832).jpg",
@@ -1213,7 +1425,9 @@
   "tags": [
    "corvette_c8"
   ],
-  "label": "2020 Corvette Stingray"
+  "label": "Mid-engine Corvette, eighth generation",
+  "rejected": false,
+  "quality": 0
  },
  "Black_Chevrolet_Corvette_C8.jpg": {
   "title": "File:Black Chevrolet Corvette C8.jpg",
@@ -1229,7 +1443,9 @@
   "tags": [
    "corvette_c8"
   ],
-  "label": "2020 Corvette Stingray"
+  "label": "Mid-engine Corvette, eighth generation",
+  "rejected": false,
+  "quality": 0
  },
  "Chevrolet_Corvette_C8_rear_view.jpg": {
   "title": "File:Chevrolet Corvette (C8) rear view.jpg",
@@ -1245,7 +1461,9 @@
   "tags": [
    "corvette_c8"
   ],
-  "label": "2020 Corvette Stingray"
+  "label": "Mid-engine Corvette, eighth generation",
+  "rejected": false,
+  "quality": 0
  },
  "Chevrolet_Corvette_C8_1.jpg": {
   "title": "File:Chevrolet Corvette C8 1.jpg",
@@ -1261,7 +1479,9 @@
   "tags": [
    "corvette_c8"
   ],
-  "label": "2020 Corvette Stingray"
+  "label": "Mid-engine Corvette, eighth generation",
+  "rejected": false,
+  "quality": 0
  },
  "2021_Cunningham_60th_Anniversary_C8_Corvette_engine.jpg": {
   "title": "File:2021 Cunningham 60th Anniversary C8 Corvette, engine.jpg",
@@ -1277,7 +1497,9 @@
   "tags": [
    "corvette_c8_engine"
   ],
-  "label": "LT2 V8, mid-mounted"
+  "label": "Mid-mounted V8, eighth-generation Corvette",
+  "rejected": false,
+  "quality": 0
  },
  "Amsterdam_Motor_Show_2023_111.jpg": {
   "title": "File:Amsterdam Motor Show 2023 - 111.jpg",
@@ -1293,7 +1515,9 @@
   "tags": [
    "corvette_c8_engine"
   ],
-  "label": "LT2 V8, mid-mounted"
+  "label": "LT2 V8, mid-mounted",
+  "rejected": true,
+  "quality": 0
  },
  "Chevrolet_Corvette_C8_at_the_2026_Adelaide_Motorsport_Festival_028A683.jpg": {
   "title": "File:Chevrolet Corvette C8 at the 2026 Adelaide Motorsport Festival (028A6830).jpg",
@@ -1307,9 +1531,11 @@
   "w": 6960,
   "h": 4640,
   "tags": [
-   "corvette_c8_engine"
+   "corvette_c8"
   ],
-  "label": "LT2 V8, mid-mounted"
+  "label": "Mid-engine Corvette, eighth generation",
+  "rejected": false,
+  "quality": 0
  },
  "1971_De_Tomaso_Pantera_50955237527.jpg": {
   "title": "File:1971 De Tomaso Pantera - 50955237527.jpg",
@@ -1325,7 +1551,9 @@
   "tags": [
    "pantera"
   ],
-  "label": "De Tomaso Pantera"
+  "label": "De Tomaso Pantera",
+  "rejected": false,
+  "quality": 0
  },
  "1973_De_Tomaso_Pantera_1.jpg": {
   "title": "File:1973 De Tomaso Pantera 1.jpg",
@@ -1341,7 +1569,9 @@
   "tags": [
    "pantera"
   ],
-  "label": "De Tomaso Pantera"
+  "label": "De Tomaso Pantera",
+  "rejected": false,
+  "quality": 0
  },
  "1974_De_Tomaso_Pantera_14.jpg": {
   "title": "File:1974 De Tomaso Pantera 14.jpg",
@@ -1357,7 +1587,9 @@
   "tags": [
    "pantera"
   ],
-  "label": "De Tomaso Pantera"
+  "label": "De Tomaso Pantera",
+  "rejected": false,
+  "quality": 0
  },
  "1974_De_Tomaso_Pantera_BS_J25.jpg": {
   "title": "File:1974 De Tomaso Pantera BS J25.jpg",
@@ -1373,7 +1605,9 @@
   "tags": [
    "pantera"
   ],
-  "label": "De Tomaso Pantera"
+  "label": "De Tomaso Pantera",
+  "rejected": false,
+  "quality": 0
  },
  "De_Tomaso_Pantera_1971_52860314190.jpg": {
   "title": "File:De Tomaso Pantera (1971) (52860314190).jpg",
@@ -1389,7 +1623,9 @@
   "tags": [
    "pantera"
   ],
-  "label": "De Tomaso Pantera"
+  "label": "De Tomaso Pantera",
+  "rejected": false,
+  "quality": 0
  },
  "1970_AMC_AMX_3_proto_fL.jpg": {
   "title": "File:1970 AMC AMX.3 proto, fL.jpg",
@@ -1405,7 +1641,9 @@
   "tags": [
    "amx3"
   ],
-  "label": "AMC AMX/3"
+  "label": "AMC AMX/3",
+  "rejected": false,
+  "quality": 0
  },
  "1970_AMC_AMX_3_proto_rL.jpg": {
   "title": "File:1970 AMC AMX.3 proto, rL.jpg",
@@ -1421,7 +1659,9 @@
   "tags": [
    "amx3"
   ],
-  "label": "AMC AMX/3"
+  "label": "AMC AMX/3",
+  "rejected": false,
+  "quality": 0
  },
  "AMC_AMX3_front_Flick_Concorso_Italiano_2004.jpg": {
   "title": "File:AMC AMX3 front - Flick - Concorso Italiano 2004.jpg",
@@ -1437,7 +1677,9 @@
   "tags": [
    "amx3"
   ],
-  "label": "AMC AMX/3"
+  "label": "AMC AMX/3",
+  "rejected": false,
+  "quality": 0
  },
  "AMC_AMX3_Front.jpg": {
   "title": "File:AMC AMX3 Front.jpg",
@@ -1453,7 +1695,9 @@
   "tags": [
    "amx3"
   ],
-  "label": "AMC AMX/3"
+  "label": "AMC AMX/3",
+  "rejected": false,
+  "quality": 0
  },
  "AMC_AMX3_rear_Flick_Concorso_Italiano_2004.jpg": {
   "title": "File:AMC AMX3 rear - Flick - Concorso Italiano 2004.jpg",
@@ -1469,7 +1713,9 @@
   "tags": [
    "amx3"
   ],
-  "label": "AMC AMX/3"
+  "label": "AMC AMX/3",
+  "rejected": false,
+  "quality": 0
  },
  "MAC_Mercedes_C11.jpg": {
   "title": "File:MAC Mercedes C11.jpg",
@@ -1485,7 +1731,9 @@
   "tags": [
    "c111"
   ],
-  "label": "Mercedes-Benz C111"
+  "label": "Mercedes-Benz C111",
+  "rejected": false,
+  "quality": -2
  },
  "Mercedes_Benz_C_111_ITB2015.jpg": {
   "title": "File:Mercedes-Benz C 111 ITB2015.JPG",
@@ -1501,7 +1749,9 @@
   "tags": [
    "c111"
   ],
-  "label": "Mercedes-Benz C111"
+  "label": "Mercedes-Benz C111",
+  "rejected": false,
+  "quality": 0
  },
  "Mercedes_Benz_C111_II.jpg": {
   "title": "File:Mercedes-Benz C111-II.jpg",
@@ -1517,7 +1767,9 @@
   "tags": [
    "c111"
   ],
-  "label": "Mercedes-Benz C111"
+  "label": "Mercedes-Benz C111",
+  "rejected": false,
+  "quality": 0
  },
  "Mondial_de_l_Automobile_2010_Paris_France_5058258953.jpg": {
   "title": "File:Mondial de l'Automobile 2010, Paris - France (5058258953).jpg",
@@ -1531,9 +1783,12 @@
   "w": 2527,
   "h": 1861,
   "tags": [
-   "c111"
+   "c111",
+   "paris"
   ],
-  "label": "Mercedes-Benz C111"
+  "label": "Mercedes-Benz C111-II, Paris, 2010",
+  "rejected": false,
+  "quality": 0
  },
  "125_Ford_GT_40_1965.jpg": {
   "title": "File:-125 - Ford GT 40 - 1965.jpg",
@@ -1549,7 +1804,9 @@
   "tags": [
    "gt40"
   ],
-  "label": "Ford GT40"
+  "label": "Ford GT40",
+  "rejected": false,
+  "quality": 0
  },
  "1966_Ford_GT40_6.jpg": {
   "title": "File:1966 Ford GT40 6.jpg",
@@ -1565,7 +1822,9 @@
   "tags": [
    "gt40"
   ],
-  "label": "Ford GT40"
+  "label": "Ford GT40",
+  "rejected": false,
+  "quality": 0
  },
  "Car_rally_at_Laugharne_5870.jpg": {
   "title": "File:Car rally at Laugharne (5870).jpg",
@@ -1581,7 +1840,9 @@
   "tags": [
    "gt40"
   ],
-  "label": "Ford GT40"
+  "label": "Ford GT40",
+  "rejected": true,
+  "quality": 0
  },
  "Ford_GT_arriving_Schaffen_Diest_2018.jpg": {
   "title": "File:Ford GT arriving Schaffen-Diest 2018.jpg",
@@ -1597,7 +1858,9 @@
   "tags": [
    "gt40"
   ],
-  "label": "Ford GT40"
+  "label": "Ford GT40",
+  "rejected": false,
+  "quality": 0
  },
  "Eyelashes_5482889601.jpg": {
   "title": "File:\"Eyelashes\" (5482889601).jpg",
@@ -1613,7 +1876,9 @@
   "tags": [
    "miura"
   ],
-  "label": "Lamborghini Miura"
+  "label": "Lamborghini Miura",
+  "rejected": false,
+  "quality": 0
  },
  "Arts_Lamborghini_Miura.jpg": {
   "title": "File:Arts - Lamborghini Miura .jpg",
@@ -1629,7 +1894,9 @@
   "tags": [
    "miura"
   ],
-  "label": "Lamborghini Miura"
+  "label": "Lamborghini Miura body and chassis",
+  "rejected": false,
+  "quality": 0
  },
  "Lamborghini_De_Tomaso_6252122640.jpg": {
   "title": "File:Lamborghini & De Tomaso (6252122640).jpg",
@@ -1643,9 +1910,12 @@
   "w": 4000,
   "h": 3000,
   "tags": [
-   "miura"
+   "miura",
+   "pantera"
   ],
-  "label": "Lamborghini Miura"
+  "label": "Lamborghini Miura (left) and De Tomaso Pantera",
+  "rejected": false,
+  "quality": 0
  },
  "1965_Oldsmobile_Toronado_9032321675.jpg": {
   "title": "File:1965 Oldsmobile Toronado (9032321675).jpg",
@@ -1659,9 +1929,12 @@
   "w": 1600,
   "h": 1200,
   "tags": [
-   "toronado"
+   "toronado",
+   "transmission"
   ],
-  "label": "Oldsmobile Toronado"
+  "label": "Oldsmobile Toronado",
+  "rejected": false,
+  "quality": 0
  },
  "1966_Oldsmobile_Toronado.jpg": {
   "title": "File:1966 Oldsmobile Toronado.jpg",
@@ -1675,9 +1948,12 @@
   "w": 5312,
   "h": 2988,
   "tags": [
-   "toronado"
+   "toronado",
+   "transmission"
   ],
-  "label": "Oldsmobile Toronado"
+  "label": "Oldsmobile Toronado",
+  "rejected": false,
+  "quality": 0
  },
  "OLDSMOBILE_TORNADO_dutch_licence_registration_AE_24_15_pic3.jpg": {
   "title": "File:OLDSMOBILE TORNADO dutch licence registration AE-24-15 pic3.JPG",
@@ -1691,9 +1967,12 @@
   "w": 2779,
   "h": 2086,
   "tags": [
-   "toronado"
+   "toronado",
+   "transmission"
   ],
-  "label": "Oldsmobile Toronado"
+  "label": "Oldsmobile Toronado",
+  "rejected": false,
+  "quality": 0
  },
  "67_Oldsmobile_Toronado_Auto_classique_St_Bruno_De_Montarville_VAQ_13.jpg": {
   "title": "File:'67 Oldsmobile Toronado (Auto classique St-Bruno-De-Montarville VAQ '13).JPG",
@@ -1707,9 +1986,12 @@
   "w": 2333,
   "h": 1057,
   "tags": [
-   "toronado"
+   "toronado",
+   "transmission"
   ],
-  "label": "Oldsmobile Toronado"
+  "label": "Oldsmobile Toronado",
+  "rejected": false,
+  "quality": 0
  },
  "1970_Camaro_17031949469.jpg": {
   "title": "File:1970 Camaro (17031949469).jpg",
@@ -1725,7 +2007,9 @@
   "tags": [
    "camaro"
   ],
-  "label": "Chevrolet Camaro, 1970"
+  "label": "Chevrolet Camaro, 1970",
+  "rejected": false,
+  "quality": 0
  },
  "1970_Camaro_SS_18749321291.jpg": {
   "title": "File:1970 Camaro SS (18749321291).jpg",
@@ -1741,7 +2025,9 @@
   "tags": [
    "camaro"
   ],
-  "label": "Chevrolet Camaro, 1970"
+  "label": "Chevrolet Camaro, 1970",
+  "rejected": true,
+  "quality": 0
  },
  "1970_Chevrolet_Camaro_27755093943.jpg": {
   "title": "File:1970 Chevrolet Camaro (27755093943).jpg",
@@ -1757,7 +2043,9 @@
   "tags": [
    "camaro"
   ],
-  "label": "Chevrolet Camaro, 1970"
+  "label": "Chevrolet Camaro, 1970",
+  "rejected": false,
+  "quality": 0
  },
  "1970_Chevrolet_Camaro_RS_of_Mark_King.jpg": {
   "title": "File:1970 Chevrolet Camaro RS of Mark King.JPG",
@@ -1773,7 +2061,9 @@
   "tags": [
    "camaro"
   ],
-  "label": "Chevrolet Camaro, 1970"
+  "label": "Chevrolet Camaro, 1970",
+  "rejected": true,
+  "quality": 0
  },
  "1969_Pontiac_Grand_Prix_13668404404.jpg": {
   "title": "File:1969 Pontiac Grand Prix (13668404404).jpg",
@@ -1789,7 +2079,9 @@
   "tags": [
    "gto"
   ],
-  "label": "Pontiac Grand Prix, 1969"
+  "label": "Pontiac Grand Prix, 1969",
+  "rejected": false,
+  "quality": 0
  },
  "1969_Pontiac_Grand_Prix_SJ_428_V8_engine_side.jpg": {
   "title": "File:1969 Pontiac Grand Prix SJ, 428 V8 engine side.jpg",
@@ -1803,9 +2095,12 @@
   "w": 5020,
   "h": 3488,
   "tags": [
-   "gto"
+   "gto",
+   "engine_v8"
   ],
-  "label": "Pontiac Grand Prix, 1969"
+  "label": "Pontiac 428 V8, 1969",
+  "rejected": false,
+  "quality": 0
  },
  "Pontiac_Grand_Prix_Model_J_1969_18904601555.jpg": {
   "title": "File:Pontiac Grand Prix Model J 1969 (18904601555).jpg",
@@ -1821,7 +2116,9 @@
   "tags": [
    "gto"
   ],
-  "label": "Pontiac Grand Prix, 1969"
+  "label": "Pontiac Grand Prix, 1969",
+  "rejected": false,
+  "quality": 0
  },
  "1_20_2007_1_39_51_PM_0067_Flickr_Clemson.jpg": {
   "title": "File:1-20-2007 1-39-51 PM 0067 - Flickr - Clemson.jpg",
@@ -1837,7 +2134,13 @@
   "tags": [
    "porsche914"
   ],
-  "label": "Porsche 914"
+  "label": "Porsche 914",
+  "rejected": false,
+  "quality": 0,
+  "focus": [
+   0.5,
+   0.3
+  ]
  },
  "2014_Washington_Auto_Show_12090540016.jpg": {
   "title": "File:2014 Washington Auto Show (12090540016).jpg",
@@ -1853,7 +2156,9 @@
   "tags": [
    "porsche914"
   ],
-  "label": "Porsche 914"
+  "label": "Porsche 914",
+  "rejected": true,
+  "quality": 0
  },
  "Lublin_Porsche_13.jpg": {
   "title": "File:Lublin - Porsche 13.jpg",
@@ -1869,7 +2174,9 @@
   "tags": [
    "porsche914"
   ],
-  "label": "Porsche 914"
+  "label": "Porsche 914",
+  "rejected": false,
+  "quality": 0
  },
  "1_25_Corvair_25356416311.jpg": {
   "title": "File:1-25 Corvair (25356416311).jpg",
@@ -1885,7 +2192,9 @@
   "tags": [
    "corvair"
   ],
-  "label": "Chevrolet Corvair, rear-engined"
+  "label": "Chevrolet Corvair",
+  "rejected": true,
+  "quality": 0
  },
  "Chevrolet_Corvair_42161860435.jpg": {
   "title": "File:Chevrolet Corvair (42161860435).jpg",
@@ -1901,7 +2210,9 @@
   "tags": [
    "corvair"
   ],
-  "label": "Chevrolet Corvair, rear-engined"
+  "label": "Chevrolet Corvair",
+  "rejected": false,
+  "quality": 0
  },
  "Corvairs_1143626691.jpg": {
   "title": "File:Corvairs (1143626691).jpg",
@@ -1917,7 +2228,9 @@
   "tags": [
    "corvair"
   ],
-  "label": "Chevrolet Corvair, rear-engined"
+  "label": "Chevrolet Corvair",
+  "rejected": false,
+  "quality": 0
  },
  "1960_s_Corvair_9343267867.jpg": {
   "title": "File:1960's Corvair (9343267867).jpg",
@@ -1933,7 +2246,9 @@
   "tags": [
    "corvair"
   ],
-  "label": "Chevrolet Corvair, rear-engined"
+  "label": "Chevrolet Corvair",
+  "rejected": false,
+  "quality": 0
  },
  "1971_1973_Vegas.jpg": {
   "title": "File:1971 &1973 Vegas.jpg",
@@ -1947,9 +2262,12 @@
   "w": 1938,
   "h": 1457,
   "tags": [
-   "vega"
+   "vega",
+   "gas_crisis"
   ],
-  "label": "Chevrolet Vega"
+  "label": "Chevrolet Vegas, 1973 and 1971",
+  "rejected": false,
+  "quality": 0
  },
  "1973_Chevy_Vega_GT_Millionth_Vega.jpg": {
   "title": "File:1973 Chevy Vega GT-Millionth Vega.jpg",
@@ -1963,9 +2281,13 @@
   "w": 2048,
   "h": 1536,
   "tags": [
-   "vega"
+   "vega",
+   "dealership",
+   "gas_crisis"
   ],
-  "label": "Chevrolet Vega"
+  "label": "Chevrolet Vega GT, 1973",
+  "rejected": false,
+  "quality": 0
  },
  "1973_Vega_GT_Coupe.jpg": {
   "title": "File:1973 Vega GT Coupe.jpg",
@@ -1979,9 +2301,13 @@
   "w": 1053,
   "h": 860,
   "tags": [
-   "vega"
+   "vega",
+   "gas_crisis",
+   "dealership"
   ],
-  "label": "Chevrolet Vega"
+  "label": "Chevrolet Vega GT, 1973",
+  "rejected": false,
+  "quality": 0
  },
  "1973_Vega_GT.jpg": {
   "title": "File:1973 Vega GT.jpg",
@@ -1995,9 +2321,13 @@
   "w": 2687,
   "h": 2055,
   "tags": [
-   "vega"
+   "vega",
+   "gas_crisis",
+   "dealership"
   ],
-  "label": "Chevrolet Vega"
+  "label": "Chevrolet Vega GT, 1973",
+  "rejected": false,
+  "quality": 0
  },
  "71_Chevrolet_Vega_Auto_classique.jpg": {
   "title": "File:'71 Chevrolet Vega (Auto classique).JPG",
@@ -2011,9 +2341,13 @@
   "w": 2101,
   "h": 1425,
   "tags": [
-   "vega"
+   "vega",
+   "gas_crisis",
+   "dealership"
   ],
-  "label": "Chevrolet Vega"
+  "label": "Chevrolet Vega, 1971",
+  "rejected": false,
+  "quality": 0
  },
  "1971_Chevrolet_Vega_Panel.jpg": {
   "title": "File:1971 Chevrolet Vega Panel.jpg",
@@ -2027,9 +2361,13 @@
   "w": 2371,
   "h": 1736,
   "tags": [
-   "vega"
+   "vega",
+   "gas_crisis",
+   "dealership"
   ],
-  "label": "Chevrolet Vega"
+  "label": "Chevrolet Vega, 1971",
+  "rejected": false,
+  "quality": 0
  },
  "1974_1976_Suzuki_RE5_Rotary_engine_photo1.jpg": {
   "title": "File:1974-1976 Suzuki RE5 Rotary engine photo1.JPG",
@@ -2045,7 +2383,9 @@
   "tags": [
    "wankel"
   ],
-  "label": "Wankel rotary engine"
+  "label": "Rotary engine, Suzuki RE5 motorcycle, 1974",
+  "rejected": false,
+  "quality": 0
  },
  "CURTISS_WRIGHT_ROTARY_ENGINES_NARA_17473649.jpg": {
   "title": "File:CURTISS WRIGHT ROTARY ENGINES - NARA - 17473649.jpg",
@@ -2061,7 +2401,9 @@
   "tags": [
    "wankel"
   ],
-  "label": "Wankel rotary engine"
+  "label": "Curtiss-Wright rotary engine, company illustration",
+  "rejected": false,
+  "quality": 0
  },
  "Lada_21018_Rotary_1978_83_23944256948.jpg": {
   "title": "File:Lada 21018 Rotary (1978-83) (23944256948).jpg",
@@ -2077,7 +2419,9 @@
   "tags": [
    "wankel"
   ],
-  "label": "Wankel rotary engine"
+  "label": "Wankel rotary engine",
+  "rejected": true,
+  "quality": 0
  },
  "Wankel_AG_aircraft_engine_at_AERO_Friedrichshafen_2018_1X7A4494.jpg": {
   "title": "File:Wankel AG aircraft engine at AERO Friedrichshafen 2018 (1X7A4494).jpg",
@@ -2093,7 +2437,9 @@
   "tags": [
    "wankel"
   ],
-  "label": "Wankel rotary engine"
+  "label": "Wankel rotary engine",
+  "rejected": true,
+  "quality": 0
  },
  "Chater_mark_RE.jpg": {
   "title": "File:Chater-mark RE.JPG",
@@ -2109,7 +2455,9 @@
   "tags": [
    "wankel"
   ],
-  "label": "Wankel rotary engine"
+  "label": "Rotary engine housing with chatter marks, Mazda Museum",
+  "rejected": false,
+  "quality": 0
  },
  "NSU_1_Rotor_RE.jpg": {
   "title": "File:NSU 1-Rotor RE.JPG",
@@ -2125,7 +2473,9 @@
   "tags": [
    "wankel"
   ],
-  "label": "Wankel rotary engine"
+  "label": "NSU single-rotor engine, Mazda Museum",
+  "rejected": false,
+  "quality": 0
  },
  "NSU_KKM_150.jpg": {
   "title": "File:NSU KKM 150.JPG",
@@ -2141,7 +2491,9 @@
   "tags": [
    "wankel"
   ],
-  "label": "Wankel rotary engine"
+  "label": "Wankel rotary engine",
+  "rejected": true,
+  "quality": 0
  },
  "1970_NSU_Ro_80_8949108676.jpg": {
   "title": "File:1970 NSU Ro 80 (8949108676).jpg",
@@ -2157,7 +2509,9 @@
   "tags": [
    "nsu"
   ],
-  "label": "NSU Ro 80, a Wankel production car"
+  "label": "NSU Ro 80, a Wankel production car",
+  "rejected": false,
+  "quality": 0
  },
  "Haan_NSU_Ro_80_biegt_von_D_sseldorfer_in_Ohligser_Stra_e_ab.jpg": {
   "title": "File:Haan, NSU Ro 80 biegt von Düsseldorfer in Ohligser Straße ab.jpg",
@@ -2173,7 +2527,9 @@
   "tags": [
    "nsu"
   ],
-  "label": "NSU Ro 80, a Wankel production car"
+  "label": "NSU Ro 80, a Wankel production car",
+  "rejected": false,
+  "quality": 0
  },
  "NSU_RO_80_1974_Dutch_licence_registration_84_BJ_48_pic4.jpg": {
   "title": "File:NSU RO 80 (1974), Dutch licence registration 84-BJ-48 pic4.JPG",
@@ -2189,7 +2545,9 @@
   "tags": [
    "nsu"
   ],
-  "label": "NSU Ro 80, a Wankel production car"
+  "label": "NSU Ro 80, a Wankel production car",
+  "rejected": false,
+  "quality": 0
  },
  "1967_Mazda_Cosmo_25149343339.jpg": {
   "title": "File:1967 Mazda Cosmo (25149343339).jpg",
@@ -2205,7 +2563,9 @@
   "tags": [
    "rx7"
   ],
-  "label": "Mazda Cosmo Sport, rotary-powered"
+  "label": "Mazda Cosmo Sport, rotary-powered",
+  "rejected": true,
+  "quality": 0
  },
  "Mazda_Cosmo_110S_Flickr_andrewbasterfield.jpg": {
   "title": "File:Mazda Cosmo 110S - Flickr - andrewbasterfield.jpg",
@@ -2221,7 +2581,9 @@
   "tags": [
    "rx7"
   ],
-  "label": "Mazda Cosmo Sport, rotary-powered"
+  "label": "Mazda Cosmo Sport, rotary-powered",
+  "rejected": false,
+  "quality": 0
  },
  "Mazda_Cosmo_Sport_mid_year_1967_12.jpg": {
   "title": "File:Mazda Cosmo Sport mid-year 1967 (12).jpg",
@@ -2237,7 +2599,9 @@
   "tags": [
    "rx7"
   ],
-  "label": "Mazda Cosmo Sport, rotary-powered"
+  "label": "Mazda Cosmo Sport, rotary-powered",
+  "rejected": false,
+  "quality": 0
  },
  "Mazda_Cosmo_Sport_mid_year_1967.jpg": {
   "title": "File:Mazda Cosmo Sport mid-year 1967.jpg",
@@ -2253,7 +2617,9 @@
   "tags": [
    "rx7"
   ],
-  "label": "Mazda Cosmo Sport, rotary-powered"
+  "label": "Mazda Cosmo Sport, rotary-powered",
+  "rejected": true,
+  "quality": 0
  },
  "009_Chevy_Impala_SS_Flickr_Price_Photography.jpg": {
   "title": "File:009 - Chevy Impala SS - Flickr - Price-Photography.jpg",
@@ -2269,7 +2635,9 @@
   "tags": [
    "engine_v8"
   ],
-  "label": "Chevrolet small-block V8"
+  "label": "Chevrolet small-block V8",
+  "rejected": true,
+  "quality": 0
  },
  "1963_C_2_Corvette_split_window_engine_01.jpg": {
   "title": "File:1963 C-2 Corvette split window - engine 01.jpg",
@@ -2283,9 +2651,12 @@
   "w": 4928,
   "h": 3264,
   "tags": [
-   "engine_v8"
+   "engine_v8",
+   "aerovette_engine"
   ],
-  "label": "Chevrolet small-block V8"
+  "label": "Chevrolet 327 V8, 1963",
+  "rejected": false,
+  "quality": 0
  },
  "1957_Chevrolet_Bel_Air_4600cc_engine_bay_at_Hatfield_Heath_Festival_20.jpg": {
   "title": "File:1957 Chevrolet Bel Air 4600cc engine bay at Hatfield Heath Festival 2017 2.jpg",
@@ -2301,7 +2672,9 @@
   "tags": [
    "engine_v8"
   ],
-  "label": "Chevrolet small-block V8"
+  "label": "Chevrolet V8 engine bay",
+  "rejected": false,
+  "quality": 0
  },
  "Chevrolet_Corvette_1963_327ci_Engine_Lake_Mirror_Cassic_16Oct2010_1469.jpg": {
   "title": "File:Chevrolet Corvette 1963 327ci Engine Lake Mirror Cassic 16Oct2010 (14690603730).jpg",
@@ -2315,8 +2688,127 @@
   "w": 1200,
   "h": 803,
   "tags": [
-   "engine_v8"
+   "engine_v8",
+   "aerovette_engine"
   ],
-  "label": "Chevrolet small-block V8"
+  "label": "Chevrolet 327 V8, 1963",
+  "rejected": false,
+  "quality": 0
+ },
+ "350cu_small_block_Chevy.jpg": {
+  "title": "File:350cu small block Chevy.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:350cu_small_block_Chevy.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/350cu_small_block_Chevy.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "author": "Cobrabuilder",
+  "date": "31 July 1987",
+  "desc": "English: Engine as it arrived from PAW based in LA, USA. 350cu small block Chevy",
+  "w": 3264,
+  "h": 2448,
+  "tags": [
+   "aerovette_engine"
+  ],
+  "label": "Chevrolet V8",
+  "rejected": true,
+  "quality": 0
+ },
+ "Classic_Days_Berlin_2019_Corvette_1958_C1_Small_Block_V8.jpg": {
+  "title": "File:Classic Days Berlin 2019 Corvette 1958 C1 Small Block V8.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Classic_Days_Berlin_2019_Corvette_1958_C1_Small_Block_V8.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Classic_Days_Berlin_2019_Corvette_1958_C1_Small_Block_V8.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "author": "Fridolin freudenfett",
+  "date": "19 May 2019, 10:32:10",
+  "desc": "Deutsch: Classic Days Berlin 2019 Corvette 1958 C1 Small Block V8",
+  "w": 4896,
+  "h": 3672,
+  "tags": [
+   "aerovette_engine"
+  ],
+  "label": "Chevrolet small-block V8, 1958 Corvette",
+  "rejected": false,
+  "quality": 0
+ },
+ "General_Motors_Technical_Center_Aerial_51146060916.jpg": {
+  "title": "File:General Motors Technical Center Aerial (51146060916).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:General_Motors_Technical_Center_Aerial_(51146060916).jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/General_Motors_Technical_Center_Aerial_%2851146060916%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "author": "formulanone",
+  "date": "10 June 2016, 17:47",
+  "desc": "General Motors Technical Center Aerial (51146060916).jpg",
+  "w": 3600,
+  "h": 2400,
+  "tags": [
+   "gm_tech",
+   "gm_hq",
+   "factory"
+  ],
+  "label": "GM Technical Center, Warren, Michigan",
+  "rejected": false,
+  "quality": 0
+ },
+ "General_Motors_Technical_Center_Marker.jpg": {
+  "title": "File:General Motors Technical Center Marker.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:General_Motors_Technical_Center_Marker.JPG",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/General_Motors_Technical_Center_Marker.JPG",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "author": "Darren56brown",
+  "date": "26 October 2014, 21:51:50",
+  "desc": "English: General Motors Technical Center Historical Marker, Warren, Michigan",
+  "w": 3168,
+  "h": 4752,
+  "tags": [
+   "gm_tech",
+   "gm_hq",
+   "factory"
+  ],
+  "label": "GM Technical Center, Warren, Michigan",
+  "rejected": false,
+  "quality": -1
+ },
+ "General_Motors_Technical_Center_Mound_Entrance.jpg": {
+  "title": "File:General Motors Technical Center Mound Entrance.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:General_Motors_Technical_Center_Mound_Entrance.JPG",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/General_Motors_Technical_Center_Mound_Entrance.JPG",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "author": "Darren56brown",
+  "date": "26 October 2014, 21:53:23",
+  "desc": "English: General Motors Technical Center, Warren, Michigan",
+  "w": 4752,
+  "h": 3168,
+  "tags": [
+   "gm_tech",
+   "gm_hq",
+   "factory"
+  ],
+  "label": "GM Technical Center, Warren, Michigan",
+  "rejected": false,
+  "quality": 0
+ },
+ "General_Motors_Technical_Center_Warren_Michigan_1945_1946_56_Dome_0006.jpg": {
+  "title": "File:General Motors Technical Center, Warren, Michigan, 1945; 1946-56. Dome-00060v.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:General_Motors_Technical_Center,_Warren,_Michigan,_1945%3B_1946-56._Dome-00060v.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/General_Motors_Technical_Center%2C_Warren%2C_Michigan%2C_1945%3B_1946-56._Dome-00060v.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": ".mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;c",
+  "date": "1946",
+  "desc": "English: General Motors Technical Center, Warren, Michigan, 1945; 1946-56. Dome Note: No known restrictions on publication. Balthazar Korab Archive (Library of Congress).",
+  "w": 1024,
+  "h": 817,
+  "tags": [
+   "gm_tech",
+   "gm_hq",
+   "factory"
+  ],
+  "label": "GM Technical Center, Warren, Michigan",
+  "rejected": false,
+  "quality": 0
  }
 }

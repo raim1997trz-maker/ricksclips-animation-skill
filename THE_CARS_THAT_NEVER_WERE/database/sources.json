@@ -1,1 +1,324 @@
-{}
+{
+ "https://automedia.revsinstitute.org/corvette-xp-882": {
+  "title": "Corvette XP-882: The best mid-engined 'Vette yet (Karl Ludvigsen), Revs Institute",
+  "kind": "automotive historian / museum",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.motortrend.com/news/1970-xp-882-concept-mid-engine-chevrolet-corvette-history": {
+  "title": "The 1970 XP-882 Mid-Engine Corvette Prototype (K. Scott Teeters), MotorTrend",
+  "kind": "press",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.motortrend.com/news/1973-four-rotor-corvette-prototype-mid-engine-chevrolet-corvette-history": {
+  "title": "The Four-Rotor Corvette Prototype (K. Scott Teeters), MotorTrend",
+  "kind": "press",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.motortrend.com/features/1508-1973-xp-895-reynolds-aluminum-corvette-prototype": {
+  "title": "1973 XP-895 Reynolds Aluminum Corvette Prototype (Scott Teeters), MotorTrend",
+  "kind": "press",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.motortrend.com/news/c12-0511-corvette-timeline": {
+  "title": "Chevrolet Corvette Timeline 1956-1992, Motor Trend Classic",
+  "kind": "press",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.motortrend.com/vehicle-genres/1976-chevrolet-aerovette-concept-mid-engine-chevrolet-corvette-history": {
+  "title": "The 1976 Chevrolet Aerovette Was Supposed To Be the C4, Automobile Magazine",
+  "kind": "press",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.motortrend.com/news/1990-cerv-iii-corvette-prototype-mid-engine-chevrolet-corvette-history": {
+  "title": "The CERV III Corvette Prototype, Automobile Magazine",
+  "kind": "press",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.sae.org/articles/a-brief-history-chevrolet-corvette-concepts-sae-ma-03524": {
+  "title": "A brief history of Chevrolet Corvette concepts (Don Sherman), SAE International",
+  "kind": "engineering society",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.sae.org/articles/engineering-2020-chevrolet-corvette-sae-ma-03643": {
+  "title": "Engineering the 2020 Chevrolet Corvette, SAE International",
+  "kind": "engineering society",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.hagerty.com/media/automotive-history/sixty-years-in-the-making/": {
+  "title": "The mid-engine Corvette is 60 years in the making (Don Sherman), Hagerty",
+  "kind": "press",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.hagerty.com/media/automotive-history/chevrolet-took-52-years-to-put-make-the-corvette-mid-engine": {
+  "title": "Chevrolet took 52 years to make the Corvette mid-engine, Hagerty",
+  "kind": "press",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.gm.com/heritage/collection/chevrolet/1973-chevrolet-aerovette": {
+  "title": "1973 Chevy Aerovette, GM Heritage",
+  "kind": "manufacturer",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://news.gm.com/home.detail.html/Pages/topic/us/en/2025/aug/0818-Retro-Rides-1976-Chevy-Aerovette-GMs-experiments-rotary-engines.html": {
+  "title": "Retro Rides: The 1976 Chevy Aerovette, GM News",
+  "kind": "manufacturer",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.gm.com/heritage/collection/chevrolet/1972-chevrolet-reynolds-aluminum-corvette": {
+  "title": "1972 Chevy Reynolds Aluminum Corvette, GM Heritage",
+  "kind": "manufacturer",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://news.gm.com/home.detail.html/Pages/topic/us/en/2025/oct/1024-inevitablemarriagemid-engineV-8-Corvette.html": {
+  "title": "The inevitable marriage of the mid-engine V-8 and the Corvette, GM News",
+  "kind": "manufacturer",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://news.gm.ca/en/home.detail.html/Pages/news/ca/en/2019/Jul/0718-corvette.html": {
+  "title": "Chevrolet Introduces First-Ever Mid-Engine Corvette, GM Canada",
+  "kind": "manufacturer",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.corvetteblogger.com/docs/2020corvettepacks.pdf": {
+  "title": "2020 Corvette information packs (Chevrolet), via CorvetteBlogger",
+  "kind": "manufacturer document, mirrored",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.nytimes.com/1970/11/03/archives/g-m-gets-wankelengine-right-50million-deal-set-dividend-by-car.html": {
+  "title": "G. M. Gets Wankel-Engine Right, The New York Times",
+  "kind": "contemporary newspaper",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.nytimes.com/1973/09/22/archives/hunt-continues-for-lesspolluting-car-engines-big-car-makers-seek.html": {
+  "title": "Hunt Continues for Less-Polluting Car Engines, The New York Times",
+  "kind": "contemporary newspaper",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.nytimes.com/1974/09/25/archives/gm-delays-plan-on-rotary-engine-putting-off-of-debut-tied-to.html": {
+  "title": "G.M. Delays Plan on Rotary Engine, The New York Times",
+  "kind": "contemporary newspaper",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.nytimes.com/1977/04/13/archives/gm-rules-out-plans-for-rotary-engine-use-drops-work-on-research.html": {
+  "title": "G.M. Rules Out Plans For Rotary Engine Use, The New York Times",
+  "kind": "contemporary newspaper",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://motorcities.org/story-of-the-week/2026/the-wankel-experiment-edward-cole-s-vision-for-gm": {
+  "title": "The Wankel Experiment: Edward Cole's Vision for GM, MotorCities National Heritage Area",
+  "kind": "heritage organization",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://porschecarshistory.com/wp-content/old/biblio5/81/Corvette%2070%20Years%20The%20One%20and%20Only.pdf": {
+  "title": "Corvette 70 Years: The One and Only (book excerpt)",
+  "kind": "book",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.corvette-mag.com/issues/131/articles/two-rotor-trendsetter": {
+  "title": "Two-Rotor Trendsetter, Corvette Magazine issue 131",
+  "kind": "press",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.corvette-mag.com/issues/98/articles/from-indy-to-zora": {
+  "title": "From Indy to Zora, Corvette Magazine issue 98",
+  "kind": "press, quoting McLellan's book",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.corvsport.com/1977-aero-vette-concept": {
+  "title": "1977 Corvette Aerovette Concept Car Guide, CorvSport",
+  "kind": "enthusiast reference",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.corvsport.com/1973-corvette-xp-882-four-rotor": {
+  "title": "1973 Corvette Four-Rotor XP-882 Concept Guide, CorvSport",
+  "kind": "enthusiast reference",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.corvsport.com/corvette-models/corvette-generations/c3-corvette-hub/1977-corvette-research": {
+  "title": "1977 Chevrolet Corvette Research Center, CorvSport",
+  "kind": "enthusiast reference",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://corvettestory.com/specs/1977-Corvette-specs-options.php": {
+  "title": "1977 Corvette specs and options, CorvetteStory",
+  "kind": "enthusiast reference",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://en.wikipedia.org/wiki/Chevrolet_Aerovette": {
+  "title": "Chevrolet Aerovette, Wikipedia",
+  "kind": "encyclopedia (starting point only)",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://en.wikipedia.org/wiki/Zora_Arkus-Duntov": {
+  "title": "Zora Arkus-Duntov, Wikipedia",
+  "kind": "encyclopedia (starting point only)",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.corvettemuseum.org/zora-arkus-duntov": {
+  "title": "Zora Arkus-Duntov, National Corvette Museum",
+  "kind": "museum",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.corvettemuseum.org/the-turning-point/": {
+  "title": "The Turning Point, National Corvette Museum",
+  "kind": "museum",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.corvettemuseum.org/1968-astro-ii-and-engineering-blueprint": {
+  "title": "1968 Astro II and Engineering Blueprint, National Corvette Museum",
+  "kind": "museum",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.corvettemuseum.org/1970-corvette-specs": {
+  "title": "1970 Corvette Specs, National Corvette Museum",
+  "kind": "museum",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://corvette-c3.com/specs-1970.htm": {
+  "title": "1970 Corvette Specifications (from the factory manual), corvette-c3.com",
+  "kind": "enthusiast reference citing factory document",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.caranddriver.com/features/a28437472/mid-engined-corvette-zora-arkus-duntov": {
+  "title": "The Mid-Engined Corvette Wouldn't Exist without Zora Arkus-Duntov, Car and Driver",
+  "kind": "press",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.caranddriver.com/features/g15087464/these-10-cars-led-to-the-c8-mid-engined-chevrolet-corvette": {
+  "title": "These 10 Cars Led to the C8 Mid-Engined Chevrolet Corvette, Car and Driver",
+  "kind": "press",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://museum.revsinstitute.org/news/duntovs-stealth-fighters-part-1": {
+  "title": "Duntov's Stealth Fighters - Part 1, Revs Institute",
+  "kind": "museum",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://rmsothebys.com/auctions/mi25/lots/r0007-1957-chevrolet-corvette-ss-project-xp64": {
+  "title": "1957 Chevrolet Corvette SS Project XP-64, RM Sotheby's",
+  "kind": "auction house",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.hemmings.com/stories/was-chevys-rear-engine-xp-819-really-a-contender-for-the-corvette-badge-or-was-it-something-else-entirely/": {
+  "title": "Was Chevy's Rear-Engine XP-819 a Corvette Contender?, Hemmings",
+  "kind": "press",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.federalreservehistory.org/essays/oil-shock-of-1973-74": {
+  "title": "Oil Shock of 1973-74, Federal Reserve History",
+  "kind": "government",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.energy.gov/management/october-1973-first-energy-crisis": {
+  "title": "October, 1973: The First Energy Crisis, U.S. Department of Energy",
+  "kind": "government",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.detroitnews.com/story/business/autos/general-motors/2019/07/18/new-mid-engine-corvette-c-8-premieres/1750088001": {
+  "title": "Revealed: Chevrolet takes the wraps off mid-engine Corvette C8, The Detroit News",
+  "kind": "press",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "https://www.cnbc.com/2019/07/18/the-new-2020-c8-corvette-stingray-guns-for-ferrari-with-first-mid-engine-design.html": {
+  "title": "Chevy reveals new 2020 Corvette Stingray, CNBC",
+  "kind": "press",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ },
+ "http://www.nytimes.com/2012/06/24/automobiles/champion-of-corvette-feted-in-the-land-he-left.html": {
+  "title": "Champion of Corvette, Feted in the Land He Left, The New York Times",
+  "kind": "press",
+  "episodes": [
+   "EPISODE_001"
+  ]
+ }
+}

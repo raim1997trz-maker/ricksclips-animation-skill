@@ -1,5 +1,5 @@
 """Video editor agent: shot planning, frame rendering (Skia, parallel, resumable), sound mix, final mux."""
-import hashlib, json, math, multiprocessing as mp, os, pathlib, subprocess, sys
+import hashlib, json, math, multiprocessing as mp, os, pathlib, re, subprocess, sys
 import cv2, numpy as np, skia
 from agents.common import CFG, ROOT, ep_dir, load, log, out_dir, parse_script, save
 from agents.video_editor import graphics as g
@@ -21,20 +21,27 @@ def plan(ep):
         sent.setdefault(s["pid"], []).append(s)
     shots, uses, last, mv = [], {}, {}, [0]
 
-    def pick(tags, t, first=False, recent=()):
+    say = {k: re.compile(v["say"], re.I) for k, v in load(ep_dir(ep) / "visuals.json", {}).items() if v.get("say")}
+
+    def spoken(t0, t1):
+        """Tags whose subject is named by the sentence heard during the shot."""
+        s = max(tm["sentences"], key=lambda x: min(x["end"], t1) - max(x["start"], t0))
+        return {k for k, r in say.items() if r.search(s["text"])}
+
+    def pick(tags, t, first=False, now=()):
         best, bs = None, 1e9
         for n, a in A.items():
-            rank = min((tags.index(x) for x in a["tags"] if x in tags), default=None)
+            rank = min((tags.index(x) for x in a["tags"] if x in tags), default=0 if set(a["tags"]) & set(now) else None)
             if rank is None:
                 continue
             gap = t - last.get(n, -1e6)
-            sc = uses.get(n, 0) * 10 + rank * (6 if first else 3.2) + (60 if gap < 45 else 12 if gap < 120 else 0) - a.get("quality", 0) * 2 + int(hashlib.md5(n.encode()).hexdigest()[:3], 16) / 4096
+            sc = uses.get(n, 0) * 10 + rank * (6 if first else 3.2) + (60 if gap < 45 else 12 if gap < 120 else 0) - a.get("quality", 0) * 2 - (45 if set(a["tags"]) & set(now) else 0) + int(hashlib.md5(n.encode()).hexdigest()[:3], 16) / 4096
             if sc < bs:
                 best, bs = n, sc
         return best
 
     def photo(t0, t1, tags, first=False):
-        n = pick(tags, t0, first) or pick(sorted({x for a in A.values() for x in a["tags"]}), t0)
+        n = pick(tags, t0, first, spoken(t0, t1)) or pick(sorted({x for a in A.values() for x in a["tags"]}), t0)
         sh = {"kind": "photo", "start": t0, "end": t1, "asset": n, "move": MOVES[mv[0] % len(MOVES)], "use": uses.get(n, 0)}
         mv[0] += 1; uses[n] = uses.get(n, 0) + 1; last[n] = t0
         shots.append(sh)

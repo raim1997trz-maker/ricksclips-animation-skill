@@ -2,7 +2,7 @@
 Input  projects/<EP>/visuals.json : {tag: {"label", "categories": [...], "pick": title regex, "not": title regex, "files": [...], "max": n,
 "queries": [...], "must": regex}}. Categories are the reliable route; queries use the search API and only run for tags without categories.
 Output projects/<EP>/assets.json and ASSET_LICENSE_REPORT.md. Anything without a clear free licence is dropped."""
-import hashlib, html, re, time, urllib.parse, urllib.error, urllib.request, json
+import hashlib, html, re, subprocess, sys, time, urllib.parse, urllib.error, urllib.request, json
 import cv2
 from agents.common import CFG, ROOT, UA, download, ep_dir, load, log, out_dir, save
 
@@ -176,7 +176,7 @@ def run(ep):
         have = sum(tag in a["tags"] and not a.get("rejected") for a in assets.values())
         cand = [x for x in (file_info("File:" + f) for f in w.get("files", [])) if x]
         named = len(cand)
-        for c in w.get("categories", []):                  # category members, spread evenly so one photo session does not fill the tag
+        for c in w.get("categories", []) if have + named < w.get("max", 4) else []:                  # category members, spread evenly so one photo session does not fill the tag
             fs = [f for f in category(c)[0] if f["title"].lower().endswith((".jpg", ".jpeg", ".png")) and f["w"] >= 1000 and f["h"] >= 600
                   and re.search(w.get("pick", ""), f["title"], re.I) and not (w.get("not") and re.search(w["not"], f["title"], re.I))]
             m = min(len(fs), max(3, 2 * w.get("max", 4) // len(w["categories"])))
@@ -219,7 +219,10 @@ def run(ep):
             save(d / "assets.json", assets)
         log(ep, "visual_research", f"{tag}: {have} images")
     save(d / "assets.json", assets)
-    save(d / "assets_rejected.json", rejected)
+    if rejected or not (d / "assets_rejected.json").exists():
+        save(d / "assets_rejected.json", rejected)
+    if (d / "curate.py").exists():                        # the editor's decisions survive every new download
+        subprocess.run([sys.executable, str(d / "curate.py")], check=True)
     report(ep)
 
 
