@@ -42,7 +42,9 @@ def publish(ep):
     if t["slug"] not in {x["slug"] for x in db}:
         db.append({"slug": t["slug"], "title": load(ep_dir(ep) / "meta.json")["title"], "episode": ep, "finished": time.strftime("%Y-%m-%d"), "uploaded": False})
         save(ROOT / "database/published_topics.json", db)
-    shutil.rmtree(ep_dir(ep) / "render", ignore_errors=True)
+    for p in (ROOT / "projects").glob("EPISODE_*/render"):   # keep only the newest episode's blocks, for quick corrections
+        if p.parent.name != ep:
+            shutil.rmtree(p, ignore_errors=True)
 
 
 # stage: (name, function, input files whose change makes the stage run again)
@@ -56,11 +58,11 @@ STAGES = [
     ("visuals", mod("visual_research"), ["visuals.json"]),
     ("voiceover", mod("voiceover"), ["script.md"]),
     ("shots", mod("video_editor", "plan"), ["script.md", "timing.json", "assets.json"]),
-    ("edit", mod("video_editor"), ["shots.json", "timing.json"]),
+    ("edit", mod("video_editor"), ["shots.json", "timing.json", "assets.json"]),
     ("thumbnail", mod("thumbnail"), ["meta.json"]),
-    ("seo", mod("seo"), ["meta.json", "timing.json", "shots.json"]),
-    ("licences", final_reports, ["shots.json", "thumb_assets.json"]),
-    ("qc", mod("quality_control"), ["shots.json", "timing.json"]),
+    ("seo", mod("seo"), ["meta.json", "timing.json", "shots.json", "assets.json"]),
+    ("licences", final_reports, ["shots.json", "thumb_assets.json", "assets.json"]),
+    ("qc", mod("quality_control"), ["shots.json", "timing.json", "assets.json"]),
     ("publish", publish, []),
 ]
 NAMES = [s[0] for s in STAGES]

@@ -335,26 +335,35 @@ def render_chunk(job):
     return dst
 
 
-def signature(ep):
-    h = hashlib.sha1()
-    for p in (ep_dir(ep) / "shots.json", ep_dir(ep) / "timing.json", ep_dir(ep) / "assets.json", ROOT / "agents/video_editor/graphics.py", ROOT / "agents/video_editor/agent.py"):
-        h.update(p.read_bytes())
-    h.update(json.dumps(CFG["video"], sort_keys=True).encode())
+def signature(ep, shots, A, subs, a, b):
+    """Key of one block: changes only when something visible inside it changes."""
+    t0, t1 = a / FPS - 1, b / FPS + 1
+    here = [s for s in shots if s["end"] >= t0 and s["start"] <= t1]
+    used = {n: {k: A[n].get(k) for k in ("author", "license", "label", "focus", "fit", "clip")} | {"file": (ROOT / "assets/images" / ep / n).stat().st_size}
+            for n in sorted({s["asset"] for s in here if s.get("asset")})}
+    h = hashlib.sha1(json.dumps([here, used, [s for s in subs if s["end"] >= t0 and s["start"] <= t1], shots[-1]["end"], CFG["video"]], sort_keys=True).encode())
+    for f in ("graphics.py", "agent.py"):
+        h.update((ROOT / "agents/video_editor" / f).read_bytes())
     return h.hexdigest()[:12]
 
 
 def render(ep):
-    A, shots, _ = _setup(ep)
+    A, shots, subs = _setup(ep)
     total = int(round(shots[-1]["end"] * FPS))
-    d = ROOT / "projects" / ep / "render" / signature(ep)
+    d = ROOT / "projects" / ep / "render"
     d.mkdir(parents=True, exist_ok=True)
     step = 30 * FPS
-    jobs = [(ep, a, min(a + step, total), str(d / f"c{a:06d}.mp4")) for a in range(0, total, step)]
+    jobs = [(ep, a, min(a + step, total), str(d / f"c{a:06d}_{signature(ep, shots, A, subs, a, min(a + step, total))}.mp4")) for a in range(0, total, step)]
     todo = [j for j in jobs if not pathlib.Path(j[3]).exists()]
-    log(ep, "video_editor", f"rendering {len(todo)}/{len(jobs)} chunks ({total} frames)")
-    with mp.get_context("spawn").Pool(CFG["video"]["workers"] or os.cpu_count(), maxtasksperchild=6) as pool:
-        for k, r in enumerate(pool.imap_unordered(render_chunk, todo), 1):
-            log(ep, "video_editor", f"chunk {k}/{len(todo)} {pathlib.Path(r).name}")
+    log(ep, "video_editor", f"rendering {len(todo)}/{len(jobs)} blocks ({total} frames)")
+    if todo:
+        with mp.get_context("spawn").Pool(CFG["video"]["workers"] or os.cpu_count(), maxtasksperchild=6) as pool:
+            for k, r in enumerate(pool.imap_unordered(render_chunk, todo), 1):
+                log(ep, "video_editor", f"block {k}/{len(todo)} {pathlib.Path(r).name}")
+    keep = {j[3] for j in jobs}
+    for f in d.glob("c*.mp4"):                             # blocks of older versions
+        if str(f) not in keep:
+            f.unlink()
     lst = d / "list.txt"
     lst.write_text("".join(f"file '{j[3]}'\n" for j in jobs))
     return lst

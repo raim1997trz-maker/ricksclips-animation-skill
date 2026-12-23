@@ -35,7 +35,7 @@ def api(**kw):
 
 
 def clean(s):
-    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?is)<(style|script)\b.*?</\1>", " ", s or "")))).strip()
 
 
 def info(pages):
@@ -119,7 +119,7 @@ def file_info(title):
             lic = "Public domain"
     return {"title": title, "w": int(d[1].replace(",", "")), "h": int(d[2].replace(",", "")), "mime": d[3], "url": m[1], "thumb": m[1],
             "page": "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_"), safe=":(),"), "license": lic, "license_url": lurl,
-            "author": re.sub(r"\s*\(?talk\)?.*", "", cell("aut"))[:120] or "Unknown author", "date": cell("date")[:60], "desc": cell("desc")[:300], "restrictions": "", "nonfree": ""}
+            "author": re.sub(r"\s*(\(\s*(talk|fl\.|\d{4}).*|QS:P.*)", "", cell("aut"))[:120] or "Unknown author", "date": cell("date")[:60], "desc": cell("desc")[:300], "restrictions": "", "nonfree": ""}
 
 
 def by_name(files):

@@ -41,13 +41,15 @@ LABEL = [  # regex on the file name, label, extra tags, tags to drop
 ]
 QUALITY = {r"^1973_Aerovette|mid_engine": 3, r"Aerovette": 2, r"^1972_Chev|Reynolds": 2, r"QUAM": -2, r"^00_|_328": -2, r"MAC_": -2, r"Marker": -1}
 FOCUS = {r"^Chevrolet_Corvette_328": [.75, .7], r"Clemson": [.5, .3]}
-bad = []
+AUTHOR = {"MISQUAMICUT": "Hope Alexander, EPA Documerica", "General_Motors_Technical_Center_Warren_Michigan_1945_1946_56_Dome": "Balthazar Korab", "1963_Chevrolet_Corvette_Split_Window_Coupe_01": "Oleg Yunakov",
+          "Lublin_Porsche": "Paweł 'pbm' Szubert", "CURTISS": "NASA (National Archives)"}
 for n, a in A.items():
     a["rejected"] = any(n.startswith(r) for r in REJECT)
     hit = next((x for x in LABEL if re.search(x[0], n)), None)
     if hit:
         a["label"] = hit[1]; drop = hit[3].split()
         a["tags"] = [t for t in dict.fromkeys(a["tags"] + hit[2].split()) if t not in drop]
+    a["author"] = next((v for k, v in AUTHOR.items() if n.startswith(k)), a["author"])
     a["quality"] = next((v for k, v in QUALITY.items() if re.search(k, n)), 0)
     f = next((v for k, v in FOCUS.items() if re.search(k, n)), None)
     if f: a["focus"] = f

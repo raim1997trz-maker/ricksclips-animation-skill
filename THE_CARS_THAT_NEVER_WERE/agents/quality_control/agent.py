@@ -56,6 +56,8 @@ def run(ep):
     from agents.visual_research.agent import free
     nf = [n for n in {x.get("asset") for x in S} - {None} if not free({**A[n], "nonfree": ""}) or not A[n]["page"]]
     chk("Every photograph has a verified free licence", not nf, nf or "ok")
+    odd = [n for n in {x.get("asset") for x in S} - {None} if not A[n]["author"] or re.search(r"[{}<>;]\s*[a-z-]+:|mw-|QS:P|https?:|@", A[n]["author"])]
+    chk("Photographer credits are clean text", not odd, odd or "ok")
     # listen to the finished film and compare with the script
     try:
         seg = hear(v, word_timestamps=True)
