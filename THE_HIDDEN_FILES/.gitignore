@@ -1,0 +1,11 @@
+footage/source/
+footage/work/*.mp4
+assets/models
+cache/
+__pycache__/
+*.part
+*.wav
+final_videos/*.mp4
+EPISODE_*/final_video*.mp4
+logs/.lock
+assets/fonts/._*

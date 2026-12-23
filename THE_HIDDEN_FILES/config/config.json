@@ -1,0 +1,10 @@
+{
+ "channel": "THE HIDDEN FILES",
+ "video": {"width":1920,"height":1080,"fps":30,"crf":20,"preset":"veryfast","workers":4,"crossfade":0.4},
+ "script": {"min_words":2800,"max_words":3800},
+ "duration": {"min_s":1200,"max_s":1800},
+ "mix_target": {"video":[65,80],"stills":[8,20]},
+ "voice": {"voice":"am_fenrir","speed":0.95,"lang":"en-us","gap_sentence":0.36,"gap_paragraph":0.8,"gap_chapter":0.9,"chapter_card":4.4,"title_card":6.5,"lead_in":1.4,"credits":22},
+ "audio": {"rate":48000,"voice_lufs":-15.5,"music_under_voice_db":-21,"music_open_db":-12,"ambience_db":-25,"master_lufs":-14.0,"true_peak_db":-1.5},
+ "models": {"kokoro":"https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/onnx/model.onnx","voices":"https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/voices/","whisper":"base.en"}
+}
