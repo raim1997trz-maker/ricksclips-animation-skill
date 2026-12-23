@@ -1047,7 +1047,8 @@
   "w": 1024,
   "h": 683,
   "tags": [
-   "corvette_c3"
+   "corvette_c3",
+   "factory"
   ],
   "label": "Production Corvette, third generation",
   "rejected": false,
@@ -1104,7 +1105,8 @@
   "h": 2592,
   "tags": [
    "corvette_c3",
-   "dealership"
+   "dealership",
+   "factory"
   ],
   "label": "Production Corvette, 1973",
   "rejected": false,
@@ -1123,7 +1125,8 @@
   "h": 1704,
   "tags": [
    "corvette_c3",
-   "dealership"
+   "dealership",
+   "factory"
   ],
   "label": "Production Corvette, 1973",
   "rejected": false,
@@ -1141,7 +1144,8 @@
   "w": 5180,
   "h": 3116,
   "tags": [
-   "corvette_c3"
+   "corvette_c3",
+   "factory"
   ],
   "label": "Production Corvette, third generation",
   "rejected": false,
@@ -1164,7 +1168,8 @@
   "h": 683,
   "tags": [
    "corvette_c3",
-   "dealership"
+   "dealership",
+   "factory"
   ],
   "label": "Production Corvette, 1973",
   "rejected": false,
@@ -1202,8 +1207,7 @@
   "w": 1290,
   "h": 866,
   "tags": [
-   "corvette_c4",
-   "factory"
+   "corvette_c4"
   ],
   "label": "Corvette, fourth generation",
   "rejected": false,
@@ -1221,8 +1225,7 @@
   "w": 4368,
   "h": 2235,
   "tags": [
-   "corvette_c4",
-   "factory"
+   "corvette_c4"
   ],
   "label": "Corvette, fourth generation",
   "rejected": false,
@@ -1240,8 +1243,7 @@
   "w": 3651,
   "h": 2151,
   "tags": [
-   "corvette_c4",
-   "factory"
+   "corvette_c4"
   ],
   "label": "Corvette, fourth generation",
   "rejected": false,
@@ -1259,8 +1261,7 @@
   "w": 4592,
   "h": 3056,
   "tags": [
-   "corvette_c4",
-   "factory"
+   "corvette_c4"
   ],
   "label": "Corvette, fourth generation",
   "rejected": false,
@@ -1783,8 +1784,7 @@
   "w": 2527,
   "h": 1861,
   "tags": [
-   "c111",
-   "paris"
+   "c111"
   ],
   "label": "Mercedes-Benz C111-II, Paris, 2010",
   "rejected": false,
@@ -2282,7 +2282,6 @@
   "h": 1536,
   "tags": [
    "vega",
-   "dealership",
    "gas_crisis"
   ],
   "label": "Chevrolet Vega GT, 1973",
@@ -2302,8 +2301,7 @@
   "h": 860,
   "tags": [
    "vega",
-   "gas_crisis",
-   "dealership"
+   "gas_crisis"
   ],
   "label": "Chevrolet Vega GT, 1973",
   "rejected": false,
@@ -2322,8 +2320,7 @@
   "h": 2055,
   "tags": [
    "vega",
-   "gas_crisis",
-   "dealership"
+   "gas_crisis"
   ],
   "label": "Chevrolet Vega GT, 1973",
   "rejected": false,
@@ -2342,8 +2339,7 @@
   "h": 1425,
   "tags": [
    "vega",
-   "gas_crisis",
-   "dealership"
+   "gas_crisis"
   ],
   "label": "Chevrolet Vega, 1971",
   "rejected": false,
@@ -2362,8 +2358,7 @@
   "h": 1736,
   "tags": [
    "vega",
-   "gas_crisis",
-   "dealership"
+   "gas_crisis"
   ],
   "label": "Chevrolet Vega, 1971",
   "rejected": false,
@@ -2971,6 +2966,7 @@
    "^Gas stations ran dry"
   ],
   "rejected": false,
+  "fit": "contain",
   "quality": 0
  },
  "doc_010.jpg": {

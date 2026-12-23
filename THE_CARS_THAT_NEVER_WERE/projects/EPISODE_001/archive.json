@@ -107,7 +107,9 @@
   ],
   "pins": [
    "^Gas stations ran dry"
-  ]
+  ],
+  "fit": "contain",
+  "neutral": 0
  },
  {
   "name": "doc_010.jpg",

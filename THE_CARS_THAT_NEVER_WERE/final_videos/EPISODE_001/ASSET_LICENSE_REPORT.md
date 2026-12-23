@@ -1,6 +1,6 @@
 # Asset licence report: EPISODE_001
 
-119 photographs and film clips used. Licence data read from Wikimedia Commons or archive.org at download time; the linked page is the record.
+120 photographs and film clips used. Licence data read from Wikimedia Commons or archive.org at download time; the linked page is the record.
 
 Changes made to every photograph: resized, colour-graded, cropped and animated. Archive slides: slide mount trimmed, colour fade reduced.
 
@@ -36,7 +36,6 @@ Changes made to every photograph: resized, colour-graded, cropped and animated. 
 | 1973_Chevrolet_Corvette_C3_Coupe.jpg | [Commons](https://commons.wikimedia.org/wiki/File:1973_Chevrolet_Corvette_C3_Coupe.jpg) | Sicnag | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | Credit the author, link the licence, note changes | Yes |
 | 1973_Corvette_Stingray_1218686062.jpg | [Commons](https://commons.wikimedia.org/wiki/File:1973_Corvette_Stingray_(1218686062).jpg) | dave_7 from Lethbridge, Canada | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | Credit the author, link the licence, note changes; adaptations under the same licence | Yes |
 | 1973_De_Tomaso_Pantera_1.jpg | [Commons](https://commons.wikimedia.org/wiki/File:1973_De_Tomaso_Pantera_1.jpg) | Calreyn88 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Credit the author, link the licence, note changes | Yes |
-| 1973_Vega_GT.jpg | [Commons](https://commons.wikimedia.org/wiki/File:1973_Vega_GT.jpg) | Robert Spinello | Public domain | No restriction known; credit given as courtesy | No |
 | 1973_Vega_GT_Coupe.jpg | [Commons](https://commons.wikimedia.org/wiki/File:1973_Vega_GT_Coupe.jpg) | user Vegavairbob/Robert Spinello | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Credit the author, link the licence, note changes; adaptations under the same licence | Yes |
 | 1974_1976_Suzuki_RE5_Rotary_engine_photo1.jpg | [Commons](https://commons.wikimedia.org/wiki/File:1974-1976_Suzuki_RE5_Rotary_engine_photo1.JPG) | Alf van Beem | Public domain | No restriction known; credit given as courtesy | No |
 | 1974_De_Tomaso_Pantera_14.jpg | [Commons](https://commons.wikimedia.org/wiki/File:1974_De_Tomaso_Pantera_14.jpg) | Calreyn88 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Credit the author, link the licence, note changes | Yes |
@@ -52,7 +51,6 @@ Changes made to every photograph: resized, colour-graded, cropped and animated. 
 | 63_Chevrolet_Corvette_Auto_classique_Salaberry_De_Valleyfield_11.jpg | [Commons](https://commons.wikimedia.org/wiki/File:%2763_Chevrolet_Corvette_(Auto_classique_Salaberry-De-Valleyfield_%2711).JPG) | Bull-Doser | Public domain | No restriction known; credit given as courtesy | No |
 | 67_Oldsmobile_Toronado_Auto_classique_St_Bruno_De_Montarville_VAQ_13.jpg | [Commons](https://commons.wikimedia.org/wiki/File:%2767_Oldsmobile_Toronado_(Auto_classique_St-Bruno-De-Montarville_VAQ_%2713).JPG) | Bull-Doser | Public domain | No restriction known; credit given as courtesy | No |
 | 70_Chevrolet_Corvette_C3_Stingray_Rigaud.jpg | [Commons](https://commons.wikimedia.org/wiki/File:%2770_Chevrolet_Corvette_C3_Stingray_(Rigaud).JPG) | Bull-Doser | Public domain | No restriction known; credit given as courtesy | No |
-| 71_Chevrolet_Vega_Auto_classique.jpg | [Commons](https://commons.wikimedia.org/wiki/File:%2771_Chevrolet_Vega_(Auto_classique).JPG) | Bull-Doser | Public domain | No restriction known; credit given as courtesy | No |
 | 77_Chevrolet_Corvette_Cruisin_At_The_Boardwalk_13.jpg | [Commons](https://commons.wikimedia.org/wiki/File:%2777_Chevrolet_Corvette_(Cruisin%27_At_The_Boardwalk_%2713).JPG) | Bull-Doser | Public domain | No restriction known; credit given as courtesy | No |
 | 84_Chevrolet_Corvette_8761158823.jpg | [Commons](https://commons.wikimedia.org/wiki/File:84_Chevrolet_Corvette_(8761158823).jpg) | Greg Gjerdingen from Willmar, USA | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | Credit the author, link the licence, note changes | Yes |
 | 84_Chevrolet_Corvette_Auto_classique_Laval_11.jpg | [Commons](https://commons.wikimedia.org/wiki/File:%2784_Chevrolet_Corvette_(Auto_classique_Laval_%2711).JPG) | Bull-Doser | Public domain | No restriction known; credit given as courtesy | No |
@@ -116,7 +114,10 @@ Changes made to every photograph: resized, colour-graded, cropped and animated. 
 | doc_004.jpg | [archive.org](https://archive.org/details/documerica_photos) | David Falconer, EPA Documerica | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) | No restriction known; credit given as courtesy | No |
 | doc_010.jpg | [archive.org](https://archive.org/details/documerica_photos) | David Falconer, EPA Documerica | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) | No restriction known; credit given as courtesy | No |
 | doc_015.jpg | [archive.org](https://archive.org/details/documerica_photos) | David Falconer, EPA Documerica | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) | No restriction known; credit given as courtesy | No |
+| doc_019.jpg | [archive.org](https://archive.org/details/documerica_photos) | David Falconer, EPA Documerica | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) | No restriction known; credit given as courtesy | No |
+| doc_026.jpg | [archive.org](https://archive.org/details/documerica_photos) | David Falconer, EPA Documerica | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) | No restriction known; credit given as courtesy | No |
 | doc_027.jpg | [archive.org](https://archive.org/details/documerica_photos) | David Falconer, EPA Documerica | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) | No restriction known; credit given as courtesy | No |
+| doc_062.jpg | [archive.org](https://archive.org/details/documerica_photos) | Tom Hubbard, EPA Documerica | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) | No restriction known; credit given as courtesy | No |
 | doc_063.jpg | [archive.org](https://archive.org/details/documerica_photos) | Tom Hubbard, EPA Documerica | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) | No restriction known; credit given as courtesy | No |
 | doc_064.jpg | [archive.org](https://archive.org/details/documerica_photos) | Wil Blanche, EPA Documerica | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) | No restriction known; credit given as courtesy | No |
 | film_corvr_a.mp4 | [archive.org](https://archive.org/details/Corvairi1960) | Jam Handy Organization for Chevrolet | [Public domain](http://creativecommons.org/licenses/publicdomain/) | No restriction known; credit given as courtesy | No |

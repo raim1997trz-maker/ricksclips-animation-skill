@@ -65,13 +65,16 @@ class Remote(io.RawIOBase):
         return o
 
 
-def restore(im):
+def restore(im, neutral=.66):
     """Trims the slide mount and takes out most of the dye fade of old transparencies."""
     h, w = im.shape[:2]
     im = im[int(h * .035):int(h * .965), int(w * .03):int(w * .97)].astype(np.float32)
     lo, hi = np.percentile(im, 1, (0, 1)), np.percentile(im, 99, (0, 1))
     full = (im - lo) / (hi - lo + 1) * 245 + 5
-    im = np.clip(im * .3 + full * .7, 0, 255).astype(np.uint8)
+    im = np.clip(im * .2 + full * .8, 1, 255) / 255
+    mid = np.median(im, (0, 1))                            # pull the colour of the mid-tones two thirds of the way to neutral
+    im = im ** (1 + neutral * (np.log(mid.mean()) / np.log(mid) - 1))
+    im = (im * 255).clip(0, 255).astype(np.uint8)
     k = min(1, 2200 / max(im.shape[:2]))
     return cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
 
@@ -92,7 +95,7 @@ def run(ep):
                         size = next(int(f["size"]) for f in meta(e["item"])["files"] if f["name"] == e["file"])
                         zips[e["item"]] = first(e["item"], e["file"], lambda u: zipfile.ZipFile(Remote(u, size)))
                     im = cv2.imdecode(np.frombuffer(zips[e["item"]].read(e["member"]), np.uint8), cv2.IMREAD_COLOR)
-                    cv2.imwrite(str(out), restore(im), [cv2.IMWRITE_JPEG_QUALITY, 93])
+                    cv2.imwrite(str(out), restore(im, e.get("neutral", .66)), [cv2.IMWRITE_JPEG_QUALITY, 93])
                 else:
                     src = ROOT / "assets/archive" / f"{e['item']}__{e['file']}"
                     if not src.exists():
@@ -107,5 +110,5 @@ def run(ep):
         im = cv2.VideoCapture(str(out)).read()[1]
         A[e["name"]] = {"title": f"File:{e.get('title') or m['title']}", "page": f"https://archive.org/details/{e['item']}", "url": f"https://archive.org/download/{e['item']}/{urllib.parse.quote(e['file'])}",
                         "license": "Public domain", "license_url": lic, "author": e.get("author") or m.get("creator", ""), "date": e.get("date") or m.get("date", ""), "desc": e.get("member", m["title"]),
-                        "w": im.shape[1], "h": im.shape[0], "tags": e.get("tags", []), "label": e["label"], "pins": e.get("pins", []), "rejected": False, **({"clip": 1} if "start" in e else {})}
+                        "w": im.shape[1], "h": im.shape[0], "tags": e.get("tags", []), "label": e["label"], "pins": e.get("pins", []), "rejected": False, **({"clip": 1} if "start" in e else {}), **({"fit": e["fit"]} if "fit" in e else {})}
     save(d / "assets.json", A)

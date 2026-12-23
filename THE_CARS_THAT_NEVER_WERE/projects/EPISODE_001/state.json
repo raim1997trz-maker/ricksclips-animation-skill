@@ -15,13 +15,13 @@
   "seconds": 0
  },
  "fact_check": {
-  "sig": "89ce75bcbd77",
-  "at": "2026-12-22 21:14",
+  "sig": "954fd2748c71",
+  "at": "2026-12-23 05:20",
   "seconds": 0
  },
  "script_gate": {
-  "sig": "404bb3973f7e",
-  "at": "2026-12-22 21:14",
+  "sig": "5cee2ba42b7f",
+  "at": "2026-12-23 05:20",
   "seconds": 0
  },
  "visual_plan": {
@@ -30,34 +30,14 @@
   "seconds": 0
  },
  "visuals": {
-  "sig": "0b5c5ef10dc4",
-  "at": "2026-12-23 03:53",
-  "seconds": 0
+  "sig": "5a9da0335c3c",
+  "at": "2026-12-23 05:20",
+  "seconds": 1
  },
  "voiceover": {
-  "sig": "a1e430de0673",
-  "at": "2026-12-23 03:54",
-  "seconds": 56
- },
- "edit": {
-  "sig": "7ea8c79c8997",
-  "at": "2026-12-23 04:19",
-  "seconds": 1526
- },
- "thumbnail": {
-  "sig": "c13b6b13b477",
-  "at": "2026-12-23 04:19",
-  "seconds": 4
- },
- "seo": {
-  "sig": "203c2fd7f7e2",
-  "at": "2026-12-23 04:19",
-  "seconds": 0
- },
- "licences": {
-  "sig": "8623021cf1c2",
-  "at": "2026-12-23 04:19",
-  "seconds": 0
+  "sig": "60b3c1d387af",
+  "at": "2026-12-23 05:21",
+  "seconds": 64
  },
  "qc": {
   "sig": "c959b0c5a2a9",
@@ -70,8 +50,28 @@
   "seconds": 0
  },
  "shots": {
-  "sig": "fbc9379b2929",
-  "at": "2026-12-23 04:49",
+  "sig": "c9603daf0c5f",
+  "at": "2026-12-23 05:21",
+  "seconds": 0
+ },
+ "edit": {
+  "sig": "c9403ed04417",
+  "at": "2026-12-23 05:14",
+  "seconds": 1526
+ },
+ "thumbnail": {
+  "sig": "c13b6b13b477",
+  "at": "2026-12-23 05:14",
+  "seconds": 8
+ },
+ "seo": {
+  "sig": "1194263a5eb6",
+  "at": "2026-12-23 05:14",
+  "seconds": 0
+ },
+ "licences": {
+  "sig": "2dfb2d242356",
+  "at": "2026-12-23 05:14",
   "seconds": 0
  }
 }

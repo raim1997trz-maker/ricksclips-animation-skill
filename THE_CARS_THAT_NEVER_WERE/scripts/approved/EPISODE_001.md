@@ -267,11 +267,11 @@ The Aerovette was luckier. General Motors kept it, and it is still in the compan
 ~ facts: F41
 And the idea would not stay buried. In 1986, there was the Corvette Indy, with all-wheel drive, four-wheel steering, and active suspension. In 1990, there was CERV Three, with six hundred and fifty horsepower and the name of Duntov's old research cars. They were brilliant, and complicated, and far too expensive. Neither one was ever sold.
 
-~ photos: duntov, corvette_c5, museum
+~ photos: museum, corvette_c5, corvette_c4
 ~ facts: F42
 Zora Arkus-Duntov died on April twenty-first, 1996. He was eighty-six. His ashes were placed at the National Corvette Museum, in Bowling Green, Kentucky, a short drive from the factory. Every Corvette that had ever been sold to the public still had its engine in front of the driver.
 
-~ photos: gm_hq, corvette_c6, factory
+~ photos: gm_hq, corvette_c6
 ~ gfx: stamp | s=7 | {"text": "DEATH No. 7", "sub": "October 2008: The patient is dead", "color": "red"}
 ~ facts: F43
 There was one more death to come. In the mid-2000s, a new generation of engineers, with Tadge Juechter among them, talked General Motors into trying again. They had clay models. They had a business case. Then the economy collapsed. In October of 2008, vice chairman Bob Lutz came back from a board meeting with four words. The patient is dead. Eight months later, General Motors was in bankruptcy court.
@@ -296,7 +296,7 @@ So, who killed the mid-engine Corvette? Look at the list, and you will not find 
 ~ facts: F05, F38
 We can only guess what would have happened if the 1974 car had made it, or the 1980 one. This part is speculation. Maybe it would have rewritten the American sports car a generation early. Or maybe a complicated, expensive Corvette, launched into a fuel crisis, would have flopped, and taken the name down with it. It is possible that all of those cancellations are the reason there is still a Corvette at all.
 
-~ photos: duntov, corvette_c8, aerovette
+~ photos: aerovette, corvette_c8
 ~ gfx: bigtext | s=6 | {"text": "50 YEARS", "sub": "New York 1970 to the 2020 Corvette"}
 ~ facts: F01, F09, F44
 But go back to that stand in New York, in April of 1970. A silver car, with no name, and a sideways V8 behind the seats. The people who saw it were told that it was only a prototype. The magazines said that it was the Corvette of the future. For half a century, it looked as if they had been wrong. They were just early.

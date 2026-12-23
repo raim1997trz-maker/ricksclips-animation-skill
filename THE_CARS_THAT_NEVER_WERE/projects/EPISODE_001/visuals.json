@@ -253,7 +253,8 @@
    "1973 Chevrolet Corvette",
    "1977 Chevrolet Corvette",
    "1969 Chevrolet Corvette"
-  ]
+  ],
+  "say": "in the showroom|selling better|change anything|The first suspect"
  },
  "corvette_c4": {
   "label": "Corvette, fourth generation",
@@ -267,7 +268,7 @@
   "categories": [
    "1984 Chevrolet Corvette"
   ],
-  "say": "in the front"
+  "say": "in the front|Every Corvette that had ever"
  },
  "corvette_c5": {
   "label": "Corvette, fifth generation",
@@ -280,7 +281,8 @@
   "categories": [
    "Chevrolet Corvette C5"
   ],
-  "not": "badge|interior|engine|race|C5-?R"
+  "not": "badge|interior|engine|race|C5-?R",
+  "say": "Every Corvette that had ever|short drive from the factory"
  },
  "corvette_c6": {
   "label": "Corvette ZR1, sixth generation",
@@ -293,7 +295,8 @@
   "categories": [
    "Chevrolet Corvette C6"
   ],
-  "pick": "ZR-?1"
+  "pick": "ZR-?1",
+  "say": "economy collapsed"
  },
  "corvette_c8": {
   "label": "2020 Corvette Stingray",
