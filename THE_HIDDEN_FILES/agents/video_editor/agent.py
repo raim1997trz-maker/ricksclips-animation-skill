@@ -246,14 +246,17 @@ def mix(ep):
         elif n == "ledger": fx += [(s["start"] + .5 + i * (s["end"] - s["start"] - 1.8) / len(s["params"]["rows"]), "thud_s") for i in range(len(s["params"]["rows"]))]
         elif n in ("globe", "orbit"): fx += [(max(0, s["start"] - .2), "whoosh")] + [(s["start"] + 1.2 + .5 * i, "blip") for i in range(len(s["params"].get("pts", [])))]
         elif n in ("flow", "compare", "bars", "quote"): fx.append((max(0, s["start"] - .2), "whoosh"))
-    amb = ambience(S, music); m, e = music.score(total, secs, fx)
+    amb = ambience(S, music); d = ROOT / "cache/render" / ep; d.mkdir(parents=True, exist_ok=True)
+    c = d / f"score_{hashlib.sha1(json.dumps([total, secs, fx]).encode() + pathlib.Path(music.__file__).read_bytes()).hexdigest()[:12]}.npz"          # the score is the slow part: keep it
+    if not c.exists(): [x.unlink() for x in d.glob("score_*.npz")]; np.savez(c, *music.score(total, secs, fx))
+    z = np.load(c); m, e = z["arr_0"], z["arr_1"]
     v, sr = sf.read(out_dir(ep) / "voiceover.wav", dtype="float32"); q, _ = sf.read(ep_dir(ep) / "bites.wav", dtype="float32"); L = len(m); fit = lambda x: np.pad(x[:L], (0, max(0, L - len(x)))); v, q = fit(v), fit(q)
     rms = lambda x: np.sqrt(np.mean(x ** 2) + 1e-12); on = np.abs(v) > .012; vr = rms(v[on])
     if np.any(np.abs(q) > .01): q = q * vr / rms(q[np.abs(q) > .01]) * .95
     sp = v + q; act = uniform_filter1d(maximum_filter1d((np.abs(sp) > .012).astype(np.float32)[::480], 130), 70); duck = np.interp(np.arange(L) / 480, np.arange(len(act)), act)
     bt = np.zeros(L, np.float32)
     for x in tm["bites"]: bt[int((x["start"] - .6) * sr):int((x["end"] + .2) * sr)] = 1
-    bt = np.interp(np.arange(L) / 480, np.arange(L // 480 + 1), uniform_filter1d(bt[::480][:L // 480 + 1].astype(np.float32), 60))
+    bt = uniform_filter1d(bt[::480], 60); bt = np.interp(np.arange(L) / 480, np.arange(len(bt)), bt)
     mr = rms(m); lo, hi = vr / mr * 10 ** (A["music_under_voice_db"] / 20), vr / mr * 10 ** (A["music_open_db"] / 20); m *= (hi * (lo / hi) ** duck * (1 - bt))[:, None].astype(np.float32)
     amb = fit(amb); amb *= (vr * 10 ** (A["ambience_db"] / 20) * (1.9 - .9 * duck) * (1 - bt)).astype(np.float32)
     k = np.abs(sp) > .012; under = 20 * np.log10(rms((m + amb[:, None])[k]) / rms(sp[k]))

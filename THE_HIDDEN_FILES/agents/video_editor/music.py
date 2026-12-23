@@ -52,7 +52,7 @@ def reverb(x, secs=3.6, wet=.34):
 def section(mood, dur):
     prog, pu, be, sw = MOOD.get(mood, MOOD["background"]); n = int(dur * SR); b = np.zeros((n + 4 * SR, 2), np.float32); L, k, ch = 9.6, 0, PROG[prog]
     while k * L < dur:
-        root, tones = ch[k % 4].split(":"); tones = tones.split(); i = int(k * L * SR); ph = (k // 4) % 3; x = drone(f(root, 1), L + 3) * .42; add(b, i, x, .9, .9)
+        root, tones = ch[k % 4].split(":"); tones = tones.split(); i = int(k * L * SR); ph = (k // 4) % 3; x = drone(f(root, 1), L + 3) * .11; add(b, i, x, .9, .9)
         for j, tn in enumerate(tones):
             if ph != 2 or j < 2: add(b, i, strings(f(tn, 3 + (j == 2 and ph == 1)), L + 3, .3 + .3 * ph) * .13 * sw)
         for tt, ix, o in ([(1.2, 0, 5), (3.6, 2, 5), (6., 1, 5)] if ph == 0 else [(0, 2, 5), (4.8, 0, 6)] if ph == 1 else [(2.4, 1, 5)]):
@@ -106,6 +106,6 @@ def score(total, sections, fx):
     n = int(total * SR); m, e = np.zeros((n, 2), np.float32), np.zeros((n, 2), np.float32)
     with mp.get_context("fork").Pool(4) as pool:
         for (a, b, _), x in zip(sections, pool.imap(_job, [(k, mood, b - a) for k, (a, b, mood) in enumerate(sections)])): add(m, int(a * SR), x)
-    m = reverb(m); m /= np.abs(m).max() / .8; lib = {k: globals()[k]() for k in "boom hit riser whoosh thud key paper blip".split()}; lib["thud_s"] = thud(.45)
+    m = sosfilt(butter(1, 90, "high", fs=SR, output="sos"), reverb(m), axis=0).astype(np.float32); m /= np.abs(m).max() / .8; lib = {k: globals()[k]() for k in "boom hit riser whoosh thud key paper blip".split()}; lib["thud_s"] = thud(.45)
     for t, k in fx: add(e, int(t * SR), lib[k])
     return m, reverb(e, 2.2, .2)

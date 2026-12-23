@@ -6,3 +6,4 @@
 - **Colour casts.** The faded 1972 print turned magenta and green after contrast correction. Saturation is now reduced per shot, by how strong the cast is.
 - **Antarctica missing on the globe.** The outline crosses the date line and must be closed over the pole.
 - **Wrong picture under a name.** A clip of cloud cover had been placed as the Mys Shmidta airfield frame. Check every named place against the source film, not against the shot list.
+- **Music only in the sub-bass.** The first score had 90% of its energy below 80 Hz, so phones and laptops would play none of it. The drone was lowered and strings, pulse and bells now carry the score. Measure the spectrum, not only the loudness.
