@@ -12,7 +12,7 @@ import argparse, fcntl, hashlib, json, os, pathlib, shutil, subprocess, sys, tim
 
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
-from agents.common import CFG, ep_dir, load, log, out_dir, save
+from agents.common import CFG, UA, ep_dir, load, log, out_dir, save
 from agents.llm import NeedsAgent, run_brief
 
 
@@ -134,7 +134,7 @@ def doctor():
     import urllib.request
     for u in ("https://commons.wikimedia.org/w/api.php?action=query&meta=siteinfo&format=json", "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/raw/main/README.md"):
         try:
-            urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "CarsThatNeverWere/1.0"}), timeout=15); print("reachable  ", u.split("/")[2])
+            urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=15); print("reachable  ", u.split("/")[2])
         except Exception as e:
             print("BLOCKED    ", u.split("/")[2], e)
 

@@ -16,7 +16,11 @@ python3 -m venv ~/ctnw && ~/ctnw/bin/pip install -r requirements.txt
 
 Voice, matting and speech-recognition models (about 600 MB) download on first use.
 
-Network hosts needed: `commons.wikimedia.org`, `upload.wikimedia.org`, `huggingface.co` and its download hosts.
+Network hosts needed: `commons.wikimedia.org`, `upload.wikimedia.org`, `archive.org` and its file servers (`*.archive.org`), `huggingface.co`
+and its download hosts.
+
+Wikimedia's robot policy asks automated clients to name a contact. Set it once, outside Git, before collecting photographs:
+`export CTNW_CONTACT="your channel page or e-mail"`. Without it Wikimedia may refuse the downloads.
 
 ## How an episode is made
 
@@ -28,7 +32,7 @@ Network hosts needed: `commons.wikimedia.org`, `upload.wikimedia.org`, `huggingf
 | fact_check | fact_checker | stops if a paragraph has no fact or a weak fact is stated as certain |
 | script_gate | script_writer | length, structure and wording rules |
 | visual_plan | **Claude**, from `agents/visual_research/BRIEF.md` | `visuals.json` |
-| visuals | visual_research | licence-checked photographs from Wikimedia Commons |
+| visuals | visual_research | licence-checked photographs from Wikimedia Commons; public-domain films and photographs from archive.org (`archive.json`); `curate.py` corrections |
 | voiceover | voiceover | Kokoro-82M narration, subtitles, timing |
 | shots, edit | video_editor | shot list, animated graphics, score, 1080p30 film |
 | thumbnail, seo, licences | their agents | thumbnails, description, chapters, tags, licence report |

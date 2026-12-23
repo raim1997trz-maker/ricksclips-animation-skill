@@ -14,3 +14,11 @@ After the download, look at every image in `assets/images/<EP>/` (a contact shee
 using `projects/EPISODE_001/curate.py` as the model. Reject models, replicas, interiors of the wrong car, private people and documents with
 personal data. Correct labels per file, add tags, set `quality` (1 to 3 for the best) and `focus` [x, y]. The first episode had two wrong labels
 that only showed up by eye. `visuals.json` tags with no usable image must share another tag's images through `curate.py`.
+
+## Archive film and period photographs
+
+Also write `archive.json` when public-domain material fits (see `projects/EPISODE_001/archive.json`). Good sources on archive.org: Prelinger films
+sponsored by car makers, and `documerica_photos` (EPA photographs of 1970s America: traffic, gas shortage, cities). Accept only items whose metadata
+has a public-domain licence address. Find exact clip limits with FFmpeg scene detection and look at the frames.
+
+`pins` ties an asset to one sentence. The label must give the real place and year of the picture, also when the sentence is about another year.
