@@ -50,6 +50,7 @@ for n, a in A.items():
         a["label"] = hit[1]; drop = hit[3].split()
         a["tags"] = [t for t in dict.fromkeys(a["tags"] + hit[2].split()) if t not in drop]
     a["author"] = next((v for k, v in AUTHOR.items() if n.startswith(k)), a["author"])
+    a["author"] = {"בר": "Bar (Hebrew-language Commons user)", "user Vegavairbob/Robert Spinello": "Vegavairbob/Robert Spinello"}.get(a["author"], a["author"])
     a["quality"] = next((v for k, v in QUALITY.items() if re.search(k, n)), 0)
     f = next((v for k, v in FOCUS.items() if re.search(k, n)), None)
     if f: a["focus"] = f
