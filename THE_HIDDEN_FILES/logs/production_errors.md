@@ -12,3 +12,4 @@
 - 2026-12-23 10:32 EPISODE_001, stage qc: 2 checks failed
 - **Fade to black inside a source shot.** The opening shot of the capsule ran into a fade in the 1972 film: 1.2 s of black at 0:14. The black-screen check caught it. Leave two seconds before the end of a source shot that closes a sequence.
 - **Description over 5,000 characters.** Twenty-two film credits take half of it. Keep the body to two short paragraphs.
+- **Delivery limit is 400 MiB per file.** Compress the single-file copy to about 1.95 Mbit/s and split the master into parts under 390 MB.
