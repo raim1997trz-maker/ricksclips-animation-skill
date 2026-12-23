@@ -44,5 +44,8 @@ if __name__ == "__main__":
     A.sort(key=lambda a:-(SRC/FILMS[a]["file"]).stat().st_size if (SRC/FILMS[a]["file"]).exists() else 0)
     with ThreadPoolExecutor(3) as p: list(p.map(work,A))
     P = R/"footage/shots.json"; S = json.loads(P.read_text()) if P.exists() else {}
+    C = R/"footage/crops.json"; K = json.loads(C.read_text()) if C.exists() else {}
+    A = [a for a in A if a not in S or a not in K or (W/f"{a}.mp4").stat().st_mtime > P.stat().st_mtime]       # only what is new
+    if not A: sys.exit(print("footage: nothing new to prepare"))
     with ThreadPoolExecutor(3) as p: S.update(dict(p.map(shots,A)))
     P.write_text(json.dumps(S)); subprocess.run([sys.executable, str(R/"agents/footage/crops.py"), *A], check=True); print({a:len(S[a]["shots"]) for a in A})

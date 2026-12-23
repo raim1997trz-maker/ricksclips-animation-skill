@@ -20,3 +20,61 @@
 2026-12-23 09:46:10 [video_editor] sound mixed, bed -20.0 dB under the voice
 2026-12-23 09:50:11 [video_editor] block 16/74
 2026-12-23 09:51:39 [video_editor] sound mixed, bed -20.0 dB under the voice
+2026-12-23 09:54:44 [video_editor] block 24/74
+2026-12-23 09:58:57 [video_editor] block 32/74
+2026-12-23 10:03:30 [video_editor] block 40/74
+2026-12-23 10:07:57 [video_editor] block 48/74
+2026-12-23 10:11:47 [video_editor] block 56/74
+2026-12-23 10:15:34 [video_editor] block 64/74
+2026-12-23 10:18:01 [video_editor] block 72/74
+2026-12-23 10:18:57 [video_editor] block 74/74
+2026-12-23 10:19:09 [studio] stage topic
+2026-12-23 10:19:09 [studio] stage research
+2026-12-23 10:19:09 [studio] stage script
+2026-12-23 10:19:09 [studio] stage footage
+2026-12-23 10:21:25 [studio] stage footage
+2026-12-23 10:21:25 [studio] stage voiceover
+2026-12-23 10:23:00 [voiceover] narration to 24.3 min, film 24.6 min, 4 original sound bites
+2026-12-23 10:23:00 [studio] stage plan
+2026-12-23 10:23:00 [video_editor] 375 shots; video 83.0%, stills 6.9%, graphics 10.1%; 49 warnings
+2026-12-23 10:23:00 [studio] stage edit
+2026-12-23 10:23:00 [video_editor] rendering 0/74 blocks (44321 frames)
+2026-12-23 10:24:24 [video_editor] sound mixed, bed -20.0 dB under the voice
+2026-12-23 10:26:05 [video_editor] final_video.mp4 1639 MB
+2026-12-23 10:26:05 [studio] stage thumbnail
+2026-12-23 10:26:06 [thumbnail] done
+2026-12-23 10:26:06 [studio] stage packaging
+2026-12-23 10:26:06 [studio] stage packaging failed: description too long: 5126
+2026-12-23 10:26:14 [studio] stage packaging
+2026-12-23 10:26:14 [studio] stage packaging failed: description too long: 5022
+2026-12-23 10:28:01 [studio] stage thumbnail
+2026-12-23 10:28:02 [thumbnail] done
+2026-12-23 10:28:02 [studio] stage packaging
+2026-12-23 10:28:02 [packaging] description 4960 characters, 22 films listed
+2026-12-23 10:28:02 [studio] stage qc
+2026-12-23 10:32:06 [qc] PASS Length 20 to 30 min: 24.62 min
+2026-12-23 10:32:06 [qc] PASS 1920x1080, 30 fps, H.264, AAC: yuv420p
+2026-12-23 10:32:06 [qc] PASS Sound and picture end together: 
+2026-12-23 10:32:06 [qc] PASS Plays and decodes to the end: ok
+2026-12-23 10:32:06 [qc] FAIL No black screens: [14.4667]
+2026-12-23 10:32:06 [qc] PASS No frozen picture over 3 s: none
+2026-12-23 10:32:06 [qc] PASS No dropouts in the sound: none
+2026-12-23 10:32:06 [qc] PASS Loudness near -14 LUFS, no clipping: -14.2 LUFS, peak -1.5 dBTP
+2026-12-23 10:32:06 [qc] PASS Voice well above the music: -20.0 dB
+2026-12-23 10:32:06 [qc] PASS No gaps between shots: 375 shots, average 3.9 s
+2026-12-23 10:32:06 [qc] PASS Archive video share: 83.0%
+2026-12-23 10:32:06 [qc] NOTE: outside the brief Photographs and documents share: 6.9% (brief asks 10 to 20%), graphics 10.1%
+2026-12-23 10:32:06 [qc] PASS No shot held over 11 s: ok
+2026-12-23 10:32:06 [qc] FAIL No shot slowed below half speed: [705, 867]
+2026-12-23 10:32:06 [qc] PASS Every film has a recorded free licence: ok
+2026-12-23 10:32:06 [qc] PASS Every listed claim has a source: 28 claims
+2026-12-23 10:32:06 [qc] PASS Script length: 3486 words
+2026-12-23 10:32:06 [qc] PASS Narration matches the script (speech recognition): 96.9% of words
+2026-12-23 10:32:06 [qc] PASS Every sentence is audible: all
+2026-12-23 10:32:06 [qc] PASS Subtitles in sync: 95% of words within 0.03 s
+2026-12-23 10:32:06 [qc] PASS Thumbnail 1280x720, under 2 MB: 
+2026-12-23 10:32:06 [qc] PASS All delivery files present: yes
+2026-12-23 10:32:06 [studio] stage qc failed: 2 checks failed
+2026-12-23 10:32:30 [video_editor] 375 shots; video 83.0%, stills 6.9%, graphics 10.1%; 49 warnings
+2026-12-23 10:32:32 [studio] stage footage
+2026-12-23 10:32:32 [studio] stage voiceover

@@ -1,0 +1,100 @@
+# YouTube package
+
+## Title options
+
+1. The Spy Satellite America Hid in Plain Sight
+2. Why Farmers Found a Gold Bucket Marked SECRET
+3. 12 Failures, 4 Mice, 1 Spy Satellite: Project CORONA
+
+## Description
+
+```
+In 1964, two farm workers in Venezuela found a crushed golden bucket marked UNITED STATES and SECRET. Officials called it a failed NASA experiment. It was part of the first photo reconnaissance satellite program in history, and the public had been watching it on the news for years.
+
+This is the story of CORONA, the CIA and Air Force satellite that flew under a cover name, Discoverer: four black mice, twelve failures in a row, a freeway test that ended with the police, and a cargo plane that caught a capsule falling from orbit.
+
+Most of what you see is real archive film, including a classified film the CIA made about the program in 1972. On-screen labels separate records, cover stories, witness accounts and open questions.
+
+CHAPTERS
+0:00 The golden bucket
+1:36 The blind spot
+3:22 The program that was cancelled
+6:21 The cover story
+8:01 Twelve failures
+11:15 The plane that did not come back
+12:29 Lucky thirteen
+14:27 Pelican Nine
+16:53 What the film showed
+19:45 The ones that got away
+22:06 A decade of glory
+
+SOURCES
+CIA, CORONA: America's First Satellite Program (Kenneth Greer's history): https://www.cia.gov/static/Corona-Between-the-Sun-and-the-Earth.pdf
+CIA film on CORONA, 1972, National Archives 1678526: https://archive.org/details/gov.archives.arc.1678526
+National Reconnaissance Office, CORONA history: https://www.nro.gov/About-NRO/history/history-corona
+NRO, The CORONA Story: https://www.nro.gov/Portals/65/documents/history/csnr/corona/The%20CORONA%20Story.pdf
+NRO, CORONA Star Catchers (crew interviews): https://www.nro.gov/Portals/65/documents/history/csnr/corona/StarCatchersWeb.pdf
+CIA, CORONA Declassified: https://www.cia.gov/stories/story/corona-declassified
+CIA, The U-2 and OXCART Programs, 1954-1974: https://www.archives.gov/files/declassification/iscap/pdf/2014-004-doc01.pdf
+State Department, Foreign Relations of the United States 1961-1963, vol. VIII, document 45: https://history.state.gov/historicaldocuments/frus1961-63v08/d45
+The New York Times, August 20, 1960: https://www.nytimes.com/1960/08/20/archives/nervous-pilot-caught-capsule-success-on-third-pass-came-after-miss.html
+The Space Review, Has anybody seen our satellite?: https://www.thespacereview.com/article/1352/1
+
+ARCHIVE FILM
+U.S. Geological Survey: Introduction to Photo Interpretation, 1955 (National Archives 11887): https://archive.org/details/gov.archives.arc.11887
+Central Intelligence Agency: secret film on CORONA, 1972 (National Archives 1678526): https://archive.org/details/gov.archives.arc.1678526
+U.S. Air Force: The Cape, 1963 (National Archives 69591): https://archive.org/details/gov.archives.arc.69591
+U.S. Air Force: history film (National Archives, DIMOC 38379): https://archive.org/details/gov.dod.dimoc.38379
+Universal Newsreels, Aug 22, 1960 (public domain): https://archive.org/details/1960-08-22_space_race
+Universal Newsreels, May 21, 1959 (public domain): https://archive.org/details/1959-05-21_Space_Mice
+Universal Newsreels, May 5, 1961 (public domain): https://archive.org/details/1961-05-05_Reds_Celebrate_May_Day
+Universal Newsreels, Jun 9, 1958 (public domain): https://archive.org/details/1958-06-09_Russian_exhibit_of_Sputnik
+U.S. Air Force: missile heritage film (National Archives, DIMOC 52324): https://archive.org/details/gov.dod.dimoc.52324
+Universal Newsreels, Jul 25, 1955 (public domain): https://archive.org/details/1955-07-25_Ike_Returns
+Universal Newsreels, Oct 7, 1957 (public domain): https://archive.org/details/1957-10-07_New_Moon
+Universal Newsreels, Aug 15, 1960 (public domain): https://archive.org/details/1960-08-15_space_triumph
+Universal Newsreels, May 16, 1960 (public domain): https://archive.org/details/1960-05-16_summit_crisis
+Universal Newsreels, May 9, 1960 (public domain): https://archive.org/details/1960-05-09_spy_story_of_the_year
+Universal Newsreels, May 12, 1960 (public domain): https://archive.org/details/1960-05-12_powers_case
+Universal Newsreels, Oct 25, 1962 (public domain): https://archive.org/details/1962-10-25_The_Cuban_Crisis
+Universal Newsreels, May 23, 1960 (public domain): https://archive.org/details/1960-05-23_u2_at_un
+Universal Newsreels, Jan 23, 1961 (public domain): https://archive.org/details/1961-01-23_Inauguration
+Universal Newsreels, Aug 18, 1960 (public domain): https://archive.org/details/1960-08-18_u2_spy_trial
+National Reconnaissance Office and CIA: CORONA overview film: https://archive.org/details/corona_overview
+Universal Newsreels, Dec 31, 1960 (public domain): https://archive.org/details/1960-12-31_News_Highlights_of_1960
+Universal Newsreels, Oct 3, 1960 (public domain): https://archive.org/details/1960-10-03_khrushchev_threatens_dag_un
+
+The narration is a synthetic voice. Music, atmosphere, maps and graphics were made for this film. No footage was generated by AI. Shots marked "illustrative footage" are real archive film, but not of the exact event described. No government agency endorses this video.
+
+#ColdWar #Declassified #CIA
+```
+
+## Chapters
+
+0:00 The golden bucket  
+1:36 The blind spot  
+3:22 The program that was cancelled  
+6:21 The cover story  
+8:01 Twelve failures  
+11:15 The plane that did not come back  
+12:29 Lucky thirteen  
+14:27 Pelican Nine  
+16:53 What the film showed  
+19:45 The ones that got away  
+22:06 A decade of glory  
+
+## Tags
+
+corona satellite, project corona, discoverer 14, spy satellite, cold war documentary, cia declassified, declassified documents, kh-1, u-2 incident, francis gary powers, missile gap, ice station zebra, mid air recovery, c-119 flying boxcar, nro, classified projects, secret technology, space race, cold war history, the hidden files
+
+## Hashtags
+
+#ColdWar #Declassified #CIA
+
+## Pinned comment
+
+Discoverer 2 has never been found. Do you think it is on the sea floor, or did somebody get there first?
+
+## Upload settings
+
+Thumbnail: thumbnail.jpg. Subtitles: subtitles.srt (English). Category: Education. Made for kids: no. The narration is synthetic: answer YouTube's altered-content question yourself when you upload.

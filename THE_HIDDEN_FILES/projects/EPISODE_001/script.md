@@ -2,7 +2,7 @@
 
 ## COLD OPEN | hook | cia@41:38
 [gfx:globe{"lat":8.2,"lon":-72.2,"zoom":2.6,"from":[20,-60,1.0],"pts":[[8.22,-72.25,"LA FRÍA, VENEZUELA"]],"cap":"JULY 7, 1964"}] July, 1964. The mountains of western Venezuela, a couple of miles from the Colombian border. [photo@11:50~ photo@11:54~] Two farm workers find something lying in the field.
-[cia@28:42~ cia@45:02~] It is metal. It is golden. And it is crushed, as if it had fallen from a very great height. [cia@45:10~ cia@50:50~] The farmer tries to sell it. Nobody wants it. So he takes it apart, and pieces of it become kitchen utensils, and toys for the children.
+[cia@28:39~ cia@45:02~] It is metal. It is golden. And it is crushed, as if it had fallen from a very great height. [cia@45:10~ cia@50:50~] The farmer tries to sell it. Nobody wants it. So he takes it apart, and pieces of it become kitchen utensils, and toys for the children.
 [photo@6:46~ cia@17:46 cia@49:18~] Then a photographer notices the markings. Two of the words are, United States. Another one is, Secret.
 [cape@4:10~ hist@4:10~] Americans arrive, buy the wreck back, and quietly explain that it was an unimportant NASA experiment that went wrong. #cover
 [cia@17:50 cia@18:14 cia@33:30~] It was not. Wound inside that bucket was a spool of film. And the camera it came from had been built to photograph the most closely guarded country on Earth.
@@ -65,7 +65,7 @@
 [tri@1:22 tri@0:55] Everything the general said was true. #confirmed [cia@26:54 tri@1:05] What he did not tell the cameras, was that if there had been film inside, a plan already existed to switch the capsule on its way to Washington, so that the president and the press would be handed a harmless copy. [cia@27:06] This time, there was nothing to switch. The bucket was clean.
 [cia@28:26 race@0:38] The pilot who had missed it was Captain Harold Mitchell. According to the CIA's history, the Air Force had its pride stung. His crew later said it was only the normal rotation. [race@0:06 cia@27:42] Either way, for the next attempt, just eight days later, Mitchell was moved out of the main recovery zone, to a spot far down range. [cia@42:34~] A place where nothing was expected to happen.
 
-## PELICAN NINE | secret | cia@28:08
+## PELICAN NINE | secret | cia@27:58.6
 [cia@27:22 cia@43:30] Discoverer Fourteen was launched on the eighteenth of August. This one carried a camera, and twenty pounds of film.
 [cia@25:02 cia@25:22] It nearly tumbled out of control on the first few orbits. Then it steadied. [gfx:orbit{"passes":7,"cap":"AUGUST 18, 1960","sub":"Seven of 17 orbits crossed Soviet territory. Tracks are schematic."}] Seven times, it crossed the Soviet Union. On the seventeenth orbit, over Alaska, the capsule dropped away.
 [cia@27:46 cia@27:38] In the main zone, three aircraft chased a radar blip that turned out to be the wrong object. [race@0:07 cia@27:54] Mitchell's C-119, call sign Pelican Nine, was circling far to the southwest, when his crew picked up the real signal. [race@0:13 cia@28:14] He found the parachute, and dived at it.

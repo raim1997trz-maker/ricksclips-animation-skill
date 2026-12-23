@@ -1,0 +1,47 @@
+{
+ "topic": {
+  "sig": "bf21a9e8fbc5",
+  "at": "2026-12-23 10:19",
+  "seconds": 0
+ },
+ "research": {
+  "sig": "bf21a9e8fbc5",
+  "at": "2026-12-23 10:19",
+  "seconds": 0
+ },
+ "script": {
+  "sig": "bf21a9e8fbc5",
+  "at": "2026-12-23 10:19",
+  "seconds": 0
+ },
+ "footage": {
+  "sig": "02481079b980",
+  "at": "2026-12-23 10:32",
+  "seconds": 0
+ },
+ "voiceover": {
+  "sig": "170256fea6ce",
+  "at": "2026-12-23 10:23",
+  "seconds": 95
+ },
+ "plan": {
+  "sig": "15d2bdd9c04b",
+  "at": "2026-12-23 10:23",
+  "seconds": 0
+ },
+ "edit": {
+  "sig": "1d3d366b0fa7",
+  "at": "2026-12-23 10:26",
+  "seconds": 185
+ },
+ "thumbnail": {
+  "sig": "bea3869d795f",
+  "at": "2026-12-23 10:28",
+  "seconds": 1
+ },
+ "packaging": {
+  "sig": "565db219bdc1",
+  "at": "2026-12-23 10:28",
+  "seconds": 0
+ }
+}
