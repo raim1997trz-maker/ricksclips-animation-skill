@@ -10,7 +10,7 @@
 1960 General Motors CERV I.jpg | Michel Curi | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:1960_General_Motors_CERV_I.jpg
 1963 C-2 Corvette split window - engine 01.jpg | Joe Mabel | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1963_C-2_Corvette_split_window_-_engine_01.jpg
 1963 Chevrolet Corvette (C2) Stingray Convertible 5.3.jpg | Vauxford | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1963_Chevrolet_Corvette_(C2)_Stingray_Convertible_5.3.jpg
-1963 Chevrolet Corvette Split-Window Coupe - 01.jpg | This picture has been taken by Oleg Yunakov . Contact e-mail: yunakov gmail.com . Image can be used in accordance with t | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1963_Chevrolet_Corvette_Split-Window_Coupe_-_01.jpg
+1963 Chevrolet Corvette Split-Window Coupe - 01.jpg | Oleg Yunakov | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1963_Chevrolet_Corvette_Split-Window_Coupe_-_01.jpg
 1963 Chevrolet Corvette Stingray (C2) front.JPG | Tokumeigakarinoaoshima | CC0 | https://commons.wikimedia.org/wiki/File:1963_Chevrolet_Corvette_Stingray_(C2)_front.JPG
 1965 Mako Shark 3000px.png | Chevrolet pre-1978 | Public domain | https://commons.wikimedia.org/wiki/File:1965_Mako_Shark_3000px.png
 1965 Oldsmobile Toronado (9032321675).jpg | Niels de Wit from Lunteren, The Netherlands | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:1965_Oldsmobile_Toronado_(9032321675).jpg
@@ -51,7 +51,7 @@ Aerovette.jpg | Steve Jurvetson from Menlo Park, USA | CC BY 2.0 | https://commo
 Ardun powered Allard (5067308810).jpg | JOHN LLOYD from Concrete, Washington, United States | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Ardun_powered_Allard_(5067308810).jpg
 Black Chevrolet Corvette C8.jpg | בר | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Black_Chevrolet_Corvette_C8.jpg
 CERV2.jpg | Michel Curi | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:CERV2.jpg
-CURTISS WRIGHT ROTARY ENGINES - NARA - 17473649.jpg | Unknown author Unknown author or not provided | Public domain | https://commons.wikimedia.org/wiki/File:CURTISS_WRIGHT_ROTARY_ENGINES_-_NARA_-_17473649.jpg
+CURTISS WRIGHT ROTARY ENGINES - NARA - 17473649.jpg | NASA (National Archives) | Public domain | https://commons.wikimedia.org/wiki/File:CURTISS_WRIGHT_ROTARY_ENGINES_-_NARA_-_17473649.jpg
 Cerv039.jpg | Midamerica08 | Public domain | https://commons.wikimedia.org/wiki/File:Cerv039.jpg
 Chater-mark RE.JPG | 160SX | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Chater-mark_RE.JPG
 Chevrolet Corvair (42161860435).jpg | FotoSleuth | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Chevrolet_Corvair_(42161860435).jpg
@@ -89,11 +89,11 @@ GM Heritage Center - 133 - Automobilia - Zora Arkus Duntov.jpg | Tino Rossini | 
 General Motors Technical Center Aerial (51146060916).jpg | formulanone | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:General_Motors_Technical_Center_Aerial_(51146060916).jpg
 General Motors Technical Center Marker.JPG | Darren56brown | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:General_Motors_Technical_Center_Marker.JPG
 General Motors Technical Center Mound Entrance.JPG | Darren56brown | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:General_Motors_Technical_Center_Mound_Entrance.JPG
-General Motors Technical Center, Warren, Michigan, 1945; 1946-56. Dome-00060v.jpg | .mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;c | Public domain | https://commons.wikimedia.org/wiki/File:General_Motors_Technical_Center,_Warren,_Michigan,_1945%3B_1946-56._Dome-00060v.jpg
+General Motors Technical Center, Warren, Michigan, 1945; 1946-56. Dome-00060v.jpg | Balthazar Korab | Public domain | https://commons.wikimedia.org/wiki/File:General_Motors_Technical_Center,_Warren,_Michigan,_1945%3B_1946-56._Dome-00060v.jpg
 John DeLorean.jpg | Bernard Gotfryd | Public domain | https://commons.wikimedia.org/wiki/File:John_DeLorean.jpg
 Lamborghini & De Tomaso (6252122640).jpg | Greg Gjerdingen from Willmar, USA | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Lamborghini_%26_De_Tomaso_(6252122640).jpg
-Lublin - Porsche 13.jpg | Paweł 'pbm' Szubert ( | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Lublin_-_Porsche_13.jpg
-MISQUAMICUT STATE BEACH - NARA - 547495.jpg | .mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;c | Public domain | https://commons.wikimedia.org/wiki/File:MISQUAMICUT_STATE_BEACH_-_NARA_-_547495.jpg
+Lublin - Porsche 13.jpg | Paweł 'pbm' Szubert | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Lublin_-_Porsche_13.jpg
+MISQUAMICUT STATE BEACH - NARA - 547495.jpg | Hope Alexander, EPA Documerica | Public domain | https://commons.wikimedia.org/wiki/File:MISQUAMICUT_STATE_BEACH_-_NARA_-_547495.jpg
 Manta Ray (cropped).jpg | Chris Sauerwald | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Manta_Ray_(cropped).jpg
 Mondial de l'Automobile 2010, Paris - France (5058258953).jpg | Mic from Reading - Berkshire, United Kingdom | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Mondial_de_l%27Automobile_2010,_Paris_-_France_(5058258953).jpg
 NSU 1-Rotor RE.JPG | 160SX | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:NSU_1-Rotor_RE.JPG

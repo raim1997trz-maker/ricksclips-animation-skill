@@ -16,17 +16,17 @@ CHAPTERS
 
 MAIN SOURCES
 The mid-engine Corvette is 60 years in the making (Don Sherman), Hagerty: https://www.hagerty.com/media/automotive-history/sixty-years-in-the-making/
-A brief history of Chevrolet Corvette concepts (Don Sherman), SAE International: https://www.sae.org/articles/a-brief-history-chevrolet-corvette-concepts-sae-ma-03524
 Corvette XP-882: The best mid-engined 'Vette yet (Karl Ludvigsen), Revs Institute: https://automedia.revsinstitute.org/corvette-xp-882
+A brief history of Chevrolet Corvette concepts (Don Sherman), SAE International: https://www.sae.org/articles/a-brief-history-chevrolet-corvette-concepts-sae-ma-03524
 The 1970 XP-882 Mid-Engine Corvette Prototype (K. Scott Teeters), MotorTrend: https://www.motortrend.com/news/1970-xp-882-concept-mid-engine-chevrolet-corvette-history
-The Four-Rotor Corvette Prototype (K. Scott Teeters), MotorTrend: https://www.motortrend.com/news/1973-four-rotor-corvette-prototype-mid-engine-chevrolet-corvette-history
 Chevrolet Corvette Timeline 1956-1992, Motor Trend Classic: https://www.motortrend.com/news/c12-0511-corvette-timeline
+The Four-Rotor Corvette Prototype (K. Scott Teeters), MotorTrend: https://www.motortrend.com/news/1973-four-rotor-corvette-prototype-mid-engine-chevrolet-corvette-history
 Corvette 70 Years: The One and Only (book excerpt): https://porschecarshistory.com/wp-content/old/biblio5/81/Corvette%2070%20Years%20The%20One%20and%20Only.pdf
 Chevrolet Aerovette, Wikipedia: https://en.wikipedia.org/wiki/Chevrolet_Aerovette
-Zora Arkus-Duntov, Wikipedia: https://en.wikipedia.org/wiki/Zora_Arkus-Duntov
 1973 XP-895 Reynolds Aluminum Corvette Prototype (Scott Teeters), MotorTrend: https://www.motortrend.com/features/1508-1973-xp-895-reynolds-aluminum-corvette-prototype
-1973 Corvette Four-Rotor XP-882 Concept Guide, CorvSport: https://www.corvsport.com/1973-corvette-xp-882-four-rotor
 The Mid-Engined Corvette Wouldn't Exist without Zora Arkus-Duntov, Car and Driver: https://www.caranddriver.com/features/a28437472/mid-engined-corvette-zora-arkus-duntov
+1973 Corvette Four-Rotor XP-882 Concept Guide, CorvSport: https://www.corvsport.com/1973-corvette-xp-882-four-rotor
+1973 Chevy Aerovette, GM Heritage: https://www.gm.com/heritage/collection/chevrolet/1973-chevrolet-aerovette
 
 HOW THIS WAS MADE
 Researched and edited with automated tools. The narration is a synthetic voice. Diagrams and silhouettes are our own illustrations; photographs and film clips are real and labeled on screen.
@@ -44,7 +44,7 @@ PHOTO AND FILM CREDITS (Wikimedia Commons, archive.org)
 1960 General Motors CERV I.jpg by Michel Curi, CC BY 2.0
 1963 C-2 Corvette split window - engine 01.jpg by Joe Mabel, CC BY-SA 4.0
 1963 Chevrolet Corvette (C2) Stingray Convertible 5.3.jpg by Vauxford, CC BY-SA 4.0
-1963 Chevrolet Corvette Split-Window Coupe - 01.jpg by This picture has been taken by Oleg Yunakov . Cont, CC BY-SA 4.0
+1963 Chevrolet Corvette Split-Window Coupe - 01.jpg by Oleg Yunakov, CC BY-SA 4.0
 1963 Chevrolet Corvette Stingray (C2) front.JPG by Tokumeigakarinoaoshima, CC0
 1965 Mako Shark 3000px.png by Chevrolet pre-1978, Public domain
 1965 Oldsmobile Toronado (9032321675).jpg by Niels de Wit from Lunteren, The Netherlands, CC BY 2.0

@@ -1,6 +1,6 @@
 # Quality report: EPISODE_001
 
-**Result: all 22 checks passed**
+**Result: all 23 checks passed**
 
 | Check | Result | Measured |
 |---|---|---|
@@ -20,6 +20,7 @@
 | No photo overused | PASS | most used: Chevrolet_mid_engine_Corvette_concept_31649239105.jpg x6; 113 different photographs |
 | All photographs readable | PASS | ok |
 | Every photograph has a verified free licence | PASS | ok |
+| Photographer credits are clean text | PASS | ok |
 | Narration matches the script (speech recognition) | PASS | 95.1% of script words heard in order |
 | Every sentence is audible | PASS | ['p056.2', 'p056.3'] |
 | Subtitles in sync | PASS | 95% of words within 0.04 s of their caption |
