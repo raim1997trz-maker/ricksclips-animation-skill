@@ -1,0 +1,2661 @@
+{
+ "total": 1477.36,
+ "voice_end": 1455.36,
+ "sentences": [
+  {
+   "pid": "p001",
+   "seg": 0,
+   "ch": 0,
+   "start": 1.4,
+   "end": 3.0,
+   "text": "July, 1964."
+  },
+  {
+   "pid": "p001",
+   "seg": 0,
+   "ch": 0,
+   "start": 3.36,
+   "end": 8.29,
+   "text": "The mountains of western Venezuela, a couple of miles from the Colombian border."
+  },
+  {
+   "pid": "p001",
+   "seg": 1,
+   "ch": 0,
+   "start": 8.65,
+   "end": 11.5,
+   "text": "Two farm workers find something lying in the field."
+  },
+  {
+   "pid": "p002",
+   "seg": 0,
+   "ch": 0,
+   "start": 12.3,
+   "end": 13.17,
+   "text": "It is metal."
+  },
+  {
+   "pid": "p002",
+   "seg": 0,
+   "ch": 0,
+   "start": 13.53,
+   "end": 14.46,
+   "text": "It is golden."
+  },
+  {
+   "pid": "p002",
+   "seg": 0,
+   "ch": 0,
+   "start": 14.82,
+   "end": 18.21,
+   "text": "And it is crushed, as if it had fallen from a very great height."
+  },
+  {
+   "pid": "p002",
+   "seg": 1,
+   "ch": 0,
+   "start": 18.57,
+   "end": 20.0,
+   "text": "The farmer tries to sell it."
+  },
+  {
+   "pid": "p002",
+   "seg": 1,
+   "ch": 0,
+   "start": 20.36,
+   "end": 21.48,
+   "text": "Nobody wants it."
+  },
+  {
+   "pid": "p002",
+   "seg": 1,
+   "ch": 0,
+   "start": 21.84,
+   "end": 27.2,
+   "text": "So he takes it apart, and pieces of it become kitchen utensils, and toys for the children."
+  },
+  {
+   "pid": "p003",
+   "seg": 0,
+   "ch": 0,
+   "start": 28.0,
+   "end": 30.27,
+   "text": "Then a photographer notices the markings."
+  },
+  {
+   "pid": "p003",
+   "seg": 0,
+   "ch": 0,
+   "start": 30.63,
+   "end": 32.55,
+   "text": "Two of the words are, United States."
+  },
+  {
+   "pid": "p003",
+   "seg": 0,
+   "ch": 0,
+   "start": 32.91,
+   "end": 34.21,
+   "text": "Another one is, Secret."
+  },
+  {
+   "pid": "p004",
+   "seg": 0,
+   "ch": 0,
+   "start": 35.01,
+   "end": 42.27,
+   "text": "Americans arrive, buy the wreck back, and quietly explain that it was an unimportant NASA experiment that went wrong."
+  },
+  {
+   "pid": "p005",
+   "seg": 0,
+   "ch": 0,
+   "start": 43.07,
+   "end": 43.9,
+   "text": "It was not."
+  },
+  {
+   "pid": "p005",
+   "seg": 0,
+   "ch": 0,
+   "start": 44.26,
+   "end": 46.78,
+   "text": "Wound inside that bucket was a spool of film."
+  },
+  {
+   "pid": "p005",
+   "seg": 0,
+   "ch": 0,
+   "start": 47.14,
+   "end": 52.69,
+   "text": "And the camera it came from had been built to photograph the most closely guarded country on Earth."
+  },
+  {
+   "pid": "p006",
+   "seg": 0,
+   "ch": 0,
+   "start": 53.49,
+   "end": 55.65,
+   "text": "This is the story of the machine it fell from."
+  },
+  {
+   "pid": "p006",
+   "seg": 1,
+   "ch": 0,
+   "start": 56.01,
+   "end": 64.46,
+   "text": "For years, it was hidden behind a cover story that millions of people saw on the news, and that the president of the United States helped to tell."
+  },
+  {
+   "pid": "p006",
+   "seg": 2,
+   "ch": 0,
+   "start": 64.82,
+   "end": 70.66,
+   "text": "It involves four black mice, a string of explosions, a police stop on a California freeway,"
+  },
+  {
+   "pid": "p006",
+   "seg": 3,
+   "ch": 0,
+   "start": 71.02,
+   "end": 74.12,
+   "text": "and an airplane that had to catch a falling star with a hook."
+  },
+  {
+   "pid": "p007",
+   "seg": 0,
+   "ch": 0,
+   "start": 74.92,
+   "end": 83.08,
+   "text": "Much of what you are about to see comes from a film the CIA made for its own people in 1972, and stamped secret."
+  },
+  {
+   "pid": "p007",
+   "seg": 0,
+   "ch": 0,
+   "start": 83.44,
+   "end": 85.45,
+   "text": "They were sure the public could not be told."
+  },
+  {
+   "pid": "p007",
+   "seg": 1,
+   "ch": 0,
+   "start": 85.81,
+   "end": 87.6,
+   "text": "So what, exactly, were they hiding?"
+  },
+  {
+   "pid": "p008",
+   "seg": 0,
+   "ch": 1,
+   "start": 100.5,
+   "end": 105.64,
+   "text": "In the middle of the 1950s, the United States faced an enemy it could not see."
+  },
+  {
+   "pid": "p008",
+   "seg": 1,
+   "ch": 1,
+   "start": 106.0,
+   "end": 111.66,
+   "text": "The Soviet Union was the largest country in the world, and most of it was closed to foreigners."
+  },
+  {
+   "pid": "p008",
+   "seg": 2,
+   "ch": 1,
+   "start": 112.02,
+   "end": 114.5,
+   "text": "Whole cities did not appear on public maps."
+  },
+  {
+   "pid": "p008",
+   "seg": 2,
+   "ch": 1,
+   "start": 114.86,
+   "end": 117.48,
+   "text": "Rail lines ran to places nobody would name."
+  },
+  {
+   "pid": "p009",
+   "seg": 0,
+   "ch": 1,
+   "start": 118.28,
+   "end": 120.48,
+   "text": "Washington knew the Soviets had the bomb."
+  },
+  {
+   "pid": "p009",
+   "seg": 0,
+   "ch": 1,
+   "start": 120.84,
+   "end": 124.22,
+   "text": "It knew they were building long range bombers, and then missiles."
+  },
+  {
+   "pid": "p009",
+   "seg": 1,
+   "ch": 1,
+   "start": 124.58,
+   "end": 126.21,
+   "text": "What it did not know was the number."
+  },
+  {
+   "pid": "p009",
+   "seg": 1,
+   "ch": 1,
+   "start": 126.57,
+   "end": 127.92,
+   "text": "Ten missiles is a threat."
+  },
+  {
+   "pid": "p009",
+   "seg": 1,
+   "ch": 1,
+   "start": 128.28,
+   "end": 129.91,
+   "text": "A thousand is a different world."
+  },
+  {
+   "pid": "p010",
+   "seg": 0,
+   "ch": 1,
+   "start": 130.71,
+   "end": 137.55,
+   "text": "In July 1955, President Eisenhower went to Geneva with a proposal called Open Skies."
+  },
+  {
+   "pid": "p010",
+   "seg": 0,
+   "ch": 1,
+   "start": 137.91,
+   "end": 141.1,
+   "text": "Each side would let the other fly over and take pictures."
+  },
+  {
+   "pid": "p010",
+   "seg": 1,
+   "ch": 1,
+   "start": 141.46,
+   "end": 142.62,
+   "text": "Moscow said no."
+  },
+  {
+   "pid": "p011",
+   "seg": 0,
+   "ch": 1,
+   "start": 143.42,
+   "end": 145.02,
+   "text": "So he sent airplanes anyway."
+  },
+  {
+   "pid": "p011",
+   "seg": 0,
+   "ch": 1,
+   "start": 145.38,
+   "end": 154.92,
+   "text": "From 1956, the CIA's U-2 crossed Soviet territory at around seventy thousand feet, higher than Soviet fighters could reach."
+  },
+  {
+   "pid": "p011",
+   "seg": 1,
+   "ch": 1,
+   "start": 155.28,
+   "end": 157.14,
+   "text": "The photographs were extraordinary."
+  },
+  {
+   "pid": "p011",
+   "seg": 1,
+   "ch": 1,
+   "start": 157.5,
+   "end": 158.77,
+   "text": "The secrecy was not."
+  },
+  {
+   "pid": "p011",
+   "seg": 2,
+   "ch": 1,
+   "start": 159.13,
+   "end": 167.2,
+   "text": "Soviet radar tracked the very first flights, and everyone involved understood that one day, one of those planes would not come home."
+  },
+  {
+   "pid": "p012",
+   "seg": 0,
+   "ch": 1,
+   "start": 168.0,
+   "end": 173.92,
+   "text": "Then, on the fourth of October, 1957, the Soviets put a metal ball in orbit."
+  },
+  {
+   "pid": "p012",
+   "seg": 1,
+   "ch": 1,
+   "start": 174.28,
+   "end": 177.54,
+   "text": "Americans stood in their backyards at night and watched for it."
+  },
+  {
+   "pid": "p012",
+   "seg": 2,
+   "ch": 1,
+   "start": 177.9,
+   "end": 179.53,
+   "text": "Sputnik was a humiliation."
+  },
+  {
+   "pid": "p012",
+   "seg": 2,
+   "ch": 1,
+   "start": 179.89,
+   "end": 183.6,
+   "text": "But for a handful of people in Washington, it was also a gift."
+  },
+  {
+   "pid": "p012",
+   "seg": 3,
+   "ch": 1,
+   "start": 183.96,
+   "end": 189.74,
+   "text": "It had flown over dozens of countries, including the United States, and nobody had asked permission."
+  },
+  {
+   "pid": "p013",
+   "seg": 0,
+   "ch": 1,
+   "start": 190.54,
+   "end": 195.19,
+   "text": "If a satellite could pass over anyone, then a satellite could photograph anyone."
+  },
+  {
+   "pid": "p013",
+   "seg": 1,
+   "ch": 1,
+   "start": 195.55,
+   "end": 200.59,
+   "text": "The only question was how you would build such a thing without the whole world noticing."
+  },
+  {
+   "pid": "p014",
+   "seg": 0,
+   "ch": 2,
+   "start": 206.79,
+   "end": 209.41,
+   "text": "The Air Force already had a satellite project."
+  },
+  {
+   "pid": "p014",
+   "seg": 0,
+   "ch": 2,
+   "start": 209.77,
+   "end": 217.51,
+   "text": "Its designation was WS-117L, it was enormously ambitious, and it had one serious problem."
+  },
+  {
+   "pid": "p014",
+   "seg": 1,
+   "ch": 2,
+   "start": 217.87,
+   "end": 219.23,
+   "text": "It was in the newspapers."
+  },
+  {
+   "pid": "p014",
+   "seg": 1,
+   "ch": 2,
+   "start": 219.59,
+   "end": 223.79,
+   "text": "Reporters had given it nicknames, like Big Brother, and Spy in the Sky."
+  },
+  {
+   "pid": "p015",
+   "seg": 0,
+   "ch": 2,
+   "start": 224.59,
+   "end": 230.25,
+   "text": "In early 1958, the part of the project meant to bring film back to Earth was cancelled."
+  },
+  {
+   "pid": "p015",
+   "seg": 0,
+   "ch": 2,
+   "start": 230.61,
+   "end": 231.79,
+   "text": "Contracts were ended."
+  },
+  {
+   "pid": "p015",
+   "seg": 0,
+   "ch": 2,
+   "start": 232.15,
+   "end": 233.26,
+   "text": "Notices went out."
+  },
+  {
+   "pid": "p015",
+   "seg": 1,
+   "ch": 2,
+   "start": 233.62,
+   "end": 239.96,
+   "text": "According to the CIA's own history, the contractors were furious, and Air Force officers were appalled."
+  },
+  {
+   "pid": "p016",
+   "seg": 0,
+   "ch": 2,
+   "start": 240.76,
+   "end": 242.28,
+   "text": "The cancellation was real."
+  },
+  {
+   "pid": "p016",
+   "seg": 0,
+   "ch": 2,
+   "start": 242.64,
+   "end": 243.81,
+   "text": "It was also a trick."
+  },
+  {
+   "pid": "p016",
+   "seg": 1,
+   "ch": 2,
+   "start": 244.17,
+   "end": 252.13,
+   "text": "Behind it, the same idea was brought back to life as a new secret program, run jointly by the CIA and the Air Force."
+  },
+  {
+   "pid": "p016",
+   "seg": 2,
+   "ch": 2,
+   "start": 252.49,
+   "end": 253.97,
+   "text": "Its codename was Corona."
+  },
+  {
+   "pid": "p016",
+   "seg": 3,
+   "ch": 2,
+   "start": 254.33,
+   "end": 257.84,
+   "text": "And the president's approval was never formally put on paper."
+  },
+  {
+   "pid": "p016",
+   "seg": 3,
+   "ch": 2,
+   "start": 258.2,
+   "end": 263.58,
+   "text": "The only original record, reportedly, was a note handwritten on the back of an envelope."
+  },
+  {
+   "pid": "p017",
+   "seg": 0,
+   "ch": 2,
+   "start": 264.38,
+   "end": 270.11,
+   "text": "The man who took charge for the CIA was Richard Bissell, the same man who ran the U-2."
+  },
+  {
+   "pid": "p017",
+   "seg": 0,
+   "ch": 2,
+   "start": 270.47,
+   "end": 272.46,
+   "text": "This is how he remembered finding out."
+  },
+  {
+   "pid": "p019",
+   "seg": 0,
+   "ch": 2,
+   "start": 309.91,
+   "end": 313.63,
+   "text": "What he was going to pay for sounds, even now, slightly insane."
+  },
+  {
+   "pid": "p020",
+   "seg": 0,
+   "ch": 2,
+   "start": 314.43,
+   "end": 320.89,
+   "text": "A Thor missile would carry a second rocket, called the Agena, into orbit from the coast of California."
+  },
+  {
+   "pid": "p020",
+   "seg": 1,
+   "ch": 2,
+   "start": 321.25,
+   "end": 327.72,
+   "text": "Inside the Agena would be a camera, photographing the Soviet Union on ordinary, physical film."
+  },
+  {
+   "pid": "p020",
+   "seg": 2,
+   "ch": 2,
+   "start": 328.08,
+   "end": 333.81,
+   "text": "In 1958, no television link could send back pictures sharp enough to count missiles."
+  },
+  {
+   "pid": "p020",
+   "seg": 2,
+   "ch": 2,
+   "start": 334.17,
+   "end": 336.11,
+   "text": "So the film itself had to come home."
+  },
+  {
+   "pid": "p021",
+   "seg": 0,
+   "ch": 2,
+   "start": 336.91,
+   "end": 341.59,
+   "text": "It would be wound into a gold-plated capsule about the size of a kettle drum."
+  },
+  {
+   "pid": "p021",
+   "seg": 0,
+   "ch": 2,
+   "start": 341.95,
+   "end": 347.7,
+   "text": "The capsule would be fired backward out of orbit, and fall through the atmosphere inside a heat shield."
+  },
+  {
+   "pid": "p021",
+   "seg": 1,
+   "ch": 2,
+   "start": 348.06,
+   "end": 355.37,
+   "text": "And then, under a parachute, somewhere over the Pacific, it would be snatched out of the air by an airplane trailing a set of hooks."
+  },
+  {
+   "pid": "p022",
+   "seg": 0,
+   "ch": 2,
+   "start": 356.17,
+   "end": 357.73,
+   "text": "They tested that part first."
+  },
+  {
+   "pid": "p022",
+   "seg": 0,
+   "ch": 2,
+   "start": 358.09,
+   "end": 363.0,
+   "text": "In one series of seventy-four drops, only forty-nine capsules were recovered."
+  },
+  {
+   "pid": "p022",
+   "seg": 1,
+   "ch": 2,
+   "start": 363.36,
+   "end": 367.85,
+   "text": "With one type of operational parachute, the crews caught four out of fifteen."
+  },
+  {
+   "pid": "p022",
+   "seg": 2,
+   "ch": 2,
+   "start": 368.21,
+   "end": 371.23,
+   "text": "So the capsule was made to float, in case they missed."
+  },
+  {
+   "pid": "p022",
+   "seg": 3,
+   "ch": 2,
+   "start": 371.59,
+   "end": 375.05,
+   "text": "And because it floated, it was given a small plug made of salt."
+  },
+  {
+   "pid": "p022",
+   "seg": 3,
+   "ch": 2,
+   "start": 375.41,
+   "end": 379.89,
+   "text": "If the wrong ship came looking, the plug would dissolve, and the evidence would sink."
+  },
+  {
+   "pid": "p023",
+   "seg": 0,
+   "ch": 3,
+   "start": 386.09,
+   "end": 388.17,
+   "text": "There is no way to hide a rocket launch."
+  },
+  {
+   "pid": "p023",
+   "seg": 0,
+   "ch": 3,
+   "start": 388.53,
+   "end": 391.79,
+   "text": "The Air Force base at Vandenberg sits on open coast,"
+  },
+  {
+   "pid": "p023",
+   "seg": 1,
+   "ch": 3,
+   "start": 392.15,
+   "end": 396.37,
+   "text": "and a busy Southern Pacific railroad line runs straight through the middle of it."
+  },
+  {
+   "pid": "p023",
+   "seg": 1,
+   "ch": 3,
+   "start": 396.73,
+   "end": 400.47,
+   "text": "Launches had to be squeezed into the gaps between passenger trains."
+  },
+  {
+   "pid": "p024",
+   "seg": 0,
+   "ch": 3,
+   "start": 401.27,
+   "end": 402.93,
+   "text": "So they did not hide the rockets."
+  },
+  {
+   "pid": "p024",
+   "seg": 0,
+   "ch": 3,
+   "start": 403.29,
+   "end": 404.72,
+   "text": "They gave them a different name."
+  },
+  {
+   "pid": "p024",
+   "seg": 1,
+   "ch": 3,
+   "start": 405.08,
+   "end": 410.7,
+   "text": "In December 1958, the Pentagon announced a new scientific satellite series."
+  },
+  {
+   "pid": "p024",
+   "seg": 1,
+   "ch": 3,
+   "start": 411.06,
+   "end": 412.43,
+   "text": "It was called Discoverer."
+  },
+  {
+   "pid": "p025",
+   "seg": 0,
+   "ch": 3,
+   "start": 413.23,
+   "end": 417.08,
+   "text": "Discoverer, the public was told, would test engineering techniques."
+  },
+  {
+   "pid": "p025",
+   "seg": 0,
+   "ch": 3,
+   "start": 417.44,
+   "end": 419.46,
+   "text": "It would study the environment of space."
+  },
+  {
+   "pid": "p025",
+   "seg": 0,
+   "ch": 3,
+   "start": 419.82,
+   "end": 423.62,
+   "text": "And it would carry living things into orbit, and bring them back alive."
+  },
+  {
+   "pid": "p025",
+   "seg": 1,
+   "ch": 3,
+   "start": 423.98,
+   "end": 425.48,
+   "text": "And to prove it, there were mice."
+  },
+  {
+   "pid": "p026",
+   "seg": 0,
+   "ch": 3,
+   "start": 426.28,
+   "end": 434.24,
+   "text": "In the spring of 1959, movie audiences across America watched technicians load four black mice into a satellite."
+  },
+  {
+   "pid": "p026",
+   "seg": 0,
+   "ch": 3,
+   "start": 434.6,
+   "end": 436.13,
+   "text": "This is the actual newsreel."
+  },
+  {
+   "pid": "p026",
+   "seg": 1,
+   "ch": 3,
+   "start": 436.49,
+   "end": 441.87,
+   "text": "It shows the capsule, the tracking stations, and even the airplanes that would hook the parachute."
+  },
+  {
+   "pid": "p026",
+   "seg": 1,
+   "ch": 3,
+   "start": 442.23,
+   "end": 443.48,
+   "text": "Every image is real."
+  },
+  {
+   "pid": "p026",
+   "seg": 2,
+   "ch": 3,
+   "start": 443.84,
+   "end": 445.69,
+   "text": "The only thing missing is the reason."
+  },
+  {
+   "pid": "p027",
+   "seg": 0,
+   "ch": 3,
+   "start": 446.49,
+   "end": 448.81,
+   "text": "The reason was being built outside Boston."
+  },
+  {
+   "pid": "p027",
+   "seg": 0,
+   "ch": 3,
+   "start": 449.17,
+   "end": 458.34,
+   "text": "A small company called Itek had designed a camera that swung from side to side, sweeping a long, narrow strip of ground with every turn."
+  },
+  {
+   "pid": "p027",
+   "seg": 1,
+   "ch": 3,
+   "start": 458.7,
+   "end": 463.15,
+   "text": "Most of the people working around the project were told only the piece they needed."
+  },
+  {
+   "pid": "p027",
+   "seg": 2,
+   "ch": 3,
+   "start": 463.51,
+   "end": 464.92,
+   "text": "Some were told it was science."
+  },
+  {
+   "pid": "p027",
+   "seg": 3,
+   "ch": 3,
+   "start": 465.28,
+   "end": 473.84,
+   "text": "And in the summer of 1959, with the cover story in place and the mice in the headlines, a camera went onto a rocket for the first time."
+  },
+  {
+   "pid": "p028",
+   "seg": 0,
+   "ch": 3,
+   "start": 474.64,
+   "end": 476.69,
+   "text": "By then, something else had become clear."
+  },
+  {
+   "pid": "p028",
+   "seg": 1,
+   "ch": 3,
+   "start": 477.05,
+   "end": 479.58,
+   "text": "The cover was working much better than the satellite."
+  },
+  {
+   "pid": "p029",
+   "seg": 0,
+   "ch": 4,
+   "start": 485.78,
+   "end": 488.1,
+   "text": "The trouble had begun before the first launch."
+  },
+  {
+   "pid": "p029",
+   "seg": 0,
+   "ch": 4,
+   "start": 488.46,
+   "end": 497.93,
+   "text": "In January 1959, during a countdown at Vandenberg, small rockets on the upper stage fired while the vehicle was still standing on the pad."
+  },
+  {
+   "pid": "p029",
+   "seg": 0,
+   "ch": 4,
+   "start": 498.29,
+   "end": 499.75,
+   "text": "Nobody had planned for that."
+  },
+  {
+   "pid": "p030",
+   "seg": 0,
+   "ch": 4,
+   "start": 500.55,
+   "end": 503.58,
+   "text": "Discoverer One went up on the twenty-eighth of February."
+  },
+  {
+   "pid": "p030",
+   "seg": 0,
+   "ch": 4,
+   "start": 503.94,
+   "end": 505.05,
+   "text": "Then it went silent."
+  },
+  {
+   "pid": "p030",
+   "seg": 1,
+   "ch": 4,
+   "start": 505.41,
+   "end": 509.9,
+   "text": "Most people involved came to believe that it crashed somewhere near the South Pole."
+  },
+  {
+   "pid": "p030",
+   "seg": 1,
+   "ch": 4,
+   "start": 510.26,
+   "end": 511.66,
+   "text": "Nobody has ever found it."
+  },
+  {
+   "pid": "p031",
+   "seg": 0,
+   "ch": 4,
+   "start": 512.46,
+   "end": 517.02,
+   "text": "Discoverer Two reached orbit in April, and for one day, everything worked."
+  },
+  {
+   "pid": "p031",
+   "seg": 0,
+   "ch": 4,
+   "start": 517.38,
+   "end": 519.4,
+   "text": "Then came the order to drop the capsule."
+  },
+  {
+   "pid": "p031",
+   "seg": 1,
+   "ch": 4,
+   "start": 519.76,
+   "end": 522.04,
+   "text": "A person had entered the timing incorrectly."
+  },
+  {
+   "pid": "p031",
+   "seg": 1,
+   "ch": 4,
+   "start": 522.4,
+   "end": 525.15,
+   "text": "The capsule came down on the wrong side of the world."
+  },
+  {
+   "pid": "p032",
+   "seg": 0,
+   "ch": 4,
+   "start": 525.95,
+   "end": 527.01,
+   "text": "Not near Hawaii."
+  },
+  {
+   "pid": "p032",
+   "seg": 0,
+   "ch": 4,
+   "start": 527.37,
+   "end": 534.17,
+   "text": "Near Spitsbergen, a Norwegian island in the Arctic, where the Soviet Union happened to run coal mines."
+  },
+  {
+   "pid": "p033",
+   "seg": 0,
+   "ch": 4,
+   "start": 534.97,
+   "end": 538.44,
+   "text": "People there reported seeing something fall beneath a parachute."
+  },
+  {
+   "pid": "p033",
+   "seg": 1,
+   "ch": 4,
+   "start": 538.8,
+   "end": 543.84,
+   "text": "Search planes went out, and from the air, an American officer saw tracks in the snow."
+  },
+  {
+   "pid": "p033",
+   "seg": 1,
+   "ch": 4,
+   "start": 544.2,
+   "end": 545.73,
+   "text": "The capsule was never found."
+  },
+  {
+   "pid": "p033",
+   "seg": 2,
+   "ch": 4,
+   "start": 546.09,
+   "end": 547.4,
+   "text": "We will come back to that."
+  },
+  {
+   "pid": "p034",
+   "seg": 0,
+   "ch": 4,
+   "start": 548.2,
+   "end": 550.01,
+   "text": "Discoverer Three carried the mice."
+  },
+  {
+   "pid": "p034",
+   "seg": 0,
+   "ch": 4,
+   "start": 550.37,
+   "end": 552.12,
+   "text": "The first crew died before launch."
+  },
+  {
+   "pid": "p034",
+   "seg": 0,
+   "ch": 4,
+   "start": 552.48,
+   "end": 557.93,
+   "text": "The cages had been sprayed with a protective coating, and the mice had preferred it to their food."
+  },
+  {
+   "pid": "p034",
+   "seg": 1,
+   "ch": 4,
+   "start": 558.29,
+   "end": 564.75,
+   "text": "With the second crew on board, the countdown stopped, because a sensor reported one hundred percent humidity."
+  },
+  {
+   "pid": "p034",
+   "seg": 1,
+   "ch": 4,
+   "start": 565.11,
+   "end": 569.75,
+   "text": "The engineers found that the sensor was mounted directly underneath the cages."
+  },
+  {
+   "pid": "p034",
+   "seg": 1,
+   "ch": 4,
+   "start": 570.11,
+   "end": 573.71,
+   "text": "It could not tell water from anything else a mouse might produce."
+  },
+  {
+   "pid": "p034",
+   "seg": 2,
+   "ch": 4,
+   "start": 574.07,
+   "end": 577.71,
+   "text": "The rocket was launched, and it carried them into the Pacific Ocean."
+  },
+  {
+   "pid": "p034",
+   "seg": 3,
+   "ch": 4,
+   "start": 578.07,
+   "end": 583.55,
+   "text": "In Britain, an animal welfare society sent a formal protest to the American ambassador."
+  },
+  {
+   "pid": "p035",
+   "seg": 0,
+   "ch": 4,
+   "start": 584.35,
+   "end": 585.6,
+   "text": "And then came the cameras."
+  },
+  {
+   "pid": "p035",
+   "seg": 0,
+   "ch": 4,
+   "start": 585.96,
+   "end": 587.69,
+   "text": "Number Four never reached orbit."
+  },
+  {
+   "pid": "p035",
+   "seg": 1,
+   "ch": 4,
+   "start": 588.05,
+   "end": 593.41,
+   "text": "On Number Five, the camera quit, and the capsule fired itself upward, into a higher orbit."
+  },
+  {
+   "pid": "p035",
+   "seg": 1,
+   "ch": 4,
+   "start": 593.77,
+   "end": 595.43,
+   "text": "On Six, the camera quit again."
+  },
+  {
+   "pid": "p035",
+   "seg": 1,
+   "ch": 4,
+   "start": 595.79,
+   "end": 597.26,
+   "text": "Seven never reached orbit."
+  },
+  {
+   "pid": "p035",
+   "seg": 1,
+   "ch": 4,
+   "start": 597.62,
+   "end": 599.56,
+   "text": "On Eight, the parachute never opened."
+  },
+  {
+   "pid": "p036",
+   "seg": 0,
+   "ch": 4,
+   "start": 600.36,
+   "end": 603.44,
+   "text": "Inside the payload, the film was tearing itself apart."
+  },
+  {
+   "pid": "p036",
+   "seg": 0,
+   "ch": 4,
+   "start": 603.8,
+   "end": 607.42,
+   "text": "In a vacuum, the plastic turned brittle, and it jammed the camera."
+  },
+  {
+   "pid": "p036",
+   "seg": 1,
+   "ch": 4,
+   "start": 607.78,
+   "end": 612.9,
+   "text": "Eastman Kodak had to put its emulsion on an entirely different material, polyester."
+  },
+  {
+   "pid": "p036",
+   "seg": 1,
+   "ch": 4,
+   "start": 613.26,
+   "end": 615.33,
+   "text": "That fix would matter long after Corona."
+  },
+  {
+   "pid": "p037",
+   "seg": 0,
+   "ch": 4,
+   "start": 616.13,
+   "end": 620.71,
+   "text": "The small rockets that were supposed to spin the capsule had a habit of exploding."
+  },
+  {
+   "pid": "p037",
+   "seg": 0,
+   "ch": 4,
+   "start": 621.07,
+   "end": 627.26,
+   "text": "The vehicle was too heavy, so, the story goes, technicians went at it with tin snips and metal files."
+  },
+  {
+   "pid": "p038",
+   "seg": 0,
+   "ch": 4,
+   "start": 628.06,
+   "end": 629.8,
+   "text": "And then there were the ping-pong balls."
+  },
+  {
+   "pid": "p038",
+   "seg": 0,
+   "ch": 4,
+   "start": 630.16,
+   "end": 641.17,
+   "text": "The camera doors had to be hidden from curious eyes near the pad, so someone covered them with paper, held by piano wire and ping-pong balls, that the wind would rip away at launch."
+  },
+  {
+   "pid": "p038",
+   "seg": 1,
+   "ch": 4,
+   "start": 641.53,
+   "end": 650.03,
+   "text": "To test it, they strapped the rig to the side of a sports car, and drove it down a California freeway late one evening, as fast as it would go."
+  },
+  {
+   "pid": "p038",
+   "seg": 1,
+   "ch": 4,
+   "start": 650.39,
+   "end": 652.57,
+   "text": "This is the CIA's own reenactment."
+  },
+  {
+   "pid": "p038",
+   "seg": 1,
+   "ch": 4,
+   "start": 652.93,
+   "end": 654.91,
+   "text": "It ends the way the real test ended."
+  },
+  {
+   "pid": "p038",
+   "seg": 2,
+   "ch": 4,
+   "start": 655.27,
+   "end": 656.2,
+   "text": "With the police."
+  },
+  {
+   "pid": "p039",
+   "seg": 0,
+   "ch": 4,
+   "start": 657.0,
+   "end": 659.83,
+   "text": "In 1960, Nine failed to reach orbit."
+  },
+  {
+   "pid": "p039",
+   "seg": 0,
+   "ch": 4,
+   "start": 660.19,
+   "end": 662.75,
+   "text": "Ten was blown up by the range safety officer."
+  },
+  {
+   "pid": "p039",
+   "seg": 0,
+   "ch": 4,
+   "start": 663.11,
+   "end": 665.94,
+   "text": "On Eleven, the new film finally ran perfectly."
+  },
+  {
+   "pid": "p039",
+   "seg": 0,
+   "ch": 4,
+   "start": 666.3,
+   "end": 667.74,
+   "text": "And the capsule disappeared."
+  },
+  {
+   "pid": "p039",
+   "seg": 0,
+   "ch": 4,
+   "start": 668.1,
+   "end": 669.68,
+   "text": "Twelve never made it to space."
+  },
+  {
+   "pid": "p039",
+   "seg": 1,
+   "ch": 4,
+   "start": 670.04,
+   "end": 671.02,
+   "text": "A year and a half."
+  },
+  {
+   "pid": "p039",
+   "seg": 1,
+   "ch": 4,
+   "start": 671.38,
+   "end": 672.37,
+   "text": "Twelve missions."
+  },
+  {
+   "pid": "p039",
+   "seg": 2,
+   "ch": 4,
+   "start": 672.73,
+   "end": 674.06,
+   "text": "Not one frame of film."
+  },
+  {
+   "pid": "p040",
+   "seg": 0,
+   "ch": 5,
+   "start": 680.26,
+   "end": 682.19,
+   "text": "And by then, they had run out of time."
+  },
+  {
+   "pid": "p040",
+   "seg": 1,
+   "ch": 5,
+   "start": 682.55,
+   "end": 688.57,
+   "text": "On the first of May, 1960, a U-2 flew into Soviet airspace, and did not come out."
+  },
+  {
+   "pid": "p040",
+   "seg": 2,
+   "ch": 5,
+   "start": 688.93,
+   "end": 691.8,
+   "text": "It was hit by a surface-to-air missile near Sverdlovsk."
+  },
+  {
+   "pid": "p041",
+   "seg": 0,
+   "ch": 5,
+   "start": 692.6,
+   "end": 697.7,
+   "text": "Washington assumed the pilot was dead, and said it had lost a weather research plane."
+  },
+  {
+   "pid": "p041",
+   "seg": 1,
+   "ch": 5,
+   "start": 698.06,
+   "end": 702.64,
+   "text": "Then Nikita Khrushchev stood up in Moscow, and announced that he had the wreckage."
+  },
+  {
+   "pid": "p041",
+   "seg": 2,
+   "ch": 5,
+   "start": 703.0,
+   "end": 703.95,
+   "text": "He had the camera."
+  },
+  {
+   "pid": "p041",
+   "seg": 2,
+   "ch": 5,
+   "start": 704.31,
+   "end": 707.2,
+   "text": "And he had the pilot, Francis Gary Powers, alive."
+  },
+  {
+   "pid": "p042",
+   "seg": 0,
+   "ch": 5,
+   "start": 708.0,
+   "end": 711.05,
+   "text": "The remains of the aircraft were put on public display."
+  },
+  {
+   "pid": "p042",
+   "seg": 1,
+   "ch": 5,
+   "start": 711.41,
+   "end": 714.29,
+   "text": "Two weeks later, a summit meeting in Paris collapsed."
+  },
+  {
+   "pid": "p042",
+   "seg": 2,
+   "ch": 5,
+   "start": 714.65,
+   "end": 719.17,
+   "text": "Eisenhower admitted that he had authorized the flights, and then he stopped them."
+  },
+  {
+   "pid": "p043",
+   "seg": 0,
+   "ch": 5,
+   "start": 719.97,
+   "end": 726.44,
+   "text": "For the first time in four years, the United States had no airplane that could look inside the Soviet Union."
+  },
+  {
+   "pid": "p043",
+   "seg": 1,
+   "ch": 5,
+   "start": 726.8,
+   "end": 728.18,
+   "text": "And it was an election year."
+  },
+  {
+   "pid": "p043",
+   "seg": 1,
+   "ch": 5,
+   "start": 728.54,
+   "end": 735.35,
+   "text": "The young senator from Massachusetts was telling voters that America had fallen dangerously behind in missiles."
+  },
+  {
+   "pid": "p043",
+   "seg": 2,
+   "ch": 5,
+   "start": 735.71,
+   "end": 738.18,
+   "text": "Nobody in Washington could prove him right."
+  },
+  {
+   "pid": "p043",
+   "seg": 2,
+   "ch": 5,
+   "start": 738.54,
+   "end": 740.17,
+   "text": "And nobody could prove him wrong."
+  },
+  {
+   "pid": "p044",
+   "seg": 0,
+   "ch": 5,
+   "start": 740.97,
+   "end": 743.5,
+   "text": "In August, Powers went on trial in Moscow."
+  },
+  {
+   "pid": "p044",
+   "seg": 1,
+   "ch": 5,
+   "start": 743.86,
+   "end": 747.37,
+   "text": "The only thing left was the program that had not worked once."
+  },
+  {
+   "pid": "p045",
+   "seg": 0,
+   "ch": 6,
+   "start": 753.57,
+   "end": 758.29,
+   "text": "On the tenth of August, 1960, Discoverer Thirteen left Vandenberg."
+  },
+  {
+   "pid": "p045",
+   "seg": 0,
+   "ch": 6,
+   "start": 758.65,
+   "end": 760.2,
+   "text": "There was no camera on board."
+  },
+  {
+   "pid": "p045",
+   "seg": 0,
+   "ch": 6,
+   "start": 760.56,
+   "end": 763.75,
+   "text": "It was a test, carrying instruments, and an American flag."
+  },
+  {
+   "pid": "p046",
+   "seg": 0,
+   "ch": 6,
+   "start": 764.55,
+   "end": 765.35,
+   "text": "It orbited."
+  },
+  {
+   "pid": "p046",
+   "seg": 0,
+   "ch": 6,
+   "start": 765.71,
+   "end": 767.0,
+   "text": "The capsule separated."
+  },
+  {
+   "pid": "p046",
+   "seg": 0,
+   "ch": 6,
+   "start": 767.36,
+   "end": 768.54,
+   "text": "The parachute opened."
+  },
+  {
+   "pid": "p046",
+   "seg": 1,
+   "ch": 6,
+   "start": 768.9,
+   "end": 771.21,
+   "text": "And the airplane that was sent to catch it, missed."
+  },
+  {
+   "pid": "p047",
+   "seg": 0,
+   "ch": 6,
+   "start": 772.01,
+   "end": 773.34,
+   "text": "But the capsule floated."
+  },
+  {
+   "pid": "p047",
+   "seg": 0,
+   "ch": 6,
+   "start": 773.7,
+   "end": 782.82,
+   "text": "The next day, about three hundred and thirty miles from Hawaii, a Navy helicopter lifted it out of the water, before the salt plug had time to dissolve."
+  },
+  {
+   "pid": "p047",
+   "seg": 1,
+   "ch": 6,
+   "start": 783.18,
+   "end": 787.47,
+   "text": "It was the first object that human beings had ever brought back from orbit."
+  },
+  {
+   "pid": "p047",
+   "seg": 1,
+   "ch": 6,
+   "start": 787.83,
+   "end": 791.04,
+   "text": "The Soviet Union would not do it for another nine days."
+  },
+  {
+   "pid": "p048",
+   "seg": 0,
+   "ch": 6,
+   "start": 791.84,
+   "end": 794.98,
+   "text": "And now the cover story had to face its strangest test."
+  },
+  {
+   "pid": "p048",
+   "seg": 0,
+   "ch": 6,
+   "start": 795.34,
+   "end": 797.08,
+   "text": "The capsule went to the White House."
+  },
+  {
+   "pid": "p050",
+   "seg": 0,
+   "ch": 6,
+   "start": 825.03,
+   "end": 826.98,
+   "text": "Everything the general said was true."
+  },
+  {
+   "pid": "p050",
+   "seg": 1,
+   "ch": 6,
+   "start": 827.34,
+   "end": 839.46,
+   "text": "What he did not tell the cameras, was that if there had been film inside, a plan already existed to switch the capsule on its way to Washington, so that the president and the press would be handed a harmless copy."
+  },
+  {
+   "pid": "p050",
+   "seg": 2,
+   "ch": 6,
+   "start": 839.82,
+   "end": 841.7,
+   "text": "This time, there was nothing to switch."
+  },
+  {
+   "pid": "p050",
+   "seg": 2,
+   "ch": 6,
+   "start": 842.06,
+   "end": 843.2,
+   "text": "The bucket was clean."
+  },
+  {
+   "pid": "p051",
+   "seg": 0,
+   "ch": 6,
+   "start": 844.0,
+   "end": 846.94,
+   "text": "The pilot who had missed it was Captain Harold Mitchell."
+  },
+  {
+   "pid": "p051",
+   "seg": 0,
+   "ch": 6,
+   "start": 847.3,
+   "end": 851.27,
+   "text": "According to the CIA's history, the Air Force had its pride stung."
+  },
+  {
+   "pid": "p051",
+   "seg": 0,
+   "ch": 6,
+   "start": 851.63,
+   "end": 854.79,
+   "text": "His crew later said it was only the normal rotation."
+  },
+  {
+   "pid": "p051",
+   "seg": 1,
+   "ch": 6,
+   "start": 855.15,
+   "end": 863.13,
+   "text": "Either way, for the next attempt, just eight days later, Mitchell was moved out of the main recovery zone, to a spot far down range."
+  },
+  {
+   "pid": "p051",
+   "seg": 2,
+   "ch": 6,
+   "start": 863.49,
+   "end": 866.0,
+   "text": "A place where nothing was expected to happen."
+  },
+  {
+   "pid": "p052",
+   "seg": 0,
+   "ch": 7,
+   "start": 872.2,
+   "end": 875.55,
+   "text": "Discoverer Fourteen was launched on the eighteenth of August."
+  },
+  {
+   "pid": "p052",
+   "seg": 0,
+   "ch": 7,
+   "start": 875.91,
+   "end": 878.75,
+   "text": "This one carried a camera, and twenty pounds of film."
+  },
+  {
+   "pid": "p053",
+   "seg": 0,
+   "ch": 7,
+   "start": 879.55,
+   "end": 882.75,
+   "text": "It nearly tumbled out of control on the first few orbits."
+  },
+  {
+   "pid": "p053",
+   "seg": 0,
+   "ch": 7,
+   "start": 883.11,
+   "end": 884.09,
+   "text": "Then it steadied."
+  },
+  {
+   "pid": "p053",
+   "seg": 1,
+   "ch": 7,
+   "start": 884.45,
+   "end": 886.87,
+   "text": "Seven times, it crossed the Soviet Union."
+  },
+  {
+   "pid": "p053",
+   "seg": 1,
+   "ch": 7,
+   "start": 887.23,
+   "end": 891.27,
+   "text": "On the seventeenth orbit, over Alaska, the capsule dropped away."
+  },
+  {
+   "pid": "p054",
+   "seg": 0,
+   "ch": 7,
+   "start": 892.07,
+   "end": 897.45,
+   "text": "In the main zone, three aircraft chased a radar blip that turned out to be the wrong object."
+  },
+  {
+   "pid": "p054",
+   "seg": 1,
+   "ch": 7,
+   "start": 897.81,
+   "end": 905.89,
+   "text": "Mitchell's C-119, call sign Pelican Nine, was circling far to the southwest, when his crew picked up the real signal."
+  },
+  {
+   "pid": "p054",
+   "seg": 2,
+   "ch": 7,
+   "start": 906.25,
+   "end": 908.4,
+   "text": "He found the parachute, and dived at it."
+  },
+  {
+   "pid": "p055",
+   "seg": 0,
+   "ch": 7,
+   "start": 909.2,
+   "end": 912.4,
+   "text": "On the first pass, the hook missed it by about six inches."
+  },
+  {
+   "pid": "p055",
+   "seg": 0,
+   "ch": 7,
+   "start": 912.76,
+   "end": 914.28,
+   "text": "On the second, by two feet."
+  },
+  {
+   "pid": "p055",
+   "seg": 1,
+   "ch": 7,
+   "start": 914.64,
+   "end": 917.67,
+   "text": "On the third pass, at eighty-five hundred feet, it caught."
+  },
+  {
+   "pid": "p056",
+   "seg": 0,
+   "ch": 7,
+   "start": 918.47,
+   "end": 919.57,
+   "text": "The crew winched it in."
+  },
+  {
+   "pid": "p056",
+   "seg": 0,
+   "ch": 7,
+   "start": 919.93,
+   "end": 924.91,
+   "text": "One newspaper reported somebody on board calling out: For gosh sakes, don't hurt it."
+  },
+  {
+   "pid": "p056",
+   "seg": 1,
+   "ch": 7,
+   "start": 925.27,
+   "end": 929.5,
+   "text": "When he called in to say that he had it, he was told to stay off the radio."
+  },
+  {
+   "pid": "p056",
+   "seg": 1,
+   "ch": 7,
+   "start": 929.86,
+   "end": 932.68,
+   "text": "The others were still busy, chasing the wrong target."
+  },
+  {
+   "pid": "p057",
+   "seg": 0,
+   "ch": 7,
+   "start": 933.48,
+   "end": 935.35,
+   "text": "In Hawaii, reporters were waiting."
+  },
+  {
+   "pid": "p057",
+   "seg": 0,
+   "ch": 7,
+   "start": 935.71,
+   "end": 938.46,
+   "text": "And within days, the story was in movie theaters."
+  },
+  {
+   "pid": "p057",
+   "seg": 1,
+   "ch": 7,
+   "start": 938.82,
+   "end": 944.21,
+   "text": "The newsreel you are watching called it the second recovery of a man-made object from orbit."
+  },
+  {
+   "pid": "p057",
+   "seg": 1,
+   "ch": 7,
+   "start": 944.57,
+   "end": 949.49,
+   "text": "It talked about the space race, and about sending human beings into the solar system."
+  },
+  {
+   "pid": "p057",
+   "seg": 2,
+   "ch": 7,
+   "start": 949.85,
+   "end": 951.27,
+   "text": "It did not mention a camera."
+  },
+  {
+   "pid": "p058",
+   "seg": 0,
+   "ch": 7,
+   "start": 952.07,
+   "end": 958.75,
+   "text": "The film was already on its way to Eastman Kodak, and then to a team of photo interpreters in Washington."
+  },
+  {
+   "pid": "p058",
+   "seg": 1,
+   "ch": 7,
+   "start": 959.11,
+   "end": 961.06,
+   "text": "There is one more thing about that date."
+  },
+  {
+   "pid": "p058",
+   "seg": 1,
+   "ch": 7,
+   "start": 961.42,
+   "end": 963.88,
+   "text": "The capsule was caught on the nineteenth of August."
+  },
+  {
+   "pid": "p058",
+   "seg": 1,
+   "ch": 7,
+   "start": 964.24,
+   "end": 969.0,
+   "text": "On the same day, in Moscow, Francis Gary Powers was sentenced to ten years."
+  },
+  {
+   "pid": "p059",
+   "seg": 0,
+   "ch": 7,
+   "start": 969.8,
+   "end": 980.39,
+   "text": "A few days later, before a meeting of the National Security Council, Edwin Land, the inventor of the Polaroid camera, walked into the Oval Office with a roll of developed film."
+  },
+  {
+   "pid": "p059",
+   "seg": 1,
+   "ch": 7,
+   "start": 980.75,
+   "end": 987.28,
+   "text": "By one published account, he unrolled it across the carpet, and said: Here are your pictures, Mr. President."
+  },
+  {
+   "pid": "p060",
+   "seg": 0,
+   "ch": 7,
+   "start": 988.08,
+   "end": 994.91,
+   "text": "The man who had to make sense of those pictures was Arthur Lundahl, the head of the CIA's photographic center."
+  },
+  {
+   "pid": "p062",
+   "seg": 0,
+   "ch": 8,
+   "start": 1017.56,
+   "end": 1024.25,
+   "text": "One satellite, in a single day, had photographed more of the Soviet Union than every U-2 flight combined."
+  },
+  {
+   "pid": "p063",
+   "seg": 0,
+   "ch": 8,
+   "start": 1025.05,
+   "end": 1026.32,
+   "text": "This is what it looked like."
+  },
+  {
+   "pid": "p063",
+   "seg": 0,
+   "ch": 8,
+   "start": 1026.68,
+   "end": 1031.91,
+   "text": "The first frame shows an airfield called Mys Shmidta, in the far northeast of Siberia."
+  },
+  {
+   "pid": "p063",
+   "seg": 1,
+   "ch": 8,
+   "start": 1032.27,
+   "end": 1033.55,
+   "text": "The pictures were blurry."
+  },
+  {
+   "pid": "p063",
+   "seg": 1,
+   "ch": 8,
+   "start": 1033.91,
+   "end": 1037.58,
+   "text": "The smallest thing you could make out was roughly forty feet across."
+  },
+  {
+   "pid": "p063",
+   "seg": 1,
+   "ch": 8,
+   "start": 1037.94,
+   "end": 1038.94,
+   "text": "But they were real."
+  },
+  {
+   "pid": "p063",
+   "seg": 2,
+   "ch": 8,
+   "start": 1039.3,
+   "end": 1046.67,
+   "text": "On that one roll of film, the interpreters counted sixty-four Soviet airfields, and twenty-six new missile defense sites."
+  },
+  {
+   "pid": "p064",
+   "seg": 0,
+   "ch": 8,
+   "start": 1047.47,
+   "end": 1049.04,
+   "text": "They also saw something odd."
+  },
+  {
+   "pid": "p064",
+   "seg": 0,
+   "ch": 8,
+   "start": 1049.4,
+   "end": 1052.64,
+   "text": "Streaks and glowing smudges ran across some of the frames."
+  },
+  {
+   "pid": "p064",
+   "seg": 0,
+   "ch": 8,
+   "start": 1053.0,
+   "end": 1056.1,
+   "text": "It was static electricity, sparking inside the camera."
+  },
+  {
+   "pid": "p064",
+   "seg": 0,
+   "ch": 8,
+   "start": 1056.46,
+   "end": 1059.0,
+   "text": "The name for that kind of discharge, is corona."
+  },
+  {
+   "pid": "p064",
+   "seg": 0,
+   "ch": 8,
+   "start": 1059.36,
+   "end": 1061.43,
+   "text": "The program had been named years earlier."
+  },
+  {
+   "pid": "p064",
+   "seg": 0,
+   "ch": 8,
+   "start": 1061.79,
+   "end": 1063.21,
+   "text": "It was pure coincidence."
+  },
+  {
+   "pid": "p065",
+   "seg": 0,
+   "ch": 8,
+   "start": 1064.01,
+   "end": 1068.3,
+   "text": "And then the satellites began to answer the question that had haunted the decade."
+  },
+  {
+   "pid": "p065",
+   "seg": 0,
+   "ch": 8,
+   "start": 1068.66,
+   "end": 1071.43,
+   "text": "How many missiles did the Soviet Union really have?"
+  },
+  {
+   "pid": "p066",
+   "seg": 0,
+   "ch": 8,
+   "start": 1072.23,
+   "end": 1079.75,
+   "text": "In June of 1961, American intelligence estimated that there were between fifty and one hundred launchers."
+  },
+  {
+   "pid": "p066",
+   "seg": 0,
+   "ch": 8,
+   "start": 1080.11,
+   "end": 1086.55,
+   "text": "By September, with new satellite coverage in hand, that number was cut to between ten and twenty-five."
+  },
+  {
+   "pid": "p067",
+   "seg": 0,
+   "ch": 8,
+   "start": 1087.35,
+   "end": 1090.3,
+   "text": "At that moment, the United States had more than sixty."
+  },
+  {
+   "pid": "p067",
+   "seg": 1,
+   "ch": 8,
+   "start": 1090.66,
+   "end": 1091.82,
+   "text": "There was a missile gap."
+  },
+  {
+   "pid": "p067",
+   "seg": 1,
+   "ch": 8,
+   "start": 1092.18,
+   "end": 1093.29,
+   "text": "It ran the other way."
+  },
+  {
+   "pid": "p067",
+   "seg": 2,
+   "ch": 8,
+   "start": 1093.65,
+   "end": 1095.61,
+   "text": "Corona did not discover that alone."
+  },
+  {
+   "pid": "p067",
+   "seg": 2,
+   "ch": 8,
+   "start": 1095.97,
+   "end": 1102.74,
+   "text": "There was also a Soviet officer named Oleg Penkovsky, spying for the West, and there were other sources."
+  },
+  {
+   "pid": "p067",
+   "seg": 2,
+   "ch": 8,
+   "start": 1103.1,
+   "end": 1106.87,
+   "text": "But for the first time, an estimate could be checked against a photograph."
+  },
+  {
+   "pid": "p068",
+   "seg": 0,
+   "ch": 8,
+   "start": 1107.67,
+   "end": 1112.38,
+   "text": "Carl Duckett, who ran science and technology at the CIA, put it this way."
+  },
+  {
+   "pid": "p070",
+   "seg": 0,
+   "ch": 8,
+   "start": 1130.43,
+   "end": 1138.83,
+   "text": "In March 1967, President Lyndon Johnson told a small group in Nashville, off the record, what all of that had been worth."
+  },
+  {
+   "pid": "p070",
+   "seg": 1,
+   "ch": 8,
+   "start": 1139.19,
+   "end": 1144.05,
+   "text": "Because of space photography, he said, we know how many missiles the enemy has."
+  },
+  {
+   "pid": "p070",
+   "seg": 1,
+   "ch": 8,
+   "start": 1144.41,
+   "end": 1145.86,
+   "text": "And our guesses were way off."
+  },
+  {
+   "pid": "p070",
+   "seg": 1,
+   "ch": 8,
+   "start": 1146.22,
+   "end": 1148.75,
+   "text": "We were harboring fears we didn't need to harbor."
+  },
+  {
+   "pid": "p071",
+   "seg": 0,
+   "ch": 8,
+   "start": 1149.55,
+   "end": 1150.82,
+   "text": "So the launches went on."
+  },
+  {
+   "pid": "p071",
+   "seg": 0,
+   "ch": 8,
+   "start": 1151.18,
+   "end": 1156.49,
+   "text": "The Discoverer name was retired in 1962, after thirty-seven attempts."
+  },
+  {
+   "pid": "p071",
+   "seg": 0,
+   "ch": 8,
+   "start": 1156.85,
+   "end": 1161.55,
+   "text": "In the words of the CIA's historian, the cover story had simply worn out."
+  },
+  {
+   "pid": "p071",
+   "seg": 1,
+   "ch": 8,
+   "start": 1161.91,
+   "end": 1164.12,
+   "text": "After that, there was no announcement at all."
+  },
+  {
+   "pid": "p071",
+   "seg": 2,
+   "ch": 8,
+   "start": 1164.48,
+   "end": 1169.18,
+   "text": "The cameras got sharper, until they could make out objects just six feet across."
+  },
+  {
+   "pid": "p071",
+   "seg": 3,
+   "ch": 8,
+   "start": 1169.54,
+   "end": 1172.41,
+   "text": "They mapped missile fields, shipyards, and submarines."
+  },
+  {
+   "pid": "p071",
+   "seg": 3,
+   "ch": 8,
+   "start": 1172.77,
+   "end": 1176.9,
+   "text": "By the end, the program had returned more than two million feet of film."
+  },
+  {
+   "pid": "p072",
+   "seg": 0,
+   "ch": 8,
+   "start": 1177.7,
+   "end": 1181.99,
+   "text": "And capsule after capsule was caught in the air, or fished out of the sea."
+  },
+  {
+   "pid": "p072",
+   "seg": 1,
+   "ch": 8,
+   "start": 1182.35,
+   "end": 1183.34,
+   "text": "But not all of them."
+  },
+  {
+   "pid": "p073",
+   "seg": 0,
+   "ch": 9,
+   "start": 1189.54,
+   "end": 1191.36,
+   "text": "Which brings us back to Venezuela."
+  },
+  {
+   "pid": "p074",
+   "seg": 0,
+   "ch": 9,
+   "start": 1192.16,
+   "end": 1198.93,
+   "text": "In April 1964, a Corona satellite carrying two film capsules stopped obeying orders."
+  },
+  {
+   "pid": "p074",
+   "seg": 0,
+   "ch": 9,
+   "start": 1199.29,
+   "end": 1201.71,
+   "text": "Controllers told it to release the first one."
+  },
+  {
+   "pid": "p074",
+   "seg": 0,
+   "ch": 9,
+   "start": 1202.07,
+   "end": 1203.99,
+   "text": "The satellite confirmed that it had heard."
+  },
+  {
+   "pid": "p074",
+   "seg": 0,
+   "ch": 9,
+   "start": 1204.35,
+   "end": 1205.46,
+   "text": "And nothing happened."
+  },
+  {
+   "pid": "p074",
+   "seg": 1,
+   "ch": 9,
+   "start": 1205.82,
+   "end": 1209.82,
+   "text": "They tried again, on twenty-six more passes, for more than three weeks."
+  },
+  {
+   "pid": "p074",
+   "seg": 1,
+   "ch": 9,
+   "start": 1210.18,
+   "end": 1212.71,
+   "text": "Then it went quiet, and they assumed that it would burn."
+  },
+  {
+   "pid": "p075",
+   "seg": 0,
+   "ch": 9,
+   "start": 1213.51,
+   "end": 1220.83,
+   "text": "Six minutes after midnight, on the twenty-sixth of May, people in Maracaibo saw five burning objects cross the sky."
+  },
+  {
+   "pid": "p075",
+   "seg": 1,
+   "ch": 9,
+   "start": 1221.19,
+   "end": 1224.23,
+   "text": "Six weeks later, there was a golden bucket in a field."
+  },
+  {
+   "pid": "p075",
+   "seg": 1,
+   "ch": 9,
+   "start": 1224.59,
+   "end": 1226.92,
+   "text": "The spool of film was still inside it, charred."
+  },
+  {
+   "pid": "p075",
+   "seg": 2,
+   "ch": 9,
+   "start": 1227.28,
+   "end": 1228.92,
+   "text": "So that mystery has an answer."
+  },
+  {
+   "pid": "p075",
+   "seg": 2,
+   "ch": 9,
+   "start": 1229.28,
+   "end": 1237.18,
+   "text": "The officers who came for it said that they were from the Air Force, and the story received about a dozen lines in the New York Times."
+  },
+  {
+   "pid": "p076",
+   "seg": 0,
+   "ch": 9,
+   "start": 1237.98,
+   "end": 1239.4,
+   "text": "Spitsbergen is different."
+  },
+  {
+   "pid": "p077",
+   "seg": 0,
+   "ch": 9,
+   "start": 1240.2,
+   "end": 1241.31,
+   "text": "Here is what we know."
+  },
+  {
+   "pid": "p077",
+   "seg": 0,
+   "ch": 9,
+   "start": 1241.67,
+   "end": 1246.52,
+   "text": "Something came down near the island on the fourteenth of April, 1959."
+  },
+  {
+   "pid": "p077",
+   "seg": 0,
+   "ch": 9,
+   "start": 1246.88,
+   "end": 1253.07,
+   "text": "A report written for the White House staff the next day, says that a capsule was seen descending by parachute."
+  },
+  {
+   "pid": "p077",
+   "seg": 1,
+   "ch": 9,
+   "start": 1253.43,
+   "end": 1254.77,
+   "text": "Here is what we don't know."
+  },
+  {
+   "pid": "p077",
+   "seg": 1,
+   "ch": 9,
+   "start": 1255.13,
+   "end": 1257.44,
+   "text": "Whether the witnesses saw the capsule at all."
+  },
+  {
+   "pid": "p077",
+   "seg": 1,
+   "ch": 9,
+   "start": 1257.8,
+   "end": 1260.62,
+   "text": "They had been told what to look for before they were asked."
+  },
+  {
+   "pid": "p078",
+   "seg": 0,
+   "ch": 9,
+   "start": 1261.42,
+   "end": 1266.15,
+   "text": "A senior American general wrote that the Soviets had probably got to it first."
+  },
+  {
+   "pid": "p078",
+   "seg": 0,
+   "ch": 9,
+   "start": 1266.51,
+   "end": 1268.75,
+   "text": "The tracks in the snow seemed to point that way."
+  },
+  {
+   "pid": "p078",
+   "seg": 1,
+   "ch": 9,
+   "start": 1269.11,
+   "end": 1272.61,
+   "text": "But an officer who had worked on the search later came to doubt it."
+  },
+  {
+   "pid": "p078",
+   "seg": 1,
+   "ch": 9,
+   "start": 1272.97,
+   "end": 1277.43,
+   "text": "He thought it was more likely that the capsule was lying at the bottom of the sea."
+  },
+  {
+   "pid": "p078",
+   "seg": 2,
+   "ch": 9,
+   "start": 1277.79,
+   "end": 1280.95,
+   "text": "No document from any Soviet archive has settled it."
+  },
+  {
+   "pid": "p078",
+   "seg": 2,
+   "ch": 9,
+   "start": 1281.31,
+   "end": 1293.76,
+   "text": "If you find the plot familiar, a satellite capsule lost in the ice, and two superpowers racing to reach it, it is very close to a novel published in 1963, called Ice Station Zebra."
+  },
+  {
+   "pid": "p079",
+   "seg": 0,
+   "ch": 9,
+   "start": 1294.56,
+   "end": 1296.07,
+   "text": "And there is a larger question."
+  },
+  {
+   "pid": "p079",
+   "seg": 0,
+   "ch": 9,
+   "start": 1296.43,
+   "end": 1298.13,
+   "text": "Did Moscow believe in the mice?"
+  },
+  {
+   "pid": "p079",
+   "seg": 0,
+   "ch": 9,
+   "start": 1298.49,
+   "end": 1307.43,
+   "text": "Some European newspapers were calling Discoverer a spy satellite almost from the start, and Soviet officials protested against it in public."
+  },
+  {
+   "pid": "p079",
+   "seg": 1,
+   "ch": 9,
+   "start": 1307.79,
+   "end": 1316.52,
+   "text": "Then, in 1962, the Soviet Union began to fly its own film-return spy satellites, and the protests faded away."
+  },
+  {
+   "pid": "p079",
+   "seg": 2,
+   "ch": 9,
+   "start": 1316.88,
+   "end": 1324.83,
+   "text": "Whether they ever truly believed the cover story is, in the words of the office that ran the satellites, still an intriguing question."
+  },
+  {
+   "pid": "p080",
+   "seg": 0,
+   "ch": 10,
+   "start": 1331.03,
+   "end": 1336.35,
+   "text": "The last Corona capsule was caught on the thirty-first of May, 1972."
+  },
+  {
+   "pid": "p080",
+   "seg": 0,
+   "ch": 10,
+   "start": 1336.71,
+   "end": 1344.26,
+   "text": "Five days earlier, the United States and the Soviet Union had signed their first agreements to limit strategic nuclear weapons."
+  },
+  {
+   "pid": "p080",
+   "seg": 1,
+   "ch": 10,
+   "start": 1344.62,
+   "end": 1349.2,
+   "text": "A treaty like that only works if each side can count what the other side has."
+  },
+  {
+   "pid": "p081",
+   "seg": 0,
+   "ch": 10,
+   "start": 1350.0,
+   "end": 1356.5,
+   "text": "That same year, the director of the CIA, Richard Helms, opened a museum exhibit about the program."
+  },
+  {
+   "pid": "p081",
+   "seg": 0,
+   "ch": 10,
+   "start": 1356.86,
+   "end": 1358.72,
+   "text": "It was called, A Decade of Glory."
+  },
+  {
+   "pid": "p081",
+   "seg": 0,
+   "ch": 10,
+   "start": 1359.08,
+   "end": 1361.15,
+   "text": "Almost nobody was allowed to see it."
+  },
+  {
+   "pid": "p081",
+   "seg": 0,
+   "ch": 10,
+   "start": 1361.51,
+   "end": 1363.45,
+   "text": "The exhibit itself was classified."
+  },
+  {
+   "pid": "p082",
+   "seg": 0,
+   "ch": 10,
+   "start": 1364.25,
+   "end": 1366.36,
+   "text": "It stayed that way for twenty-three years."
+  },
+  {
+   "pid": "p082",
+   "seg": 1,
+   "ch": 10,
+   "start": 1366.72,
+   "end": 1374.79,
+   "text": "In February 1995, Vice President Al Gore went to CIA headquarters, and announced that the pictures would be released."
+  },
+  {
+   "pid": "p082",
+   "seg": 1,
+   "ch": 10,
+   "start": 1375.15,
+   "end": 1377.01,
+   "text": "More than eight hundred thousand of them."
+  },
+  {
+   "pid": "p083",
+   "seg": 0,
+   "ch": 10,
+   "start": 1377.81,
+   "end": 1381.72,
+   "text": "And then something happened that nobody at Vandenberg could have planned for."
+  },
+  {
+   "pid": "p083",
+   "seg": 0,
+   "ch": 10,
+   "start": 1382.08,
+   "end": 1384.41,
+   "text": "Archaeologists began to study the film."
+  },
+  {
+   "pid": "p083",
+   "seg": 0,
+   "ch": 10,
+   "start": 1384.77,
+   "end": 1390.1,
+   "text": "Corona had photographed the Middle East before modern farms, dams, and cities covered it."
+  },
+  {
+   "pid": "p083",
+   "seg": 1,
+   "ch": 10,
+   "start": 1390.46,
+   "end": 1397.68,
+   "text": "In those pictures, researchers found traces of thousands of ancient sites, roads, and canals that had never been mapped."
+  },
+  {
+   "pid": "p083",
+   "seg": 1,
+   "ch": 10,
+   "start": 1398.04,
+   "end": 1400.73,
+   "text": "The spy satellite had been photographing the past."
+  },
+  {
+   "pid": "p084",
+   "seg": 0,
+   "ch": 10,
+   "start": 1401.53,
+   "end": 1403.48,
+   "text": "So what was hidden inside Discoverer?"
+  },
+  {
+   "pid": "p084",
+   "seg": 0,
+   "ch": 10,
+   "start": 1403.84,
+   "end": 1404.6,
+   "text": "A camera."
+  },
+  {
+   "pid": "p084",
+   "seg": 0,
+   "ch": 10,
+   "start": 1404.96,
+   "end": 1406.38,
+   "text": "That is the simple answer."
+  },
+  {
+   "pid": "p084",
+   "seg": 1,
+   "ch": 10,
+   "start": 1406.74,
+   "end": 1411.68,
+   "text": "The harder answer, is that the government did not hide a secret program behind a wall."
+  },
+  {
+   "pid": "p084",
+   "seg": 1,
+   "ch": 10,
+   "start": 1412.04,
+   "end": 1413.54,
+   "text": "It hid it on the evening news."
+  },
+  {
+   "pid": "p084",
+   "seg": 1,
+   "ch": 10,
+   "start": 1413.9,
+   "end": 1419.46,
+   "text": "The rockets were real, the mice were real, the flag was real, and the general told the truth."
+  },
+  {
+   "pid": "p084",
+   "seg": 1,
+   "ch": 10,
+   "start": 1419.82,
+   "end": 1421.5,
+   "text": "It just was not all of the truth."
+  },
+  {
+   "pid": "p085",
+   "seg": 0,
+   "ch": 10,
+   "start": 1422.3,
+   "end": 1424.28,
+   "text": "It would be easy to end there, with the lie."
+  },
+  {
+   "pid": "p085",
+   "seg": 0,
+   "ch": 10,
+   "start": 1424.64,
+   "end": 1426.54,
+   "text": "But look at what the lie was protecting."
+  },
+  {
+   "pid": "p085",
+   "seg": 1,
+   "ch": 10,
+   "start": 1426.9,
+   "end": 1433.02,
+   "text": "Pictures that told two frightened countries that one of them was not nearly as strong as the other had feared."
+  },
+  {
+   "pid": "p085",
+   "seg": 2,
+   "ch": 10,
+   "start": 1433.38,
+   "end": 1438.85,
+   "text": "It is possible that the most important thing that ever fell from space, was a roll of film."
+  },
+  {
+   "pid": "p085",
+   "seg": 2,
+   "ch": 10,
+   "start": 1439.21,
+   "end": 1441.1,
+   "text": "That last part is only my opinion."
+  },
+  {
+   "pid": "p086",
+   "seg": 0,
+   "ch": 10,
+   "start": 1441.9,
+   "end": 1449.83,
+   "text": "And somewhere, under the ice, or under the sea, or in a forgotten storeroom in Russia, there may still be a small golden bucket."
+  },
+  {
+   "pid": "p086",
+   "seg": 0,
+   "ch": 10,
+   "start": 1450.19,
+   "end": 1451.97,
+   "text": "Discoverer Two never came home."
+  },
+  {
+   "pid": "p086",
+   "seg": 0,
+   "ch": 10,
+   "start": 1452.33,
+   "end": 1453.66,
+   "text": "Its file is still open."
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "start": 89.5,
+   "end": 96.0
+  },
+  {
+   "kind": "chapter",
+   "n": 1,
+   "title": "THE BLIND SPOT",
+   "start": 96.0,
+   "end": 100.4
+  },
+  {
+   "kind": "chapter",
+   "n": 2,
+   "title": "THE PROGRAM THAT WAS CANCELLED",
+   "start": 202.29000000000002,
+   "end": 206.69000000000003
+  },
+  {
+   "kind": "chapter",
+   "n": 3,
+   "title": "THE COVER STORY",
+   "start": 381.58999999999986,
+   "end": 385.98999999999984
+  },
+  {
+   "kind": "chapter",
+   "n": 4,
+   "title": "TWELVE FAILURES",
+   "start": 481.27999999999986,
+   "end": 485.67999999999984
+  },
+  {
+   "kind": "chapter",
+   "n": 5,
+   "title": "THE PLANE THAT DID NOT COME BACK",
+   "start": 675.7600000000006,
+   "end": 680.1600000000005
+  },
+  {
+   "kind": "chapter",
+   "n": 6,
+   "title": "LUCKY THIRTEEN",
+   "start": 749.0700000000008,
+   "end": 753.4700000000008
+  },
+  {
+   "kind": "chapter",
+   "n": 7,
+   "title": "PELICAN NINE",
+   "start": 867.7000000000011,
+   "end": 872.100000000001
+  },
+  {
+   "kind": "chapter",
+   "n": 8,
+   "title": "WHAT THE FILM SHOWED",
+   "start": 1013.0600000000017,
+   "end": 1017.4600000000016
+  },
+  {
+   "kind": "chapter",
+   "n": 9,
+   "title": "THE ONES THAT GOT AWAY",
+   "start": 1185.040000000003,
+   "end": 1189.440000000003
+  },
+  {
+   "kind": "chapter",
+   "n": 10,
+   "title": "A DECADE OF GLORY",
+   "start": 1326.5300000000032,
+   "end": 1330.9300000000032
+  }
+ ],
+ "bites": [
+  {
+   "film": "cia",
+   "a": 530.2,
+   "b": 566.3,
+   "name": "RICHARD BISSELL",
+   "role": "CIA, recalling 1958 · filmed 1972",
+   "text": "He appeared in my office and said that he supposed I knew a decision had been taken to shift that program over to me. And I didn't know what program, and I didn't know what shifting it meant. And he told me it was a part of the 117L program of the Air Force, and that it was to be managed in the same way that the U-2 had been managed. But of course he couldn't answer any of my questions about who was going to pay for it.",
+   "pid": "p018",
+   "ch": 2,
+   "start": 273.26,
+   "end": 309.36
+  },
+  {
+   "film": "tri",
+   "a": 29.9,
+   "b": 56.5,
+   "name": "GEN. THOMAS D. WHITE",
+   "role": "Air Force Chief of Staff · August 15, 1960",
+   "text": "Within this capsule, Mr. President, are radio, command, and telemetry equipment, and other scientific devices. However, there is one other package, which is a national flag. This flag contains fifty stars.",
+   "pid": "p049",
+   "ch": 6,
+   "start": 797.88,
+   "end": 824.48
+  },
+  {
+   "film": "cia",
+   "a": 3148.4,
+   "b": 3164.3,
+   "name": "ARTHUR LUNDAHL",
+   "role": "Photographic Interpretation Center · filmed 1972",
+   "text": "And with that film in hand, we turned to, and in less than seven days we had produced 130 pages of text. We had 1.5 million square miles of coverage of the Soviet Union. This was the harbinger that warned us of what was coming.",
+   "pid": "p061",
+   "ch": 7,
+   "start": 995.71,
+   "end": 1011.61
+  },
+  {
+   "film": "cia",
+   "a": 1864.3,
+   "b": 1881.0,
+   "name": "CARL DUCKETT",
+   "role": "CIA, Science and Technology · filmed 1972",
+   "text": "By the mid-1960s, we knew with great confidence the exact number of weapons of all types that were deployed in the Soviet Union. It was this information which made it possible for us to start to consider strategic arms talks with the Soviet Union.",
+   "pid": "p069",
+   "ch": 8,
+   "start": 1113.18,
+   "end": 1129.88
+  }
+ ]
+}

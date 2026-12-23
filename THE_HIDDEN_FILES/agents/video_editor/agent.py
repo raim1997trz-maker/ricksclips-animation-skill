@@ -100,7 +100,7 @@ _cap, _look, _mask, _crop = {}, {}, {}, {}
 
 class Film:
     def __init__(self, f):
-        self.v = cv2.VideoCapture(str(WORK / f"{f}.mp4")); self.fps = self.v.get(cv2.CAP_PROP_FPS); self.n = int(self.v.get(cv2.CAP_PROP_FRAME_COUNT)); self.at, self.mem = -1, {}
+        self.v = cv2.VideoCapture(str(WORK / f"{f}.mp4")); self.fps = load(ROOT / "footage/shots.json")[f]["fps"]; self.n = int(self.v.get(cv2.CAP_PROP_FRAME_COUNT)); self.at, self.mem = -1, {}
         self.w, self.h = self.v.get(3), self.v.get(4)
     def get(self, i):
         i = min(max(i, 0), self.n - 1)

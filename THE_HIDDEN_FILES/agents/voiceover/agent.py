@@ -5,9 +5,9 @@ import numpy as np, soundfile as sf
 from agents.common import *
 
 V = CFG["voice"]; SR = 24000
-SAY = [(r"\bWS-117L\b", "W S one seventeen L"), (r"\bU-2(['’]s)?\b", r"U two\1"), (r"\bC-119\b", "C one nineteen"), (r"\bItek\b", "Eye-teck"), (r"\bMys Shmidta\b", "Miss Shmeetah"),
-       (r"\bSpitsbergen\b", "Spits-bergen"), (r"\bPenkovsky\b", "Pen-kofsky"), (r"\bKhrushchev\b", "Kroos-chef"), (r"\bSverdlovsk\b", "Sverd-lofsk"), (r"\bMaracaibo\b", "Mara-kybo"),
-       (r"\bAgena\b", "Uh-jeena"), (r"\bBissell\b", "Bissle"), (r"\bLundahl\b", "Lun-doll"), (r"\bA Decade of Glory\b", "A Decade of Glory")]
+SAY = [(r"\bWS-117L\b", "W S one seventeen L"), (r"\bU-2(['’]s)?\b", r"U two\1"), (r"\bC-119\b", "C one nineteen"), (r"\bItek\b", "Eye-teck"), (r"\bMys Shmidta\b", "Miss Schmeeta"),
+       (r"\bSpitsbergen\b", "Spitsburgan"), (r"\bPenkovsky\b", "Penkofsky"), (r"\bSverdlovsk\b", "Sverdlofsk"), (r"\bMaracaibo\b", "Maracuybo"),
+       (r"\bAgena\b", "Agena"), (r"\bBissell\b", "Bissle"), (r"\bLundahl\b", "Lun-doll"), (r"\bA Decade of Glory\b", "A Decade of Glory")]
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
 

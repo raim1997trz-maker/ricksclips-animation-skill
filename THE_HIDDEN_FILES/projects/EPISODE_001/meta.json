@@ -1,11 +1,82 @@
 {
  "title": "The Spy Satellite America Hid in Plain Sight",
- "titles": ["The Spy Satellite America Hid in Plain Sight", "Why Farmers Found a Gold Bucket Marked SECRET", "12 Failures, 4 Mice, 1 Spy Satellite: Project CORONA"],
+ "titles": [
+  "The Spy Satellite America Hid in Plain Sight",
+  "Why Farmers Found a Gold Bucket Marked SECRET",
+  "12 Failures, 4 Mice, 1 Spy Satellite: Project CORONA"
+ ],
  "hook": "In 1964, two farm workers in Venezuela found a crushed golden bucket marked UNITED STATES and SECRET. Officials called it a failed NASA experiment. It was part of the first photo reconnaissance satellite program in history, and the public had been watching it on the news for years.",
- "body": ["This is the story of CORONA, the CIA and Air Force satellite that flew under a cover name, Discoverer: four black mice, twelve failures in a row, a freeway test that ended with the police, and a cargo plane that caught a capsule falling from orbit.", "Almost everything you see is real archive film, including a film the CIA made about the program in 1972 and classified. On-screen labels show what is confirmed by records, what was an official cover story, what comes from witnesses, and what is still unknown."],
+ "body": [
+  "This is the story of CORONA, the CIA and Air Force satellite that flew under a cover name, Discoverer: four black mice, twelve failures in a row, a freeway test that ended with the police, and a cargo plane that caught a capsule falling from orbit.",
+  "Almost everything you see is real archive film, including a film the CIA made about the program in 1972 and classified. On-screen labels show what is confirmed by records, what was an official cover story, what comes from witnesses, and what is still unknown."
+ ],
  "question": "Discoverer 2 has never been found. Do you think it is on the sea floor, or did somebody get there first?",
- "tags": ["corona satellite","project corona","discoverer 14","spy satellite","cold war documentary","cia declassified","declassified documents","kh-1","u-2 incident","francis gary powers","missile gap","ice station zebra","mid air recovery","c-119 flying boxcar","nro","classified projects","secret technology","space race","cold war history","the hidden files"],
- "hashtags": ["#ColdWar","#Declassified","#CIA"],
- "chapter_names": ["The golden bucket","The blind spot","The program that was cancelled","The cover story","Twelve failures","The plane that did not come back","Lucky thirteen","Pelican Nine","What the film showed","The ones that got away","A decade of glory"],
- "thumbnail": {}
+ "tags": [
+  "corona satellite",
+  "project corona",
+  "discoverer 14",
+  "spy satellite",
+  "cold war documentary",
+  "cia declassified",
+  "declassified documents",
+  "kh-1",
+  "u-2 incident",
+  "francis gary powers",
+  "missile gap",
+  "ice station zebra",
+  "mid air recovery",
+  "c-119 flying boxcar",
+  "nro",
+  "classified projects",
+  "secret technology",
+  "space race",
+  "cold war history",
+  "the hidden files"
+ ],
+ "hashtags": [
+  "#ColdWar",
+  "#Declassified",
+  "#CIA"
+ ],
+ "chapter_names": [
+  "The golden bucket",
+  "The blind spot",
+  "The program that was cancelled",
+  "The cover story",
+  "Twelve failures",
+  "The plane that did not come back",
+  "Lucky thirteen",
+  "Pelican Nine",
+  "What the film showed",
+  "The ones that got away",
+  "A decade of glory"
+ ],
+ "thumbnail": {
+  "film": "cia",
+  "at": "45:04",
+  "crop": [
+   0.2,
+   0.08,
+   0.99,
+   0.96
+  ],
+  "fade": [
+   400,
+   760
+  ],
+  "focus": [
+   870,
+   380
+  ],
+  "lines": [
+   "WHAT",
+   "WAS",
+   "INSIDE?"
+  ],
+  "hot": 2,
+  "size": 168,
+  "y": 178,
+  "tag": "SECRET UNTIL 1995",
+  "tag_y": 596
+ }
 }

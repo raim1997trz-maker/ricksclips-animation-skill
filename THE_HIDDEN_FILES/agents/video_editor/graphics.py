@@ -79,7 +79,7 @@ def title(b, p, t, d):
     c = b.c; a = ease(t / 1.1); k = 1 + .03 * t / d
     c.save(); c.translate(W / 2, 500); c.scale(k, k); c.translate(-W / 2, -500)
     text(c, "THE HIDDEN FILES", W / 2, 330, "bodys", 30, AMBER, "c", ease(t / .8), 14, 8)
-    text(c, p["a"], W / 2, 545, "headb", 196, PAPER, "c", a, 12, 20)
+    text(c, p["a"], W / 2, 545, "headb", 196 * min(1, 1500 / tw(p["a"], "headb", 196, 12)), PAPER, "c", a, 12, 20)
     w = 520 * ease((t - .5) / 1); c.drawRect(R(W / 2 - w / 2, 594, w, 4), paint(AMBER))
     text(c, p["b"], W / 2, 668, "headl", 50, PAPER, "c", ease((t - .8) / .9), 5, 10); c.restore()
 
@@ -129,7 +129,7 @@ def memo(b, p, t, d):
     c.drawLine(-480, 280, 480, 280, paint(ink, .4, 1)); text(c, p["src"], 0, 330, "mono", 23, ink, "c", .75)
     h = clamp((t - .7 - len(p["lines"]) * .75) / .16)
     if h > 0:
-        c.translate(270, 180); c.rotate(-11); z = 1 + 1.3 * (1 - h) ** 2; c.scale(z, z); w = tw(p["stamp"], "headb", 92, 8)
+        c.translate(290, 236); c.rotate(-9); z = 1 + 1.3 * (1 - h) ** 2; c.scale(z, z); w = tw(p["stamp"], "headb", 92, 8)
         c.drawRoundRect(R(-w / 2 - 26, -92, w + 52, 122), 8, 8, paint(0xFFB02A1E, .85 * h, 7)); text(c, p["stamp"], 0, 0, "headb", 92, 0xFFB02A1E, "c", .85 * h, 8)
     c.restore(); note(c, "Graphic, not a facsimile of a document", t, 1040)
 
@@ -204,10 +204,17 @@ def texture(shade):
     f = ROOT / f"cache/globe_{shade or 'plain'}.png"
     if shade not in _tex:
         if not f.exists():
-            TW, TH = 8192, 4096; im = np.full((TH, TW, 3), (15, 21, 29), np.uint8); q = lambda r: np.int32(np.c_[(r[:, 0] + 180) / 360 * TW, (90 - r[:, 1]) / 180 * TH] * 16); L = list(_polys())
-            for cid, rs in L: cv2.fillPoly(im, [q(r) for r in rs], (118, 58, 44) if shade == "ussr" and cid in USSR else (48, 60, 72), cv2.LINE_AA, 4)
-            for cid, rs in L:
-                if not (shade == "ussr" and cid in USSR): cv2.polylines(im, [q(r) for r in rs], True, (92, 112, 128), 3, cv2.LINE_AA, 4)
+            TW, TH = 8192, 4096; im = np.full((TH, TW, 3), (15, 21, 29), np.uint8); q = lambda r, k=0: np.int32(np.c_[(r[:, 0] + 180 + k) / 360 * TW, (90 - r[:, 1]) / 180 * TH] * 16); L = []
+            for cid, rs in _polys():                       # countries across the 180th meridian: unwrap, then draw shifted copies
+                U = []
+                for r in rs:
+                    r = np.c_[np.degrees(np.unwrap(np.radians(r[:, 0]))), r[:, 1]]
+                    if abs(r[-1, 0] - r[0, 0]) > 180: r = np.r_[r, [[r[-1, 0], -90], [r[0, 0], -90]]]      # Antarctica
+                    U.append(r)
+                L += [(cid, U, k) for k in (-360, 0, 360) if U[0][:, 0].min() + k < 180 and U[0][:, 0].max() + k > -180]
+            for cid, rs, k in L: cv2.fillPoly(im, [q(r, k) for r in (rs[:1] if cid == '010' else rs)], (118, 58, 44) if shade == "ussr" and cid in USSR else (48, 60, 72), cv2.LINE_AA, 4)
+            for cid, rs, k in L:
+                if not (shade == "ussr" and cid in USSR): cv2.polylines(im, [q(r, k) for r in rs], True, (92, 112, 128), 3, cv2.LINE_AA, 4)
             for k in range(-180, 181, 15): cv2.line(im, (int((k + 180) / 360 * TW), 0), (int((k + 180) / 360 * TW), TH), (38, 50, 62), 2)
             for k in range(-75, 90, 15): cv2.line(im, (0, int((90 - k) / 180 * TH)), (TW, int((90 - k) / 180 * TH)), (38, 50, 62), 2)
             f.parent.mkdir(exist_ok=True); t = f.with_name(f".{__import__('os').getpid()}.png"); cv2.imwrite(str(t), im); t.rename(f)

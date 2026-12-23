@@ -25,3 +25,19 @@ def run(ep):
     q = "# Research and sources\n\nLabels: CONFIRMED (records or two independent sources), OFFICIAL (what was said at the time), WITNESS, UNVERIFIED, UNKNOWN.\n\n| Claim | Status | Sources |\n|---|---|---|\n" + "".join(f"| {c[0]} | {c[1]} | {', '.join(c[2])} |\n" for c in src["claims"]) + "\n## Source list\n\n" + "".join(f"- **{k}**: {s['title']}. {s['url']}\n" for k, s in src["sources"].items()) + "\n## Conflicts between sources\n\n" + "".join(f"- {x}\n" for x in src["conflicts"])
     (o / "research_sources.md").write_text(q); (ROOT / "research" / f"{ep}.md").write_text(q); (o / "script.md").write_text(f"# {parse_script(d/'script.md')['title']}\n\n" + "\n\n".join(f"## {c['title']}\n\n" + "\n\n".join(f"> **{p['bite']['name']}** ({p['bite']['role']}): {p['bite']['text']}" if "bite" in p else " ".join(x for g in p["segs"] for x in g["sentences"]) for p in c["paras"]) for c in parse_script(d / "script.md")["chapters"]))
     log(ep, "packaging", f"description {len(desc)} characters, {len(films)} films listed")
+
+
+def thumbnail(ep):
+    """a real frame of the film, graded and cropped, with short text; nothing is added to the scene"""
+    import cv2, numpy as np, skia
+    from agents.video_editor import graphics as g
+    from agents.video_editor.agent import crop
+    T = load(ep_dir(ep) / "meta.json")["thumbnail"]; F = FILMS[T["film"]]["file"]; tmp = ROOT / "cache/thumb.png"; tmp.parent.mkdir(exist_ok=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(sec(T["at"])), "-i", str(ROOT / "footage/source" / F), "-vf", "bwdif=0,scale=1440:1080:flags=lanczos", "-frames:v", "1", str(tmp)], check=False)
+    im = cv2.imread(str(tmp)); x0, y0, x1, y1 = [int(a * b) for a, b in zip(T["crop"], (1440, 1080) * 2)]; im = im[y0:y1, x0:x1].astype(np.float32); im = cv2.bilateralFilter(im, 7, 18, 5)
+    lo, hi = np.percentile(im, 1, (0, 1)), np.percentile(im, 99.2, (0, 1)); im = np.clip((im - lo) / (hi - lo), 0, 1) ** T.get("gamma", 1.25); k = 720 / im.shape[0]; im = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC).clip(0, 1); mm = im.mean((0, 1)); im = (im * (mm.mean() / mm) ** .75 * (.95, .99, 1.06)).clip(0, 1) ** T.get('gamma2', 1.12); gr = im.mean(2, keepdims=True); im = (gr + (im - gr) * 1.02).clip(0, 1); im = im * .55 + im * im * (3 - 2 * im) * .45; bl = cv2.GaussianBlur(im, (0, 0), 2.5); im = (im * 1.6 - bl * .6).clip(0, 1)
+    C = np.zeros((720, 1280, 3), np.float64); w = min(im.shape[1], 1280); C[:, 1280 - w:] = im[:, :w]; x = np.arange(1280); a = np.clip((x - T["fade"][0]) / (T["fade"][1] - T["fade"][0]), 0, 1); C *= (a * a * (3 - 2 * a))[None, :, None]; yy, xx = np.mgrid[0:720, 0:1280]; C *= (1 - .55 * np.clip(np.hypot((xx - T["focus"][0]) / 760, (yy - T["focus"][1]) / 520) - .55, 0, 1))[..., None]
+    A = np.dstack([C[..., ::-1] * 255, np.full((720, 1280), 255)]).clip(0, 255).astype(np.uint8).copy(); s = skia.Surface.MakeRasterDirect(skia.ImageInfo.Make(1280, 720, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType), A); c = s.getCanvas(); y = T["y"]
+    for i, l in enumerate(T["lines"]): g.text(c, l, 54, y + i * T["size"] * 1.08, "headb", T["size"], 0xFFFFFFFF if i != T.get("hot", -1) else 0xFFFFC23C, track=2, shadow=22)
+    if T.get("tag"): w = g.tw(T["tag"], "headb", 60, 4) + 48; c.save(); c.translate(58, T["tag_y"]); c.rotate(-3); c.drawRect(g.R(0, 0, w, 84), g.paint(0xFFD0281C)); g.text(c, T["tag"], 24, 64, "headb", 60, 0xFFFFFFFF, track=4); c.restore()
+    cv2.imwrite(str(out_dir(ep) / "thumbnail.jpg"), cv2.cvtColor(A, cv2.COLOR_RGBA2BGR), [cv2.IMWRITE_JPEG_QUALITY, 94]); (ROOT / "thumbnails" / f"{ep}.jpg").write_bytes((out_dir(ep) / "thumbnail.jpg").read_bytes()); log(ep, "thumbnail", "done")

@@ -14,7 +14,7 @@ def work(a):
     out = W/f"{a}.mp4"
     if out.exists(): return
     f = SRC/FILMS[a]["file"]; o = probe(f)
-    vf = (f"fieldmatch=order={o}:combmatch=full,bwdif=deint=interlaced,decimate," if o else "") + "hqdn3d=2:1.5:4:4,format=yuv420p"
+    vf = (f"fieldmatch=order={o}:combmatch=full,bwdif=mode=send_frame:deint=interlaced,decimate," if o else "") + "hqdn3d=2:1.5:4:4,format=yuv420p"
     t = W/f"{a}.tmp.mp4"
     subprocess.run(["ffmpeg","-v","error","-y","-threads","2","-i",f,"-vf",vf,"-an","-c:v","libx264","-preset","veryfast","-crf","13","-g","12","-bf","0",t],check=True)
     t.rename(out)
@@ -22,10 +22,11 @@ def work(a):
 def shots(a):
     """cut times from the jump in small grey frames compared with neighbours"""
     f = W/f"{a}.mp4"
-    n, d = subprocess.run(["ffprobe","-v","error","-select_streams","v","-show_entries","stream=r_frame_rate","-of","csv=p=0",f],capture_output=True,text=True).stdout.strip().split("/")
-    fps = int(n)/int(d)
     r = subprocess.run(["ffmpeg","-v","error","-i",f,"-vf","scale=32:24:flags=area","-pix_fmt","rgb24","-f","rawvideo","-"],capture_output=True).stdout
     x = np.frombuffer(r,np.uint8).reshape(-1,24,32,3).astype(np.float32)
+    # frames per second of real time: the header rate of field-matched copies can be wrong, so count frames over the source's length
+    d = float(json.loads(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","json",SRC/FILMS[a]["file"]],capture_output=True,text=True).stdout)["format"]["duration"])
+    fps = len(x)/d; print(a, round(len(x)/d,3), "fps")
     df = np.abs(np.diff(x,axis=0)).mean((1,2,3)); cuts=[0]
     for i in range(len(df)):
         nb = np.r_[df[max(0,i-6):i],df[i+1:i+7]]
