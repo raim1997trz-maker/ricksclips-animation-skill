@@ -19,13 +19,13 @@ The mid-engine Corvette is 60 years in the making (Don Sherman), Hagerty: https:
 A brief history of Chevrolet Corvette concepts (Don Sherman), SAE International: https://www.sae.org/articles/a-brief-history-chevrolet-corvette-concepts-sae-ma-03524
 Corvette XP-882: The best mid-engined 'Vette yet (Karl Ludvigsen), Revs Institute: https://automedia.revsinstitute.org/corvette-xp-882
 The 1970 XP-882 Mid-Engine Corvette Prototype (K. Scott Teeters), MotorTrend: https://www.motortrend.com/news/1970-xp-882-concept-mid-engine-chevrolet-corvette-history
-Chevrolet Corvette Timeline 1956-1992, Motor Trend Classic: https://www.motortrend.com/news/c12-0511-corvette-timeline
 The Four-Rotor Corvette Prototype (K. Scott Teeters), MotorTrend: https://www.motortrend.com/news/1973-four-rotor-corvette-prototype-mid-engine-chevrolet-corvette-history
+Chevrolet Corvette Timeline 1956-1992, Motor Trend Classic: https://www.motortrend.com/news/c12-0511-corvette-timeline
 Corvette 70 Years: The One and Only (book excerpt): https://porschecarshistory.com/wp-content/old/biblio5/81/Corvette%2070%20Years%20The%20One%20and%20Only.pdf
 Chevrolet Aerovette, Wikipedia: https://en.wikipedia.org/wiki/Chevrolet_Aerovette
-1973 Corvette Four-Rotor XP-882 Concept Guide, CorvSport: https://www.corvsport.com/1973-corvette-xp-882-four-rotor
 Zora Arkus-Duntov, Wikipedia: https://en.wikipedia.org/wiki/Zora_Arkus-Duntov
-1973 Chevy Aerovette, GM Heritage: https://www.gm.com/heritage/collection/chevrolet/1973-chevrolet-aerovette
+1973 XP-895 Reynolds Aluminum Corvette Prototype (Scott Teeters), MotorTrend: https://www.motortrend.com/features/1508-1973-xp-895-reynolds-aluminum-corvette-prototype
+1973 Corvette Four-Rotor XP-882 Concept Guide, CorvSport: https://www.corvsport.com/1973-corvette-xp-882-four-rotor
 The Mid-Engined Corvette Wouldn't Exist without Zora Arkus-Duntov, Car and Driver: https://www.caranddriver.com/features/a28437472/mid-engined-corvette-zora-arkus-duntov
 
 HOW THIS WAS MADE
@@ -56,7 +56,6 @@ PHOTO AND FILM CREDITS (Wikimedia Commons, archive.org)
 1970 Chevrolet Camaro (27755093943).jpg by Greg Gjerdingen from Willmar, USA, CC BY 2.0
 1970 Chevrolet Corvette Convertible (53941390535).jpg by Mustang Joe, CC0
 1971 &1973 Vegas.jpg by Vegavairbob/Robert Spinello, CC BY-SA 3.0
-1971 Chevrolet Vega Panel.jpg by Vegavairbob (, CC BY-SA 3.0
 1971 De Tomaso Pantera - 50955237527.jpg by Crown Star Images, CC BY 2.0
 Full list with links: ASSET_LICENSE_REPORT.md / pinned comment
 

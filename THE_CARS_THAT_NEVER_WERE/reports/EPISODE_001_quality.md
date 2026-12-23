@@ -15,9 +15,9 @@
 | No clipping | PASS | true peak -1.4 dBTP |
 | Music sits under the voice | PASS | -20.6 dB below narration |
 | No long pauses in narration | PASS | longest 0.85 s inside a chapter |
-| No empty gaps between shots | PASS | 245 shots |
-| No photo held too long | PASS | longest 8.7 s, average 5.8 s |
-| No photo overused | PASS | most used: Chevrolet_mid_engine_Corvette_concept_31649239105.jpg x6; 109 different photographs |
+| No empty gaps between shots | PASS | 248 shots |
+| No photo held too long | PASS | longest 8.7 s, average 5.7 s |
+| No photo overused | PASS | most used: Chevrolet_mid_engine_Corvette_concept_31649239105.jpg x6; 113 different photographs |
 | All photographs readable | PASS | ok |
 | Every photograph has a verified free licence | PASS | ok |
 | Narration matches the script (speech recognition) | PASS | 95.1% of script words heard in order |
