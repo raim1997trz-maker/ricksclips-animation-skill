@@ -9,3 +9,4 @@ final_videos/*.mp4
 EPISODE_*/final_video*.mp4
 logs/.lock
 assets/fonts/._*
+final_videos/**/*.mp4

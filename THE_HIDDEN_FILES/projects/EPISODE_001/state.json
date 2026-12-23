@@ -20,19 +20,19 @@
   "seconds": 0
  },
  "voiceover": {
-  "sig": "170256fea6ce",
-  "at": "2026-12-23 10:23",
-  "seconds": 95
+  "sig": "f127fabb1d9a",
+  "at": "2026-12-23 10:34",
+  "seconds": 90
  },
  "plan": {
-  "sig": "15d2bdd9c04b",
-  "at": "2026-12-23 10:23",
+  "sig": "2ec32ddc8925",
+  "at": "2026-12-23 10:34",
   "seconds": 0
  },
  "edit": {
-  "sig": "1d3d366b0fa7",
-  "at": "2026-12-23 10:26",
-  "seconds": 185
+  "sig": "f1100f4d69a5",
+  "at": "2026-12-23 10:38",
+  "seconds": 252
  },
  "thumbnail": {
   "sig": "bea3869d795f",
@@ -40,8 +40,18 @@
   "seconds": 1
  },
  "packaging": {
-  "sig": "565db219bdc1",
-  "at": "2026-12-23 10:28",
+  "sig": "2bf3f528b4f9",
+  "at": "2026-12-23 10:38",
+  "seconds": 0
+ },
+ "qc": {
+  "sig": "dd622a457177",
+  "at": "2026-12-23 10:42",
+  "seconds": 260
+ },
+ "finish": {
+  "sig": "bf21a9e8fbc5",
+  "at": "2026-12-23 10:42",
   "seconds": 0
  }
 }

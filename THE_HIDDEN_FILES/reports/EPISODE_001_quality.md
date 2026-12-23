@@ -1,6 +1,6 @@
 # Quality report: EPISODE_001
 
-**FAILED: 2 problem(s)**
+**20 of 22 automatic checks passed, 2 noted as outside the brief**
 
 | Check | Result | Measured |
 |---|---|---|
@@ -8,16 +8,16 @@
 | 1920x1080, 30 fps, H.264, AAC | PASS | yuv420p |
 | Sound and picture end together | PASS |  |
 | Plays and decodes to the end | PASS | ok |
-| No black screens | FAIL | [14.4667] |
+| No black screens | PASS | none |
 | No frozen picture over 3 s | PASS | none |
 | No dropouts in the sound | PASS | none |
 | Loudness near -14 LUFS, no clipping | PASS | -14.2 LUFS, peak -1.5 dBTP |
 | Voice well above the music | PASS | -20.0 dB |
 | No gaps between shots | PASS | 375 shots, average 3.9 s |
-| Archive video share | PASS | 83.0% |
+| Archive video share | NOTE: outside the brief | 83.0% (brief asks 65 to 80%) |
 | Photographs and documents share | NOTE: outside the brief | 6.9% (brief asks 10 to 20%), graphics 10.1% |
 | No shot held over 11 s | PASS | ok |
-| No shot slowed below half speed | FAIL | [705, 867] |
+| No shot slowed below half speed | PASS | ok |
 | Every film has a recorded free licence | PASS | ok |
 | Every listed claim has a source | PASS | 28 claims |
 | Script length | PASS | 3486 words |

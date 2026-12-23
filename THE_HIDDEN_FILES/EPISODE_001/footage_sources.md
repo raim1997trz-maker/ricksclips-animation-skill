@@ -39,7 +39,7 @@ Share of running time: archive video 83.0%, photographs and documents filmed in 
 
 | In the episode | In the source | Use |
 |---|---|---|
-| 0:12 | 28:41 | illustrative |
+| 0:12 | 28:38 | illustrative |
 | 0:15 | 45:01 | illustrative |
 | 0:18 | 45:09 | illustrative |
 | 0:23 | 50:49 | illustrative |
@@ -159,7 +159,7 @@ Share of running time: archive video 83.0%, photographs and documents filmed in 
 | 14:03 | 28:24 | as described |
 | 14:19 | 27:41 | as described |
 | 14:23 | 42:33 | illustrative |
-| 14:27 | 28:06 | as described |
+| 14:27 | 27:58 | as described |
 | 14:32 | 27:21 | as described |
 | 14:35 | 43:29 | as described |
 | 14:39 | 25:01 | as described |

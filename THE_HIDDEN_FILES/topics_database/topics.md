@@ -5,7 +5,7 @@ Scores are editorial estimates from 1 to 10, not measured audience data. Weights
 | # | Score | Topic | Category | Interest | Footage | Sources | Story | Licence | Feasible | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 95.5 | Castle Bravo: the test that got away | Nuclear history | 9 | 10 | 10 | 9 | 10 | yes | open |
-| 2 | 95.0 | CORONA: the spy satellite sold to the public as Discoverer | Secret technology | 8 | 10 | 10 | 10 | 10 | yes | open |
+| 2 | 95.0 | CORONA: the spy satellite sold to the public as Discoverer | Secret technology | 8 | 10 | 10 | 10 | 10 | yes | EPISODE_001 |
 | 3 | 94.0 | Project Iceworm: the city under the ice | Cold War | 9 | 10 | 9 | 9 | 10 | yes | open |
 | 4 | 91.5 | Starfish Prime: a bomb in space | Nuclear history | 9 | 9 | 9 | 9 | 10 | yes | open |
 | 5 | 91.5 | The Manned Orbiting Laboratory: spies in space | Secret technology | 9 | 9 | 10 | 9 | 9 | yes | open |

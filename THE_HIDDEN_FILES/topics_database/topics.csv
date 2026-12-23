@@ -1,6 +1,6 @@
 rank,score,feasible,status,topic,category,interest,footage,sources,story,licensing,footage_lead,hook
 1,95.5,True,open,Castle Bravo: the test that got away,Nuclear history,9,10,10,9,10,DOE and Lookout Mountain films,Two and a half times larger than planned
-2,95.0,True,open,CORONA: the spy satellite sold to the public as Discoverer,Secret technology,8,10,10,10,10,"CIA 1972 film (NARA 1678526), Universal newsreels",Farm workers in Venezuela find a gold bucket marked SECRET
+2,95.0,True,EPISODE_001,CORONA: the spy satellite sold to the public as Discoverer,Secret technology,8,10,10,10,10,"CIA 1972 film (NARA 1678526), Universal newsreels",Farm workers in Venezuela find a gold bucket marked SECRET
 3,94.0,True,open,Project Iceworm: the city under the ice,Cold War,9,10,9,9,10,Army film The Big Picture: Camp Century,The reactor was the least secret thing about it
 4,91.5,True,open,Starfish Prime: a bomb in space,Nuclear history,9,9,9,9,10,DOE test films,The street lights went out in Honolulu
 5,91.5,True,open,The Manned Orbiting Laboratory: spies in space,Secret technology,9,9,10,9,9,USAF and NRO films,Astronauts who were never allowed to say why

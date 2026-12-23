@@ -78,3 +78,38 @@
 2026-12-23 10:32:30 [video_editor] 375 shots; video 83.0%, stills 6.9%, graphics 10.1%; 49 warnings
 2026-12-23 10:32:32 [studio] stage footage
 2026-12-23 10:32:32 [studio] stage voiceover
+2026-12-23 10:34:02 [voiceover] narration to 24.3 min, film 24.6 min, 4 original sound bites
+2026-12-23 10:34:02 [studio] stage plan
+2026-12-23 10:34:02 [video_editor] 375 shots; video 83.0%, stills 6.9%, graphics 10.1%; 49 warnings
+2026-12-23 10:34:02 [studio] stage edit
+2026-12-23 10:34:02 [video_editor] rendering 2/74 blocks (44321 frames)
+2026-12-23 10:35:19 [video_editor] block 2/2
+2026-12-23 10:36:42 [video_editor] sound mixed, bed -20.0 dB under the voice
+2026-12-23 10:38:14 [video_editor] final_video.mp4 1640 MB
+2026-12-23 10:38:14 [studio] stage packaging
+2026-12-23 10:38:14 [packaging] description 4960 characters, 22 films listed
+2026-12-23 10:38:14 [studio] stage qc
+2026-12-23 10:42:34 [qc] PASS Length 20 to 30 min: 24.62 min
+2026-12-23 10:42:34 [qc] PASS 1920x1080, 30 fps, H.264, AAC: yuv420p
+2026-12-23 10:42:34 [qc] PASS Sound and picture end together: 
+2026-12-23 10:42:34 [qc] PASS Plays and decodes to the end: ok
+2026-12-23 10:42:34 [qc] PASS No black screens: none
+2026-12-23 10:42:34 [qc] PASS No frozen picture over 3 s: none
+2026-12-23 10:42:34 [qc] PASS No dropouts in the sound: none
+2026-12-23 10:42:34 [qc] PASS Loudness near -14 LUFS, no clipping: -14.2 LUFS, peak -1.5 dBTP
+2026-12-23 10:42:34 [qc] PASS Voice well above the music: -20.0 dB
+2026-12-23 10:42:34 [qc] PASS No gaps between shots: 375 shots, average 3.9 s
+2026-12-23 10:42:34 [qc] NOTE: outside the brief Archive video share: 83.0% (brief asks 65 to 80%)
+2026-12-23 10:42:34 [qc] NOTE: outside the brief Photographs and documents share: 6.9% (brief asks 10 to 20%), graphics 10.1%
+2026-12-23 10:42:34 [qc] PASS No shot held over 11 s: ok
+2026-12-23 10:42:34 [qc] PASS No shot slowed below half speed: ok
+2026-12-23 10:42:34 [qc] PASS Every film has a recorded free licence: ok
+2026-12-23 10:42:34 [qc] PASS Every listed claim has a source: 28 claims
+2026-12-23 10:42:34 [qc] PASS Script length: 3486 words
+2026-12-23 10:42:34 [qc] PASS Narration matches the script (speech recognition): 96.9% of words
+2026-12-23 10:42:34 [qc] PASS Every sentence is audible: all
+2026-12-23 10:42:34 [qc] PASS Subtitles in sync: 95% of words within 0.03 s
+2026-12-23 10:42:34 [qc] PASS Thumbnail 1280x720, under 2 MB: 
+2026-12-23 10:42:34 [qc] PASS All delivery files present: yes
+2026-12-23 10:42:34 [studio] stage finish
+2026-12-23 10:42:34 [studio] finished: /home/user/ricksclips-animation-skill/THE_HIDDEN_FILES/EPISODE_001
