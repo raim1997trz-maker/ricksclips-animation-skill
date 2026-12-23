@@ -1,0 +1,1819 @@
+1
+00:00:01,200 --> 00:00:03,630
+April second, 1970.
+
+2
+00:00:03,720 --> 00:00:05,070
+New York City.
+
+3
+00:00:05,160 --> 00:00:11,017
+The doors of the auto show open, and there on
+the Chevrolet stand sits a car that everyone
+
+4
+00:00:11,037 --> 00:00:14,030
+in the business believed was already dead.
+
+5
+00:00:14,120 --> 00:00:15,390
+It is silver.
+
+6
+00:00:15,480 --> 00:00:18,330
+It is forty-two and a half inches tall.
+
+7
+00:00:18,420 --> 00:00:21,020
+And its engine is in the wrong place.
+
+8
+00:00:21,110 --> 00:00:24,860
+The V8 is mounted sideways, behind the driver.
+
+9
+00:00:24,950 --> 00:00:30,140
+There is no clever name on the stand, because
+nobody had time to think of one.
+
+10
+00:00:30,230 --> 00:00:33,360
+The label just says: Corvette Prototype.
+
+11
+00:00:33,960 --> 00:00:38,896
+Within seven years, by the published
+histories, General Motors would approve a
+
+12
+00:00:38,916 --> 00:00:41,390
+mid-engine Corvette for production.
+
+13
+00:00:41,480 --> 00:00:43,180
+Then it would do it again.
+
+14
+00:00:43,270 --> 00:00:47,800
+Both times, the car died before a single
+customer could buy one.
+
+15
+00:00:48,400 --> 00:00:53,694
+This is the story of that car, and of the
+engineer who spent two decades trying to talk
+
+16
+00:00:53,714 --> 00:00:55,980
+his own company into building it.
+
+17
+00:00:56,070 --> 00:01:01,752
+There is a fifty-million-dollar engine in this
+story, and a very charming executive with
+
+18
+00:01:01,772 --> 00:01:02,800
+other plans.
+
+19
+00:01:02,890 --> 00:01:05,970
+And there is one question
+running through all of it.
+
+20
+00:01:06,060 --> 00:01:10,140
+If the car was good enough to approve twice,
+who kept killing it?
+
+21
+00:01:22,240 --> 00:01:28,666
+In January of 1953, General Motors showed a
+white fiberglass roadster at the
+
+22
+00:01:28,686 --> 00:01:31,820
+Waldorf-Astoria hotel in New York.
+
+23
+00:01:31,910 --> 00:01:33,570
+It was the first Corvette.
+
+24
+00:01:33,660 --> 00:01:39,680
+In the crowd was an engineer named Zora
+Arkus-Duntov, and he had two reactions.
+
+25
+00:01:39,770 --> 00:01:44,730
+The first was that it was one of the most
+beautiful cars he had ever seen.
+
+26
+00:01:44,820 --> 00:01:48,430
+The second was that, underneath, it was a
+disappointment.
+
+27
+00:01:49,030 --> 00:01:52,210
+Duntov was not a typical Detroit hire.
+
+28
+00:01:52,300 --> 00:01:59,083
+He was born in Brussels on Christmas Day,
+1909, raised in Russia, and trained as an
+
+29
+00:01:59,103 --> 00:02:00,910
+engineer in Berlin.
+
+30
+00:02:01,000 --> 00:02:05,660
+He had raced cars, and he had built speed
+parts for Ford V8s.
+
+31
+00:02:05,750 --> 00:02:08,300
+So he did what a man like that does.
+
+32
+00:02:08,390 --> 00:02:13,916
+He wrote Chevrolet a letter, explaining what
+was right with their new sports car, and what
+
+33
+00:02:13,936 --> 00:02:15,850
+he could do about the rest.
+
+34
+00:02:15,940 --> 00:02:19,840
+On May first, 1953, he started work there.
+
+35
+00:02:20,440 --> 00:02:24,466
+He would become the first chief engineer of
+the Corvette, and history
+
+36
+00:02:24,486 --> 00:02:26,260
+would call him its father.
+
+37
+00:02:26,350 --> 00:02:31,451
+But the Corvette that he wanted most is not
+the one that you can find at a Saturday
+
+38
+00:02:31,471 --> 00:02:32,770
+morning car show.
+
+39
+00:02:32,860 --> 00:02:34,820
+He wanted to move the engine.
+
+40
+00:02:35,420 --> 00:02:37,310
+Here is why that matters.
+
+41
+00:02:37,400 --> 00:02:41,648
+In a traditional Corvette, the heaviest single
+part of the car sits out
+
+42
+00:02:41,668 --> 00:02:43,300
+in front of the driver.
+
+43
+00:02:43,390 --> 00:02:47,460
+Under power, though, a car
+leans back on its rear tires.
+
+44
+00:02:47,550 --> 00:02:51,800
+So the engine is at one end, and the grip you
+need is at the other.
+
+45
+00:02:51,890 --> 00:02:57,873
+Slide that engine behind the seats, just ahead
+of the rear axle, and the weight presses down
+
+46
+00:02:57,893 --> 00:02:59,970
+on the tires doing the work.
+
+47
+00:03:00,060 --> 00:03:01,750
+The nose gets lower.
+
+48
+00:03:01,840 --> 00:03:03,790
+The driver sees more road.
+
+49
+00:03:03,880 --> 00:03:10,180
+By the end of the 1960s, most of the world's
+fastest racing cars were built that way.
+
+50
+00:03:10,780 --> 00:03:15,850
+For Duntov, though, the idea came from
+something much simpler than physics.
+
+51
+00:03:15,940 --> 00:03:18,210
+It came from a man's burning feet.
+
+52
+00:03:18,300 --> 00:03:24,912
+In March of 1957, he took a magnesium-bodied
+racer called the Corvette SS to the
+
+53
+00:03:24,932 --> 00:03:28,250
+twelve-hour race at Sebring, Florida.
+
+54
+00:03:28,340 --> 00:03:30,410
+It lasted twenty-three laps.
+
+55
+00:03:30,500 --> 00:03:34,060
+The official cause was a
+failed suspension bushing.
+
+56
+00:03:34,150 --> 00:03:38,296
+But the exhaust pipes ran right past the
+cockpit, and driver John
+
+57
+00:03:38,316 --> 00:03:40,040
+Fitch was being cooked.
+
+58
+00:03:40,640 --> 00:03:45,680
+Decades later, a journalist asked Duntov where
+the obsession had started.
+
+59
+00:03:45,770 --> 00:03:47,480
+He pointed to that day.
+
+60
+00:03:47,570 --> 00:03:51,630
+The heat source, he had concluded, must be
+behind the driver.
+
+61
+00:03:51,720 --> 00:03:53,250
+He meant the engine.
+
+62
+00:03:59,150 --> 00:04:02,330
+His first real chance came almost immediately.
+
+63
+00:04:02,420 --> 00:04:08,690
+At the end of the 1950s, General Motors was
+planning a new rear-mounted transmission for
+
+64
+00:04:08,710 --> 00:04:10,390
+its mainstream cars.
+
+65
+00:04:10,480 --> 00:04:16,030
+Duntov realized that the same unit could sit
+behind a V8 in the next Corvette.
+
+66
+00:04:16,120 --> 00:04:17,790
+The drawings looked good.
+
+67
+00:04:17,880 --> 00:04:22,890
+Then the transmission ran into problems and
+was cancelled, and the mid-engine Corvette
+
+68
+00:04:22,910 --> 00:04:23,920
+went with it.
+
+69
+00:04:24,010 --> 00:04:27,060
+Keep count, because this is death number one.
+
+70
+00:04:27,660 --> 00:04:31,510
+What he got instead was
+permission to build an experiment.
+
+71
+00:04:31,600 --> 00:04:38,648
+In 1960, Chevrolet rolled out an open-wheel
+single-seater, with the driver in front and
+
+72
+00:04:38,668 --> 00:04:40,380
+the V8 behind him.
+
+73
+00:04:40,470 --> 00:04:44,770
+It was called CERV, for Chevrolet Engineering
+Research Vehicle.
+
+74
+00:04:44,860 --> 00:04:47,790
+On paper it was a test bed for suspension.
+
+75
+00:04:47,880 --> 00:04:53,493
+In practice it looked ready for Indianapolis,
+and with Duntov himself at the wheel, it
+
+76
+00:04:53,513 --> 00:04:58,020
+topped two hundred miles an hour at the
+company's proving ground.
+
+77
+00:04:58,620 --> 00:05:02,570
+A few years later came CERV Two, and it was
+wilder still.
+
+78
+00:05:02,660 --> 00:05:08,060
+It drove all four wheels, with a separate
+transmission for each end of the car.
+
+79
+00:05:08,150 --> 00:05:12,070
+In testing it ran past two hundred and ten
+miles an hour.
+
+80
+00:05:12,160 --> 00:05:15,630
+It was Duntov's answer to the Ford GT40.
+
+81
+00:05:15,720 --> 00:05:20,418
+But General Motors officially did not go
+racing, and management would
+
+82
+00:05:20,438 --> 00:05:22,260
+not send it to Le Mans.
+
+83
+00:05:22,350 --> 00:05:24,630
+CERV Two never raced anyone.
+
+84
+00:05:25,230 --> 00:05:29,430
+Duntov was not the only one at
+Chevrolet with this idea.
+
+85
+00:05:29,520 --> 00:05:34,815
+Inside the research department, a rival team
+hung a V8 all the way out
+
+86
+00:05:34,835 --> 00:05:36,680
+behind the rear axle.
+
+87
+00:05:36,770 --> 00:05:43,209
+That car, the XP-819, carried roughly seventy
+percent of its weight on its back wheels, and
+
+88
+00:05:43,229 --> 00:05:46,460
+it handled about the way you would expect.
+
+89
+00:05:46,550 --> 00:05:48,920
+The same group then did it properly.
+
+90
+00:05:49,010 --> 00:05:55,374
+Their Astro Two, shown in 1968, had a
+big-block V8 in the middle and a body that
+
+91
+00:05:55,394 --> 00:05:57,480
+looked like the future.
+
+92
+00:05:57,570 --> 00:06:01,850
+What it did not have was a transmission that
+could survive the engine.
+
+93
+00:06:02,450 --> 00:06:04,030
+And that was the trap.
+
+94
+00:06:04,120 --> 00:06:10,340
+A mid-engine car needs a transaxle: gearbox
+and differential living together at the back.
+
+95
+00:06:10,430 --> 00:06:13,750
+Racing teams could buy
+delicate ones for a fortune.
+
+96
+00:06:13,840 --> 00:06:19,473
+But nobody sold one that could take Corvette
+torque, last for years, and cost what a
+
+97
+00:06:19,493 --> 00:06:21,560
+Chevrolet part should cost.
+
+98
+00:06:21,650 --> 00:06:25,290
+Every version of this car had
+run into the same wall.
+
+99
+00:06:25,380 --> 00:06:32,140
+In 1968, Duntov found a way around it, and he
+found it inside an Oldsmobile.
+
+100
+00:06:38,040 --> 00:06:41,160
+The project was called XP-882.
+
+101
+00:06:41,250 --> 00:06:44,960
+Duntov worked on it with an
+engineer named Walt Zetye.
+
+102
+00:06:45,050 --> 00:06:51,069
+Their starting point was the Oldsmobile
+Toronado, a huge front-wheel-drive coupe that
+
+103
+00:06:51,089 --> 00:06:56,114
+already sent big V8 torque through a chain to
+an automatic transmission
+
+104
+00:06:56,134 --> 00:06:58,160
+tucked beside the engine.
+
+105
+00:06:58,250 --> 00:06:59,500
+It was strong.
+
+106
+00:06:59,590 --> 00:07:01,440
+It was in mass production.
+
+107
+00:07:01,530 --> 00:07:04,580
+And General Motors had already paid for it.
+
+108
+00:07:05,180 --> 00:07:06,790
+There was one problem.
+
+109
+00:07:06,880 --> 00:07:11,210
+Dropped into the back of a sports car, the
+package stood too tall.
+
+110
+00:07:11,300 --> 00:07:14,230
+So Duntov turned the whole engine sideways.
+
+111
+00:07:14,320 --> 00:07:19,503
+Power left the crankshaft at the left side of
+the car, went through the chain to the
+
+112
+00:07:19,523 --> 00:07:23,800
+transmission, then turned a corner through a
+pair of bevel gears.
+
+113
+00:07:23,890 --> 00:07:27,660
+From there, a short shaft carried it straight
+to the rear axle.
+
+114
+00:07:27,750 --> 00:07:31,675
+And that shaft ran through a tube in the
+engine's own oil pan,
+
+115
+00:07:31,695 --> 00:07:33,600
+underneath the crankshaft.
+
+116
+00:07:34,200 --> 00:07:36,140
+It was odd enough to patent.
+
+117
+00:07:36,230 --> 00:07:40,250
+Duntov applied in January of 1969.
+
+118
+00:07:40,340 --> 00:07:42,780
+And he had left himself one more trick.
+
+119
+00:07:42,870 --> 00:07:48,250
+The same gear case could send a second shaft
+forward, to drive the front wheels.
+
+120
+00:07:48,340 --> 00:07:52,860
+A four-wheel-drive
+Corvette, on paper, in 1969.
+
+121
+00:07:52,950 --> 00:07:58,365
+He kept fairly quiet about that part, because
+he suspected that management would think he
+
+122
+00:07:58,385 --> 00:08:00,100
+was asking for too much.
+
+123
+00:08:00,700 --> 00:08:04,680
+Two cars were finished in the spring of 1969.
+
+124
+00:08:04,770 --> 00:08:09,380
+Put one next to a production Corvette, and the
+difference is easy to see.
+
+125
+00:08:09,470 --> 00:08:13,490
+It was eight inches shorter, and more than
+five inches lower.
+
+126
+00:08:13,580 --> 00:08:15,300
+It was much wider, too.
+
+127
+00:08:15,390 --> 00:08:20,377
+Published weights vary, from just under
+twenty-six hundred pounds to about three
+
+128
+00:08:20,397 --> 00:08:24,840
+thousand, but every figure is lighter than the
+car in the showroom.
+
+129
+00:08:24,930 --> 00:08:29,600
+The balance was forty-four percent front,
+fifty-six percent rear.
+
+130
+00:08:29,690 --> 00:08:34,810
+After ten years of dead ends, Duntov had a
+mid-engine Corvette that ran.
+
+131
+00:08:35,410 --> 00:08:38,030
+What he did not have was a boss who wanted it.
+
+132
+00:08:38,120 --> 00:08:41,950
+Early that year, Chevrolet
+got a new general manager.
+
+133
+00:08:42,040 --> 00:08:47,440
+John DeLorean was young, stylish, and coming
+off a run of hits at Pontiac.
+
+134
+00:08:47,530 --> 00:08:52,857
+One of his best had been the Grand Prix, where
+he took a cheaper chassis, put a glamorous
+
+135
+00:08:52,877 --> 00:08:55,290
+body on it, and kept the difference.
+
+136
+00:08:55,380 --> 00:09:01,970
+Now he looked at the complicated machine in
+Duntov's workshop, and then at the new Camaro.
+
+137
+00:09:02,060 --> 00:09:07,170
+In August of 1969, he stopped the XP-882.
+
+138
+00:09:07,770 --> 00:09:12,430
+His alternative was a Corvette built on a
+shortened Camaro chassis.
+
+139
+00:09:12,520 --> 00:09:15,450
+To the Corvette people, that was an insult.
+
+140
+00:09:15,540 --> 00:09:20,226
+It would have cost the car its independent
+rear suspension, the very thing
+
+141
+00:09:20,246 --> 00:09:22,150
+that made it a sports car.
+
+142
+00:09:22,240 --> 00:09:27,270
+Engineers, designers, and salesmen almost
+never agree on anything.
+
+143
+00:09:27,360 --> 00:09:28,930
+They agreed on this.
+
+144
+00:09:29,020 --> 00:09:31,240
+The Camaro Corvette went nowhere.
+
+145
+00:09:31,330 --> 00:09:34,110
+But the mid-engine car stayed in storage.
+
+146
+00:09:34,710 --> 00:09:37,610
+And to be fair, DeLorean was not alone.
+
+147
+00:09:37,700 --> 00:09:41,270
+The Corvette's own sales
+chief, Joe Pike, had a list.
+
+148
+00:09:41,360 --> 00:09:45,670
+The new car would cost more, and at first it
+would be no faster.
+
+149
+00:09:45,760 --> 00:09:52,060
+It had no more room, there was no convertible,
+and a mechanic could barely reach the engine.
+
+150
+00:09:52,150 --> 00:09:59,298
+The man who later inherited Duntov's job, Dave
+McLellan, said he had never seen such a heated
+
+151
+00:09:59,318 --> 00:10:03,190
+or polarized controversy
+within General Motors.
+
+152
+00:10:09,090 --> 00:10:13,630
+Then, early in 1970, word
+arrived from across town.
+
+153
+00:10:13,720 --> 00:10:20,043
+Ford was backing an Italian mid-engine sports
+car, the De Tomaso Pantera, and it would be
+
+154
+00:10:20,063 --> 00:10:22,950
+sold through Lincoln-Mercury dealers.
+
+155
+00:10:23,040 --> 00:10:28,440
+American Motors, of all companies, had one
+too, the gorgeous AMX/3.
+
+156
+00:10:28,530 --> 00:10:31,390
+Both would be shown in New York in April.
+
+157
+00:10:31,480 --> 00:10:37,160
+The company with the most famous sports car in
+America had nothing to put beside them.
+
+158
+00:10:37,760 --> 00:10:39,710
+Duntov saw his opening.
+
+159
+00:10:39,800 --> 00:10:44,340
+He took two men into the workshop where the
+shelved prototypes were sitting.
+
+160
+00:10:44,430 --> 00:10:47,780
+One was Alex Mair, Chevrolet's chief engineer.
+
+161
+00:10:47,870 --> 00:10:54,281
+The other was Bill Mitchell, the head of
+General Motors design, a man who did not enjoy
+
+162
+00:10:54,301 --> 00:10:55,660
+being upstaged.
+
+163
+00:10:55,750 --> 00:10:59,110
+Their reaction, as the story
+is told, was immediate.
+
+164
+00:10:59,200 --> 00:11:01,090
+Put it in the New York show.
+
+165
+00:11:01,690 --> 00:11:04,910
+So one of the cars was
+painted silver in a hurry.
+
+166
+00:11:05,000 --> 00:11:08,030
+The interior was crude, and it stayed crude.
+
+167
+00:11:08,120 --> 00:11:12,496
+Right up to the last day, the word around the
+industry was that Chevrolet
+
+168
+00:11:12,516 --> 00:11:14,030
+was bringing nothing.
+
+169
+00:11:14,120 --> 00:11:15,940
+And then the doors opened.
+
+170
+00:11:16,540 --> 00:11:18,840
+The magazines lost their minds.
+
+171
+00:11:18,930 --> 00:11:23,404
+Road and Track wrote that it would stake its
+reputation on this being the
+
+172
+00:11:23,424 --> 00:11:25,090
+Corvette of the future.
+
+173
+00:11:25,180 --> 00:11:31,524
+Motor Trend described the reveal as if it were
+an air battle, with Chevrolet roaring out of
+
+174
+00:11:31,544 --> 00:11:35,430
+the sun and the poor De
+Tomaso going down in flames.
+
+175
+00:11:36,030 --> 00:11:37,280
+And it worked.
+
+176
+00:11:37,370 --> 00:11:43,291
+According to Karl Ludvigsen, the leading
+historian of the Corvette, the powerful
+
+177
+00:11:43,311 --> 00:11:48,240
+Engineering Policy Group approved the car in
+September of 1970.
+
+178
+00:11:48,330 --> 00:11:52,110
+It would go on sale as a 1974 model.
+
+179
+00:11:52,200 --> 00:11:55,760
+Stop on that for a second,
+because it is easy to miss.
+
+180
+00:11:55,850 --> 00:12:01,698
+Fifty years before the mid-engine Corvette
+that you can buy today, there was a plan, a
+
+181
+00:12:01,718 --> 00:12:03,060
+date, and a yes.
+
+182
+00:12:08,960 --> 00:12:14,100
+Two months later, General Motors made an
+announcement that would change everything.
+
+183
+00:12:14,190 --> 00:12:18,850
+It had agreed to pay fifty million dollars for
+the right to build a completely
+
+184
+00:12:18,870 --> 00:12:20,620
+different kind of engine.
+
+185
+00:12:20,710 --> 00:12:26,336
+It was called the Wankel rotary, and the
+president of General Motors, Ed Cole, was in
+
+186
+00:12:26,356 --> 00:12:27,470
+love with it.
+
+187
+00:12:28,070 --> 00:12:29,510
+You can see why.
+
+188
+00:12:29,600 --> 00:12:34,335
+A normal engine throws pistons up and down,
+stopping and reversing them
+
+189
+00:12:34,355 --> 00:12:36,480
+thousands of times a minute.
+
+190
+00:12:36,570 --> 00:12:38,730
+A rotary has no pistons.
+
+191
+00:12:38,820 --> 00:12:44,797
+A three-sided rotor spins inside a chamber
+shaped like a fat figure eight, and as it
+
+192
+00:12:44,817 --> 00:12:48,280
+turns, the spaces around it swell and shrink.
+
+193
+00:12:48,370 --> 00:12:53,360
+Intake, compression, ignition, exhaust, all in
+one smooth motion.
+
+194
+00:12:53,450 --> 00:12:56,460
+It was tiny, light, and uncannily smooth.
+
+195
+00:12:56,550 --> 00:13:00,370
+Cole planned to have it in showrooms within
+about three years.
+
+196
+00:13:00,970 --> 00:13:04,770
+The first car to get it would be the little
+Chevrolet Vega.
+
+197
+00:13:04,860 --> 00:13:09,360
+But what better way to advertise the engine of
+the future than a Corvette?
+
+198
+00:13:09,450 --> 00:13:15,230
+DeLorean, meanwhile, wanted something lighter
+than the car that had just been approved.
+
+199
+00:13:15,320 --> 00:13:22,426
+So the 1974 plan slipped off the table, and
+Duntov's V8 prototype was taken apart, to
+
+200
+00:13:22,446 --> 00:13:24,540
+become something else.
+
+201
+00:13:25,140 --> 00:13:27,350
+Actually, it became two things.
+
+202
+00:13:27,440 --> 00:13:30,540
+The first was called XP-895.
+
+203
+00:13:30,630 --> 00:13:36,696
+It got a smooth new body, made mostly of
+steel, and it came out at around thirty-five
+
+204
+00:13:36,716 --> 00:13:38,040
+hundred pounds.
+
+205
+00:13:38,130 --> 00:13:41,710
+That was heavier than the Corvette it was
+meant to replace.
+
+206
+00:13:41,800 --> 00:13:48,127
+So DeLorean turned to Reynolds, the aluminum
+company, which built an exact copy in its own
+
+207
+00:13:48,147 --> 00:13:52,840
+metal and saved somewhere between four and
+five hundred pounds.
+
+208
+00:13:52,930 --> 00:13:54,580
+The engineering worked.
+
+209
+00:13:54,670 --> 00:13:56,250
+The price did not.
+
+210
+00:13:56,340 --> 00:13:58,230
+That was death number four.
+
+211
+00:13:58,830 --> 00:14:02,040
+The second thing was the
+one nobody would forget.
+
+212
+00:14:02,130 --> 00:14:07,680
+According to MotorTrend's account, Duntov did
+not want a rotary Corvette at all.
+
+213
+00:14:07,770 --> 00:14:13,254
+He had known about the design since the 1950s,
+and he thought it was fundamentally
+
+214
+00:14:13,274 --> 00:14:14,330
+inefficient.
+
+215
+00:14:14,420 --> 00:14:16,350
+But Cole controlled the money.
+
+216
+00:14:16,440 --> 00:14:20,830
+Cole would say yes to a mid-engine Corvette,
+on one condition.
+
+217
+00:14:20,920 --> 00:14:23,250
+It had to have a Wankel in the middle.
+
+218
+00:14:23,340 --> 00:14:25,850
+And Duntov was running out of time.
+
+219
+00:14:25,940 --> 00:14:29,290
+He was past sixty, and retirement was coming.
+
+220
+00:14:29,890 --> 00:14:35,420
+So he turned to an engineer named Gib
+Hufstader, and he told him to make it fast.
+
+221
+00:14:35,510 --> 00:14:39,310
+General Motors only had a
+small two-rotor engine.
+
+222
+00:14:39,400 --> 00:14:45,230
+Hufstader took two of them and joined them
+together, one on each side of a central shaft.
+
+223
+00:14:45,320 --> 00:14:46,660
+Four rotors.
+
+224
+00:14:46,750 --> 00:14:50,040
+Five hundred and eighty-five cubic inches.
+
+225
+00:14:50,130 --> 00:14:52,460
+Nobody quite agrees on the power.
+
+226
+00:14:52,550 --> 00:14:57,974
+Some accounts say three hundred and fifty to
+three hundred and seventy horsepower, and
+
+227
+00:14:57,994 --> 00:15:00,460
+others say four hundred and twenty.
+
+228
+00:15:01,060 --> 00:15:08,227
+In July of 1972, Cole and Duntov climbed onto
+the bare chassis, with no body at all, and
+
+229
+00:15:08,247 --> 00:15:11,110
+drove it around the Tech Center.
+
+230
+00:15:11,200 --> 00:15:15,538
+The legend is that it reached one hundred and
+forty-eight miles an hour,
+
+231
+00:15:15,558 --> 00:15:17,140
+and was still pulling.
+
+232
+00:15:17,230 --> 00:15:19,780
+We should treat that number as a legend.
+
+233
+00:15:19,870 --> 00:15:24,940
+But several people remembered the sound, and
+the word that got used was shriek.
+
+234
+00:15:30,840 --> 00:15:34,830
+Now it needed a body, and Bill Mitchell knew
+what he wanted.
+
+235
+00:15:34,920 --> 00:15:41,334
+He was thinking of the streamlined German
+record cars of the 1930s, pointed at both ends
+
+236
+00:15:41,354 --> 00:15:43,140
+like a drop of water.
+
+237
+00:15:43,230 --> 00:15:47,960
+The job went to Hank Haga and a young designer
+named Jerry Palmer.
+
+238
+00:15:48,050 --> 00:15:53,030
+After Palmer's second attempt, Mitchell told
+him that this was like baseball.
+
+239
+00:15:53,120 --> 00:15:55,000
+Three strikes, and you're out.
+
+240
+00:15:55,600 --> 00:15:57,670
+Look at what they came up with.
+
+241
+00:15:57,760 --> 00:16:01,240
+The nose and the tail are
+almost mirror images.
+
+242
+00:16:01,330 --> 00:16:06,847
+The windshield lies back at seventy-two
+degrees, and it is folded down the middle into
+
+243
+00:16:06,867 --> 00:16:07,890
+a shallow V.
+
+244
+00:16:07,980 --> 00:16:13,528
+The whole car is really a single curve, drawn
+from one end to the other, with the wheels
+
+245
+00:16:13,548 --> 00:16:15,000
+pushed out into it.
+
+246
+00:16:15,600 --> 00:16:21,235
+The doors open upward, like a gullwing
+Mercedes, but they fold in the middle, so you
+
+247
+00:16:21,255 --> 00:16:24,130
+can use them in a normal parking space.
+
+248
+00:16:24,220 --> 00:16:30,420
+Inside there was silver leather, and an
+instrument panel with digital readouts, in
+
+249
+00:16:30,440 --> 00:16:35,090
+1973, when most Americans had never owned a
+digital watch.
+
+250
+00:16:35,180 --> 00:16:39,690
+The drag coefficient was measured at zero
+point three two five.
+
+251
+00:16:39,780 --> 00:16:45,520
+For a car with tires that wide, in that
+decade, it was an astonishing number.
+
+252
+00:16:46,120 --> 00:16:51,850
+In the fall of 1973, General Motors sent its
+rotaries to Europe.
+
+253
+00:16:51,940 --> 00:16:57,890
+A smaller, two-rotor car, built by Pininfarina
+on a Porsche chassis, went to Frankfurt.
+
+254
+00:16:57,980 --> 00:17:01,890
+The big one, the Four-Rotor Corvette, was
+saved for Paris.
+
+255
+00:17:01,980 --> 00:17:05,980
+Duntov rarely had a kind word
+for the styling department.
+
+256
+00:17:06,070 --> 00:17:10,410
+But he called this the best body that Bill
+Mitchell ever designed.
+
+257
+00:17:11,010 --> 00:17:13,270
+It is worth pausing on that moment.
+
+258
+00:17:13,360 --> 00:17:15,860
+October, 1973.
+
+259
+00:17:15,950 --> 00:17:21,574
+The engine of the future, in the most
+beautiful Corvette ever drawn, on a stand in
+
+260
+00:17:21,594 --> 00:17:25,560
+Paris, with the president of
+General Motors behind it.
+
+261
+00:17:25,650 --> 00:17:31,010
+If you had to pick the instant when this car
+was most alive, you might pick that one.
+
+262
+00:17:31,100 --> 00:17:33,140
+It lasted about two weeks.
+
+263
+00:17:39,040 --> 00:17:45,830
+On October seventeenth, 1973, Arab oil
+producers declared an embargo.
+
+264
+00:17:45,920 --> 00:17:50,480
+Before it, a barrel of crude cost about two
+dollars and ninety cents.
+
+265
+00:17:50,570 --> 00:17:53,940
+By January, it cost eleven sixty-five.
+
+266
+00:17:54,030 --> 00:17:56,030
+Gas stations ran dry.
+
+267
+00:17:56,120 --> 00:17:58,460
+Drivers sat in line for hours.
+
+268
+00:17:58,550 --> 00:18:02,270
+And the rotary engine, for all its smoothness,
+was thirsty.
+
+269
+00:18:02,870 --> 00:18:05,350
+Duntov had been right about the physics.
+
+270
+00:18:05,440 --> 00:18:11,167
+The burning mixture in a rotary is stretched
+into a long, thin sliver, with a lot of cool
+
+271
+00:18:11,187 --> 00:18:12,470
+metal around it.
+
+272
+00:18:12,560 --> 00:18:16,170
+Heat leaks away, and some
+of the fuel never burns.
+
+273
+00:18:16,260 --> 00:18:21,130
+The engineers could clean up the exhaust, or
+they could improve the mileage.
+
+274
+00:18:21,220 --> 00:18:23,890
+What they could not do was both at once.
+
+275
+00:18:24,490 --> 00:18:31,463
+On September twenty-fourth, 1974, General
+Motors announced that the rotary was delayed
+
+276
+00:18:31,483 --> 00:18:32,790
+indefinitely.
+
+277
+00:18:32,880 --> 00:18:34,470
+It never came back.
+
+278
+00:18:34,560 --> 00:18:37,180
+That same month, Ed Cole retired.
+
+279
+00:18:37,270 --> 00:18:42,316
+The engine that was supposed to carry the
+mid-engine Corvette into production had
+
+280
+00:18:42,336 --> 00:18:44,150
+dragged it under instead.
+
+281
+00:18:44,240 --> 00:18:45,810
+Death number five.
+
+282
+00:18:46,410 --> 00:18:49,430
+A few months later, it was Duntov's turn.
+
+283
+00:18:49,520 --> 00:18:56,210
+At the end of 1974, after more than twenty-one
+years, he left General Motors.
+
+284
+00:18:56,300 --> 00:19:00,230
+His successor was Dave
+McLellan, a careful engineer.
+
+285
+00:19:00,320 --> 00:19:04,940
+As McLellan remembered it, the old man left
+him with one instruction.
+
+286
+00:19:05,030 --> 00:19:07,800
+Dave, you must do the mid-engine Corvette.
+
+287
+00:19:08,400 --> 00:19:11,920
+And then, absurdly, the car
+came back from the dead.
+
+288
+00:19:12,010 --> 00:19:18,540
+In 1976, Bill Mitchell was a year away from
+his own retirement, and he could not stand to
+
+289
+00:19:18,560 --> 00:19:21,460
+see that body sitting under a cover.
+
+290
+00:19:21,550 --> 00:19:23,560
+He had the rotary pulled out.
+
+291
+00:19:23,650 --> 00:19:28,130
+In its place went a four-hundred-cubic-inch
+Chevrolet small-block.
+
+292
+00:19:28,220 --> 00:19:33,810
+A plain, honest V8, exactly what Duntov had
+wanted in the first place.
+
+293
+00:19:33,900 --> 00:19:36,330
+Mitchell gave the car a new name.
+
+294
+00:19:36,420 --> 00:19:38,250
+He called it the Aerovette.
+
+295
+00:19:38,850 --> 00:19:44,170
+By most published accounts, in 1977 the
+company said yes.
+
+296
+00:19:44,260 --> 00:19:47,720
+The Aerovette would become the 1980 Corvette.
+
+297
+00:19:47,810 --> 00:19:54,170
+The production car would use a 350 V8, and it
+would keep the folding doors.
+
+298
+00:19:54,260 --> 00:19:59,492
+It would cost between fifteen and eighteen
+thousand dollars, at a time when a new
+
+299
+00:19:59,512 --> 00:20:02,680
+Corvette started at about eighty-six hundred.
+
+300
+00:20:02,770 --> 00:20:07,540
+After nearly twenty years, Duntov's idea had a
+green light again.
+
+301
+00:20:08,140 --> 00:20:09,950
+So who killed it this time?
+
+302
+00:20:10,040 --> 00:20:12,140
+The first suspect is success.
+
+303
+00:20:12,230 --> 00:20:18,030
+The Corvette in the showroom was ten years old
+and down to a hundred and eighty horsepower.
+
+304
+00:20:18,120 --> 00:20:20,120
+And it was selling better than ever.
+
+305
+00:20:20,210 --> 00:20:27,852
+Chevrolet built more than forty-nine thousand
+of them in 1977, a record, and then nearly
+
+306
+00:20:27,872 --> 00:20:30,560
+fifty-four thousand in 1979.
+
+307
+00:20:30,650 --> 00:20:35,600
+If you were an accountant, you would look at
+those numbers and ask one question.
+
+308
+00:20:35,690 --> 00:20:37,540
+Why would we change anything?
+
+309
+00:20:38,140 --> 00:20:40,680
+The second suspect is the calendar.
+
+310
+00:20:40,770 --> 00:20:44,850
+Every powerful person who had ever loved this
+car was gone.
+
+311
+00:20:44,940 --> 00:20:47,640
+Cole left in 1974.
+
+312
+00:20:47,730 --> 00:20:52,160
+Duntov was gone by the start of 1975.
+
+313
+00:20:52,250 --> 00:20:58,810
+Mitchell retired in 1977, and the Aerovette
+had lost its last protector.
+
+314
+00:20:59,410 --> 00:21:03,340
+And the third suspect is the man who had been
+told to save it.
+
+315
+00:21:03,430 --> 00:21:07,630
+Dave McLellan did not believe in the
+mid-engine Corvette.
+
+316
+00:21:07,720 --> 00:21:12,990
+He worried about cabin space, about service,
+and about losing the convertible.
+
+317
+00:21:13,080 --> 00:21:18,810
+Later, he wrote that Chevrolet sent him to do
+battle with the styling department, under
+
+318
+00:21:18,830 --> 00:21:22,120
+orders not to support any mid-engine proposal.
+
+319
+00:21:22,210 --> 00:21:26,070
+Even the show-car tour had a different meaning
+on the inside.
+
+320
+00:21:26,160 --> 00:21:30,690
+Showing the Aerovette, he said, was a sign of
+what wouldn't be produced.
+
+321
+00:21:31,290 --> 00:21:34,200
+It would be easy to make McLellan the villain.
+
+322
+00:21:34,290 --> 00:21:35,970
+That would not be fair.
+
+323
+00:21:36,060 --> 00:21:42,690
+In 1979, he had one of the old prototypes put
+back on the road, and he drove it.
+
+324
+00:21:42,780 --> 00:21:47,830
+It was cramped, it felt heavy, and the trunk
+could hold about two gym bags.
+
+325
+00:21:47,920 --> 00:21:52,347
+And Jerry Palmer, who drew the car, remembered
+what happened whenever they
+
+326
+00:21:52,367 --> 00:21:54,240
+tried to make it practical.
+
+327
+00:21:54,330 --> 00:21:57,980
+Every problem that they solved took away some
+of the beauty.
+
+328
+00:21:58,070 --> 00:22:00,000
+Death by a thousand cuts.
+
+329
+00:22:00,600 --> 00:22:06,078
+When the new Corvette finally arrived, as a
+1984 model, it was sharp,
+
+330
+00:22:06,098 --> 00:22:08,420
+modern, and good to drive.
+
+331
+00:22:08,510 --> 00:22:10,470
+Its engine was in the front.
+
+332
+00:22:16,370 --> 00:22:18,130
+So where did they all go?
+
+333
+00:22:18,220 --> 00:22:24,270
+The little two-rotor car lost its engine and
+ended up in England, in a crate at Vauxhall.
+
+334
+00:22:24,360 --> 00:22:28,100
+In the early 1980s, it was
+ordered to be crushed.
+
+335
+00:22:28,190 --> 00:22:34,017
+A Corvette specialist named Tom Falconer heard
+about it, pleaded with the head of styling in
+
+336
+00:22:34,037 --> 00:22:37,020
+Detroit, and drove away with the whole car.
+
+337
+00:22:37,110 --> 00:22:41,352
+He later gave it a rotary engine made by
+Mazda, the company that
+
+338
+00:22:41,372 --> 00:22:43,220
+had stuck with the idea.
+
+339
+00:22:43,820 --> 00:22:45,680
+The Aerovette was luckier.
+
+340
+00:22:45,770 --> 00:22:51,633
+General Motors kept it, and it is still in the
+company's heritage collection, silver, and
+
+341
+00:22:51,653 --> 00:22:53,490
+somehow still not dated.
+
+342
+00:22:53,580 --> 00:22:58,853
+Stand someone in front of it who does not know
+the story, and it could pass for a concept
+
+343
+00:22:58,873 --> 00:23:00,610
+from a much later decade.
+
+344
+00:23:01,210 --> 00:23:03,610
+And the idea would not stay buried.
+
+345
+00:23:03,700 --> 00:23:10,087
+In 1986, there was the Corvette Indy, with
+all-wheel drive, four-wheel steering, and
+
+346
+00:23:10,107 --> 00:23:11,730
+active suspension.
+
+347
+00:23:11,820 --> 00:23:18,111
+In 1990, there was CERV Three, with six
+hundred and fifty horsepower and the name of
+
+348
+00:23:18,131 --> 00:23:20,410
+Duntov's old research cars.
+
+349
+00:23:20,500 --> 00:23:24,470
+They were brilliant, and complicated, and far
+too expensive.
+
+350
+00:23:24,560 --> 00:23:26,610
+Neither one was ever sold.
+
+351
+00:23:27,210 --> 00:23:32,680
+Zora Arkus-Duntov died on
+April twenty-first, 1996.
+
+352
+00:23:32,770 --> 00:23:34,330
+He was eighty-six.
+
+353
+00:23:34,420 --> 00:23:40,740
+His ashes were placed at the National Corvette
+Museum, in Bowling Green, Kentucky, a short
+
+354
+00:23:40,760 --> 00:23:42,630
+drive from the factory.
+
+355
+00:23:42,720 --> 00:23:47,072
+Every Corvette that had ever been sold to the
+public still had its engine
+
+356
+00:23:47,092 --> 00:23:48,720
+in front of the driver.
+
+357
+00:23:49,320 --> 00:23:51,270
+There was one more death to come.
+
+358
+00:23:51,360 --> 00:23:57,467
+In the mid-2000s, a new generation of
+engineers, with Tadge Juechter among them,
+
+359
+00:23:57,487 --> 00:24:00,800
+talked General Motors into trying again.
+
+360
+00:24:00,890 --> 00:24:02,550
+They had clay models.
+
+361
+00:24:02,640 --> 00:24:04,340
+They had a business case.
+
+362
+00:24:04,430 --> 00:24:06,460
+Then the economy collapsed.
+
+363
+00:24:06,550 --> 00:24:11,460
+In October of 2008, vice chairman Bob Lutz
+came back from a board
+
+364
+00:24:11,480 --> 00:24:13,550
+meeting with four words.
+
+365
+00:24:13,640 --> 00:24:15,350
+The patient is dead.
+
+366
+00:24:15,440 --> 00:24:19,630
+Eight months later, General Motors was in
+bankruptcy court.
+
+367
+00:24:25,530 --> 00:24:27,980
+July eighteenth, 2019.
+
+368
+00:24:28,070 --> 00:24:31,830
+A giant wartime blimp hangar
+in Southern California.
+
+369
+00:24:31,920 --> 00:24:37,253
+Fourteen hundred people watched as the
+president of General Motors drove a new
+
+370
+00:24:37,273 --> 00:24:39,170
+Corvette onto the stage.
+
+371
+00:24:39,260 --> 00:24:43,320
+It had a V8 with four hundred
+and ninety-five horsepower.
+
+372
+00:24:43,410 --> 00:24:46,260
+And the V8 was behind the driver.
+
+373
+00:24:46,860 --> 00:24:48,440
+Then came the price.
+
+374
+00:24:48,530 --> 00:24:50,640
+Under sixty thousand dollars.
+
+375
+00:24:50,730 --> 00:24:54,600
+Reporters who were there say that you could
+hear the crowd gasp.
+
+376
+00:24:54,690 --> 00:24:58,400
+Inside the company, the
+development car had a nickname.
+
+377
+00:24:58,490 --> 00:25:01,540
+The first ones had been called CERV, with a C.
+
+378
+00:25:01,630 --> 00:25:03,860
+This one was ZERV, with a Z.
+
+379
+00:25:03,950 --> 00:25:05,170
+For Zora.
+
+380
+00:25:05,770 --> 00:25:08,440
+So, who killed the mid-engine Corvette?
+
+381
+00:25:08,530 --> 00:25:11,920
+Look at the list, and you
+will not find one culprit.
+
+382
+00:25:12,010 --> 00:25:13,790
+A cancelled transmission.
+
+383
+00:25:13,880 --> 00:25:15,570
+An ambitious boss.
+
+384
+00:25:15,660 --> 00:25:17,580
+A metal that cost too much.
+
+385
+00:25:17,670 --> 00:25:21,600
+A miracle engine that arrived at the worst
+possible moment.
+
+386
+00:25:21,690 --> 00:25:23,390
+A set of retirements.
+
+387
+00:25:23,480 --> 00:25:25,280
+A financial crisis.
+
+388
+00:25:25,370 --> 00:25:27,550
+None of those people were fools.
+
+389
+00:25:27,640 --> 00:25:29,910
+Most of them had good reasons.
+
+390
+00:25:30,000 --> 00:25:33,690
+That may be the most honest thing that this
+story has to teach.
+
+391
+00:25:34,290 --> 00:25:41,710
+We can only guess what would have happened if
+the 1974 car had made it, or the 1980 one.
+
+392
+00:25:41,800 --> 00:25:43,820
+This part is speculation.
+
+393
+00:25:43,910 --> 00:25:48,850
+Maybe it would have rewritten the American
+sports car a generation early.
+
+394
+00:25:48,940 --> 00:25:54,422
+Or maybe a complicated, expensive Corvette,
+launched into a fuel crisis, would have
+
+395
+00:25:54,442 --> 00:25:57,410
+flopped, and taken the name down with it.
+
+396
+00:25:57,500 --> 00:26:01,769
+It is possible that all of those cancellations
+are the reason there is
+
+397
+00:26:01,789 --> 00:26:03,510
+still a Corvette at all.
+
+398
+00:26:04,110 --> 00:26:08,830
+But go back to that stand in New York, in
+April of 1970.
+
+399
+00:26:08,920 --> 00:26:13,880
+A silver car, with no name, and a sideways V8
+behind the seats.
+
+400
+00:26:13,970 --> 00:26:18,030
+The people who saw it were told that it was
+only a prototype.
+
+401
+00:26:18,120 --> 00:26:21,850
+The magazines said that it was
+the Corvette of the future.
+
+402
+00:26:21,940 --> 00:26:25,490
+For half a century, it looked
+as if they had been wrong.
+
+403
+00:26:25,580 --> 00:26:26,860
+They were just early.

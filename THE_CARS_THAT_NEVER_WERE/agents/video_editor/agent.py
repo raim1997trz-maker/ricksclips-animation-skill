@@ -64,7 +64,7 @@ def plan(ep):
     for ci, ch in enumerate(script["chapters"]):
         tags0 = ch["paras"][0]["photos"]
         if ci == 1:
-            c = cards["title"]; gfx("title", {"sub": sub}, cursor, c["end"], ["aerovette"] + tags0); cursor = c["end"]
+            c = cards["title"]; gfx("title", {"sub": sub}, cursor, c["end"], [load(ep_dir(ep) / "meta.json", {}).get("thumbnail_tag", "")] + tags0); cursor = c["end"]
         if ci >= 1:
             c = cards[ci]; gfx("chapter", {"n": ROMAN[ci], "title": ch["title"]}, cursor, c["end"] - .15, tags0); cursor = c["end"] - .15
         for pi, p in enumerate(ch["paras"]):

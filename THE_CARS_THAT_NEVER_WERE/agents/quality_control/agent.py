@@ -1,7 +1,7 @@
 """Quality control on the finished file, not on intentions. Any FAIL stops the release."""
 import difflib, json, re, subprocess
 import cv2, numpy as np
-from agents.common import CFG, MODELS, ROOT, ep_dir, load, log, out_dir, parse_script, plain_text
+from agents.common import CFG, ROOT, ep_dir, hear, load, log, out_dir, parse_script, plain_text
 
 
 def sh(*a):
@@ -58,9 +58,7 @@ def run(ep):
     chk("Every photograph has a verified free licence", not nf, nf or "ok")
     # listen to the finished film and compare with the script
     try:
-        from faster_whisper import WhisperModel
-        w = WhisperModel(str(MODELS / "whisper") if (MODELS / "whisper").exists() else CFG["models"]["whisper"], device="cpu", compute_type="int8", cpu_threads=4)
-        seg, _ = w.transcribe(v, language="en", word_timestamps=True, vad_filter=True, beam_size=1)
+        seg = hear(v, word_timestamps=True)
         heard = [(x.word, x.start, x.end) for g in seg for x in g.words]
         hw = [(t, a, b) for x, a, b in heard for t in words(x)]
         sw = [(t, it) for it in se for t in words(it["text"])]

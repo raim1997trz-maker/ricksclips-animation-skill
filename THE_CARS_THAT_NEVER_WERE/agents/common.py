@@ -54,15 +54,28 @@ def download(url, dest, tries=4):
             return dest
         except Exception as e:
             err = e
-            wait = 5 * 2 ** i
+            wait = min(60, 5 * 2 ** i)
             if getattr(e, "code", None) == 429:
                 try:
-                    wait = max(wait, int(e.headers.get("Retry-After", 0)))
+                    wait = min(700, int(e.headers.get("Retry-After", 0)) + 2 + 2 * i)
                 except ValueError:
                     pass
             if i < tries - 1:
                 time.sleep(wait)
     raise RuntimeError(f"download failed {url}: {err}")
+
+
+def hear(path, **kw):
+    """Speech recognition with a local Whisper model. Audio is decoded by FFmpeg."""
+    import subprocess, numpy as np
+    from faster_whisper import WhisperModel, download_model
+    m = MODELS / "whisper"
+    if not (m / "model.bin").exists():
+        os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+        download_model(CFG["models"]["whisper"], output_dir=str(m))
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    w = WhisperModel(str(m), device="cpu", compute_type="int8", cpu_threads=4)
+    return list(w.transcribe(np.frombuffer(raw, np.float32), language="en", beam_size=1, vad_filter=True, **kw)[0])
 
 
 # ---------------------------------------------------------------- script format

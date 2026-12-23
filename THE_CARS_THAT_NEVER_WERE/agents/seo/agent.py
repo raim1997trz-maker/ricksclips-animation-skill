@@ -16,7 +16,7 @@ def run(ep):
         if c["kind"] == "chapter" and c["n"] >= 1:
             marks.append((mmss(c["start"]), c["title"].title()))
     marks = [(a, b.replace(" A ", " a ").replace(" In ", " in ").replace(" The ", " the ")) for a, b in marks]
-    marks[0] = ("0:00", M.get("hook_chapter", "The Car That Was Already Dead"))
+    marks[0] = ("0:00", M.get("hook_chapter", script["chapters"][0]["title"].title()))
     ch = "\n".join(f"{a} {b}" for a, b in marks)
     (o / "chapters.txt").write_text(ch + "\n")
     used = sorted({s["asset"] for s in shots if s.get("asset")})

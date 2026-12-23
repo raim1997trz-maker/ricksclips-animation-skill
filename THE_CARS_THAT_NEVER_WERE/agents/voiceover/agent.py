@@ -5,14 +5,30 @@ import numpy as np, soundfile as sf
 from agents.common import CFG, MODELS, ROOT, download, ep_dir, log, out_dir, parse_script, save
 
 V = CFG["voice"]
-SAY = [(r"\bArkus-Duntov\b", "Arkus Doontov"), (r"\bDuntov('s)?\b", r"Doontov\1"), (r"\bMcLellan\b", "McClellan"), (r"\bWankel\b", "Vahnkel"),
+SAY = [(r"\bArkus-Duntov\b", "Arkus Duntov"), (r"\bMcLellan\b", "McClellan"), (r"\bWankel\b", "Vahnkel"),
        (r"\bXP-882\b", "X P eight eighty-two"), (r"\bXP-895\b", "X P eight ninety-five"), (r"\bXP-819\b", "X P eight nineteen"), (r"\bAMX/3\b", "A M X three"),
        (r"\bCERV\b", "Surv"), (r"\bZERV\b", "Zurv"), (r"\bGT40\b", "G T forty"), (r"\bV8(s?)\b", r"V eight\1"), (r"\bSS\b", "S S"),
        (r"\bDe Tomaso\b", "Deh Tomahzo"), (r"\bHufstader\b", "Huffstadder"), (r"\bZetye\b", "Zettee"), (r"\bJuechter\b", "Yeckter"),
-       (r"\bAerovette\b", "Aero-vette"), (r"\bPininfarina\b", "Pinninfahreena"), (r"\bLudvigsen\b", "Ludvigson"), (r"\bMotorTrend\b", "Motor Trend"), (r"\bReynolds\b", "Renolds")]
+       (r"\bAerovette\b", "Aero-vette"), (r"\bPininfarina\b", "Pinninfahreena"), (r"\bLudvigsen\b", "Ludvigson"), (r"\bMotorTrend\b", "Motor Trend")]
+
+
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def year(m):
+    """1973 -> nineteen seventy-three, 1980s -> nineteen eighties, 2008 -> two thousand eight, 2020 -> twenty twenty."""
+    a, b, s = int(m[1]), int(m[2]), m[3]
+    two = lambda n: ONES[n] if n < 20 else TENS[n // 10] + ("-" + ONES[n % 10] if n % 10 else "")
+    if a == 20 and b < 10:
+        w = "two thousand" + (" " + ONES[b] if b else "")
+    else:
+        w = two(a) + " " + ("hundred" if b == 0 else ("oh " if b < 10 else "") + two(b))
+    return (re.sub("y$", "ies", w) if w.endswith("y") else w + "s") if s else w
 
 
 def say(text):
+    text = re.sub(r"(?<![$,.\d])\b(19|20)(\d\d)(s?)\b(?![,.]\d|%)", year, text)
     for a, b in SAY:
         text = re.sub(a, b, text)
     return text
