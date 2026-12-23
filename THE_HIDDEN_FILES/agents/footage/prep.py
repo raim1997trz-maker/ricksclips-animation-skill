@@ -14,7 +14,9 @@ def work(a):
     out = W/f"{a}.mp4"
     if out.exists(): return
     f = SRC/FILMS[a]["file"]; o = probe(f)
-    vf = (f"fieldmatch=order={o}:combmatch=full,bwdif=mode=send_frame:deint=interlaced,decimate," if o else "") + "hqdn3d=2:1.5:4:4,format=yuv420p"
+    # film scans keep a clean 3:2 pattern and go back to 24 frames; newsreel transfers do not, so they stay at 29.97 and are only deinterlaced
+    # send_frame matters: one frame in, one frame out, otherwise the time scale drifts
+    vf = ("" if not o else "bwdif=mode=send_frame:deint=all," if FILMS[a].get("mono") else f"fieldmatch=order={o}:combmatch=full,bwdif=mode=send_frame:deint=interlaced,decimate,") + "hqdn3d=2:1.5:4:4,format=yuv420p"
     t = W/f"{a}.tmp.mp4"
     subprocess.run(["ffmpeg","-v","error","-y","-threads","2","-i",f,"-vf",vf,"-an","-c:v","libx264","-preset","veryfast","-crf","13","-g","12","-bf","0",t],check=True)
     t.rename(out)

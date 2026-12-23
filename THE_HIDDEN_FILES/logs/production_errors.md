@@ -1,0 +1,8 @@
+# Production errors and what fixed them
+
+- **Dropped frames in newsreels.** Inverse telecine (`decimate`) was applied to every film. The newsreel transfers have no clean 3:2 pattern, so good frames were thrown away and shot times shifted. Newsreels are now only deinterlaced; the true frame rate is measured by counting frames.
+- **Mispronounced names.** The local voice misread Spitsbergen, Mys Shmidta, Maracaibo, Penkovsky and Sverdlovsk. Respellings live in `agents/voiceover/agent.py`; recognise every proper noun with Whisper before rendering.
+- **Music under newsreel speech.** The Universal soundtrack has library music of unknown rights. Only passages of plain speech are used as original sound.
+- **Colour casts.** The faded 1972 print turned magenta and green after contrast correction. Saturation is now reduced per shot, by how strong the cast is.
+- **Antarctica missing on the globe.** The outline crosses the date line and must be closed over the pole.
+- **Wrong picture under a name.** A clip of cloud cover had been placed as the Mys Shmidta airfield frame. Check every named place against the source film, not against the shot list.

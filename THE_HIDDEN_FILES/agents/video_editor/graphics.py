@@ -93,11 +93,11 @@ def chapter(b, p, t, d):
     c.drawRect(R(150, 652, 300 * ease((t - .7) / .9), 5), paint(AMBER))
 
 
-def status(c, kind, t, d):
+def status(c, kind, t, d, right=False):
     col, s = STATUS[kind]; a = ease((t - .5) / .5) * (1 - sm((t - d + .4) / .4))
     if a <= 0: return
-    w = tw(s, "bodys", 25, 2) + 74; c.drawRoundRect(R(60, 56, w, 50), 6, 6, paint(0xFF000000, .62 * a)); c.drawRect(R(60, 56, 5, 50), paint(col, a))
-    c.drawCircle(88, 81, 7, paint(col, a * (.65 + .35 * math.sin(t * 5)))); text(c, s, 108, 90, "bodys", 25, PAPER, alpha=a, track=2)
+    w = tw(s, "bodys", 25, 2) + 74; c.save(); c.translate(W - 120 - w if right else 0, 0); c.drawRoundRect(R(60, 56, w, 50), 6, 6, paint(0xFF000000, .62 * a)); c.drawRect(R(60, 56, 5, 50), paint(col, a))
+    c.drawCircle(88, 81, 7, paint(col, a * (.65 + .35 * math.sin(t * 5)))); text(c, s, 108, 90, "bodys", 25, PAPER, alpha=a, track=2); c.restore()
 
 
 def source(c, s, t, d):
@@ -208,11 +208,15 @@ def texture(shade):
             for cid, rs in _polys():                       # countries across the 180th meridian: unwrap, then draw shifted copies
                 U = []
                 for r in rs:
+                    if cid == "010":                              # Antarctica: open the outline at the date line and close it over the pole
+                        if r[:, 1].min() < -89: continue
+                        j = np.abs(np.diff(r[:, 0], append=r[0, 0])); k = int(j.argmax())
+                        if j[k] > 180: r = np.roll(r, -k - 1, 0); U.append(np.r_[r, [[r[-1, 0], -90], [r[0, 0], -90]]]); continue
+                        U.append(r); continue
                     r = np.c_[np.degrees(np.unwrap(np.radians(r[:, 0]))), r[:, 1]]
-                    if abs(r[-1, 0] - r[0, 0]) > 180: r = np.r_[r, [[r[-1, 0], -90], [r[0, 0], -90]]]      # Antarctica
                     U.append(r)
                 L += [(cid, U, k) for k in (-360, 0, 360) if U[0][:, 0].min() + k < 180 and U[0][:, 0].max() + k > -180]
-            for cid, rs, k in L: cv2.fillPoly(im, [q(r, k) for r in (rs[:1] if cid == '010' else rs)], (118, 58, 44) if shade == "ussr" and cid in USSR else (48, 60, 72), cv2.LINE_AA, 4)
+            for cid, rs, k in L: cv2.fillPoly(im, [q(r, k) for r in rs], (118, 58, 44) if shade == "ussr" and cid in USSR else (48, 60, 72), cv2.LINE_AA, 4)
             for cid, rs, k in L:
                 if not (shade == "ussr" and cid in USSR): cv2.polylines(im, [q(r, k) for r in rs], True, (92, 112, 128), 3, cv2.LINE_AA, 4)
             for k in range(-180, 181, 15): cv2.line(im, (int((k + 180) / 360 * TW), 0), (int((k + 180) / 360 * TW), TH), (38, 50, 62), 2)

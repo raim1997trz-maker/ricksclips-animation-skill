@@ -16,7 +16,7 @@ def resolve(sh, dur, S, used, warn, where):
     pad = .1 if b - a > 1 else .04; a, b = a + pad, b - pad; av = b - a
     if av >= dur: st = min(max(a, t - .4), b - dur); sp = 1.
     else: st, sp = a, av / dur
-    if sp < .5: warn.append(f"{where} {sh['film']}@{int(t//60)}:{t%60:04.1f} is {av:.1f}s, needs {dur:.1f}s")
+    if sp < .5 and not sh["photo"]: warn.append(f"{where} {sh['film']}@{int(t//60)}:{t%60:04.1f} is {av:.1f}s, needs {dur:.1f}s")
     for x, y, w in used.get(sh["film"], []):
         if st < y - .3 and st + dur * sp > x + .3: warn.append(f"{where} {sh['film']}@{int(t//60)}:{t%60:04.1f} repeats {w}"); break
     used.setdefault(sh["film"], []).append((st, st + dur * sp, where))
@@ -27,7 +27,7 @@ def share(shots, dur, S):
     """time for each shot of a group: by weight, but never more than a shot can fill at 0.62 speed"""
     cap = []
     for s in shots:
-        if "gfx" in s: cap.append(1e9); continue
+        if "gfx" in s or s["photo"]: cap.append(1e9); continue          # a still may be held
         a, b = next(((a, b) for a, b in S[s["film"]]["shots"] if a <= s["t"] < b), S[s["film"]]["shots"][-1]); cap.append(max(.6, (b - a - .2) / .62))
     out, free, left = [0] * len(shots), set(range(len(shots))), dur
     while free:
@@ -134,7 +134,8 @@ def look(sh):
         y = np.clip((ramp - lo) / (hi - lo), 0, 1) * (hi * .35 + 238 * .65 - 9) + 9
         mid = np.interp(m[c], ramp, y); want = np.interp(G, ramp, y); y = y + (want - mid) * .55 * np.sin(np.pi * np.clip(y / 255, 0, 1)); L.append(y)
     L = np.array(L).T / 255; mu = np.interp(G, ramp, L.mean(1)); gam = np.clip(np.log(.36) / np.log(max(mu, .05)), .72, 1.25); L = np.clip(L, 0, 1) ** gam
-    L = .75 * L + .25 * L * L * (3 - 2 * L); _look[k] = ((L * 255).clip(0, 255).astype(np.uint8)[None], mono)
+    L = .75 * L + .25 * L * L * (3 - 2 * L); T = (L * 255).clip(0, 255).astype(np.uint8)[None]
+    q = cv2.LUT(x.clip(0, 255).astype(np.uint8)[None], T)[0].astype(np.float32); ch = q.max(1) - q.min(1); sat = float(np.clip(30 / max(ch.mean(), 1), .34, .74)); _look[k] = (T, mono, sat)       # strongly discoloured shots lose more of their colour
     if len(_look) > 60: _look.pop(next(iter(_look)))
     return _look[k]
 
@@ -152,17 +153,17 @@ def mask():
 
 
 def draw_clip(b, sh, t, n):
-    v = film(sh["film"]); lut, mono = look(sh); p = (sh["in"] + t * sh["speed"]) * v.fps; i = int(p); fr = p - i; im = v.get(i)
+    v = film(sh["film"]); lut, mono, sat = look(sh); p = (sh["in"] + t * sh["speed"]) * v.fps; i = int(p); fr = p - i; im = v.get(i)
     if sh["speed"] < .93 and fr > .08: im = cv2.addWeighted(im, 1 - fr, v.get(i + 1), fr, 0)
     x0, y0, x1, y1 = crop(sh["film"]); par = (4 / 3) / (v.w / v.h)            # storage pixels -> 4:3 picture
     im = cv2.LUT(im, lut)
     if mono: k = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.float32); im = np.dstack([k * .965, k * .99, k * 1.0]).astype(np.uint8)
-    else: k = cv2.cvtColor(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR); im = cv2.addWeighted(im, .74, k, .26, 0)
+    else: k = cv2.cvtColor(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR); im = cv2.addWeighted(im, sat, k, 1 - sat, 0)
     d = max(sh["end"] - sh["start"], .1); u = min(t / d, 1.05); z = 1.012 + (.035 if d < 9 else .06) * (u if int(sh["start"] * 7) % 2 else 1 - u)
     cw, ch = (x1 - x0) * par, y1 - y0
     def warp(s, cx, cy, size, X, Y):       # source centre (cx,cy) in square pixels -> output (X,Y)
         M = np.float32([[s * par, 0, X - s * cx], [0, s, Y - s * cy]]); return cv2.warpAffine(im, M, size, flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-    if sh.get("fit") or sh["photo"]:
+    if sh.get("fit") or sh["photo"] and sh["fy"] is None:
         bg = cv2.GaussianBlur(cv2.resize(im[y0:y1, x0:x1], (96, 54), interpolation=cv2.INTER_AREA), (0, 0), 3); bg = (cv2.resize(bg, (W, H), interpolation=cv2.INTER_CUBIC) * .34).astype(np.uint8)
         s = 960 / ch; w = int(cw * s); fg = warp(s * z, x0 * par + cw / 2, y0 + ch / 2, (W, H), W / 2, 530)[50:1010, (W - w) // 2:(W + w) // 2]; out = bg; X = (W - w) // 2; out[50:1010, X:X + w] = fg; cv2.rectangle(out, (X - 3, 47), (X + w + 2, 1012), (205, 214, 222), 3)
     else:
@@ -189,7 +190,7 @@ def frame(b, b2, shots, stat, subs, total, t, i, n):
         pr = shots[i - 1]; draw(b2, pr, t - pr["start"], n); k = g.sm(dt / XF); cv2.addWeighted(b.a, k, b2.a, 1 - k, 0, dst=b.a)
     for s in stat:
         if s["t"] <= t < s["t"] + s["d"] and sh["kind"] == "clip" and not sh.get("over"): g.status(b.c, s["kind"], t - s["t"], s["d"])
-        elif s["t"] <= t < s["t"] + s["d"] and sh["kind"] == "gfx": g.status(b.c, s["kind"], t - s["t"], s["d"])
+        elif s["t"] <= t < s["t"] + s["d"] and sh["kind"] == "gfx": g.status(b.c, s["kind"], t - s["t"], s["d"], sh["name"] in ("compare", "bars", "quote", "ledger", "flow"))
     for s in subs:
         if s["start"] - .02 <= t < s["end"]: g.caption(b.c, s["lines"])
     f = max(1 - t / .8, 1 - (total - t) / 1.6, 0)
