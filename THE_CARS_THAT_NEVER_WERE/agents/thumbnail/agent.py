@@ -15,12 +15,14 @@ def cutout(path):
     s = ort.InferenceSession(str(m), providers=["CPUExecutionProvider"])
     y = s.run(None, {s.get_inputs()[0].name: x.transpose(2, 0, 1)[None]})[0].squeeze()
     y = (y - y.min()) / (y.max() - y.min() + 1e-6)
-    return im, cv2.resize(y, (w, h), interpolation=cv2.INTER_CUBIC).clip(0, 1)
+    return im, cv2.resize(y, (w, h), interpolation=cv2.INTER_CUBIC).clip(0, 1).copy()
 
 
 def make(ep, spec, dst):
     W, H = 1280, 720
     im, a = cutout(ROOT / "assets/images" / ep / spec["asset"])
+    for poly in spec.get("erase", []):                      # stray objects: polygons in fractions of the photograph
+        cv2.fillPoly(a, [np.int32([[x * a.shape[1], y * a.shape[0]] for x, y in poly])], 0)
     if spec.get("crop"):
         x0, y0, x1, y1 = spec["crop"]; h, w = a.shape
         s = np.s_[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)]; im, a = im[s], a[s]
@@ -39,7 +41,7 @@ def make(ep, spec, dst):
     cw = spec.get("car_width", 1080); ch = cw * car.height() / car.width()
     x, y = spec.get("x", W / 2) - cw / 2, spec.get("floor", 672) - ch
     c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial(center=(x + cw / 2, y + ch * .45), radius=720, colors=[col, (col & 0xFFFFFF) | 0x55000000, 0x00000000], positions=[0, .42, 1])))
-    c.drawRect(skia.Rect.MakeXYWH(0, y + ch - 26, W, H), skia.Paint(Shader=skia.GradientShader.MakeLinear(points=[(0, y + ch - 26), (0, H)], colors=[0xFF15161A, 0xFF040405])))
+    c.drawRect(skia.Rect.MakeXYWH(0, y + ch - 26, W, H), skia.Paint(Shader=skia.GradientShader.MakeLinear(points=[(0, y + ch - 26), (0, H)], colors=[0x0015161A, 0xE0101116, 0xFF040405], positions=[0, .45, 1])))
     c.drawOval(skia.Rect.MakeXYWH(x + cw * .04, y + ch - 34, cw * .92, 54), g.paint(0xFF000000, .9, blur=16))
     r = skia.Rect.MakeXYWH(x, y, cw, ch)
     S = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)

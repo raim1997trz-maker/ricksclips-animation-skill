@@ -1,4 +1,5 @@
 """Original score and sound effects, synthesized from scratch. No samples, so no licence risk."""
+import multiprocessing as mp
 import numpy as np
 from scipy.signal import fftconvolve, butter, sosfilt
 
@@ -120,12 +121,19 @@ def tick():
     return (np.sin(2 * np.pi * 1900 * t) * np.exp(-t * 130) * .06).astype(np.float32)
 
 
+def _job(j):
+    global rng
+    rng = np.random.default_rng(100 + j[0])
+    return section(j[1], j[2])
+
+
 def score(total, sections, fx):
     """sections: [(start, end, mood)]; fx: [(time, name)] -> (music, effects) stereo float32"""
     n = int(total * SR)
     m = np.zeros((n, 2), np.float32); e = np.zeros((n, 2), np.float32)
-    for a, b, mood in sections:
-        add(m, int(a * SR), section(mood, b - a))
+    with mp.get_context("fork").Pool() as pool:
+        for (a, b, _), x in zip(sections, pool.imap(_job, [(k, mood, b - a) for k, (a, b, mood) in enumerate(sections)])):
+            add(m, int(a * SR), x)
     m = reverb(m)
     m /= np.abs(m).max() / .8
     lib = {"boom": boom(), "whoosh": whoosh(), "thud": thud(), "tick": tick()}

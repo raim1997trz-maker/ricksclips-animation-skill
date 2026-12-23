@@ -1,0 +1,2462 @@
+{
+ "total": 1612.71,
+ "shots": [
+  {
+   "kind": "gfx",
+   "name": "bigtext",
+   "params": {
+    "text": "APRIL 2, 1970",
+    "sub": "New York City"
+   },
+   "start": 0.0,
+   "end": 3.6,
+   "asset": "Chevrolet_Corvette_Aerovette_XP_882_1973_52339134934.jpg"
+  },
+  {
+   "kind": "photo",
+   "start": 3.6,
+   "end": 9.612,
+   "asset": "1973_Aerovette_32379982731.jpg",
+   "move": "in",
+   "use": 0
+  },
+  {
+   "kind": "photo",
+   "start": 9.612,
+   "end": 15.360000000000001,
+   "asset": "National_Corvette_Museum_49421067107.jpg",
+   "move": "right",
+   "use": 0
+  },
+  {
+   "kind": "photo",
+   "start": 15.360000000000001,
+   "end": 20.99,
+   "asset": "National_Corvette_Museum_49421067357.jpg",
+   "move": "out",
+   "use": 0
+  },
+  {
+   "kind": "photo",
+   "start": 20.99,
+   "end": 27.648000000000003,
+   "asset": "GM_Heritage_Center_053_Cars_Corvette_Concept.jpg",
+   "move": "left",
+   "use": 0
+  },
+  {
+   "kind": "photo",
+   "start": 27.648000000000003,
+   "end": 33.660000000000004,
+   "asset": "Chevrolet_mid_engine_Corvette_concept_31649239105.jpg",
+   "move": "in_l",
+   "use": 0
+  },
+  {
+   "kind": "gfx",
+   "name": "stamp",
+   "params": {
+    "text": "APPROVED",
+    "sub": "September 1970 / 1977",
+    "color": "green"
+   },
+   "start": 33.660000000000004,
+   "end": 43.150000000000006,
+   "asset": "GM_Heritage_Center_052_Cars_Corvette_Concept.jpg"
+  },
+  {
+   "kind": "gfx",
+   "name": "stamp",
+   "params": {
+    "text": "CANCELLED",
+    "sub": "Both times",
+    "color": "red"
+   },
+   "start": 43.150000000000006,
+   "end": 48.1,
+   "asset": "GM_Heritage_Center_073_Cars_View.jpg"
+  },
+  {
+   "kind": "photo",
+   "start": 48.1,
+   "end": 53.885,
+   "asset": "Aerovette.jpg",
+   "move": "up",
+   "use": 0
+  },
+  {
+   "kind": "photo",
+   "start": 53.885,
+   "end": 59.67,
+   "asset": "Chevrolet_Corvette_Aerovette_XP_882_1973_52339134934.jpg",
+   "move": "out_r",
+   "use": 0.5
+  },
+  {
+   "kind": "photo",
+   "start": 59.67,
+   "end": 65.94,
+   "asset": "GM_Heritage_Center_052_Cars_Corvette_Concept.jpg",
+   "move": "in_r",
+   "use": 0.5
+  },
+  {
+   "kind": "photo",
+   "start": 65.94,
+   "end": 71.24,
+   "asset": "GM_Heritage_Center_073_Cars_View.jpg",
+   "move": "down",
+   "use": 0.5
+  },
+  {
+   "kind": "gfx",
+   "name": "title",
+   "params": {
+    "sub": "The Mid-Engine Corvette"
+   },
+   "start": 71.24,
+   "end": 77.94000000000001,
+   "asset": "1973_Aerovette_32379982731.jpg"
+  },
+  {
+   "kind": "gfx",
+   "name": "chapter",
+   "params": {
+    "n": "I",
+    "title": "THE MAN WHO WROTE A LETTER"
+   },
+   "start": 77.94000000000001,
+   "end": 81.99000000000001,
+   "asset": "Chevrolet_Corvette_Astro_II_XP_880_1968_52337875617.jpg"
+  },
+  {
+   "kind": "gfx",
+   "name": "timeline",
+   "params": {
+    "year": 1953,
+    "label": "Motorama, New York"
+   },
+   "start": 81.99000000000001,
+   "end": 91.78999999999999,
+   "asset": "1960_General_Motors_CERV_I.jpg"
+  },
+  {
+   "kind": "photo",
+   "start": 91.78999999999999,
+   "end": 97.43666666666667,
+   "asset": "Cerv039.jpg",
+   "move": "out_l",
+   "use": 0
+  },
+  {
+   "kind": "photo",
+   "start": 97.43666666666667,
+   "end": 103.08333333333333,
+   "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337875247.jpg",
+   "move": "in",
+   "use": 0
+  },
+  {
+   "kind": "photo",
+   "start": 103.08333333333333,
+   "end": 108.73,
+   "asset": "1972_Chevrolet_XP_895_9200693160.jpg",
+   "move": "right",
+   "use": 0
+  },
+  {
+   "kind": "gfx",
+   "name": "map",
+   "params": {
+    "points": [
+     [
+      "Brussels",
+      4.35,
+      50.85
+     ],
+     [
+      "St. Petersburg",
+      30.3,
+      59.9
+     ],
+     [
+      "Berlin",
+      13.4,
+      52.5
+     ],
+     [
+      "New York",
+      -74.0,
+      40.7
+     ],
+     [
+      "Detroit",
+      -83.05,
+      42.33
+     ]
+    ],
+    "label": "Zora Arkus-Duntov, 1909-1953"
+   },
+   "start": 108.73,
+   "end": 120.88
+  },
+  {
+   "kind": "photo",
+   "start": 120.88,
+   "end": 128.26999999999998,
+   "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337876242.jpg",
+   "move": "out",
+   "use": 0
+  },
+  {
+   "kind": "photo",
+   "start": 128.26999999999998,
+   "end": 133.72,
+   "asset": "Chevrolet_Corvette_Astro_II_XP_880_1968_52337875617.jpg",
+   "move": "left",
+   "use": 0.5
+  },
+  {
+   "kind": "photo",
+   "start": 133.72,
+   "end": 140.14,
+   "asset": "National_Corvette_Museum_49421067107.jpg",
+   "move": "in_l",
+   "use": 1
+  },
+  {
+   "kind": "photo",
+   "start": 140.14,
+   "end": 146.23,
+   "asset": "National_Corvette_Museum_49421067357.jpg",
+   "move": "up",
+   "use": 1
+  },
+  {
+   "kind": "photo",
+   "start": 146.23,
+   "end": 150.12666666666664,
+   "asset": "GM_Heritage_Center_053_Cars_Corvette_Concept.jpg",
+   "move": "out_r",
+   "use": 1
+  },
+  {
+   "kind": "photo",
+   "start": 150.12666666666664,
+   "end": 155.11999999999998,
+   "asset": "Chevrolet_mid_engine_Corvette_concept_31649239105.jpg",
+   "move": "in_r",
+   "use": 1
+  },
+  {
+   "kind": "photo",
+   "start": 155.11999999999998,
+   "end": 157.28,
+   "asset": "Aerovette.jpg",
+   "move": "down",
+   "use": 1
+  },
+  {
+   "kind": "gfx",
+   "name": "layout",
+   "params": {
+    "title": "WHERE THE WEIGHT SITS"
+   },
+   "start": 157.28,
+   "end": 181.72
+  },
+  {
+   "kind": "photo",
+   "start": 181.72,
+   "end": 186.1,
+   "asset": "1960_General_Motors_CERV_I.jpg",
+   "move": "out_l",
+   "use": 0.5
+  },
+  {
+   "kind": "photo",
+   "start": 186.1,
+   "end": 190.48,
+   "asset": "Chevrolet_Corvette_Aerovette_XP_882_1973_52339134934.jpg",
+   "move": "in",
+   "use": 1.5
+  },
+  {
+   "kind": "gfx",
+   "name": "timeline",
+   "params": {
+    "year": 1957,
+    "label": "Sebring, Florida"
+   },
+   "start": 190.48,
+   "end": 195.82,
+   "asset": "1973_Aerovette_32379982731.jpg"
+  },
+  {
+   "kind": "photo",
+   "start": 195.82,
+   "end": 201.95,
+   "asset": "GM_Heritage_Center_052_Cars_Corvette_Concept.jpg",
+   "move": "right",
+   "use": 1.5
+  },
+  {
+   "kind": "photo",
+   "start": 201.95,
+   "end": 208.22,
+   "asset": "GM_Heritage_Center_073_Cars_View.jpg",
+   "move": "out",
+   "use": 1.5
+  },
+  {
+   "kind": "photo",
+   "start": 208.22,
+   "end": 214.03,
+   "asset": "Cerv039.jpg",
+   "move": "left",
+   "use": 1
+  },
+  {
+   "kind": "photo",
+   "start": 214.03,
+   "end": 220.33999999999997,
+   "asset": "Chevrolet_Corvette_Astro_II_XP_880_1968_52337875617.jpg",
+   "move": "in_l",
+   "use": 1.5
+  },
+  {
+   "kind": "photo",
+   "start": 220.33999999999997,
+   "end": 225.65,
+   "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337875247.jpg",
+   "move": "up",
+   "use": 1
+  },
+  {
+   "kind": "gfx",
+   "name": "quote",
+   "params": {
+    "text": "Heat source must be behind driver.",
+    "by": "Zora Arkus-Duntov",
+    "src": "as recalled to journalist Don Sherman; SAE International, 2019"
+   },
+   "start": 225.65,
+   "end": 231.6,
+   "asset": "1972_Chevrolet_XP_895_9200693160.jpg"
+  },
+  {
+   "kind": "photo",
+   "start": 231.6,
+   "end": 234.35,
+   "asset": "1973_Aerovette_32379982731.jpg",
+   "move": "out_r",
+   "use": 2.0
+  },
+  {
+   "kind": "gfx",
+   "name": "chapter",
+   "params": {
+    "n": "II",
+    "title": "THE LONG REHEARSAL"
+   },
+   "start": 234.35,
+   "end": 238.89999999999995,
+   "asset": "National_Corvette_Museum_49421067107.jpg"
+  },
+  {
+   "kind": "photo",
+   "start": 238.89999999999995,
+   "end": 245.18666666666664,
+   "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337876242.jpg",
+   "move": "in_r",
+   "use": 1
+  },
+  {
+   "kind": "photo",
+   "start": 245.18666666666664,
+   "end": 250.35999999999999,
+   "asset": "National_Corvette_Museum_49421067357.jpg",
+   "move": "down",
+   "use": 2
+  },
+  {
+   "kind": "photo",
+   "start": 250.35999999999999,
+   "end": 257.76,
+   "asset": "GM_Heritage_Center_053_Cars_Corvette_Concept.jpg",
+   "move": "out_l",
+   "use": 2
+  },
+  {
+   "kind": "gfx",
+   "name": "stamp",
+   "params": {
+    "text": "DEATH No. 1",
+    "sub": "c. 1960: the transaxle is cancelled",
+    "color": "red"
+   },
+   "start": 257.76,
+   "end": 267.36,
+   "asset": "Chevrolet_mid_engine_Corvette_concept_31649239105.jpg"
+  },
+  {
+   "kind": "photo",
+   "start": 267.36,
+   "end": 273.552,
+   "asset": "1960_General_Motors_CERV_I.jpg",
+   "move": "in",
+   "use": 1.5
+  },
+  {
+   "kind": "photo",
+   "start": 273.552,
+   "end": 280.35,
+   "asset": "Cerv039.jpg",
+   "move": "right",
+   "use": 2
+  },
+  {
+   "kind": "photo",
+   "start": 280.35,
+   "end": 284.74,
+   "asset": "1960_General_Motors_CERV_I.jpg",
+   "move": "out",
+   "use": 2.5
+  },
+  {
+   "kind": "photo",
+   "start": 284.74,
+   "end": 292.128,
+   "asset": "Cerv039.jpg",
+   "move": "left",
+   "use": 3
+  },
+  {
+   "kind": "photo",
+   "start": 292.128,
+   "end": 298.32,
+   "asset": "1960_General_Motors_CERV_I.jpg",
+   "move": "in_l",
+   "use": 3.5
+  },
+  {
+   "kind": "photo",
+   "start": 298.32,
+   "end": 302.54,
+   "asset": "Aerovette.jpg",
+   "move": "up",
+   "use": 2
+  },
+  {
+   "kind": "photo",
+   "start": 302.54,
+   "end": 308.03,
+   "asset": "1972_Chevrolet_XP_895_9200693160.jpg",
+   "move": "out_r",
+   "use": 1.5
+  },
+  {
+   "kind": "photo",
+   "start": 308.03,
+   "end": 314.286,
+   "asset": "Chevrolet_Corvette_Aerovette_XP_882_1973_52339134934.jpg",
+   "move": "in_r",
+   "use": 2.5
+  },
+  {
+   "kind": "photo",
+   "start": 314.286,
+   "end": 319.608,
+   "asset": "National_Corvette_Museum_49421067107.jpg",
+   "move": "down",
+   "use": 2.5
+  },
+  {
+   "kind": "photo",
+   "start": 319.608,
+   "end": 324.93,
+   "asset": "GM_Heritage_Center_052_Cars_Corvette_Concept.jpg",
+   "move": "out_l",
+   "use": 2.5
+  },
+  {
+   "kind": "photo",
+   "start": 324.93,
+   "end": 331.1333333333333,
+   "asset": "Chevrolet_Corvette_Astro_II_XP_880_1968_52337875617.jpg",
+   "move": "in",
+   "use": 2.5
+  },
+  {
+   "kind": "photo",
+   "start": 331.1333333333333,
+   "end": 336.65,
+   "asset": "Chevrolet_Corvette_Astro_II_XP_880_1968_52337875617.jpg",
+   "move": "right",
+   "use": 3.5
+  },
+  {
+   "kind": "photo",
+   "start": 336.65,
+   "end": 343.53999999999996,
+   "asset": "Chevrolet_Corvette_Astro_II_XP_880_1968_52337875617.jpg",
+   "move": "out",
+   "use": 4.5
+  },
+  {
+   "kind": "photo",
+   "start": 343.53999999999996,
+   "end": 348.89,
+   "asset": "Chevrolet_Corvette_Astro_II_XP_880_1968_52337875617.jpg",
+   "move": "left",
+   "use": 5.5
+  },
+  {
+   "kind": "photo",
+   "start": 348.89,
+   "end": 355.94666666666666,
+   "asset": "Chevrolet_Corvette_Astro_II_XP_880_1968_52337875617.jpg",
+   "move": "in_l",
+   "use": 6.5
+  },
+  {
+   "kind": "photo",
+   "start": 355.94666666666666,
+   "end": 362.15,
+   "asset": "Chevrolet_Corvette_Astro_II_XP_880_1968_52337875617.jpg",
+   "move": "up",
+   "use": 7.5
+  },
+  {
+   "kind": "photo",
+   "start": 362.15,
+   "end": 368.60999999999996,
+   "asset": "Chevrolet_mid_engine_Corvette_concept_31649239105.jpg",
+   "move": "out_r",
+   "use": 2.5
+  },
+  {
+   "kind": "photo",
+   "start": 368.60999999999996,
+   "end": 375.07,
+   "asset": "GM_Heritage_Center_073_Cars_View.jpg",
+   "move": "in_r",
+   "use": 2.5
+  },
+  {
+   "kind": "photo",
+   "start": 375.07,
+   "end": 381.53,
+   "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337875247.jpg",
+   "move": "down",
+   "use": 2
+  },
+  {
+   "kind": "gfx",
+   "name": "bigtext",
+   "params": {
+    "text": "THE MISSING PART",
+    "sub": "Every mid-engine Corvette needed a transaxle GM did not have"
+   },
+   "start": 381.53,
+   "end": 385.26,
+   "asset": "1973_Aerovette_32379982731.jpg"
+  },
+  {
+   "kind": "photo",
+   "start": 385.26,
+   "end": 393.24,
+   "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337876242.jpg",
+   "move": "out_l",
+   "use": 2
+  },
+  {
+   "kind": "gfx",
+   "name": "chapter",
+   "params": {
+    "n": "III",
+    "title": "THE SECRET PROJECT"
+   },
+   "start": 393.24,
+   "end": 397.79,
+   "asset": "National_Corvette_Museum_49421067357.jpg"
+  },
+  {
+   "kind": "gfx",
+   "name": "bigtext",
+   "params": {
+    "text": "XP-882",
+    "sub": "Experimental project, 1968"
+   },
+   "start": 397.79,
+   "end": 401.13,
+   "asset": "GM_Heritage_Center_053_Cars_Corvette_Concept.jpg"
+  },
+  {
+   "kind": "gfx",
+   "name": "headshots",
+   "params": {
+    "items": [
+     [
+      "Zora Arkus-Duntov",
+      "Corvette engineering"
+     ],
+     [
+      "Walt Zetye",
+      "Engineer"
+     ]
+    ],
+    "title": "THE XP-882 TEAM"
+   },
+   "start": 401.13,
+   "end": 404.93
+  },
+  {
+   "kind": "photo",
+   "start": 404.93,
+   "end": 411.58,
+   "asset": "Aerovette.jpg",
+   "move": "in",
+   "use": 3
+  },
+  {
+   "kind": "photo",
+   "start": 411.58,
+   "end": 418.13,
+   "asset": "1972_Chevrolet_XP_895_9200693160.jpg",
+   "move": "right",
+   "use": 2.5
+  },
+  {
+   "kind": "photo",
+   "start": 418.13,
+   "end": 424.88,
+   "asset": "Chevrolet_Corvette_Aerovette_XP_882_1973_52339134934.jpg",
+   "move": "out",
+   "use": 3.5
+  },
+  {
+   "kind": "photo",
+   "start": 424.88,
+   "end": 426.76,
+   "asset": "Cerv039.jpg",
+   "move": "left",
+   "use": 4
+  },
+  {
+   "kind": "gfx",
+   "name": "drivetrain",
+   "params": {},
+   "start": 426.76,
+   "end": 453.9
+  },
+  {
+   "kind": "gfx",
+   "name": "doc",
+   "params": {
+    "title": "UNITED STATES PATENT",
+    "lines": [
+     "Applied for: January 1969",
+     "Granted: May 1971",
+     "Transverse mid-engine driveline",
+     "Provision for four-wheel drive"
+    ],
+    "note": "Summary card. Not a facsimile of the original document."
+   },
+   "start": 453.9,
+   "end": 462.75
+  },
+  {
+   "kind": "photo",
+   "start": 462.75,
+   "end": 468.21999999999997,
+   "asset": "National_Corvette_Museum_49421067107.jpg",
+   "move": "in_l",
+   "use": 3.5
+  },
+  {
+   "kind": "photo",
+   "start": 468.21999999999997,
+   "end": 474.51666666666665,
+   "asset": "GM_Heritage_Center_052_Cars_Corvette_Concept.jpg",
+   "move": "up",
+   "use": 3.5
+  },
+  {
+   "kind": "photo",
+   "start": 474.51666666666665,
+   "end": 480.4,
+   "asset": "1973_Aerovette_32379982731.jpg",
+   "move": "out_r",
+   "use": 3.5
+  },
+  {
+   "kind": "gfx",
+   "name": "dims",
+   "params": {},
+   "start": 480.4,
+   "end": 495.27
+  },
+  {
+   "kind": "photo",
+   "start": 495.27,
+   "end": 501.8833333333333,
+   "asset": "National_Corvette_Museum_49421067357.jpg",
+   "move": "in_r",
+   "use": 3.5
+  },
+  {
+   "kind": "photo",
+   "start": 501.8833333333333,
+   "end": 509.57,
+   "asset": "GM_Heritage_Center_053_Cars_Corvette_Concept.jpg",
+   "move": "down",
+   "use": 3.5
+  },
+  {
+   "kind": "photo",
+   "start": 509.57,
+   "end": 515.11,
+   "asset": "Chevrolet_mid_engine_Corvette_concept_31649239105.jpg",
+   "move": "out_l",
+   "use": 3.5
+  },
+  {
+   "kind": "photo",
+   "start": 515.11,
+   "end": 520.476,
+   "asset": "GM_Heritage_Center_073_Cars_View.jpg",
+   "move": "in",
+   "use": 3.5
+  },
+  {
+   "kind": "photo",
+   "start": 520.476,
+   "end": 525.842,
+   "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337875247.jpg",
+   "move": "right",
+   "use": 3
+  },
+  {
+   "kind": "photo",
+   "start": 525.842,
+   "end": 531.208,
+   "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337876242.jpg",
+   "move": "out",
+   "use": 3
+  },
+  {
+   "kind": "photo",
+   "start": 531.208,
+   "end": 536.574,
+   "asset": "Aerovette.jpg",
+   "move": "left",
+   "use": 4
+  },
+  {
+   "kind": "photo",
+   "start": 536.574,
+   "end": 541.9399999999999,
+   "asset": "1972_Chevrolet_XP_895_9200693160.jpg",
+   "move": "in_l",
+   "use": 3.5
+  },
+  {
+   "kind": "gfx",
+   "name": "stamp",
+   "params": {
+    "text": "DEATH No. 2",
+    "sub": "August 1969: DeLorean halts XP-882",
+    "color": "red"
+   },
+   "start": 541.9399999999999,
+   "end": 547.47,
+   "asset": "Chevrolet_Corvette_Aerovette_XP_882_1973_52339134934.jpg"
+  },
+  {
+   "kind": "photo",
+   "start": 547.47,
+   "end": 552.4,
+   "asset": "1960_General_Motors_CERV_I.jpg",
+   "move": "up",
+   "use": 4.5
+  },
+  {
+   "kind": "photo",
+   "start": 552.4,
+   "end": 558.2460000000001,
+   "asset": "Cerv039.jpg",
+   "move": "out_r",
+   "use": 5
+  },
+  {
+   "kind": "photo",
+   "start": 558.2460000000001,
+   "end": 563.634,
+   "asset": "1973_Aerovette_32379982731.jpg",
+   "move": "in_r",
+   "use": 4.5
+  },
+  {
+   "kind": "photo",
+   "start": 563.634,
+   "end": 568.9,
+   "asset": "National_Corvette_Museum_49421067107.jpg",
+   "move": "down",
+   "use": 4.5
+  },
+  {
+   "kind": "photo",
+   "start": 568.9,
+   "end": 574.4100000000001,
+   "asset": "National_Corvette_Museum_49421067357.jpg",
+   "move": "out_l",
+   "use": 4.5
+  },
+  {
+   "kind": "photo",
+   "start": 574.4100000000001,
+   "end": 577.58,
+   "asset": "GM_Heritage_Center_053_Cars_Corvette_Concept.jpg",
+   "move": "in",
+   "use": 4.5
+  },
+  {
+   "kind": "gfx",
+   "name": "objections",
+   "params": {
+    "title": "THE CASE AGAINST XP-882",
+    "items": [
+     "Costs more to build",
+     "No faster at launch",
+     "No more room inside",
+     "No convertible",
+     "Engine hard to reach for service",
+     "Automatic only at first"
+    ]
+   },
+   "start": 577.58,
+   "end": 592.03
+  },
+  {
+   "kind": "photo",
+   "start": 592.03,
+   "end": 598.1600000000001,
+   "asset": "GM_Heritage_Center_052_Cars_Corvette_Concept.jpg",
+   "move": "right",
+   "use": 4.5
+  },
+  {
+   "kind": "photo",
+   "start": 598.1600000000001,
+   "end": 604.2900000000001,
+   "asset": "Chevrolet_mid_engine_Corvette_concept_31649239105.jpg",
+   "move": "out",
+   "use": 4.5
+  },
+  {
+   "kind": "gfx",
+   "name": "chapter",
+   "params": {
+    "n": "IV",
+    "title": "THE AMBUSH IN NEW YORK"
+   },
+   "start": 604.2900000000001,
+   "end": 608.8399999999999,
+   "asset": "GM_Heritage_Center_073_Cars_View.jpg"
+  },
+  {
+   "kind": "gfx",
+   "name": "timeline",
+   "params": {
+    "year": 1970,
+    "label": "New York International Auto Show"
+   },
+   "start": 608.8399999999999,
+   "end": 613.6,
+   "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337875247.jpg"
+  },
+  {
+   "kind": "photo",
+   "start": 613.6,
+   "end": 619.565,
+   "asset": "Chevrolet_Corvette_Aerovette_XP_882_1973_52339134934.jpg",
+   "move": "left",
+   "use": 5.0
+  },
+  {
+   "kind": "photo",
+   "start": 619.565,
+   "end": 625.53,
+   "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337876242.jpg",
+   "move": "in_l",
+   "use": 4
+  },
+  {
+   "kind": "photo",
+   "start": 625.53,
+   "end": 631.36,
+   "asset": "GM_Heritage_Center_073_Cars_View.jpg",
+   "move": "up",
+   "use": 5.0
+  },
+  {
+   "kind": "photo",
+   "start": 631.36,
+   "end": 637.46,
+   "asset": "Aerovette.jpg",
+   "move": "out_r",
+   "use": 5
+  },
+  {
+   "kind": "photo",
+   "start": 637.46,
+   "end": 644.31,
+   "asset": "1973_Aerovette_32379982731.jpg",
+   "move": "in_r",
+   "use": 5.5
+  },
+  {
+   "kind": "photo",
+   "start": 644.31,
+   "end": 649.4250000000001,
+   "asset": "National_Corvette_Museum_49421067107.jpg",
+   "move": "down",
+   "use": 5.5
+  },
+  {
+   "kind": "photo",
+   "start": 649.4250000000001,
+   "end": 655.63,
+   "asset": "National_Corvette_Museum_49421067357.jpg",
+   "move": "out_l",
+   "use": 5.5
+  },
+  {
+   "kind": "photo",
+   "start": 655.63,
+   "end": 661.3900000000001,
+   "asset": "GM_Heritage_Center_053_Cars_Corvette_Concept.jpg",
+   "move": "in",
+   "use": 5.5
+  },
+  {
+   "kind": "photo",
+   "start": 661.3900000000001,
+   "end": 666.34,
+   "asset": "Chevrolet_mid_engine_Corvette_concept_31649239105.jpg",
+   "move": "right",
+   "use": 5.5
+  },
+  {
+   "kind": "photo",
+   "start": 666.34,
+   "end": 671.2900000000001,
+   "asset": "GM_Heritage_Center_052_Cars_Corvette_Concept.jpg",
+   "move": "out",
+   "use": 5.5
+  },
+  {
+   "kind": "photo",
+   "start": 671.2900000000001,
+   "end": 676.24,
+   "asset": "Chevrolet_Corvette_Aerovette_XP_882_1973_52339134934.jpg",
+   "move": "left",
+   "use": 6.0
+  },
+  {
+   "kind": "photo",
+   "start": 676.24,
+   "end": 678.81,
+   "asset": "GM_Heritage_Center_073_Cars_View.jpg",
+   "move": "in_l",
+   "use": 6.0
+  },
+  {
+   "kind": "gfx",
+   "name": "quote",
+   "params": {
+    "text": "We'll stake our reputation on this being the Corvette of the future.",
+    "by": "Road & Track",
+    "src": "on the XP-882; quoted by SAE International"
+   },
+   "start": 678.81,
+   "end": 685.06,
+   "asset": "Aerovette.jpg"
+  },
+  {
+   "kind": "photo",
+   "start": 685.06,
+   "end": 690.395,
+   "asset": "1973_Aerovette_32379982731.jpg",
+   "move": "up",
+   "use": 6.5
+  },
+  {
+   "kind": "photo",
+   "start": 690.395,
+   "end": 695.73,
+   "asset": "National_Corvette_Museum_49421067107.jpg",
+   "move": "out_r",
+   "use": 6.5
+  },
+  {
+   "kind": "photo",
+   "start": 695.73,
+   "end": 697.25,
+   "asset": "1972_Chevrolet_XP_895_9200693160.jpg",
+   "move": "in_r",
+   "use": 4.5
+  },
+  {
+   "kind": "gfx",
+   "name": "stamp",
+   "params": {
+    "text": "APPROVED",
+    "sub": "September 1970: planned as a 1974 model",
+    "color": "green"
+   },
+   "start": 697.25,
+   "end": 712.08,
+   "asset": "1960_General_Motors_CERV_I.jpg"
+  },
+  {
+   "kind": "photo",
+   "start": 712.08,
+   "end": 718.12,
+   "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337875247.jpg",
+   "move": "down",
+   "use": 4.5
+  },
+  {
+   "kind": "photo",
+   "start": 718.12,
+   "end": 724.16,
+   "asset": "Cerv039.jpg",
+   "move": "out_l",
+   "use": 6
+  },
+  {
+   "kind": "gfx",
+   "name": "chapter",
+   "params": {
+    "n": "V",
+    "title": "THE FIFTY-MILLION-DOLLAR DISTRACTION"
+   },
+   "start": 724.16,
+   "end": 728.7099999999999,
+   "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337876242.jpg"
+  },
+  {
+   "kind": "gfx",
+   "name": "headline",
+   "params": {
+    "paper": "The New York Times",
+    "date": "November 3, 1970",
+    "head": "G. M. Gets Wankel-Engine Right",
+    "note": "Headline as published. Typeset by us."
+   },
+   "start": 728.7099999999999,
+   "end": 740.59
+  },
+  {
+   "kind": "photo",
+   "start": 740.59,
+   "end": 747.7700000000001,
+   "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337876242.jpg",
+   "move": "in",
+   "use": 5.5
+  },
+  {
+   "kind": "gfx",
+   "name": "rotor",
+   "params": {
+    "rotors": 1
+   },
+   "start": 747.7700000000001,
+   "end": 773.33
+  },
+  {
+   "kind": "photo",
+   "start": 773.33,
+   "end": 780.6700000000001,
+   "asset": "National_Corvette_Museum_49421067357.jpg",
+   "move": "right",
+   "use": 6.5
+  },
+  {
+   "kind": "photo",
+   "start": 780.6700000000001,
+   "end": 789.33,
+   "asset": "GM_Heritage_Center_053_Cars_Corvette_Concept.jpg",
+   "move": "out",
+   "use": 6.5
+  },
+  {
+   "kind": "gfx",
+   "name": "stamp",
+   "params": {
+    "text": "DEATH No. 3",
+    "sub": "The 1974 plan is pushed aside",
+    "color": "red"
+   },
+   "start": 789.33,
+   "end": 804.84,
+   "asset": "Chevrolet_mid_engine_Corvette_concept_31649239105.jpg"
+  },
+  {
+   "kind": "photo",
+   "start": 804.84,
+   "end": 810.51,
+   "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337875247.jpg",
+   "move": "left",
+   "use": 5.5
+  },
+  {
+   "kind": "gfx",
+   "name": "bars",
+   "params": {
+    "title": "THE WEIGHT PROBLEM",
+    "unit": "lb",
+    "items": [
+     [
+      "XP-895, steel body",
+      3500
+     ],
+     [
+      "1970 Corvette coupe",
+      3285
+     ],
+     [
+      "XP-895, aluminum body",
+      3050
+     ]
+    ],
+    "note": "XP-895 aluminum: reported savings of 400 to 500 lb; bar drawn at 450."
+   },
+   "start": 810.51,
+   "end": 832.81
+  },
+  {
+   "kind": "photo",
+   "start": 832.81,
+   "end": 834.55,
+   "asset": "1972_Chevrolet_XP_895_9200693160.jpg",
+   "move": "in_l",
+   "use": 5.5
+  },
+  {
+   "kind": "gfx",
+   "name": "stamp",
+   "params": {
+    "text": "DEATH No. 4",
+    "sub": "1972: aluminum costs too much",
+    "color": "red"
+   },
+   "start": 834.55,
+   "end": 838.5300000000001,
+   "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337876242.jpg"
+  },
+  {
+   "kind": "photo",
+   "start": 838.5300000000001,
+   "end": 844.7420000000001,
+   "asset": "GM_Heritage_Center_052_Cars_Corvette_Concept.jpg",
+   "move": "up",
+   "use": 6.5
+  },
+  {
+   "kind": "photo",
+   "start": 844.7420000000001,
+   "end": 850.9540000000001,
+   "asset": "Aerovette.jpg",
+   "move": "out_r",
+   "use": 6.5
+  },
+  {
+   "kind": "photo",
+   "start": 850.9540000000001,
+   "end": 856.32,
+   "asset": "Chevrolet_Corvette_Aerovette_XP_882_1973_52339134934.jpg",
+   "move": "in_r",
+   "use": 7.0
+  },
+  {
+   "kind": "photo",
+   "start": 856.32,
+   "end": 863.22,
+   "asset": "GM_Heritage_Center_073_Cars_View.jpg",
+   "move": "down",
+   "use": 7.0
+  },
+  {
+   "kind": "photo",
+   "start": 863.22,
+   "end": 869.59,
+   "asset": "1973_Aerovette_32379982731.jpg",
+   "move": "out_l",
+   "use": 7.5
+  },
+  {
+   "kind": "photo",
+   "start": 869.59,
+   "end": 875.39,
+   "asset": "1960_General_Motors_CERV_I.jpg",
+   "move": "in",
+   "use": 6.0
+  },
+  {
+   "kind": "gfx",
+   "name": "rotor",
+   "params": {
+    "rotors": 4
+   },
+   "start": 875.39,
+   "end": 892.43
+  },
+  {
+   "kind": "photo",
+   "start": 892.43,
+   "end": 900.76,
+   "asset": "Chevrolet_mid_engine_Corvette_concept_31649239105.jpg",
+   "move": "right",
+   "use": 7.0
+  },
+  {
+   "kind": "photo",
+   "start": 900.76,
+   "end": 907.08,
+   "asset": "National_Corvette_Museum_49421067107.jpg",
+   "move": "out",
+   "use": 7.5
+  },
+  {
+   "kind": "photo",
+   "start": 907.08,
+   "end": 913.4000000000001,
+   "asset": "National_Corvette_Museum_49421067357.jpg",
+   "move": "left",
+   "use": 7.5
+  },
+  {
+   "kind": "photo",
+   "start": 913.4000000000001,
+   "end": 919.75,
+   "asset": "GM_Heritage_Center_053_Cars_Corvette_Concept.jpg",
+   "move": "in_l",
+   "use": 7.5
+  },
+  {
+   "kind": "photo",
+   "start": 919.75,
+   "end": 926.0400000000001,
+   "asset": "Cerv039.jpg",
+   "move": "up",
+   "use": 7
+  },
+  {
+   "kind": "gfx",
+   "name": "chapter",
+   "params": {
+    "n": "VI",
+    "title": "THE MOST BEAUTIFUL CORVETTE"
+   },
+   "start": 926.0400000000001,
+   "end": 930.5899999999995,
+   "asset": "GM_Heritage_Center_052_Cars_Corvette_Concept.jpg"
+  },
+  {
+   "kind": "photo",
+   "start": 930.5899999999995,
+   "end": 936.7674999999996,
+   "asset": "Aerovette.jpg",
+   "move": "out_r",
+   "use": 7.5
+  },
+  {
+   "kind": "photo",
+   "start": 936.7674999999996,
+   "end": 943.11,
+   "asset": "Chevrolet_Corvette_Aerovette_XP_882_1973_52339134934.jpg",
+   "move": "in_r",
+   "use": 8.0
+  },
+  {
+   "kind": "photo",
+   "start": 943.11,
+   "end": 947.93,
+   "asset": "Chevrolet_mid_engine_Corvette_concept_31649239105.jpg",
+   "move": "down",
+   "use": 8.0
+  },
+  {
+   "kind": "photo",
+   "start": 947.93,
+   "end": 955.3000000000001,
+   "asset": "GM_Heritage_Center_052_Cars_Corvette_Concept.jpg",
+   "move": "out_l",
+   "use": 8.0
+  },
+  {
+   "kind": "photo",
+   "start": 955.3000000000001,
+   "end": 961.21,
+   "asset": "GM_Heritage_Center_073_Cars_View.jpg",
+   "move": "in",
+   "use": 8.0
+  },
+  {
+   "kind": "photo",
+   "start": 961.21,
+   "end": 967.86,
+   "asset": "1973_Aerovette_32379982731.jpg",
+   "move": "right",
+   "use": 8.5
+  },
+  {
+   "kind": "photo",
+   "start": 967.86,
+   "end": 975.3000000000001,
+   "asset": "National_Corvette_Museum_49421067107.jpg",
+   "move": "out",
+   "use": 8.5
+  },
+  {
+   "kind": "photo",
+   "start": 975.3000000000001,
+   "end": 981.8866666666667,
+   "asset": "National_Corvette_Museum_49421067357.jpg",
+   "move": "left",
+   "use": 8.5
+  },
+  {
+   "kind": "photo",
+   "start": 981.8866666666667,
+   "end": 988.4733333333334,
+   "asset": "GM_Heritage_Center_053_Cars_Corvette_Concept.jpg",
+   "move": "in_l",
+   "use": 8.5
+  },
+  {
+   "kind": "photo",
+   "start": 988.4733333333334,
+   "end": 995.06,
+   "asset": "Aerovette.jpg",
+   "move": "up",
+   "use": 8.5
+  },
+  {
+   "kind": "gfx",
+   "name": "specs",
+   "params": {
+    "title": "FOUR-ROTOR CORVETTE, 1973",
+    "rows": [
+     [
+      "Drag coefficient",
+      "0.325"
+     ],
+     [
+      "Windshield angle",
+      "72°"
+     ],
+     [
+      "Engine",
+      "585 cu in, 4 rotors"
+     ],
+     [
+      "Power",
+      "350-420 hp (sources vary)"
+     ],
+     [
+      "Doors",
+      "Bifold gullwing"
+     ]
+    ]
+   },
+   "start": 995.06,
+   "end": 1005.82
+  },
+  {
+   "kind": "gfx",
+   "name": "map",
+   "params": {
+    "points": [
+     [
+      "Detroit",
+      -83.05,
+      42.33
+     ],
+     [
+      "Frankfurt",
+      8.68,
+      50.11
+     ],
+     [
+      "Paris",
+      2.35,
+      48.86
+     ]
+    ],
+    "label": "Autumn 1973"
+   },
+   "start": 1005.82,
+   "end": 1011.82
+  },
+  {
+   "kind": "photo",
+   "start": 1011.82,
+   "end": 1017.86,
+   "asset": "Chevrolet_Corvette_Aerovette_XP_882_1973_52339134934.jpg",
+   "move": "out_r",
+   "use": 9.0
+  },
+  {
+   "kind": "photo",
+   "start": 1017.86,
+   "end": 1024.4133333333334,
+   "asset": "Chevrolet_mid_engine_Corvette_concept_31649239105.jpg",
+   "move": "in_r",
+   "use": 9.0
+  },
+  {
+   "kind": "photo",
+   "start": 1024.4133333333334,
+   "end": 1030.71,
+   "asset": "GM_Heritage_Center_052_Cars_Corvette_Concept.jpg",
+   "move": "down",
+   "use": 9.0
+  },
+  {
+   "kind": "photo",
+   "start": 1030.71,
+   "end": 1035.8300000000002,
+   "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337875247.jpg",
+   "move": "out_l",
+   "use": 6.5
+  },
+  {
+   "kind": "photo",
+   "start": 1035.8300000000002,
+   "end": 1042.475,
+   "asset": "1972_Chevrolet_XP_895_9200693160.jpg",
+   "move": "in",
+   "use": 6.5
+  },
+  {
+   "kind": "photo",
+   "start": 1042.475,
+   "end": 1048.3575,
+   "asset": "1960_General_Motors_CERV_I.jpg",
+   "move": "right",
+   "use": 7.0
+  },
+  {
+   "kind": "photo",
+   "start": 1048.3575,
+   "end": 1054.24,
+   "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337876242.jpg",
+   "move": "out",
+   "use": 7.0
+  },
+  {
+   "kind": "gfx",
+   "name": "chapter",
+   "params": {
+    "n": "VII",
+    "title": "WHAT WENT WRONG"
+   },
+   "start": 1054.24,
+   "end": 1058.7899999999995,
+   "asset": "Cerv039.jpg"
+  },
+  {
+   "kind": "photo",
+   "start": 1058.7899999999995,
+   "end": 1065.8000000000002,
+   "asset": "Chevrolet_Corvette_Astro_II_XP_880_1968_52337875617.jpg",
+   "move": "left",
+   "use": 8.5
+  },
+  {
+   "kind": "gfx",
+   "name": "oil",
+   "params": {},
+   "start": 1065.8000000000002,
+   "end": 1073.91
+  },
+  {
+   "kind": "photo",
+   "start": 1073.91,
+   "end": 1082.57,
+   "asset": "GM_Heritage_Center_073_Cars_View.jpg",
+   "move": "in_l",
+   "use": 9.0
+  },
+  {
+   "kind": "photo",
+   "start": 1082.57,
+   "end": 1085.3200000000002,
+   "asset": "1973_Aerovette_32379982731.jpg",
+   "move": "up",
+   "use": 9.5
+  },
+  {
+   "kind": "gfx",
+   "name": "rotor",
+   "params": {
+    "rotors": 1,
+    "label": "Long, thin combustion chamber: heat escapes, fuel is wasted"
+   },
+   "start": 1085.3200000000002,
+   "end": 1096.14
+  },
+  {
+   "kind": "photo",
+   "start": 1096.14,
+   "end": 1104.19,
+   "asset": "National_Corvette_Museum_49421067107.jpg",
+   "move": "out_r",
+   "use": 9.5
+  },
+  {
+   "kind": "gfx",
+   "name": "headline",
+   "params": {
+    "paper": "The New York Times",
+    "date": "September 25, 1974",
+    "head": "G.M. Delays Plan on Rotary Engine",
+    "note": "Headline as published. Typeset by us."
+   },
+   "start": 1104.19,
+   "end": 1112.7600000000002
+  },
+  {
+   "kind": "photo",
+   "start": 1112.7600000000002,
+   "end": 1117.15,
+   "asset": "National_Corvette_Museum_49421067357.jpg",
+   "move": "in_r",
+   "use": 9.5
+  },
+  {
+   "kind": "gfx",
+   "name": "stamp",
+   "params": {
+    "text": "DEATH No. 5",
+    "sub": "September 24, 1974: the rotary is shelved",
+    "color": "red"
+   },
+   "start": 1117.15,
+   "end": 1126.1100000000001,
+   "asset": "GM_Heritage_Center_053_Cars_Corvette_Concept.jpg"
+  },
+  {
+   "kind": "photo",
+   "start": 1126.1100000000001,
+   "end": 1133.1550000000002,
+   "asset": "Aerovette.jpg",
+   "move": "down",
+   "use": 9.5
+  },
+  {
+   "kind": "photo",
+   "start": 1133.1550000000002,
+   "end": 1140.2,
+   "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337875247.jpg",
+   "move": "out_l",
+   "use": 7.5
+  },
+  {
+   "kind": "gfx",
+   "name": "quote",
+   "params": {
+    "text": "Dave, you must do the mid-engine Corvette.",
+    "by": "Zora Arkus-Duntov to Dave McLellan",
+    "src": "recalled in McLellan's book, Corvette from the Inside"
+   },
+   "start": 1140.2,
+   "end": 1148.1000000000001,
+   "asset": "1972_Chevrolet_XP_895_9200693160.jpg"
+  },
+  {
+   "kind": "gfx",
+   "name": "timeline",
+   "params": {
+    "year": 1976,
+    "label": "The rotary comes out, a V8 goes in"
+   },
+   "start": 1148.1000000000001,
+   "end": 1151.89,
+   "asset": "Chevrolet_Corvette_Aerovette_XP_882_1973_52339134934.jpg"
+  },
+  {
+   "kind": "photo",
+   "start": 1151.89,
+   "end": 1157.222,
+   "asset": "Chevrolet_mid_engine_Corvette_concept_31649239105.jpg",
+   "move": "in",
+   "use": 10.0
+  },
+  {
+   "kind": "photo",
+   "start": 1157.222,
+   "end": 1163.5300000000002,
+   "asset": "GM_Heritage_Center_052_Cars_Corvette_Concept.jpg",
+   "move": "right",
+   "use": 10.0
+  },
+  {
+   "kind": "photo",
+   "start": 1163.5300000000002,
+   "end": 1168.1000000000001,
+   "asset": "GM_Heritage_Center_053_Cars_Corvette_Concept.jpg",
+   "move": "out",
+   "use": 10.0
+  },
+  {
+   "kind": "photo",
+   "start": 1168.1000000000001,
+   "end": 1173.7800000000002,
+   "asset": "GM_Heritage_Center_073_Cars_View.jpg",
+   "move": "left",
+   "use": 10.0
+  },
+  {
+   "kind": "photo",
+   "start": 1173.7800000000002,
+   "end": 1178.55,
+   "asset": "Chevrolet_Corvette_Aerovette_XP_882_1973_52339134934.jpg",
+   "move": "in_l",
+   "use": 10.5
+  },
+  {
+   "kind": "gfx",
+   "name": "stamp",
+   "params": {
+    "text": "APPROVED",
+    "sub": "1977: reported as the 1980 Corvette",
+    "color": "green"
+   },
+   "start": 1178.55,
+   "end": 1187.69,
+   "asset": "1973_Aerovette_32379982731.jpg"
+  },
+  {
+   "kind": "gfx",
+   "name": "specs",
+   "params": {
+    "title": "THE 1980 CORVETTE THAT WASN'T",
+    "rows": [
+     [
+      "Engine",
+      "350 cu in V8, mid-mounted"
+     ],
+     [
+      "Doors",
+      "Bifold gullwing"
+     ],
+     [
+      "Target price",
+      "$15,000 - $18,000"
+     ],
+     [
+      "1977 Corvette base price",
+      "$8,648"
+     ]
+    ]
+   },
+   "start": 1187.69,
+   "end": 1202.65
+  },
+  {
+   "kind": "photo",
+   "start": 1202.65,
+   "end": 1207.8400000000001,
+   "asset": "National_Corvette_Museum_49421067107.jpg",
+   "move": "up",
+   "use": 10.5
+  },
+  {
+   "kind": "photo",
+   "start": 1207.8400000000001,
+   "end": 1212.1100000000001,
+   "asset": "1960_General_Motors_CERV_I.jpg",
+   "move": "out_r",
+   "use": 8.0
+  },
+  {
+   "kind": "photo",
+   "start": 1212.1100000000001,
+   "end": 1218.0,
+   "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337876242.jpg",
+   "move": "in_r",
+   "use": 8.0
+  },
+  {
+   "kind": "gfx",
+   "name": "bars",
+   "params": {
+    "title": "CORVETTES BUILT PER YEAR",
+    "unit": "",
+    "items": [
+     [
+      "1970",
+      17316
+     ],
+     [
+      "1977",
+      49213
+     ],
+     [
+      "1979",
+      53807
+     ]
+    ],
+    "note": "Model-year production"
+   },
+   "start": 1218.0,
+   "end": 1230.5300000000002
+  },
+  {
+   "kind": "photo",
+   "start": 1230.5300000000002,
+   "end": 1237.8400000000001,
+   "asset": "1972_Chevrolet_XP_895_9200693160.jpg",
+   "move": "down",
+   "use": 8.0
+  },
+  {
+   "kind": "photo",
+   "start": 1237.8400000000001,
+   "end": 1240.65,
+   "asset": "Cerv039.jpg",
+   "move": "out_l",
+   "use": 8.5
+  },
+  {
+   "kind": "gfx",
+   "name": "objections",
+   "params": {
+    "title": "THE CHAMPIONS LEAVE",
+    "items": [
+     "Ed Cole: retired 1974",
+     "Zora Arkus-Duntov: retired at the turn of 1975",
+     "Bill Mitchell: retired 1977"
+    ]
+   },
+   "start": 1240.65,
+   "end": 1259.1100000000001
+  },
+  {
+   "kind": "photo",
+   "start": 1259.1100000000001,
+   "end": 1263.3100000000002,
+   "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337875247.jpg",
+   "move": "in",
+   "use": 8.5
+  },
+  {
+   "kind": "photo",
+   "start": 1263.3100000000002,
+   "end": 1269.882,
+   "asset": "Chevrolet_Corvette_Astro_II_XP_880_1968_52337875617.jpg",
+   "move": "right",
+   "use": 9.5
+  },
+  {
+   "kind": "photo",
+   "start": 1269.882,
+   "end": 1275.2680000000003,
+   "asset": "National_Corvette_Museum_49421067357.jpg",
+   "move": "out",
+   "use": 10.5
+  },
+  {
+   "kind": "photo",
+   "start": 1275.2680000000003,
+   "end": 1280.6540000000002,
+   "asset": "Aerovette.jpg",
+   "move": "left",
+   "use": 10.5
+  },
+  {
+   "kind": "photo",
+   "start": 1280.6540000000002,
+   "end": 1286.0400000000002,
+   "asset": "1960_General_Motors_CERV_I.jpg",
+   "move": "in_l",
+   "use": 9.0
+  },
+  {
+   "kind": "gfx",
+   "name": "stamp",
+   "params": {
+    "text": "DEATH No. 6",
+    "sub": "The Aerovette is dropped",
+    "color": "red"
+   },
+   "start": 1286.0400000000002,
+   "end": 1290.99,
+   "asset": "1973_Aerovette_32379982731.jpg"
+  },
+  {
+   "kind": "photo",
+   "start": 1290.99,
+   "end": 1295.94,
+   "asset": "1972_Chevrolet_XP_895_9200693160.jpg",
+   "move": "up",
+   "use": 9.0
+  },
+  {
+   "kind": "photo",
+   "start": 1295.94,
+   "end": 1302.66,
+   "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337876242.jpg",
+   "move": "out_r",
+   "use": 9.0
+  },
+  {
+   "kind": "photo",
+   "start": 1302.66,
+   "end": 1307.8000000000002,
+   "asset": "GM_Heritage_Center_053_Cars_Corvette_Concept.jpg",
+   "move": "in_r",
+   "use": 11.0
+  },
+  {
+   "kind": "photo",
+   "start": 1307.8000000000002,
+   "end": 1314.21,
+   "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337875247.jpg",
+   "move": "down",
+   "use": 9.5
+  },
+  {
+   "kind": "gfx",
+   "name": "quote",
+   "params": {
+    "text": "Death by a thousand cuts.",
+    "by": "Jerry Palmer, designer",
+    "src": "on turning the Four-Rotor into a production car; MotorTrend"
+   },
+   "start": 1314.21,
+   "end": 1320.3,
+   "asset": "Chevrolet_mid_engine_Corvette_concept_31649239105.jpg"
+  },
+  {
+   "kind": "gfx",
+   "name": "timeline",
+   "params": {
+    "year": 1984,
+    "label": "The fourth-generation Corvette"
+   },
+   "start": 1320.3,
+   "end": 1328.39,
+   "asset": "GM_Heritage_Center_052_Cars_Corvette_Concept.jpg"
+  },
+  {
+   "kind": "photo",
+   "start": 1328.39,
+   "end": 1331.57,
+   "asset": "GM_Heritage_Center_073_Cars_View.jpg",
+   "move": "out_l",
+   "use": 11.0
+  },
+  {
+   "kind": "gfx",
+   "name": "chapter",
+   "params": {
+    "n": "VIII",
+    "title": "THE AFTERMATH"
+   },
+   "start": 1331.57,
+   "end": 1336.12,
+   "asset": "Cerv039.jpg"
+  },
+  {
+   "kind": "photo",
+   "start": 1336.12,
+   "end": 1341.6,
+   "asset": "Chevrolet_Corvette_Aerovette_XP_882_1973_52339134934.jpg",
+   "move": "in",
+   "use": 11.5
+  },
+  {
+   "kind": "photo",
+   "start": 1341.6,
+   "end": 1348.0700000000002,
+   "asset": "National_Corvette_Museum_49421067107.jpg",
+   "move": "right",
+   "use": 11.5
+  },
+  {
+   "kind": "photo",
+   "start": 1348.0700000000002,
+   "end": 1352.56,
+   "asset": "1960_General_Motors_CERV_I.jpg",
+   "move": "out",
+   "use": 10.0
+  },
+  {
+   "kind": "photo",
+   "start": 1352.56,
+   "end": 1356.99,
+   "asset": "Cerv039.jpg",
+   "move": "left",
+   "use": 10.0
+  },
+  {
+   "kind": "photo",
+   "start": 1356.99,
+   "end": 1363.52,
+   "asset": "Chevrolet_Corvette_Astro_II_XP_880_1968_52337875617.jpg",
+   "move": "in_l",
+   "use": 10.5
+  },
+  {
+   "kind": "photo",
+   "start": 1363.52,
+   "end": 1369.3166666666666,
+   "asset": "1973_Aerovette_32379982731.jpg",
+   "move": "up",
+   "use": 11.5
+  },
+  {
+   "kind": "photo",
+   "start": 1369.3166666666666,
+   "end": 1375.1133333333335,
+   "asset": "National_Corvette_Museum_49421067357.jpg",
+   "move": "out_r",
+   "use": 11.5
+  },
+  {
+   "kind": "photo",
+   "start": 1375.1133333333335,
+   "end": 1380.91,
+   "asset": "Chevrolet_mid_engine_Corvette_concept_31649239105.jpg",
+   "move": "in_r",
+   "use": 11.5
+  },
+  {
+   "kind": "photo",
+   "start": 1380.91,
+   "end": 1387.41,
+   "asset": "1972_Chevrolet_XP_895_9200693160.jpg",
+   "move": "down",
+   "use": 10.0
+  },
+  {
+   "kind": "photo",
+   "start": 1387.41,
+   "end": 1393.91,
+   "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337876242.jpg",
+   "move": "out_l",
+   "use": 10.0
+  },
+  {
+   "kind": "photo",
+   "start": 1393.91,
+   "end": 1400.38,
+   "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337875247.jpg",
+   "move": "in",
+   "use": 10.5
+  },
+  {
+   "kind": "photo",
+   "start": 1400.38,
+   "end": 1406.91,
+   "asset": "Aerovette.jpg",
+   "move": "right",
+   "use": 11.5
+  },
+  {
+   "kind": "photo",
+   "start": 1406.91,
+   "end": 1412.65,
+   "asset": "GM_Heritage_Center_052_Cars_Corvette_Concept.jpg",
+   "move": "out",
+   "use": 11.5
+  },
+  {
+   "kind": "photo",
+   "start": 1412.65,
+   "end": 1417.9650000000001,
+   "asset": "1960_General_Motors_CERV_I.jpg",
+   "move": "left",
+   "use": 11.0
+  },
+  {
+   "kind": "photo",
+   "start": 1417.9650000000001,
+   "end": 1422.6000000000001,
+   "asset": "Cerv039.jpg",
+   "move": "in_l",
+   "use": 11.0
+  },
+  {
+   "kind": "photo",
+   "start": 1422.6000000000001,
+   "end": 1429.02,
+   "asset": "Chevrolet_Corvette_Astro_II_XP_880_1968_52337875617.jpg",
+   "move": "up",
+   "use": 11.5
+  },
+  {
+   "kind": "photo",
+   "start": 1429.02,
+   "end": 1435.145,
+   "asset": "GM_Heritage_Center_053_Cars_Corvette_Concept.jpg",
+   "move": "out_r",
+   "use": 12.0
+  },
+  {
+   "kind": "photo",
+   "start": 1435.145,
+   "end": 1440.7700000000002,
+   "asset": "1972_Chevrolet_XP_895_9200693160.jpg",
+   "move": "in_r",
+   "use": 11.0
+  },
+  {
+   "kind": "photo",
+   "start": 1440.7700000000002,
+   "end": 1446.43,
+   "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337876242.jpg",
+   "move": "down",
+   "use": 11.0
+  },
+  {
+   "kind": "photo",
+   "start": 1446.43,
+   "end": 1453.5200000000002,
+   "asset": "GM_Heritage_Center_073_Cars_View.jpg",
+   "move": "out_l",
+   "use": 12.0
+  },
+  {
+   "kind": "gfx",
+   "name": "stamp",
+   "params": {
+    "text": "DEATH No. 7",
+    "sub": "October 2008: The patient is dead",
+    "color": "red"
+   },
+   "start": 1453.5200000000002,
+   "end": 1455.3200000000002,
+   "asset": "Chevrolet_Corvette_Reynolds_Aluminum_XP_895_1972_52337875247.jpg"
+  },
+  {
+   "kind": "photo",
+   "start": 1455.3200000000002,
+   "end": 1460.73,
+   "asset": "Chevrolet_Corvette_Aerovette_XP_882_1973_52339134934.jpg",
+   "move": "in",
+   "use": 12.5
+  },
+  {
+   "kind": "gfx",
+   "name": "chapter",
+   "params": {
+    "n": "IX",
+    "title": "THE ENGINE MOVES"
+   },
+   "start": 1460.73,
+   "end": 1465.2799999999993,
+   "asset": "1973_Aerovette_32379982731.jpg"
+  },
+  {
+   "kind": "gfx",
+   "name": "timeline",
+   "params": {
+    "year": 2019,
+    "label": "Tustin, California"
+   },
+   "start": 1465.2799999999993,
+   "end": 1467.95,
+   "asset": "National_Corvette_Museum_49421067107.jpg"
+  },
+  {
+   "kind": "photo",
+   "start": 1467.95,
+   "end": 1474.1533333333334,
+   "asset": "National_Corvette_Museum_49421067357.jpg",
+   "move": "right",
+   "use": 12.5
+  },
+  {
+   "kind": "photo",
+   "start": 1474.1533333333334,
+   "end": 1479.14,
+   "asset": "Chevrolet_mid_engine_Corvette_concept_31649239105.jpg",
+   "move": "out",
+   "use": 12.5
+  },
+  {
+   "kind": "photo",
+   "start": 1479.14,
+   "end": 1486.56,
+   "asset": "GM_Heritage_Center_052_Cars_Corvette_Concept.jpg",
+   "move": "left",
+   "use": 12.5
+  },
+  {
+   "kind": "photo",
+   "start": 1486.56,
+   "end": 1492.8633333333332,
+   "asset": "Aerovette.jpg",
+   "move": "in_l",
+   "use": 12.5
+  },
+  {
+   "kind": "photo",
+   "start": 1492.8633333333332,
+   "end": 1498.3700000000001,
+   "asset": "1960_General_Motors_CERV_I.jpg",
+   "move": "up",
+   "use": 12.0
+  },
+  {
+   "kind": "photo",
+   "start": 1498.3700000000001,
+   "end": 1505.47,
+   "asset": "Cerv039.jpg",
+   "move": "out_r",
+   "use": 12.0
+  },
+  {
+   "kind": "photo",
+   "start": 1505.47,
+   "end": 1508.41,
+   "asset": "1973_Aerovette_32379982731.jpg",
+   "move": "in_r",
+   "use": 13.0
+  },
+  {
+   "kind": "gfx",
+   "name": "deaths",
+   "params": {
+    "items": [
+     [
+      "c. 1960",
+      "Transaxle cancelled"
+     ],
+     [
+      "1969",
+      "XP-882 halted"
+     ],
+     [
+      "1970-71",
+      "1974 plan set aside"
+     ],
+     [
+      "1972",
+      "Aluminum too costly"
+     ],
+     [
+      "1974",
+      "Rotary shelved"
+     ],
+     [
+      "c. 1978",
+      "Aerovette dropped"
+     ],
+     [
+      "2008",
+      "The patient is dead"
+     ]
+    ]
+   },
+   "start": 1508.41,
+   "end": 1525.25
+  },
+  {
+   "kind": "photo",
+   "start": 1525.25,
+   "end": 1529.88,
+   "asset": "National_Corvette_Museum_49421067107.jpg",
+   "move": "down",
+   "use": 13.0
+  },
+  {
+   "kind": "photo",
+   "start": 1529.88,
+   "end": 1533.99,
+   "asset": "GM_Heritage_Center_053_Cars_Corvette_Concept.jpg",
+   "move": "out_l",
+   "use": 13.0
+  },
+  {
+   "kind": "photo",
+   "start": 1533.99,
+   "end": 1539.954,
+   "asset": "GM_Heritage_Center_073_Cars_View.jpg",
+   "move": "in",
+   "use": 13.0
+  },
+  {
+   "kind": "photo",
+   "start": 1539.954,
+   "end": 1545.918,
+   "asset": "Chevrolet_Corvette_Aerovette_XP_882_1973_52339134934.jpg",
+   "move": "right",
+   "use": 13.5
+  },
+  {
+   "kind": "photo",
+   "start": 1545.918,
+   "end": 1551.882,
+   "asset": "National_Corvette_Museum_49421067357.jpg",
+   "move": "out",
+   "use": 13.5
+  },
+  {
+   "kind": "photo",
+   "start": 1551.882,
+   "end": 1557.38,
+   "asset": "Chevrolet_mid_engine_Corvette_concept_31649239105.jpg",
+   "move": "left",
+   "use": 13.5
+  },
+  {
+   "kind": "photo",
+   "start": 1557.38,
+   "end": 1563.81,
+   "asset": "GM_Heritage_Center_052_Cars_Corvette_Concept.jpg",
+   "move": "in_l",
+   "use": 13.5
+  },
+  {
+   "kind": "photo",
+   "start": 1563.81,
+   "end": 1568.8000000000002,
+   "asset": "Aerovette.jpg",
+   "move": "up",
+   "use": 13.5
+  },
+  {
+   "kind": "photo",
+   "start": 1568.8000000000002,
+   "end": 1573.8500000000001,
+   "asset": "1973_Aerovette_32379982731.jpg",
+   "move": "out_r",
+   "use": 14.0
+  },
+  {
+   "kind": "photo",
+   "start": 1573.8500000000001,
+   "end": 1580.0475000000001,
+   "asset": "National_Corvette_Museum_49421067107.jpg",
+   "move": "in_r",
+   "use": 14.0
+  },
+  {
+   "kind": "photo",
+   "start": 1580.0475000000001,
+   "end": 1585.46,
+   "asset": "GM_Heritage_Center_053_Cars_Corvette_Concept.jpg",
+   "move": "down",
+   "use": 14.0
+  },
+  {
+   "kind": "gfx",
+   "name": "bigtext",
+   "params": {
+    "text": "50 YEARS",
+    "sub": "New York 1970 to the 2020 Corvette"
+   },
+   "start": 1585.46,
+   "end": 1588.2099999999998,
+   "asset": "GM_Heritage_Center_073_Cars_View.jpg"
+  },
+  {
+   "kind": "gfx",
+   "name": "credits",
+   "params": {
+    "lines": [
+     [
+      "Research, script, graphics and edit: automated production system",
+      "body",
+      28,
+      4290359970
+     ],
+     [
+      "Narration: synthetic voice (Kokoro)",
+      "body",
+      28,
+      4290359970
+     ],
+     [
+      "Original score: synthesized for this film",
+      "body",
+      28,
+      4290359970
+     ],
+     [
+      "",
+      "body",
+      24,
+      4290359970
+     ],
+     [
+      "PRINCIPAL SOURCES",
+      "head",
+      36,
+      4293436221
+     ],
+     [
+      "The mid-engine Corvette is 60 years in the making (Don Sherman), Hagerty",
+      "body",
+      24,
+      4290359970
+     ],
+     [
+      "Corvette XP-882: The best mid-engined 'Vette yet (Karl Ludvigsen), Revs Institute",
+      "body",
+      24,
+      4290359970
+     ],
+     [
+      "A brief history of Chevrolet Corvette concepts (Don Sherman), SAE International",
+      "body",
+      24,
+      4290359970
+     ],
+     [
+      "The 1970 XP-882 Mid-Engine Corvette Prototype (K. Scott Teeters), MotorTrend",
+      "body",
+      24,
+      4290359970
+     ],
+     [
+      "Chevrolet Corvette Timeline 1956-1992, Motor Trend Classic",
+      "body",
+      24,
+      4290359970
+     ],
+     [
+      "The Four-Rotor Corvette Prototype (K. Scott Teeters), MotorTrend",
+      "body",
+      24,
+      4290359970
+     ],
+     [
+      "Corvette 70 Years: The One and Only (book excerpt)",
+      "body",
+      24,
+      4290359970
+     ],
+     [
+      "Chevrolet Aerovette, Wikipedia",
+      "body",
+      24,
+      4290359970
+     ],
+     [
+      "Zora Arkus-Duntov, Wikipedia",
+      "body",
+      24,
+      4290359970
+     ],
+     [
+      "The Mid-Engined Corvette Wouldn't Exist without Zora Arkus-Duntov, Car and Driver",
+      "body",
+      24,
+      4290359970
+     ],
+     [
+      "The Wankel Experiment: Edward Cole's Vision for GM, MotorCities National Heritage Area",
+      "body",
+      24,
+      4290359970
+     ],
+     [
+      "1973 XP-895 Reynolds Aluminum Corvette Prototype (Scott Teeters), MotorTrend",
+      "body",
+      24,
+      4290359970
+     ],
+     [
+      "1973 Corvette Four-Rotor XP-882 Concept Guide, CorvSport",
+      "body",
+      24,
+      4290359970
+     ],
+     [
+      "1973 Chevy Aerovette, GM Heritage",
+      "body",
+      24,
+      4290359970
+     ],
+     [
+      "",
+      "body",
+      24,
+      4290359970
+     ],
+     [
+      "PHOTOGRAPHS",
+      "head",
+      36,
+      4293436221
+     ],
+     [
+      "Charles from Port Chester, New York  /  CC BY 2.0",
+      "body",
+      22,
+      4290359970
+     ],
+     [
+      "Eric Kilby from Somerville, MA, USA  /  CC BY-SA 2.0",
+      "body",
+      22,
+      4290359970
+     ],
+     [
+      "Michel Curi  /  CC BY 2.0",
+      "body",
+      22,
+      4290359970
+     ],
+     [
+      "Midamerica08  /  Public domain",
+      "body",
+      22,
+      4290359970
+     ],
+     [
+      "Prayitno / Thank you for (12 millions +) view from Los Angel  /  CC BY 2.0",
+      "body",
+      22,
+      4290359970
+     ],
+     [
+      "Steve Jurvetson from Menlo Park, USA  /  CC BY 2.0",
+      "body",
+      22,
+      4290359970
+     ],
+     [
+      "Tino Rossini  /  CC BY 2.0",
+      "body",
+      22,
+      4290359970
+     ],
+     [
+      "zombieite  /  CC BY 2.0",
+      "body",
+      22,
+      4290359970
+     ],
+     [
+      "Full links and licences in the description. Photographs cropped, graded and animated.",
+      "body",
+      22,
+      4293715672
+     ]
+    ]
+   },
+   "start": 1588.2099999999998,
+   "end": 1612.71
+  }
+ ]
+}

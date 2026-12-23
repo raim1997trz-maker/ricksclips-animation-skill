@@ -353,13 +353,18 @@ def mix(ep):
     mr = rms(m)
     lo, hi = vr / mr * 10 ** (A["music_under_voice_db"] / 20), vr / mr * 10 ** (A["music_open_db"] / 20)
     m *= (hi * (lo / hi) ** duck)[:, None].astype(np.float32)
+    talk, under = np.abs(v) > .012, []                 # measured per chapter: the loudest one counts
+    for a, b, _ in sec:
+        k = slice(int(a * sr), int(b * sr)); w = talk[k]
+        if w.sum() > sr:
+            under.append(20 * np.log10(rms(m[k][w]) / rms(v[k][w])))
     out = m + e * .5 + v[:, None]
     fade = int(3 * sr); out[-fade:] *= np.linspace(1, 0, fade)[:, None]
     tmp = ep_dir(ep) / "render" / "mix.wav"; tmp.parent.mkdir(exist_ok=True)
     sf.write(tmp, out, sr, subtype="FLOAT")
     dst = ep_dir(ep) / "render" / "master.wav"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(tmp), "-af", f"loudnorm=I={A['master_lufs']}:TP={A['true_peak_db']}:LRA=11", "-ar", str(sr), str(dst)], check=True)
-    save(ep_dir(ep) / "mix.json", {"voice_rms_db": float(20 * np.log10(vr)), "music_under_voice_db": A["music_under_voice_db"]})
+    save(ep_dir(ep) / "mix.json", {"voice_rms_db": float(20 * np.log10(vr)), "music_under_voice_db": round(float(max(under)), 1), "per_chapter_db": [round(float(x), 1) for x in under]})
     log(ep, "video_editor", "sound mix done")
     return dst
 
